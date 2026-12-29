@@ -262,7 +262,7 @@ export default {
         'Kies welke controle je tegen de ergste trucs zet',
         'Zet cijfer en controle op één pagina en laat de ploeg tegenspreken',
         'Draai de proef met één ploeg tot de einddatum',
-        'Kies na de proef samen: houden, aanpassen of stoppen'
+        'Kies samen: houden, aanpassen of stoppen'
       ],
       why: 'De trucs bepalen welke controle je ernaast zet. Die komt op de pagina, die de ploeg vóór de start kan aanvechten. Pas na de proef valt er iets te kiezen.'
     },
@@ -554,7 +554,7 @@ export default {
         lesson: 'perf.behaviour.askred',
         quote: 'Vroeg iemand naar iets zeldzaams, dan vond men de vrager minder prettig.'
       },
-      q: 'Je helpt een vleesverwerker met de temperatuurlijsten. Een collega wil het gesprek openen met: “Vul je de temperatuurlijst weleens achteraf in?” Hij zegt: “Dan ga je uit van een probleem, dat werkt toch?” Wat raad je aan?',
+      q: 'Je helpt een vleesverwerker met de temperatuurlijsten. Een collega wil het gesprek openen met: “Vul je de temperatuurlijst weleens achteraf in?” Hij zegt: “Een vraag die van een probleem uitgaat, werkt toch goed?” Wat raad je aan?',
       options: [
         'Houd de vraag, want hoe scherper, hoe eerlijker het antwoord',
         'Vraag liever of de lijst naar zijn idee goed wordt ingevuld',
@@ -674,10 +674,10 @@ export default {
       options: [
         'Laat de ploegchefs de oorzaak zoeken, dan leren ze van het rood',
         'Start een verbeterproject, want rood vraagt om een vaste oplossing',
-        'Noteer de week en zoek nog geen oorzaak; er is te weinig gemeten',
+        'Noteer de week en zoek nog geen oorzaak; daarvoor is het te vroeg',
         'Zet de week op groen met een toelichting, dan blijft de rust bewaard'
       ],
-      answer: 'Noteer de week en zoek nog geen oorzaak; er is te weinig gemeten',
+      answer: 'Noteer de week en zoek nog geen oorzaak; daarvoor is het te vroeg',
       why: 'Met zeven weken kun je niet zeggen of dit meer is dan gewone schommeling, en het niveau is goed genoeg. Een oorzaak eisen maakt er een verhoor van; rood groen kleuren verbergt het.'
     },
   ],

@@ -265,7 +265,7 @@ export default {
         'Choose which check to set against the worst tricks',
         'Put number and check on one page and let the crew argue back',
         'Run the trial with one crew up to the end date',
-        'After the trial, choose together: keep, change or stop'
+        'Choose together: keep, change or stop'
       ],
       why: 'The tricks decide which check you put beside the number. It goes on the page, which the crew can challenge before the start. Only after the trial is there something to choose.'
     },
@@ -554,7 +554,7 @@ export default {
         lesson: 'perf.behaviour.askred',
         quote: 'When someone asked about something rare, the asker was liked less.'
       },
-      q: 'You are helping a meat processor with its temperature lists. A colleague wants to open with: “Do you ever fill in the temperature list afterwards?” He says: “That assumes a problem, which works, right?” What do you advise?',
+      q: 'You are helping a meat processor with its temperature lists. A colleague wants to open with: “Do you ever fill in the temperature list afterwards?” He says: “A question that assumes a problem works well, doesn’t it?” What do you advise?',
       options: [
         'Keep the question, as a sharper one gets a more honest answer',
         'Better ask whether he thinks the list is being filled in well',
@@ -674,10 +674,10 @@ export default {
       options: [
         'Let the shift leaders find the cause, so they learn from the red',
         'Start an improvement project, as red calls for a lasting fix',
-        'Note the week and seek no cause yet; too little has been measured',
+        'Note the week and seek no cause yet; it is too early for that',
         'Turn the week green with a note, so that calm is kept'
       ],
-      answer: 'Note the week and seek no cause yet; too little has been measured',
+      answer: 'Note the week and seek no cause yet; it is too early for that',
       why: 'With seven weeks you cannot say whether this is more than ordinary variation, and the level is good enough. Demanding a cause turns it into an interrogation; colouring red green hides it.'
     },
   ],

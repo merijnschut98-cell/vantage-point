@@ -9,8 +9,8 @@ export default {
       title: 'Waarom rood verborgen blijft',
       pre: [
         {
-          q: 'Een planner weet al een week dat een order te laat komt en zegt niets. Wat is daarvoor de meest waarschijnlijke reden?',
-          options: ['Hij vindt het niet erg als de klant langer moet wachten', 'Hij weet niet dat deze order bij zijn planning hoort', 'Hij hoopt het nog in te halen voordat iemand het ziet', 'Hij denkt dat het dagoverleg daar niet voor is'],
+          q: 'Een planner weet al een week dat een order te laat komt, maar meldt het niet. Wel belt hij zelf leveranciers en schuift hij met de volgorde. Wat zit er waarschijnlijk achter zijn zwijgen?',
+          options: ['Hij vindt het niet erg als de klant langer moet wachten', 'Hij wil een collega niet in de problemen brengen', 'Hij hoopt het nog in te halen voordat iemand het ziet', 'Hij denkt dat het dagoverleg daar niet voor is'],
           answer: 'Hij hoopt het nog in te halen voordat iemand het ziet',
           why: 'Zwijgen heeft vaak een gewone reden. Kwade wil is meestal niet de eerste plek om te zoeken.',
         },
@@ -108,7 +108,7 @@ export default {
           q: 'Vier mensen op de werkvloer vertellen je waarom ze iets nog niet hebben gemeld. Wat heeft ieder waarschijnlijk van je nodig?',
           kind: 'match',
           pairs: [
-            ['“Straks krijg ik de schuld.”', 'Vooraf horen wie het te weten komt'],
+            ['“Straks krijg ik de schuld.”', 'Vooraf weten wie het hoort en wat die ermee doet'],
             ['“Ze doen er toch nooit iets mee.”', 'Zien dat melden echt iets verandert'],
             ['“Ik krijg het zelf wel recht.”', 'Mogen melden en er zelf aan doorwerken'],
             ['“Ik wil Sanne er niet bij lappen.”', 'Horen wat er met die collega gebeurt'],
@@ -266,8 +266,8 @@ export default {
           q: 'Je loopt langs bij een collega en wilt weten of zijn werk voor vrijdag goed gaat. Welk antwoord krijg je waarschijnlijk op elke vraag?',
           kind: 'match',
           pairs: [
-            ['“Alles goed hier?”', 'Een kort ja en verder niets'],
-            ['“Dat lukt vrijdag toch wel?”', 'Een ja, ook als hij twijfelt'],
+            ['“Alles goed hier?”', 'Een vlot “ja hoor”, zonder iets over vrijdag'],
+            ['“Dat lukt vrijdag toch wel?”', 'Een “ja” over vrijdag, ook als hij twijfelt'],
             ['“Waar maak je je zorgen over voor vrijdag?”', 'Een concreet punt, na even nadenken'],
           ],
           why: 'De vorm van de vraag bepaalt mee welk antwoord makkelijk is. Een open vraag die van een zorg uitgaat, maakt nadenken normaal.',
@@ -287,7 +287,7 @@ export default {
         {
           q: 'Een operator aan de productielijn komt je iets melden dat misgaat. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Laat hem uitpraten en bedank hem kort', 'Zeg wie het hoort en wanneer hij iets terughoort', 'Doe wat je hem net hebt verteld', 'Kom op de genoemde tijd bij hem terug, ook zonder nieuws'],
+          items: ['Laat hem uitpraten en bedank hem kort', 'Zeg wie het hoort en wanneer hij iets terughoort', 'Breng zijn melding bij degene die je net noemde', 'Kom op de genoemde tijd bij hem terug, ook zonder nieuws'],
           why: 'Eerst horen, dan vertellen wat je doet, dan doen, en dan terugkomen. Hoort hij niets, dan meldt hij de volgende keer misschien niet.',
         },
       ],
@@ -468,7 +468,7 @@ export default {
           pairs: [
             ['Een heftruck rijdt rond met slechte remmen', 'Meteen de leidinggevende op de vloer waarschuwen'],
             ['Een vermoeden van rekeningen voor spullen die nooit kwamen', 'Aan je eigen projectleider vertellen, niet zelf uitzoeken'],
-            ['Kwetsende opmerkingen over iemand', 'Op de vertrouwenspersoon of HR wijzen; de persoon kiest'],
+            ['Een collega krijgt steeds kwetsende opmerkingen', 'Hem op de vertrouwenspersoon of HR wijzen; hij kiest zelf'],
             ['Klachten over een onhandig nieuw formulier', 'Doorgeven als de verteller het goed vindt, liefst zonder naam'],
           ],
           why: 'Gevaar en fraude hebben een eigen weg. Bij kwetsend gedrag kiest de persoon zelf, en bij ander nieuws beslist de verteller over zijn naam.',
@@ -476,7 +476,7 @@ export default {
         {
           q: 'Een collega bij de klant wil je iets vertellen en vraagt of het tussen jullie blijft. Zet de stappen in een logische volgorde.',
           kind: 'order',
-          items: ['Zeg vooraf wat je niet voor je kunt houden', 'Luister dan naar wat hij vertelt', 'Ga na of wat je hoorde gevaar, fraude of ongewenst gedrag is', 'Spreek daarna, passend bij wat het is, af wie het hoort'],
+          items: ['Zeg vooraf wat je niet voor je kunt houden', 'Luister naar wat hij, nu hij die grens kent, wil vertellen', 'Ga na of wat je hoorde gevaar, fraude of ongewenst gedrag is', 'Spreek af wie het hoort, passend bij het soort nieuws'],
           why: 'De grens komt vóór het verhaal, en pas als je weet wat voor nieuws het is, weet je wat je kunt afspreken.',
         },
       ],
@@ -653,16 +653,16 @@ export default {
           kind: 'match',
           pairs: [
             ['Een weekcijfer dat al maanden te laag ligt', 'Een verbeterproject voorstellen'],
-            ['Een gemiste dag heeft steeds dezelfde reden', 'Er een actie met een eigenaar van maken'],
+            ['Gemiste dagen hebben steeds dezelfde reden', 'Er een actie met een eigenaar van maken'],
             ['Een ernstig veiligheidsincident', 'Dit ene geval meteen onderzoeken'],
             ['Eén week is rood, zonder dat een afgesproken grens is geraakt of iets ongewoons te zien is', 'Noteren en nog geen oorzaak zoeken'],
           ],
-          why: 'Een laag niveau vraagt een project, herhaling een actie, een ernstig geval onderzoek, en een gewone uitschieter alleen een notitie. Nooit een verwijt.',
+          why: 'Een laag niveau vraagt een project, herhaling een actie, een ernstig geval onderzoek, en gewone schommeling alleen een notitie. Nooit een verwijt.',
         },
         {
           kind: 'best',
-          q: 'Een teamleider krijgt van zijn baas op zijn kop bij rode cijfers. Je vraagt of je projectleider dat met de klant mag bespreken. Hij zegt: “Liever niet, dan weet mijn baas dat het van mij komt.” Wat is het beste vervolg?',
-          options: ['Het toch doorgeven, want zonder steun van boven lukt het niet', 'Het laten rusten en gewoon verdergaan met het bord', 'Hem vragen om het dan zelf met zijn baas te gaan bespreken', 'Alleen doorgeven wat je zelf in het weekoverleg zag gebeuren'],
+          q: 'Je zit bij de klant in het weekoverleg. Een teamleider vertelt je dat zijn baas hem bij rode cijfers op zijn kop geeft. Je vraagt of je projectleider dat met de klant mag bespreken. Hij zegt: “Liever niet, dan weet mijn baas dat het van mij komt.” Wat is het beste vervolg?',
+          options: ['Het toch doorgeven, want zonder steun van boven lukt het niet', 'Het laten rusten en gewoon doorgaan met je werk', 'Hem vragen om het dan zelf met zijn baas te gaan bespreken', 'Alleen doorgeven wat je zelf in het weekoverleg zag gebeuren'],
           answer: 'Alleen doorgeven wat je zelf in het weekoverleg zag gebeuren',
           close: 'Hem vragen om het dan zelf met zijn baas te gaan bespreken',
           why: 'Wat je zelf zag, mag je projectleider weten; zijn verhaal blijft bij jou. Het toch doorgeven breekt zijn vertrouwen. Zelf met zijn baas praten kan, maar dan loopt hij het risico.',

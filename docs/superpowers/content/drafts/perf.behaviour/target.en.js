@@ -424,7 +424,7 @@ export default {
       said: 'What you hear in projects: “Since the bonus came in, our safety numbers have never been better. Strange, the floor doesn’t feel any safer.”',
       recall: [
         {
-          q: 'A police team is judged on its number of fines. That number then soon says less about how safe the area is. Something worse can happen too. What?',
+          q: 'A police team is judged on its number of fines. That number then soon says less about how safe the area is. What else is likely to go wrong?',
           options: ['It takes too much time to count the fines', 'The numbers of two teams cannot be compared', 'The best officers move on to another team', 'The police work itself gets worse because of it'],
           answer: 'The police work itself gets worse because of it',
           why: 'Officers then stand where fines are easy to write, and a burglary has to wait. Then the police work itself gets worse, and the area suffers for it. The social scientist Campbell described this second kind of damage.',
@@ -475,7 +475,7 @@ export default {
         {
           q: 'A company wants teams to report the faults they find themselves, and is going to count those reports. Put the steps in a logical order.',
           kind: 'order',
-          items: ['Agree with management that the count stays out of rewards', 'Then tell the teams out loud that the counting is only for learning', 'Thank them for the reports that then come in and act on them', 'Check after a few weeks whether the teams keep reporting then'],
+          items: ['Agree with management that the count stays out of rewards', 'Tell the teams what has been agreed: the counting is only for learning', 'Thank them for the reports that come in after that explanation and act on them', 'Check after a few weeks whether the teams keep reporting, now they see what happens'],
           why: 'First make sure your promise holds, then say it, then keep it, and only then can you see whether it works.',
         },
       ],
@@ -617,7 +617,7 @@ export default {
       recall: [
         {
           q: 'Before a trial starts, you ask planners how they could get round the new number, orders ready on the promised day. One says: “Then I just move that date a week later.” The team leader wants to tell him off. What do you do?',
-          options: ['Explain to him that this is not allowed and that the system will record it', 'Drop the number, since it is clearly far too easy to get round it', 'Write the answer down and keep track of date changes in the trial', 'Ask the team leader to collect the answers himself from now on, with names'],
+          options: ['Explain to him that this is not allowed and that the system will record it', 'Call off the trial, since the number is clearly easy to get round', 'Write the answer down and keep track of date changes in the trial', 'Ask the team leader to collect the answers himself from now on, with names'],
           answer: 'Write the answer down and keep track of date changes in the trial',
           why: 'This is the answer you asked for. Tell him off and nobody will say again how the number can be got round.',
         },
@@ -671,7 +671,7 @@ export default {
         {
           q: 'You find figures that do not add up. Nothing points to fraud or danger. Put the steps in the right order.',
           kind: 'order',
-          items: ['First check whether another definition or a double count explains it', 'If it is no mistake, ask whoever filled it in what happened', 'Tell the owner of the number what you heard from that person', 'Agree with that owner what changes about the number'],
+          items: ['Check whether another definition or a double count explains it', 'If it is not a counting error, ask the person who filled it in what happened', 'Tell the owner of the number what the person who filled it in said', 'Agree with that owner what changes about the number'],
           why: 'First rule out that it is harmless, then hear whoever filled it in, then go to the owner of the number, and only then change it.',
         },
       ],

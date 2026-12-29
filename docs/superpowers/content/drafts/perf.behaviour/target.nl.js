@@ -424,7 +424,7 @@ export default {
       said: 'Wat je hoort in projecten: “Sinds de bonus waren onze veiligheidscijfers nog nooit zo goed. Gek genoeg voelt de vloer niet veiliger.”',
       recall: [
         {
-          q: 'Een politieteam wordt beoordeeld op het aantal bekeuringen. Dat aantal zegt dan al snel minder over hoe veilig de buurt is. Er kan nog iets ergers gebeuren. Wat?',
+          q: 'Een politieteam wordt beoordeeld op het aantal bekeuringen. Dat aantal zegt dan al snel minder over hoe veilig de buurt is. Wat gaat er waarschijnlijk nog meer mis?',
           options: ['Het kost te veel tijd om de bekeuringen te tellen', 'De cijfers van twee teams zijn niet te vergelijken', 'De beste agenten stappen over naar een ander team', 'Ook het politiewerk zelf wordt er slechter van'],
           answer: 'Ook het politiewerk zelf wordt er slechter van',
           why: 'Agenten gaan dan staan waar je makkelijk bonnen schrijft, en een inbraak moet wachten. Dan wordt het politiewerk zelf slechter, en daar heeft de buurt last van. De sociaal wetenschapper Campbell beschreef deze tweede schade.',
@@ -475,7 +475,7 @@ export default {
         {
           q: 'Een bedrijf wil dat teams de fouten melden die ze zelf vinden, en gaat die meldingen tellen. Zet de stappen in een logische volgorde.',
           kind: 'order',
-          items: ['Spreek met de leiding af dat het aantal niet meetelt voor de beloning', 'Vertel de teams daarna hardop dat het tellen alleen is om te leren', 'Bedank voor de meldingen die dan binnenkomen en doe er iets mee', 'Kijk na een paar weken of de teams dan blijven melden'],
+          items: ['Spreek met de leiding af dat het aantal niet meetelt voor de beloning', 'Vertel de teams wat is afgesproken: het tellen is alleen om te leren', 'Bedank voor de meldingen die na die uitleg binnenkomen en doe er iets mee', 'Kijk na een paar weken of de teams, nu ze zien wat ermee gebeurt, blijven melden'],
           why: 'Eerst zorg je dat je belofte klopt, dan spreek je hem uit, dan maak je hem waar en pas dan kun je kijken of het werkt.',
         },
       ],
@@ -617,7 +617,7 @@ export default {
       recall: [
         {
           q: 'Voor de start van een proef vraag je planners hoe ze het nieuwe cijfer, orders klaar op de beloofde dag, zouden kunnen omzeilen. Eén zegt: “Dan zet ik die datum gewoon een week later.” De teamleider wil hem erop aanspreken. Wat doe je?',
-          options: ['Hem uitleggen dat dit niet mag en dat het systeem het straks vastlegt', 'Het cijfer laten vallen, omdat het blijkbaar te makkelijk te omzeilen is', 'Het antwoord opschrijven en de datumwijzigingen in de proef volgen', 'De teamleider vragen de antwoorden voortaan zelf met naam te verzamelen'],
+          options: ['Hem uitleggen dat dit niet mag en dat het systeem het straks vastlegt', 'De proef afblazen, omdat het cijfer blijkbaar makkelijk te omzeilen is', 'Het antwoord opschrijven en de datumwijzigingen in de proef volgen', 'De teamleider vragen de antwoorden voortaan zelf met naam te verzamelen'],
           answer: 'Het antwoord opschrijven en de datumwijzigingen in de proef volgen',
           why: 'Dit is het antwoord waar je om vroeg. Spreek je hem erop aan, dan vertelt niemand meer hoe het cijfer te omzeilen is.',
         },
@@ -671,7 +671,7 @@ export default {
         {
           q: 'Je vindt cijfers die niet kloppen. Niets wijst op fraude of gevaar. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Kijk eerst of een andere definitie of dubbele telling het verklaart', 'Is het geen vergissing, vraag dan wie het invulde wat er gebeurde', 'Vertel wat je van hem hoorde aan de eigenaar van het cijfer', 'Spreek met die eigenaar af wat er aan het cijfer verandert'],
+          items: ['Kijk of een andere definitie of dubbele telling het verklaart', 'Blijkt het geen telfout, vraag de invuller dan wat er gebeurde', 'Vertel de eigenaar van het cijfer wat de invuller zei', 'Spreek met die eigenaar af wat er aan het cijfer verandert'],
           why: 'Eerst uitsluiten dat het onschuldig is, dan de invuller horen, dan naar wie het cijfer van is, en pas dan veranderen.',
         },
       ],

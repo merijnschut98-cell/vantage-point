@@ -83,7 +83,7 @@ export default {
             '“That was one study in one city; it can happen, but it need not.”',
           ],
           answer: '“That was one study in one city; it can happen, but it need not.”',
-          why: 'The study is real but narrow. Later, people said in a questionnaire that a fine would in fact get them there on time more often. That does not disprove the study, nor does it prove the reverse.',
+          why: 'The study is real but narrow. In a later questionnaire about that situation, people said a fine would in fact get them there on time more often. That does not disprove the study, nor does it prove the reverse.',
         },
         {
           q: 'For a study, a day care centre started charging a small fine to parents who picked up their child late. After that, more parents came late. What was a possible reason, according to the researchers?',
@@ -130,7 +130,7 @@ export default {
             ['A sum for each windscreen fitted', 'Is this work easy to count?'],
             ['A fine that may be dropped again later', 'Does the behaviour then go back?'],
           ],
-          why: 'With a fine on timesheets, the uneasy feeling that works now may vanish. Pay per piece needs work that is easy to count. And at a day care centre parents kept coming late after the fine was dropped again.',
+          why: 'With a fine on timesheets, the sense of guilt that still works now may vanish. Pay per piece needs work that is easy to count. And at a day care centre parents kept coming late after the fine was dropped again.',
         },
         {
           kind: 'best',
@@ -254,10 +254,10 @@ export default {
       recall: [
         {
           kind: 'all',
-          q: 'A manager shows you his bonus scheme. You want to know what it does to how people behave. Which questions help with that? Select all that apply.',
+          q: 'A manager shows you his bonus scheme for fitters. You want to read from the scheme itself what behaviour it may bring out. Which questions help with that? Select all that apply.',
           options: ['What does the scheme pay for?', 'Over which period is it measured?', 'What wage does the fitter get now?', 'What is not in the scheme?', 'Who once came up with the scheme?'],
           answers: ['What does the scheme pay for?', 'Over which period is it measured?', 'What is not in the scheme?'],
-          why: 'Look at what it pays for, from which limit, over which period, whether people can influence it and what is left out. The current wage and the author say nothing about behaviour.',
+          why: 'Look at what it pays for, from which limit, over which period, whether people can influence it and what is left out. The current wage and the author say nothing about which behaviour the scheme rewards.',
         },
         {
           q: 'A crew gets the whole sum at 95 percent and nothing below it. Halfway it stands at 78. What is likely?',
@@ -321,7 +321,7 @@ export default {
         {
           q: 'The manager asks whether it is better to pay the bonus in December, for tax. What do you do?',
           options: [
-            'Ask HR yourself and then say whether December or January is better',
+            'Look up online which month is better for tax and recommend that one',
             'Explain how tax on bonus money usually works',
             'Say that HR knows that, and put the question to them',
             'Keep the question until the scheme is completely ready',
@@ -461,7 +461,7 @@ export default {
           why: 'That researchers disagree, that output fell in one factory and that reward and enjoyment need not clash are in the research, with its limits. That money destroys motivation, or that a compliment works better, nobody knows that firmly.',
         },
         {
-          q: 'In a trial, people typed in data for three hours, once. Those who got a thank-you card they did not expect did better afterwards. A manager says: “So a card for my best fitters every month.” What do you say?',
+          q: 'In a trial, people typed in data for three hours. Groups that were unexpectedly given thank-you cards did better afterwards. A manager says: “So a card for my best fitters every month.” What do you say?',
           options: [
             '“Good plan, the trial showed that this keeps working in a permanent team.”',
             '“Rather give everyone a card, that worked best in the trial.”',
@@ -506,7 +506,7 @@ export default {
           ],
           answer: '“Bear in mind that output may drop when the money stops.”',
           close: '“Keep the bonus short, then the crew will hardly notice anything when it stops.”',
-          why: 'Keeping it short sounds safe, but in one factory output fell below the old level after a reward of just one day. Say so beforehand, and the manager chooses with open eyes.',
+          why: 'Keeping it short sounds safe, but in one factory output fell below the old level after a money bonus of just one day. Say so beforehand, and the manager chooses with open eyes.',
         },
         {
           q: 'A team leader says: “I give everyone the same compliment, then nobody is jealous.” What do you answer?',

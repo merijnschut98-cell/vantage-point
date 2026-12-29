@@ -9,8 +9,8 @@ export default {
       title: 'Why red stays hidden',
       pre: [
         {
-          q: 'A planner has known for a week that an order will be late and says nothing. What is the most likely reason?',
-          options: ['He does not mind if the customer has to wait longer', 'He does not know the order is in his plan', 'He hopes to catch up before anyone notices it', 'He thinks the daily meeting is not meant for that'],
+          q: 'A planner has known for a week that an order will be late, but does not report it. He does phone suppliers himself and reshuffles the sequence. What is probably behind his silence?',
+          options: ['He does not mind if the customer has to wait longer', 'He does not want to get a colleague into trouble', 'He hopes to catch up before anyone notices it', 'He thinks the daily meeting is not meant for that'],
           answer: 'He hopes to catch up before anyone notices it',
           why: 'Silence often has an ordinary reason. Bad will is usually not the first place to look.',
         },
@@ -108,7 +108,7 @@ export default {
           q: 'Four people on the floor tell you why they have not reported something yet. What does each of them probably need from you?',
           kind: 'match',
           pairs: [
-            ['“I will end up with the blame.”', 'Hearing beforehand who will get to know'],
+            ['“I will end up with the blame.”', 'Knowing beforehand who will hear it and what they do with it'],
             ['“They never do anything with it.”', 'Seeing that reporting really changes something'],
             ['“I will get it right myself.”', 'Being allowed to report and keep working on it'],
             ['“I do not want to grass on Sanne.”', 'Hearing what happens to that colleague'],
@@ -266,8 +266,8 @@ export default {
           q: 'You drop by a colleague and want to know whether his work for Friday is going well. Which answer are you likely to get to each question?',
           kind: 'match',
           pairs: [
-            ['“All well here?”', 'A short yes and nothing more'],
-            ['“That will work on Friday, won’t it?”', 'A yes, even if he doubts'],
+            ['“All well here?”', 'A quick “yes, fine”, with nothing about Friday'],
+            ['“That will work on Friday, won’t it?”', 'A yes about Friday, even if he doubts it'],
             ['“What worries you about Friday?”', 'A concrete point, after some thought'],
           ],
           why: 'The shape of the question helps decide which answer is easy. An open question that assumes a worry makes thinking it over normal.',
@@ -287,7 +287,7 @@ export default {
         {
           q: 'An operator on the production line comes to report something going wrong. Put the steps in the right order.',
           kind: 'order',
-          items: ['Let him finish and thank him briefly', 'Say who will hear it and when he will hear back', 'Do what you have just told him', 'Come back to him at the time you named, even without news'],
+          items: ['Let him finish and thank him briefly', 'Say who will hear it and when he will hear back', 'Take his report to the person you have just named', 'Come back to him at the time you named, even without news'],
           why: 'First listen, then say what you will do, then do it, and then come back. If he hears nothing, he may not report next time.',
         },
       ],
@@ -468,7 +468,7 @@ export default {
           pairs: [
             ['A forklift is driving around with bad brakes', 'Alert the supervisor on the floor at once'],
             ['A suspicion of invoices for goods that never arrived', 'Tell your own project lead, without digging yourself'],
-            ['Hurtful remarks about someone', 'Point to the confidential adviser or HR; the person chooses'],
+            ['A colleague keeps getting hurtful remarks', 'Point him to the confidential adviser or HR; he chooses'],
             ['Complaints about an awkward new form', 'Pass it on if the teller agrees, preferably without a name'],
           ],
           why: 'Danger and fraud have their own route. With hurtful behaviour the person chooses, and with other news the teller decides about their name.',
@@ -476,7 +476,7 @@ export default {
         {
           q: 'A colleague at the client wants to tell you something and asks whether it stays between you. Put the steps in a logical order.',
           kind: 'order',
-          items: ['Say beforehand what you cannot keep to yourself', 'Then listen to what he tells you', 'Check whether what you heard is danger, fraud or harassment', 'Then agree who hears it, in line with what it is'],
+          items: ['Say beforehand what you cannot keep to yourself', 'Listen to what he chooses to tell, now he knows that limit', 'Check whether what you heard is danger, fraud or harassment', 'Agree who hears it, in line with the kind of news it is'],
           why: 'The limit comes before the story, and only once you know what kind of news it is do you know what you can agree.',
         },
       ],
@@ -653,16 +653,16 @@ export default {
           kind: 'match',
           pairs: [
             ['A weekly figure that has been too low for months', 'Propose an improvement project'],
-            ['A missed day has the same reason again and again', 'Turn it into an action with an owner'],
+            ['Missed days have the same reason again and again', 'Turn it into an action with an owner'],
             ['A serious safety incident', 'Look into this one case at once'],
             ['One week is red, with no agreed limit crossed and nothing unusual to see', 'Note it and seek no cause yet'],
           ],
-          why: 'A low level asks for a project, repetition for an action, a serious case for investigation, and an ordinary blip only for a note. Never blame.',
+          why: 'A low level asks for a project, repetition for an action, a serious case for investigation, and ordinary variation only for a note. Never blame.',
         },
         {
           kind: 'best',
-          q: 'A team leader gets told off by his boss for red figures. You ask whether your project lead may discuss that with the client. He says: “Rather not, then my boss will know it came from me.” What is the best next step?',
-          options: ['Pass it on anyway, as it won’t work without support from above', 'Let it rest and simply carry on with the board', 'Ask him to go and discuss it with his boss himself then', 'Pass on only what you saw yourself in the weekly meeting'],
+          q: 'You sit in the weekly meeting at the client. A team leader tells you his boss tells him off for red figures. You ask whether your project lead may discuss that with the client. He says: “Rather not, then my boss will know it came from me.” What is the best next step?',
+          options: ['Pass it on anyway, as it won’t work without support from above', 'Let it rest and simply carry on with your work', 'Ask him to go and discuss it with his boss himself then', 'Pass on only what you saw yourself in the weekly meeting'],
           answer: 'Pass on only what you saw yourself in the weekly meeting',
           close: 'Ask him to go and discuss it with his boss himself then',
           why: 'What you saw yourself your project lead may know; his story stays with you. Passing it on anyway breaks his trust. Talking to his boss himself is possible, but then he runs the risk.',

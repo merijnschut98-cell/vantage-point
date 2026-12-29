@@ -83,7 +83,7 @@ export default {
             '“Dat was één studie in één stad; het kan gebeuren, het hoeft niet.”',
           ],
           answer: '“Dat was één studie in één stad; het kan gebeuren, het hoeft niet.”',
-          why: 'De studie is echt, maar smal. Later zeiden mensen in een vragenlijst juist dat een boete hen vaker op tijd zou brengen. Dat weerlegt de studie niet en bewijst ook het omgekeerde niet.',
+          why: 'De studie is echt, maar smal. In een latere vragenlijst over die situatie zeiden mensen juist dat een boete hen vaker op tijd zou brengen. Dat weerlegt de studie niet en bewijst ook het omgekeerde niet.',
         },
         {
           q: 'Voor een onderzoek ging een crèche een kleine boete vragen aan ouders die hun kind te laat ophaalden. Daarna kwamen juist meer ouders te laat. Wat was volgens de onderzoekers een mogelijke reden?',
@@ -130,7 +130,7 @@ export default {
             ['Bedrag per geplaatste autoruit', 'Is dit werk goed te tellen?'],
             ['Een boete die later weer weg kan', 'Gaat het gedrag daarna weer terug?'],
           ],
-          why: 'Bij een boete op urenbriefjes kan het bezwaarde gevoel dat nu werkt verdwijnen. Betalen per stuk vraagt goed te tellen werk. En bij een crèche bleven ouders te laat komen nadat de boete weer was afgeschaft.',
+          why: 'Bij een boete op urenbriefjes kan het schuldgevoel dat nu nog werkt verdwijnen. Betalen per stuk vraagt goed te tellen werk. En bij een crèche bleven ouders te laat komen nadat de boete weer was afgeschaft.',
         },
         {
           kind: 'best',
@@ -259,7 +259,7 @@ export default {
       recall: [
         {
           kind: 'all',
-          q: 'Een manager legt je zijn bonusregeling voor. Je wilt weten wat die met het gedrag van mensen doet. Welke vragen helpen daarbij? Kies alle juiste antwoorden.',
+          q: 'Een manager laat je zijn bonusregeling voor monteurs zien. Je wilt uit de regeling zelf aflezen welk gedrag ze kan uitlokken. Welke vragen helpen daarbij? Kies alle juiste antwoorden.',
           options: [
             'Waarvoor betaalt de regeling?',
             'Over welke periode wordt gemeten?',
@@ -268,7 +268,7 @@ export default {
             'Wie heeft de regeling ooit bedacht?',
           ],
           answers: ['Waarvoor betaalt de regeling?', 'Over welke periode wordt gemeten?', 'Wat staat er niet in de regeling?'],
-          why: 'Kijk waarvoor hij betaalt, vanaf welke grens, over welke periode, of mensen er iets aan kunnen doen en wat er niet in staat. Het huidige loon en de bedenker zeggen niets over gedrag.',
+          why: 'Kijk waarvoor hij betaalt, vanaf welke grens, over welke periode, of mensen er iets aan kunnen doen en wat er niet in staat. Het huidige loon en de bedenker zeggen niets over welk gedrag de regeling beloont.',
         },
         {
           q: 'Een ploeg krijgt het hele bedrag bij 95 procent en niets eronder. Halverwege staat ze op 78. Wat ligt voor de hand?',
@@ -332,7 +332,7 @@ export default {
         {
           q: 'De manager vraagt of de bonus beter in december kan worden uitbetaald, voor de belasting. Wat doe je?',
           options: [
-            'Zelf bij HR navragen en daarna zeggen welke maand je zou kiezen',
+            'Online opzoeken welke maand fiscaal beter is en die aanraden',
             'Uitleggen hoe de belasting op bonussen meestal werkt',
             'Zeggen dat HR dat weet en de vraag daar neerleggen',
             'De vraag bewaren tot de regeling helemaal klaar is',
@@ -476,7 +476,7 @@ export default {
           why: 'Dat onderzoekers het oneens zijn, dat de productie in een fabriek zakte en dat beloning en plezier elkaar niet hoeven te bijten, staat zo in het onderzoek, met zijn grenzen. Dat geld motivatie kapotmaakt of dat een compliment beter werkt, weet niemand zo zeker.',
         },
         {
-          q: 'In een proef voerden mensen één keer drie uur lang gegevens in. Wie onverwacht een bedankkaartje kreeg, deed het daarna beter. Een manager zegt: “Dus elke maand een kaartje voor mijn beste monteurs.” Wat zeg je?',
+          q: 'In een proef voerden mensen drie uur lang gegevens in. Groepen die onverwacht bedankkaartjes kregen, deden het daarna beter. Een manager zegt: “Dus elke maand een kaartje voor mijn beste monteurs.” Wat zeg je?',
           options: [
             '“Goed plan, de proef liet zien dat dit bij een vast team blijft werken.”',
             '“Geef liever iedereen een kaartje, dat werkte in de proef het best.”',
@@ -521,7 +521,7 @@ export default {
           ],
           answer: '“Houd er rekening mee dat de productie kan zakken als het geld stopt.”',
           close: '“Houd de bonus kort, dan merkt de ploeg er nauwelijks iets van als hij stopt.”',
-          why: 'Kort houden klinkt veilig, maar in één fabriek zakte de productie al na een beloning van één dag, onder het oude niveau. Zeg dat vooraf, dan kiest de manager met open ogen.',
+          why: 'Kort houden klinkt veilig, maar in één fabriek zakte de productie al na een geldbonus van één dag, onder het oude niveau. Zeg dat vooraf, dan kiest de manager met open ogen.',
         },
         {
           q: 'Een teamleider zegt: “Ik geef ieder hetzelfde compliment, dan is niemand jaloers.” Wat antwoord je?',

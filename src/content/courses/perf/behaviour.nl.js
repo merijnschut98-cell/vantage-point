@@ -589,7 +589,7 @@ export default {
    "said": "Wat je hoort in projecten: “Sinds de bonus waren onze veiligheidscijfers nog nooit zo goed. Gek genoeg voelt de vloer niet veiliger.”",
    "recall": [
     {
-     "q": "Een politieteam wordt beoordeeld op het aantal bekeuringen. Dat aantal zegt dan al snel minder over hoe veilig de buurt is. Er kan nog iets ergers gebeuren. Wat?",
+     "q": "Een politieteam wordt beoordeeld op het aantal bekeuringen. Dat aantal zegt dan al snel minder over hoe veilig de buurt is. Wat gaat er waarschijnlijk nog meer mis?",
      "options": [
       "Het kost te veel tijd om de bekeuringen te tellen",
       "De cijfers van twee teams zijn niet te vergelijken",
@@ -677,9 +677,9 @@ export default {
      "kind": "order",
      "items": [
       "Spreek met de leiding af dat het aantal niet meetelt voor de beloning",
-      "Vertel de teams daarna hardop dat het tellen alleen is om te leren",
-      "Bedank voor de meldingen die dan binnenkomen en doe er iets mee",
-      "Kijk na een paar weken of de teams dan blijven melden"
+      "Vertel de teams wat is afgesproken: het tellen is alleen om te leren",
+      "Bedank voor de meldingen die na die uitleg binnenkomen en doe er iets mee",
+      "Kijk na een paar weken of de teams, nu ze zien wat ermee gebeurt, blijven melden"
      ],
      "why": "Eerst zorg je dat je belofte klopt, dan spreek je hem uit, dan maak je hem waar en pas dan kun je kijken of het werkt."
     }
@@ -862,7 +862,7 @@ export default {
      "q": "Voor de start van een proef vraag je planners hoe ze het nieuwe cijfer, orders klaar op de beloofde dag, zouden kunnen omzeilen. Eén zegt: “Dan zet ik die datum gewoon een week later.” De teamleider wil hem erop aanspreken. Wat doe je?",
      "options": [
       "Hem uitleggen dat dit niet mag en dat het systeem het straks vastlegt",
-      "Het cijfer laten vallen, omdat het blijkbaar te makkelijk te omzeilen is",
+      "De proef afblazen, omdat het cijfer blijkbaar makkelijk te omzeilen is",
       "Het antwoord opschrijven en de datumwijzigingen in de proef volgen",
       "De teamleider vragen de antwoorden voortaan zelf met naam te verzamelen"
      ],
@@ -959,9 +959,9 @@ export default {
      "q": "Je vindt cijfers die niet kloppen. Niets wijst op fraude of gevaar. Zet de stappen in de goede volgorde.",
      "kind": "order",
      "items": [
-      "Kijk eerst of een andere definitie of dubbele telling het verklaart",
-      "Is het geen vergissing, vraag dan wie het invulde wat er gebeurde",
-      "Vertel wat je van hem hoorde aan de eigenaar van het cijfer",
+      "Kijk of een andere definitie of dubbele telling het verklaart",
+      "Blijkt het geen telfout, vraag de invuller dan wat er gebeurde",
+      "Vertel de eigenaar van het cijfer wat de invuller zei",
       "Spreek met die eigenaar af wat er aan het cijfer verandert"
      ],
      "why": "Eerst uitsluiten dat het onschuldig is, dan de invuller horen, dan naar wie het cijfer van is, en pas dan veranderen."
@@ -1109,7 +1109,7 @@ export default {
       "“Dat was één studie in één stad; het kan gebeuren, het hoeft niet.”"
      ],
      "answer": "“Dat was één studie in één stad; het kan gebeuren, het hoeft niet.”",
-     "why": "De studie is echt, maar smal. Later zeiden mensen in een vragenlijst juist dat een boete hen vaker op tijd zou brengen. Dat weerlegt de studie niet en bewijst ook het omgekeerde niet."
+     "why": "De studie is echt, maar smal. In een latere vragenlijst over die situatie zeiden mensen juist dat een boete hen vaker op tijd zou brengen. Dat weerlegt de studie niet en bewijst ook het omgekeerde niet."
     },
     {
      "q": "Voor een onderzoek ging een crèche een kleine boete vragen aan ouders die hun kind te laat ophaalden. Daarna kwamen juist meer ouders te laat. Wat was volgens de onderzoekers een mogelijke reden?",
@@ -1169,7 +1169,7 @@ export default {
        "Gaat het gedrag daarna weer terug?"
       ]
      ],
-     "why": "Bij een boete op urenbriefjes kan het bezwaarde gevoel dat nu werkt verdwijnen. Betalen per stuk vraagt goed te tellen werk. En bij een crèche bleven ouders te laat komen nadat de boete weer was afgeschaft."
+     "why": "Bij een boete op urenbriefjes kan het schuldgevoel dat nu nog werkt verdwijnen. Betalen per stuk vraagt goed te tellen werk. En bij een crèche bleven ouders te laat komen nadat de boete weer was afgeschaft."
     },
     {
      "kind": "best",
@@ -1346,7 +1346,7 @@ export default {
    "recall": [
     {
      "kind": "all",
-     "q": "Een manager legt je zijn bonusregeling voor. Je wilt weten wat die met het gedrag van mensen doet. Welke vragen helpen daarbij? Kies alle juiste antwoorden.",
+     "q": "Een manager laat je zijn bonusregeling voor monteurs zien. Je wilt uit de regeling zelf aflezen welk gedrag ze kan uitlokken. Welke vragen helpen daarbij? Kies alle juiste antwoorden.",
      "options": [
       "Waarvoor betaalt de regeling?",
       "Over welke periode wordt gemeten?",
@@ -1359,7 +1359,7 @@ export default {
       "Over welke periode wordt gemeten?",
       "Wat staat er niet in de regeling?"
      ],
-     "why": "Kijk waarvoor hij betaalt, vanaf welke grens, over welke periode, of mensen er iets aan kunnen doen en wat er niet in staat. Het huidige loon en de bedenker zeggen niets over gedrag."
+     "why": "Kijk waarvoor hij betaalt, vanaf welke grens, over welke periode, of mensen er iets aan kunnen doen en wat er niet in staat. Het huidige loon en de bedenker zeggen niets over welk gedrag de regeling beloont."
     },
     {
      "q": "Een ploeg krijgt het hele bedrag bij 95 procent en niets eronder. Halverwege staat ze op 78. Wat ligt voor de hand?",
@@ -1435,7 +1435,7 @@ export default {
     {
      "q": "De manager vraagt of de bonus beter in december kan worden uitbetaald, voor de belasting. Wat doe je?",
      "options": [
-      "Zelf bij HR navragen en daarna zeggen welke maand je zou kiezen",
+      "Online opzoeken welke maand fiscaal beter is en die aanraden",
       "Uitleggen hoe de belasting op bonussen meestal werkt",
       "Zeggen dat HR dat weet en de vraag daar neerleggen",
       "De vraag bewaren tot de regeling helemaal klaar is"
@@ -1632,7 +1632,7 @@ export default {
      "why": "Dat onderzoekers het oneens zijn, dat de productie in een fabriek zakte en dat beloning en plezier elkaar niet hoeven te bijten, staat zo in het onderzoek, met zijn grenzen. Dat geld motivatie kapotmaakt of dat een compliment beter werkt, weet niemand zo zeker."
     },
     {
-     "q": "In een proef voerden mensen één keer drie uur lang gegevens in. Wie onverwacht een bedankkaartje kreeg, deed het daarna beter. Een manager zegt: “Dus elke maand een kaartje voor mijn beste monteurs.” Wat zeg je?",
+     "q": "In een proef voerden mensen drie uur lang gegevens in. Groepen die onverwacht bedankkaartjes kregen, deden het daarna beter. Een manager zegt: “Dus elke maand een kaartje voor mijn beste monteurs.” Wat zeg je?",
      "options": [
       "“Goed plan, de proef liet zien dat dit bij een vast team blijft werken.”",
       "“Geef liever iedereen een kaartje, dat werkte in de proef het best.”",
@@ -1689,7 +1689,7 @@ export default {
      ],
      "answer": "“Houd er rekening mee dat de productie kan zakken als het geld stopt.”",
      "close": "“Houd de bonus kort, dan merkt de ploeg er nauwelijks iets van als hij stopt.”",
-     "why": "Kort houden klinkt veilig, maar in één fabriek zakte de productie al na een beloning van één dag, onder het oude niveau. Zeg dat vooraf, dan kiest de manager met open ogen."
+     "why": "Kort houden klinkt veilig, maar in één fabriek zakte de productie al na een geldbonus van één dag, onder het oude niveau. Zeg dat vooraf, dan kiest de manager met open ogen."
     },
     {
      "q": "Een teamleider zegt: “Ik geef ieder hetzelfde compliment, dan is niemand jaloers.” Wat antwoord je?",
@@ -2000,10 +2000,10 @@ export default {
    "title": "Waarom rood verborgen blijft",
    "pre": [
     {
-     "q": "Een planner weet al een week dat een order te laat komt en zegt niets. Wat is daarvoor de meest waarschijnlijke reden?",
+     "q": "Een planner weet al een week dat een order te laat komt, maar meldt het niet. Wel belt hij zelf leveranciers en schuift hij met de volgorde. Wat zit er waarschijnlijk achter zijn zwijgen?",
      "options": [
       "Hij vindt het niet erg als de klant langer moet wachten",
-      "Hij weet niet dat deze order bij zijn planning hoort",
+      "Hij wil een collega niet in de problemen brengen",
       "Hij hoopt het nog in te halen voordat iemand het ziet",
       "Hij denkt dat het dagoverleg daar niet voor is"
      ],
@@ -2137,7 +2137,7 @@ export default {
      "pairs": [
       [
        "“Straks krijg ik de schuld.”",
-       "Vooraf horen wie het te weten komt"
+       "Vooraf weten wie het hoort en wat die ermee doet"
       ],
       [
        "“Ze doen er toch nooit iets mee.”",
@@ -2362,11 +2362,11 @@ export default {
      "pairs": [
       [
        "“Alles goed hier?”",
-       "Een kort ja en verder niets"
+       "Een vlot “ja hoor”, zonder iets over vrijdag"
       ],
       [
        "“Dat lukt vrijdag toch wel?”",
-       "Een ja, ook als hij twijfelt"
+       "Een “ja” over vrijdag, ook als hij twijfelt"
       ],
       [
        "“Waar maak je je zorgen over voor vrijdag?”",
@@ -2403,7 +2403,7 @@ export default {
      "items": [
       "Laat hem uitpraten en bedank hem kort",
       "Zeg wie het hoort en wanneer hij iets terughoort",
-      "Doe wat je hem net hebt verteld",
+      "Breng zijn melding bij degene die je net noemde",
       "Kom op de genoemde tijd bij hem terug, ook zonder nieuws"
      ],
      "why": "Eerst horen, dan vertellen wat je doet, dan doen, en dan terugkomen. Hoort hij niets, dan meldt hij de volgende keer misschien niet."
@@ -2658,8 +2658,8 @@ export default {
        "Aan je eigen projectleider vertellen, niet zelf uitzoeken"
       ],
       [
-       "Kwetsende opmerkingen over iemand",
-       "Op de vertrouwenspersoon of HR wijzen; de persoon kiest"
+       "Een collega krijgt steeds kwetsende opmerkingen",
+       "Hem op de vertrouwenspersoon of HR wijzen; hij kiest zelf"
       ],
       [
        "Klachten over een onhandig nieuw formulier",
@@ -2673,9 +2673,9 @@ export default {
      "kind": "order",
      "items": [
       "Zeg vooraf wat je niet voor je kunt houden",
-      "Luister dan naar wat hij vertelt",
+      "Luister naar wat hij, nu hij die grens kent, wil vertellen",
       "Ga na of wat je hoorde gevaar, fraude of ongewenst gedrag is",
-      "Spreek daarna, passend bij wat het is, af wie het hoort"
+      "Spreek af wie het hoort, passend bij het soort nieuws"
      ],
      "why": "De grens komt vóór het verhaal, en pas als je weet wat voor nieuws het is, weet je wat je kunt afspreken."
     }
@@ -2928,7 +2928,7 @@ export default {
        "Een verbeterproject voorstellen"
       ],
       [
-       "Een gemiste dag heeft steeds dezelfde reden",
+       "Gemiste dagen hebben steeds dezelfde reden",
        "Er een actie met een eigenaar van maken"
       ],
       [
@@ -2940,14 +2940,14 @@ export default {
        "Noteren en nog geen oorzaak zoeken"
       ]
      ],
-     "why": "Een laag niveau vraagt een project, herhaling een actie, een ernstig geval onderzoek, en een gewone uitschieter alleen een notitie. Nooit een verwijt."
+     "why": "Een laag niveau vraagt een project, herhaling een actie, een ernstig geval onderzoek, en gewone schommeling alleen een notitie. Nooit een verwijt."
     },
     {
      "kind": "best",
-     "q": "Een teamleider krijgt van zijn baas op zijn kop bij rode cijfers. Je vraagt of je projectleider dat met de klant mag bespreken. Hij zegt: “Liever niet, dan weet mijn baas dat het van mij komt.” Wat is het beste vervolg?",
+     "q": "Je zit bij de klant in het weekoverleg. Een teamleider vertelt je dat zijn baas hem bij rode cijfers op zijn kop geeft. Je vraagt of je projectleider dat met de klant mag bespreken. Hij zegt: “Liever niet, dan weet mijn baas dat het van mij komt.” Wat is het beste vervolg?",
      "options": [
       "Het toch doorgeven, want zonder steun van boven lukt het niet",
-      "Het laten rusten en gewoon verdergaan met het bord",
+      "Het laten rusten en gewoon doorgaan met je werk",
       "Hem vragen om het dan zelf met zijn baas te gaan bespreken",
       "Alleen doorgeven wat je zelf in het weekoverleg zag gebeuren"
      ],

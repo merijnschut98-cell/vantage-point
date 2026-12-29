@@ -589,7 +589,7 @@ export default {
    "said": "What you hear in projects: “Since the bonus came in, our safety numbers have never been better. Strange, the floor doesn’t feel any safer.”",
    "recall": [
     {
-     "q": "A police team is judged on its number of fines. That number then soon says less about how safe the area is. Something worse can happen too. What?",
+     "q": "A police team is judged on its number of fines. That number then soon says less about how safe the area is. What else is likely to go wrong?",
      "options": [
       "It takes too much time to count the fines",
       "The numbers of two teams cannot be compared",
@@ -677,9 +677,9 @@ export default {
      "kind": "order",
      "items": [
       "Agree with management that the count stays out of rewards",
-      "Then tell the teams out loud that the counting is only for learning",
-      "Thank them for the reports that then come in and act on them",
-      "Check after a few weeks whether the teams keep reporting then"
+      "Tell the teams what has been agreed: the counting is only for learning",
+      "Thank them for the reports that come in after that explanation and act on them",
+      "Check after a few weeks whether the teams keep reporting, now they see what happens"
      ],
      "why": "First make sure your promise holds, then say it, then keep it, and only then can you see whether it works."
     }
@@ -862,7 +862,7 @@ export default {
      "q": "Before a trial starts, you ask planners how they could get round the new number, orders ready on the promised day. One says: “Then I just move that date a week later.” The team leader wants to tell him off. What do you do?",
      "options": [
       "Explain to him that this is not allowed and that the system will record it",
-      "Drop the number, since it is clearly far too easy to get round it",
+      "Call off the trial, since the number is clearly easy to get round",
       "Write the answer down and keep track of date changes in the trial",
       "Ask the team leader to collect the answers himself from now on, with names"
      ],
@@ -959,9 +959,9 @@ export default {
      "q": "You find figures that do not add up. Nothing points to fraud or danger. Put the steps in the right order.",
      "kind": "order",
      "items": [
-      "First check whether another definition or a double count explains it",
-      "If it is no mistake, ask whoever filled it in what happened",
-      "Tell the owner of the number what you heard from that person",
+      "Check whether another definition or a double count explains it",
+      "If it is not a counting error, ask the person who filled it in what happened",
+      "Tell the owner of the number what the person who filled it in said",
       "Agree with that owner what changes about the number"
      ],
      "why": "First rule out that it is harmless, then hear whoever filled it in, then go to the owner of the number, and only then change it."
@@ -1109,7 +1109,7 @@ export default {
       "“That was one study in one city; it can happen, but it need not.”"
      ],
      "answer": "“That was one study in one city; it can happen, but it need not.”",
-     "why": "The study is real but narrow. Later, people said in a questionnaire that a fine would in fact get them there on time more often. That does not disprove the study, nor does it prove the reverse."
+     "why": "The study is real but narrow. In a later questionnaire about that situation, people said a fine would in fact get them there on time more often. That does not disprove the study, nor does it prove the reverse."
     },
     {
      "q": "For a study, a day care centre started charging a small fine to parents who picked up their child late. After that, more parents came late. What was a possible reason, according to the researchers?",
@@ -1169,7 +1169,7 @@ export default {
        "Does the behaviour then go back?"
       ]
      ],
-     "why": "With a fine on timesheets, the uneasy feeling that works now may vanish. Pay per piece needs work that is easy to count. And at a day care centre parents kept coming late after the fine was dropped again."
+     "why": "With a fine on timesheets, the sense of guilt that still works now may vanish. Pay per piece needs work that is easy to count. And at a day care centre parents kept coming late after the fine was dropped again."
     },
     {
      "kind": "best",
@@ -1346,7 +1346,7 @@ export default {
    "recall": [
     {
      "kind": "all",
-     "q": "A manager shows you his bonus scheme. You want to know what it does to how people behave. Which questions help with that? Select all that apply.",
+     "q": "A manager shows you his bonus scheme for fitters. You want to read from the scheme itself what behaviour it may bring out. Which questions help with that? Select all that apply.",
      "options": [
       "What does the scheme pay for?",
       "Over which period is it measured?",
@@ -1359,7 +1359,7 @@ export default {
       "Over which period is it measured?",
       "What is not in the scheme?"
      ],
-     "why": "Look at what it pays for, from which limit, over which period, whether people can influence it and what is left out. The current wage and the author say nothing about behaviour."
+     "why": "Look at what it pays for, from which limit, over which period, whether people can influence it and what is left out. The current wage and the author say nothing about which behaviour the scheme rewards."
     },
     {
      "q": "A crew gets the whole sum at 95 percent and nothing below it. Halfway it stands at 78. What is likely?",
@@ -1435,7 +1435,7 @@ export default {
     {
      "q": "The manager asks whether it is better to pay the bonus in December, for tax. What do you do?",
      "options": [
-      "Ask HR yourself and then say whether December or January is better",
+      "Look up online which month is better for tax and recommend that one",
       "Explain how tax on bonus money usually works",
       "Say that HR knows that, and put the question to them",
       "Keep the question until the scheme is completely ready"
@@ -1632,7 +1632,7 @@ export default {
      "why": "That researchers disagree, that output fell in one factory and that reward and enjoyment need not clash are in the research, with its limits. That money destroys motivation, or that a compliment works better, nobody knows that firmly."
     },
     {
-     "q": "In a trial, people typed in data for three hours, once. Those who got a thank-you card they did not expect did better afterwards. A manager says: “So a card for my best fitters every month.” What do you say?",
+     "q": "In a trial, people typed in data for three hours. Groups that were unexpectedly given thank-you cards did better afterwards. A manager says: “So a card for my best fitters every month.” What do you say?",
      "options": [
       "“Good plan, the trial showed that this keeps working in a permanent team.”",
       "“Rather give everyone a card, that worked best in the trial.”",
@@ -1689,7 +1689,7 @@ export default {
      ],
      "answer": "“Bear in mind that output may drop when the money stops.”",
      "close": "“Keep the bonus short, then the crew will hardly notice anything when it stops.”",
-     "why": "Keeping it short sounds safe, but in one factory output fell below the old level after a reward of just one day. Say so beforehand, and the manager chooses with open eyes."
+     "why": "Keeping it short sounds safe, but in one factory output fell below the old level after a money bonus of just one day. Say so beforehand, and the manager chooses with open eyes."
     },
     {
      "q": "A team leader says: “I give everyone the same compliment, then nobody is jealous.” What do you answer?",
@@ -2000,10 +2000,10 @@ export default {
    "title": "Why red stays hidden",
    "pre": [
     {
-     "q": "A planner has known for a week that an order will be late and says nothing. What is the most likely reason?",
+     "q": "A planner has known for a week that an order will be late, but does not report it. He does phone suppliers himself and reshuffles the sequence. What is probably behind his silence?",
      "options": [
       "He does not mind if the customer has to wait longer",
-      "He does not know the order is in his plan",
+      "He does not want to get a colleague into trouble",
       "He hopes to catch up before anyone notices it",
       "He thinks the daily meeting is not meant for that"
      ],
@@ -2137,7 +2137,7 @@ export default {
      "pairs": [
       [
        "“I will end up with the blame.”",
-       "Hearing beforehand who will get to know"
+       "Knowing beforehand who will hear it and what they do with it"
       ],
       [
        "“They never do anything with it.”",
@@ -2362,11 +2362,11 @@ export default {
      "pairs": [
       [
        "“All well here?”",
-       "A short yes and nothing more"
+       "A quick “yes, fine”, with nothing about Friday"
       ],
       [
        "“That will work on Friday, won’t it?”",
-       "A yes, even if he doubts"
+       "A yes about Friday, even if he doubts it"
       ],
       [
        "“What worries you about Friday?”",
@@ -2403,7 +2403,7 @@ export default {
      "items": [
       "Let him finish and thank him briefly",
       "Say who will hear it and when he will hear back",
-      "Do what you have just told him",
+      "Take his report to the person you have just named",
       "Come back to him at the time you named, even without news"
      ],
      "why": "First listen, then say what you will do, then do it, and then come back. If he hears nothing, he may not report next time."
@@ -2658,8 +2658,8 @@ export default {
        "Tell your own project lead, without digging yourself"
       ],
       [
-       "Hurtful remarks about someone",
-       "Point to the confidential adviser or HR; the person chooses"
+       "A colleague keeps getting hurtful remarks",
+       "Point him to the confidential adviser or HR; he chooses"
       ],
       [
        "Complaints about an awkward new form",
@@ -2673,9 +2673,9 @@ export default {
      "kind": "order",
      "items": [
       "Say beforehand what you cannot keep to yourself",
-      "Then listen to what he tells you",
+      "Listen to what he chooses to tell, now he knows that limit",
       "Check whether what you heard is danger, fraud or harassment",
-      "Then agree who hears it, in line with what it is"
+      "Agree who hears it, in line with the kind of news it is"
      ],
      "why": "The limit comes before the story, and only once you know what kind of news it is do you know what you can agree."
     }
@@ -2928,7 +2928,7 @@ export default {
        "Propose an improvement project"
       ],
       [
-       "A missed day has the same reason again and again",
+       "Missed days have the same reason again and again",
        "Turn it into an action with an owner"
       ],
       [
@@ -2940,14 +2940,14 @@ export default {
        "Note it and seek no cause yet"
       ]
      ],
-     "why": "A low level asks for a project, repetition for an action, a serious case for investigation, and an ordinary blip only for a note. Never blame."
+     "why": "A low level asks for a project, repetition for an action, a serious case for investigation, and ordinary variation only for a note. Never blame."
     },
     {
      "kind": "best",
-     "q": "A team leader gets told off by his boss for red figures. You ask whether your project lead may discuss that with the client. He says: “Rather not, then my boss will know it came from me.” What is the best next step?",
+     "q": "You sit in the weekly meeting at the client. A team leader tells you his boss tells him off for red figures. You ask whether your project lead may discuss that with the client. He says: “Rather not, then my boss will know it came from me.” What is the best next step?",
      "options": [
       "Pass it on anyway, as it won’t work without support from above",
-      "Let it rest and simply carry on with the board",
+      "Let it rest and simply carry on with your work",
       "Ask him to go and discuss it with his boss himself then",
       "Pass on only what you saw yourself in the weekly meeting"
      ],
