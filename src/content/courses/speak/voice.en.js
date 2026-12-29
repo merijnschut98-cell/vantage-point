@@ -296,7 +296,7 @@ export default {
           q: 'Daan records his weekly update twice. He talks just as fast and pauses just as often. Yet it is the second recording that makes colleagues remember that the delivery comes on Friday. What did he probably do differently?',
           options: ['He was silent just before and after that day', 'He spoke louder during the whole update', 'He held his microphone closer for the second recording', 'He took one extra deep breath beforehand'],
           answer: 'He was silent just before and after that day',
-          why: 'The silence around it makes “Friday” stand out, and gives them a moment to remember it. If he speaks louder throughout, nothing stands out. He paused just as often, so it is about where the pauses are.',
+          why: 'The silence around it makes “Friday” stand out, and gives them a moment to remember it. If he speaks louder throughout, nothing stands out. He paused just as often, so it is about where the pauses are. And silence is the one thing you cannot mispronounce.',
         },
       ],
       practice: [
@@ -760,7 +760,7 @@ export default {
             ['Melody', 'How your pitch moves up and down while you talk'],
             ['What your listener gets from the melody', 'What is new or important and whether your sentence is finished'],
           ],
-          why: 'Pitch is how high you sound at one moment, melody is how that changes while you talk. If your voice goes up on a word, that word stands out. If it falls at the end, your sentence sounds finished.',
+          why: 'Pitch is how high you sound at one moment, melody is how that changes while you talk. If your voice goes up on a word, that word stands out. If it falls at the end, your sentence sounds finished. Does your recorded voice sound odd? Normally you hear yourself partly through your own skull.',
         },
         {
           q: 'A voice coach asks you to start an exercise at your comfortable pitch. Which note does he mean?',

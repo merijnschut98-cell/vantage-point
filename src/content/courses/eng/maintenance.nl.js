@@ -403,7 +403,7 @@ export default {
           q: 'In een lawaaiige hal lekt ergens perslucht weg. Zo’n lek sist, maar op een toon die mensen nauwelijks horen. Waarmee vind je het lek het makkelijkst?',
           options: ['Met een warmtecamera', 'Met een monster van de olie', 'Met een meter voor trillingen in de machine', 'Met een apparaat dat heel hoge tonen hoort'],
           answer: 'Met een apparaat dat heel hoge tonen hoort',
-          why: 'Het lawaai van de hal zit vooral in lage tonen, het sissen in heel hoge. Het apparaat luistert daar bovenuit en wijst zo de plek aan. Dit heet ultrasoon meten. Perslucht maken is duur, dus een lek dichten verdient zich snel terug.',
+          why: 'Het lawaai van de hal zit vooral in lage tonen, het sissen in heel hoge. Het apparaat luistert daar bovenuit en wijst zo de plek aan. Dit heet ultrasoon meten. Perslucht maken is duur, dus een lek dichten verdient zich snel terug. Het lek fluit dus wel, alleen niet voor jouw oren.',
         },
         {
           q: 'Oliemonsters van een trage tandwielkast laten drie maanden lang meer slijtagemetaal zien, terwijl de trilling nog normaal is. Wat wijst dat aan?',

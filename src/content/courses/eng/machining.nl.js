@@ -2113,7 +2113,7 @@ export default {
           lintOk: 'An alarm for a G01 without F is what a control does when no feed was ever set, so it is a real half-knowledge answer about modal F.', q: 'In het programma van een freesmachine staat op één regel F300: de voeding, dus hoe snel het gereedschap opschuift. Drie regels later staat een snijdende beweging zonder F. Hoe snel gaat die?',
           options: ['Op volle snelheid, want er staat op die regel geen voeding', 'Met een voeding die de machine zelf uitrekent', 'Met F300, want die blijft gelden tot er een nieuwe staat', 'Hij beweegt niet: zonder F komt er een alarm'],
           answer: 'Met F300, want die blijft gelden tot er een nieuwe staat',
-          why: 'De machine onthoudt de laatste F tot er een nieuwe komt. Dat scheelt typen, maar het is ook een valkuil: haal je een regel met een F weg, dan verandert de snelheid van alles wat erna komt. Zulke codes heten modaal.',
+          why: 'De machine onthoudt de laatste F tot er een nieuwe komt. Dat scheelt typen, maar het is ook een valkuil: haal je een regel met een F weg, dan verandert de snelheid van alles wat erna komt. Zulke codes heten modaal. Een beter geheugen dan jij na de lunch.',
         },
         {
           q: 'In een CNC-programma snijdt G02 X20 Y60 R20 een boog met de klok mee. Een programmeur maakt van G02 een G03 en laat de getallen staan. Wat verandert er?',

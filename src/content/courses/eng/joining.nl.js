@@ -2597,7 +2597,7 @@ export default {
             'De klasse van de moer en hoe strak je hem draait',
           ],
           answer: 'De dikte van de bout en de afstand tussen de draadgangen',
-          why: 'De spoed is hoe ver een moer per omwenteling opschuift. Moer en bout moeten in dikte én spoed gelijk zijn, anders loopt de moer na een paar slagen vast. Er bestaat ook een M8 met een fijnere draad.',
+          why: 'De spoed is hoe ver een moer per omwenteling opschuift. Moer en bout moeten in dikte én spoed gelijk zijn, anders loopt de moer na een paar slagen vast. Er bestaat ook een M8 met een fijnere draad. Kijk maar naar je fiets: de linkertrapper heeft linkse draad, anders kan hij loslopen.',
         },
         {
           q: 'Een bout heeft een gladde steel en een stuk met draad. Wil een engineer weten hoeveel de bout kan dragen, dan rekent hij met de doorsnede van het stuk met draad. Waarom?',

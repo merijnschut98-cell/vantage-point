@@ -1745,7 +1745,7 @@ export default {
           q: 'Nylonkorrels moeten uren drogen op zo’n 80 °C. Een operator heeft haast en wil de droger op 110 °C zetten. Wat kan er dan misgaan?',
           options: ['De korrels nemen water op uit de hete lucht', 'Het nylon wordt geel en gaat achteruit', 'Het water in de korrels kan er niet meer uit', 'De korrels worden zo droog dat ze niet meer smelten'],
           answer: 'Het nylon wordt geel en gaat achteruit',
-          why: 'Hete lucht laat zuurstof met het nylon reageren, en dat kleurt het geel. Te lang drogen doet hetzelfde. De leverancier geeft daarom een temperatuur en een tijd op: houd je daaraan, ook bij haast.',
+          why: 'Hete lucht laat zuurstof met het nylon reageren, en dat kleurt het geel. Te lang drogen doet hetzelfde. De leverancier geeft daarom een temperatuur en een tijd op: houd je daaraan, ook bij haast. Geel nylon is de kleur van haast.',
         },
         {
           q: 'Een droger maakt lucht droog en blaast die door kunststofkorrels. Je meet dat die lucht de laatste dagen steeds vochtiger wordt. Wat is een waarschijnlijke oorzaak?',

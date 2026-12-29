@@ -132,7 +132,7 @@ export default {
             '“Yes, and the night shift can try it first.”',
             '“Yes, and each shift picks its own colour.”',
           ],
-          why: 'A vote, a trial and a colour build on the cup. Asking who pays is fair, but it brakes. Stickers are a different idea with “yes, and” in front.',
+          why: 'A vote, a trial and a colour build on the cup. Asking who pays is fair, but it brakes. Stickers are a different idea with “yes, and” in front. Rarely has a sample cup had such a future.',
         },
         {
           q: 'After your “yes, and” Corrie says happily: “Great, I’ll tell my shift it’s on.” That isn’t yours to decide. You want to be honest, and she should not lose her pleasure in the idea. What do you say?',
@@ -806,7 +806,7 @@ export default {
             '“Tuesday I’ll ask about it, and on Wednesday you’ll hear.”',
           ],
           answer: '“Tuesday I’ll ask about it, and on Wednesday you’ll hear.”',
-          why: 'It has a day, an action of yours and when he gets an answer. You don’t promise a fast scanner, that is not yours. “One day” is throwing it out.',
+          why: 'It has a day, an action of yours and when he gets an answer. You don’t promise a fast scanner, that is not yours. “One day” is throwing it out. A parking list that nothing ever drives away from is a scrapyard.',
         },
         {
           q: 'Your meeting is about which crates have to leave first. Someone brought up something else, and you said when it will get its turn. Now it is quiet. You want to get back to the crates. What do you say?',

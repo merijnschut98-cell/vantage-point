@@ -132,7 +132,7 @@ export default {
             '“Ja, en de eerste proef doen we met de nachtploeg.”',
             '“Ja, en de ploeg kiest zelf de kleur.”',
           ],
-          why: 'Een stem, een proef en een kleur bouwen verder op de beker. De vraag wie betaalt is terecht, maar remt. Stickers zijn een ander idee, met “ja, en” ervoor.',
+          why: 'Een stem, een proef en een kleur bouwen verder op de beker. De vraag wie betaalt is terecht, maar remt. Stickers zijn een ander idee, met “ja, en” ervoor. Zelden had een proefbekertje zo’n toekomst.',
         },
         {
           q: 'Na jouw “ja, en” zegt Corrie blij: “Mooi, dan vertel ik de ploeg dat het doorgaat.” Jij gaat daar niet over. Je wilt eerlijk zijn, en ze mag haar plezier in het idee houden. Wat zeg je?',
@@ -805,7 +805,7 @@ export default {
             '“Dinsdag vraag ik het na, en woensdag hoor je het.”',
           ],
           answer: '“Dinsdag vraag ik het na, en woensdag hoor je het.”',
-          why: 'Er staat een dag, een actie van jou en wanneer hij antwoord krijgt. Een snelle scanner beloof je niet, daar ga je niet over. “Ooit” is weggooien.',
+          why: 'Er staat een dag, een actie van jou en wanneer hij antwoord krijgt. Een snelle scanner beloof je niet, daar ga je niet over. “Ooit” is weggooien. Een parkeerlijst waar nooit iets van wegrijdt, is een sloperij.',
         },
         {
           q: 'Je overleg gaat over welke kisten het eerst weg moeten. Iemand begon over iets anders, en je zei wanneer dat aan de beurt komt. Nu is het stil. Je wilt dat het weer over de kisten gaat. Wat zeg je?',

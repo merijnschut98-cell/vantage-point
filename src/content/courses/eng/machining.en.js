@@ -2114,7 +2114,7 @@ export default {
           q: 'In the program of a milling machine, one line says F300: the feed, so how fast the tool advances. Three lines later there is a cutting move without an F. How fast does it go?',
           options: ['At full speed, because no feed is given on that line', 'At a feed the machine works out itself', 'At F300, because that applies until a new one comes', 'It does not move: without F there is an alarm'],
           answer: 'At F300, because that applies until a new one comes',
-          why: 'The machine remembers the last F until a new one comes. That saves typing, but it is also a trap: if you remove a line with an F, the speed of everything after it changes. Such codes are called modal.',
+          why: 'The machine remembers the last F until a new one comes. That saves typing, but it is also a trap: if you remove a line with an F, the speed of everything after it changes. Such codes are called modal. A better memory than yours after lunch.',
         },
         {
           q: 'In a CNC program G02 X20 Y60 R20 cuts an arc clockwise. A programmer changes G02 into G03 and leaves the numbers. What changes?',

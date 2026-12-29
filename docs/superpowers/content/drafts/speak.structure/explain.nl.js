@@ -96,7 +96,7 @@ export default {
             'Je noemt het erbij en blijft daarna hetzelfde woord gebruiken',
           ],
           answer: 'Je noemt het erbij en blijft daarna hetzelfde woord gebruiken',
-          why: 'Hij hoort het op de vloer toch, dus geef het hem. Laat je het weg, dan kan hij daar niet meepraten. ‘Ombouwen’ erbij lijkt behulpzaam, maar twee woorden voor één ding klinken als twee dingen.',
+          why: 'Hij hoort het op de vloer toch, dus geef het hem. Laat je het weg, dan kan hij daar niet meepraten. ‘Ombouwen’ erbij lijkt behulpzaam, maar twee woorden voor één ding klinken als twee dingen. Al duurt jullie pitstop vast iets langer dan die in de Formule 1.',
         },
         {
           q: 'Je hebt een schema van het proces gemaakt en vindt het glashelder. Je collega van HR snapt er weinig van. Hoe komt het dat jij dat niet zag aankomen?',
@@ -504,7 +504,7 @@ export default {
           ],
           lintOk: 'offtopic: the options are about hockey, the one question about his team',
           answer: '“Je mag pas scoren als de bal eerst buiten de cirkel is geweest.”',
-          why: 'Een voetbalcorner mag er direct in, deze niet: daar houdt je beeld op. De andere zinnen kloppen ook, maar zo gaat het bij voetbal net zo. Ze maken je uitleg langer en houden hem niet tegen bij wat hij verkeerd zou denken.',
+          why: 'Een voetbalcorner mag er direct in, deze niet: daar houdt je beeld op. De andere zinnen kloppen ook, maar zo gaat het bij voetbal net zo. Ze maken je uitleg langer en houden hem niet tegen bij wat hij verkeerd zou denken. Wees blij dat hij niet naar cricket vroeg.',
         },
         {
           q: 'Je gaat een collega iets nieuws uitleggen. Dat doe je met een vergelijking, zoals “voorraad is een volle vriezer”. Zet de stappen in een goede volgorde.',
