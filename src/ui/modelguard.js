@@ -39,9 +39,9 @@ export function knot(m, L) {
 
 // One barrier on the line to the top event, what eats it away from below, and the barrier against that.
 export function escalation(m, L) {
-  const out = [line(62, 66, 230, 66, 'mc-spine'), arrow(240, 66, 1, 0, 'mc-head', 13)];
+  const out = [line(62, 66, 224, 66, 'mc-spine'), arrow(234, 66, 1, 0, 'mc-head', 13)];
   out.push(rect(2, 42, 64, 48, 'mc-cell'), ...text(34, 66, L(m.cause), { width: 62, cls: 'mc-b' }));
-  out.push(dot(268, 66, 30, 'mc-node-on'), ...text(268, 118, L(m.top), { width: 70, cls: 'mc-b' }));
+  out.push(dot(260, 66, 30, 'mc-node-on'), ...text(260, 118, L(m.top), { width: 74, cls: 'mc-b' }));
   out.push(wall(150, 66, 76), ...text(150, 14, L(m.barrier), { width: 200, cls: 'mc-b' }));
   out.push(path('M150 252V118', 'mc-dash'), arrow(150, 108, 0, -1, 'mc-head-on', 12));
   out.push(rect(116, 178, 68, 14, 'mc-head', 3), ...text(194, 185, L(m.guard), { width: 104, anchor: 'start', cls: 'mc-b' }));
@@ -132,7 +132,7 @@ export function reach(m, L) {
   out.push(line(2, 112, 298, 112, 'mc-thin'));
   out.push(...text(2, 132, L(m.after), { width: 290, anchor: 'start', cls: 'mc-b' }), ...press(130), curtain(74, 130), rect(134, 152, 9, 64, 'mc-ext', 3), ...span(85, 236, 130, 'S'), ...person(30, 160));
   out.push(...text(150, 244, L(m.note), { width: 280, cls: 'mc-m' }));
-  out.push(rect(4, 268, 292, 40, 'mc-cell'), ...text(150, 288, m.formula, { cls: 'mc-big' }));
+  out.push(rect(4, 268, 292, 40, 'mc-cell'), ...text(150, 288, m.formula, { width: 280, cls: 'mc-big' }));
   return [out, 310];
 }
 
@@ -197,6 +197,6 @@ export function roadsdone(m, L) {
   out.push(path('M24 118C46 190 72 210 96 178S118 74 150 82S178 206 208 200S250 150 274 118', 'mc-arc'));
   const block = (x, y, label, ty) => [rect(x - 13, y - 13, 26, 26, 'mc-warn', 4), ...text(x, y, '!', { cls: 'mc-big' }), ...text(x, ty, label, { width: 104, cls: 'mc-s', font: 13 })];
   out.push(...block(92, 118, L(m.a), 84), ...block(188, 134, L(m.b), 62));
-  out.push(...text(150, 240, L(m.done), { width: 290, cls: 'mc-b' }));
-  return [out, 260];
+  out.push(...text(150, 232, L(m.done), { width: 290, cls: 'mc-b' }), rect(4, 250, 292, 50, 'mc-warn'), ...text(150, 275, L(m.rule), { width: 280, cls: 'mc-b' }));
+  return [out, 302];
 }

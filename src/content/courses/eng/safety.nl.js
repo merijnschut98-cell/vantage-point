@@ -57,6 +57,7 @@ export default {
           ],
           why: ['Een score telt waarschijnlijkheid, blootstelling en effect samen tot één getal, zodat risico’s naast elkaar gelegd kunnen worden. De tabelwaarden zijn door mensen gekozen, dus de uitkomst is een mening in cijfers.'],
           simpler: ['Denk aan de spoedeisende hulp. Daar kijkt een verpleegkundige snel hoe ernstig en hoe dringend elke patiënt is en zet iedereen op volgorde. Die volgorde zegt wie vooraan staat, niet wie gezond is. Een risicoscore doet hetzelfde met risico’s.'],
+          model: { id: 'eng.safety.risk.ranking', after: 0 },
           ask: ['r3', 'c1'],
         },
         {
@@ -365,6 +366,7 @@ export default {
             'Denk aan een stapel gordijnen voor een raam. In elk gordijn zit een gaatje, maar licht komt er pas doorheen als de gaatjes recht achter elkaar liggen. Hoe meer gordijnen en hoe verder de gaatjes uit elkaar, hoe donkerder de kamer blijft.',
             'Denk aan een sluis. Links komen alle boten aanvaren en rechts varen ze weg. De sluisdeur in het midden is het moment waar alles om draait: vóór de deur voorkom je problemen, erachter beperk je de schade.',
           ],
+          model: { id: 'eng.safety.bowtie.bowtie', after: 1 },
           ask: ['r0'],
         },
         {
@@ -375,6 +377,7 @@ export default {
           ],
           why: ['Een barrière die van een andere afhangt of aan niemand toebehoort, faalt ongemerkt. Onafhankelijk, testbaar en met een eigenaar maakt een barrière betrouwbaar.'],
           simpler: ['Denk aan een reservesleutel onder de bloempot. Is niet afgesproken dat iemand de sleutel bijhoudt en uitprobeert, dan merk je pas bij de dichte deur dat hij niet past. Een echte barrière heeft zo iemand en kan worden getest.'],
+          model: { id: 'eng.safety.bowtie.barrier', after: 0 },
           ask: ['r3', 'c0', 'c1'],
         },
         {
@@ -385,6 +388,7 @@ export default {
           ],
           why: ['Kleine faalkansen vermenigvuldigen geeft een veel kleinere kans, maar alleen als de barrières niet samen uitvallen. Eén gedeeld onderdeel maakt de som te optimistisch.'],
           simpler: ['Denk aan een regenjas en een paraplu. Soms vergeet je de jas, soms de paraplu, maar zelden laat je ze samen thuis, dus je wordt zelden nat. Hangen ze aan dezelfde haak achter de deur, dan blijven ze op dezelfde dag samen hangen.'],
+          model: { id: 'eng.safety.bowtie.numbers', after: 0 },
           ask: ['r1'],
         },
         {
@@ -526,6 +530,7 @@ export default {
           ],
           why: ['Een korte toets vooraf kost weinig, en alleen wijzigingen die iets raken krijgen een volledige beoordeling. De opstartcontrole bewijst dat afgesproken acties echt zijn gedaan, niet alleen zijn opgeschreven.'],
           simpler: ['Denk aan een nieuwe keuken. Vooraf meet de monteur of alles past en overleg je over de aansluitingen. Vlak voor de oplevering loop je samen langs kranen en kasten om te zien of alles is gedaan zoals afgesproken.'],
+          model: { id: 'eng.safety.change.routine', after: 0 },
           ask: ['r2', 'c0'],
         },
         {
@@ -674,6 +679,7 @@ export default {
           ],
           why: ['Een machine kan op meer kanalen tegelijk in beweging komen: stroom, lucht, olie, een veer, een zwaar gewicht. Zolang een bron aanstaat of vol zit, kan de machine bewegen.'],
           simpler: ['Denk aan een bad dat leegloopt. Je sluit de kraan, maar het water in de boiler en in de leidingen blijft hangen en kan nog uit de douche komen. Alle bronnen, ook wat is opgespaard, moet je kennen.'],
+          model: { id: 'eng.safety.loto.sources', after: 0 },
           ask: ['r1', 'c1'],
         },
         {
@@ -684,6 +690,7 @@ export default {
           ],
           why: ['De volgorde zorgt dat niets kan starten terwijl je werkt. Eerst scheiden en vergrendelen, dan de opgeslagen energie weghalen, en dan met een meting bewijzen dat alles echt dood is.'],
           simpler: ['Denk aan een lamp vervangen in de huiskamer. Je zegt het aan het huishouden, zet de groep in de meterkast uit en houdt de sleutel van de kast zelf in je zak. Je test de schakelaar en controleert de fitting met een spanningszoeker. Pas als die spanningsloos aangeeft, pak je hem aan.'],
+          model: { id: 'eng.safety.loto.steps', after: 0 },
           ask: ['r2', 'r3', 'c0'],
         },
         {
@@ -847,6 +854,7 @@ export default {
           simpler: [
             'Denk aan een theaterproductie. Het theater beslist of er gespeeld mag worden, de regisseur leidt de avond ter plekke, de lichttechnicus mag aan de lichtinstallatie werken en een figurant staat alleen op het podium. Iedereen heeft een eigen taak en toestemming.',
           ],
+          model: { id: 'eng.safety.nen3140.roles', after: 0 },
           ask: ['r1', 'c0'],
         },
         {
@@ -1206,6 +1214,7 @@ export default {
             'Denk aan een weiland met een stier. Alleen de boer, die het dier kent, stapt binnen het hek. Ook vlak langs het hek loop je niet zomaar. Zo werken de zones om onderdelen onder spanning: binnenin de getrainde ploeg, daaromheen alleen met maatregelen.',
             'Denk aan een diepe put op een bouwplaats. Het beste is de put dichtgooien. Kan dat niet, dan zet je er een hek omheen, en een bezoeker loopt mee met een begeleider. Kan ook een hek niet, dan komen er alleen mensen die de put kennen, en die blijven ruim van de rand.',
           ],
+          model: { id: 'eng.safety.arcflash.zones', after: 1 },
           ask: ['r2', 'c0'],
         },
         {
@@ -1350,6 +1359,7 @@ export default {
             'Denk aan het vaste gaas om de ventilator in een kantoor. Het zit met schroeven vast, je steekt er niet zomaar een vinger in en niemand hoeft eraan te denken als de ventilator draait. Zo werkt een vaste afscherming.',
             'Denk aan een wasmachine met een vergrendelde deur. Zolang de trommel draait, gaat de deur niet open, en pas als het wassen is gestopt kun je erin. Zo werkt een deur met veiligheidsschakelaar.',
           ],
+          model: { id: 'eng.safety.guarding.guards', after: 1 },
           ask: ['r0', 'c0'],
         },
         {
@@ -1360,6 +1370,7 @@ export default {
           ],
           why: ['Beide knoppen indrukken houdt beide handen van de drukker buiten de gevarenzone. Een collega aan de andere kant staat er niet bij, dus voor die blijft het gevaar bestaan.'],
           simpler: ['Denk aan een speelgoedtrein die alleen rijdt zolang je de knop op de besturing indrukt. Je eigen hand is veilig bij de besturing, maar een kind dat bij de rails staat wordt daar niet door beschermd.'],
+          model: { id: 'eng.safety.guarding.twohand', after: 0 },
           ask: ['r1'],
         },
         {
@@ -1511,6 +1522,7 @@ export default {
             'Denk aan een reis plannen. Je bepaalt waar je heen gaat en met wie, zoekt wat er mis kan gaan, zoals een gesloten pas of een staking, weegt hoe erg dat is en regelt een alternatief.',
             'Denk aan een speeltuin. Het sterkst is de glijbaan lager te bouwen, zodat een val klein blijft. Daarna komt een hek rond de rand. Een bordje met oppassen is het zwakst. Wat na al die maatregelen overblijft, is het restrisico.',
           ],
+          model: { id: 'eng.safety.machinerisk.steps', after: 1 },
           ask: ['r0', 'r1', 'c0'],
         },
         {
@@ -1531,6 +1543,7 @@ export default {
           ],
           why: ['Een rem remt met de tijd minder goed, dus dezelfde machine heeft later meer afstand nodig om te stoppen. Een scherm op een catalogusgetal beschermt dan op papier, niet in de praktijk.'],
           simpler: ['Denk aan een slee op een besneeuwde helling. Op verse sneeuw stop je snel, maar wordt de baan gladder, dan schuif je verder door. De afstand die vorige week genoeg was, geldt vandaag niet meer.'],
+          model: { id: 'eng.safety.machinerisk.stoptime', after: 0 },
           ask: ['r2', 'c1'],
         },
         {
@@ -1679,6 +1692,7 @@ export default {
           ],
           why: ['Een veiligheidsfunctie is zo sterk als haar zwakste kant: structuur, betrouwbaarheid, het ontdekken van fouten en bescherming tegen één oorzaak voor alles. Pas samen bepalen ze het behaalde niveau.'],
           simpler: ['Denk aan een slot op een voordeur. Hoe goed het beschermt, hangt af van de stevigheid van het slot, de kwaliteit van de scharnieren, of je merkt dat iemand heeft geprobeerd in te breken en of een kapot raam de deur ook opent.'],
+          model: { id: 'eng.safety.safetyfunction.four', after: 0 },
           ask: ['r1', 'c0'],
         },
         {
@@ -1689,6 +1703,7 @@ export default {
           ],
           why: ['Met twee kanalen valt de functie niet weg als een kanaal uitvalt, en het relais ziet dat ze het niet eens zijn. Zo wordt een enkele fout opgemerkt voordat een tweede de functie echt breekt.'],
           simpler: ['Denk aan een rechtszaak waarin getuigen naast elkaar worden gehoord. Zeggen ze hetzelfde, dan gaat de zaak door. Verschillen de verhalen, dan weet de rechter dat er iets niet klopt en gaat de zaak niet verder.'],
+          model: { id: 'eng.safety.safetyfunction.cat3', after: 0 },
           ask: ['r0'],
         },
         {
@@ -2002,6 +2017,7 @@ export default {
           ],
           why: ['Een bijna-ongeval heeft dezelfde oorzaken als een ongeval, maar kost niemand iets. Wie het meldt, krijgt de les zonder de schade.'],
           simpler: ['Denk aan een dakpan die tijdens een storm van het dak waait en naast de stoep valt. Niemand raakt gewond, maar nu weet je dat de pannen los zitten. Je krijgt de les gratis, voordat de volgende pan wel iemand treft.'],
+          model: { id: 'eng.safety.incidents.nearmiss', after: 0 },
           ask: ['r0'],
         },
         {
@@ -2170,6 +2186,7 @@ export default {
           ],
           why: ['Een tijdlijn zet gebeurtenissen op volgorde naast wat mensen op dat moment zagen en wisten. Pas dan zie je welke factoren in taak, machine, omgeving en organisatie meespeelden, in plaats van te stoppen bij de persoon.'],
           simpler: ['Denk aan een fotoalbum van een reis. De foto’s staan op volgorde van de dag, met erbij wat je toen zag en dacht. Pas door het album van voor naar achter te bekijken, begrijp je waarom je die dag een verkeerde afslag nam.'],
+          model: { id: 'eng.safety.investigate.timeline', after: 0 },
           ask: ['r3'],
         },
         {
@@ -2180,6 +2197,7 @@ export default {
           ],
           why: ['Mensen handelen naar wat hen op dat moment logisch lijkt. Wie de afloop kent, ziet de waarschuwingen scherper dan de betrokkenen en oordeelt te streng, dus je mist wat hen die kant op duwde.'],
           simpler: ['Denk aan een thriller waarvan je de ontknoping al kent. Alle aanwijzingen lijken opeens overduidelijk en de personages nemen domme besluiten. Maar die personages kenden het einde niet, dus hun keuzes leken op dat moment gewoon logisch.'],
+          model: { id: 'eng.safety.investigate.reason', after: 0 },
           ask: ['r0', 'r1'],
         },
         {
@@ -2348,6 +2366,7 @@ export default {
           ],
           why: ['Een voorlopende indicator meet wat je doet voordat er iets misgaat, zoals geteste beveiligingen. Zo zie je of de bescherming bij ernstige risico’s werkt, terwijl het nog niemand kost.'],
           simpler: ['Denk aan je tanden. Het aantal gaatjes zie je pas als het mis is, maar of je dagelijks poetst en tussen je tanden schoonmaakt, zie je vooraf. Daar kun je op sturen voordat de tandarts iets hoeft te doen.'],
+          model: { id: 'eng.safety.indicators.leading', after: 0 },
           ask: ['r2', 'c0'],
         },
         {
@@ -2501,6 +2520,7 @@ export default {
           ],
           why: ['Alleen leren van wat misgaat laat de vele keren buiten beeld waarop het werk wel slaagde. Kijk je ook naar hoe mensen dagelijks aanpassen en slagen, dan leer je wat de veiligheid in stand houdt.'],
           simpler: ['Denk aan een voetbalwedstrijd. Je kunt de doelpunten tegen tellen, maar je kunt ook bestuderen hoe de verdediging aanvallen meestal tegenhoudt. De manieren van kijken vullen elkaar aan, en je stuurt de keeper niet weg omdat de verdediging goed speelt.'],
+          model: { id: 'eng.safety.culture.safety2', after: 0 },
           ask: ['r3'],
         },
         {
@@ -2511,6 +2531,7 @@ export default {
           ],
           why: ['Een procedure beschrijft werk zoals het bedacht is, terwijl de praktijk wisselt met gereedschap, tijd en storingen. Het verschil is daarom normaal en wijst vaak op een ontwerpprobleem dat je met de ploeg kunt oplossen.'],
           simpler: ['Denk aan een grasveld met een betegeld pad langs de rand en een kaal spoor dwars door het gras. Het spoor laat zien waar mensen echt lopen, dus het pad past niet bij hun route. Verbeter het ontwerp in plaats van de wandelaars te beschuldigen. Loopt de sluiproute langs een gevaar, zet dat stuk dan eerst af.'],
+          model: { id: 'eng.safety.culture.gap', after: 0 },
           ask: ['r0', 'c0'],
         },
         {
@@ -2521,6 +2542,7 @@ export default {
           ],
           why: ['Een ladder met treden maakt het gesprek over cultuur concreet: waar staan we, en wat is de volgende trede? Het is geen meting, want afdelingen kunnen op verschillende treden staan.'],
           simpler: ['Denk aan het leren van een vreemde taal. Je begint zonder woorden, dan reageer je op wat je overkomt, later leg je het uit met regels, en uiteindelijk denk je erin. Die trap is handig om over te praten, maar geen precieze toets.'],
+          model: { id: 'eng.safety.culture.ladder', after: 0 },
           ask: ['r1', 'c1'],
         },
         {
