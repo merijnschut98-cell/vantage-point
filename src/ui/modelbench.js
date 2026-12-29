@@ -1,4 +1,4 @@
-// Drawings for model cards of mechanics and of transformers and cables: slings, stress in a beam, hardness indenters,
+// Drawings for model cards of mechanics and of transformers and cables: slings, stress in a beam,
 // fracture faces, a weld toe, two metals in water, a material chart, a clock, cable cross-sections and finding faults.
 import { el, path, line, rect, poly, arrow, wrap, text, need, r1 } from './modeldraw.js';
 
@@ -29,36 +29,16 @@ export function slings(m, L) {
 
 // Where bending stresses a section: most at the top and bottom, nothing in the middle. Next to it an I-beam.
 export function beamstress(m, L) {
-  const out = [rect(34, 56, 34, 176, 'mc-cell', 2)];
+  const out = [rect(4, 56, 24, 176, 'mc-cell', 2)];
   // the stress over the height: two triangles that meet at the neutral line
   out.push(poly([[96, 56], [156, 56], [96, 144]], 'mc-cell-on'), poly([[96, 144], [36 + 60, 232], [36, 232]], 'mc-cell'));
-  out.push(line(96, 50, 96, 238, 'mc-axis'), line(20, 144, 168, 144, 'mc-hop'));
+  out.push(line(96, 50, 96, 238, 'mc-axis'), line(4, 144, 168, 144, 'mc-hop'));
   out.push(...small(126, 40, L(m.push), { width: 110 }), ...small(76, 250, L(m.pull), { width: 130 }));
   out.push(...small(108, 160, L(m.neutral), { anchor: 'start', width: 76, cls: 'mc-m' }));
   // the I-beam: the material stands where the stress is
   out.push(rect(200, 56, 84, 24, 'mc-cell-on', 2), rect(233, 80, 18, 128, 'mc-cell', 0), rect(200, 208, 84, 24, 'mc-cell-on', 2));
   out.push(...text(242, 40, L(m.beam), { width: 100, cls: 'mc-b' }), ...small(150, 282, L(m.note), { width: 290, cls: 'mc-m' }));
   return [out, 300];
-}
-
-// Three ways to press a dent: a ball, a pyramid, a cone.
-export function indenters(m, L) {
-  need(m.three.length === 3, 'three: exactly three');
-  const out = [];
-  m.three.forEach((t, i) => {
-    const y = 4 + i * 96;
-    out.push(rect(2, y, 296, 88, 'mc-cell', 8));
-    const base = y + 62;
-    const shape = i === 0 ? path(`M20 ${base - 8}H100V${y + 82}H20Z`, 'mc-gap') : rect(20, base - 8, 80, 28, 'mc-gap', 0);
-    out.push(shape);
-    if (i === 0) out.push(dot(60, base - 22, 22, 'mc-cell-on'));
-    else if (i === 1) out.push(poly([[36, y + 24], [84, y + 24], [60, base + 4]], 'mc-cell-on'), line(60, y + 24, 60, base + 4, 'mc-rule'));
-    else out.push(rect(42, y + 14, 36, 22, 'mc-cell-on', 0), poly([[42, y + 36], [78, y + 36], [64, base + 4], [56, base + 4]], 'mc-cell-on'));
-    out.push(line(20, base - 8, 100, base - 8, 'mc-line'), arrow(12, base - 8, 0, 1, 'mc-head-m', 9), line(12, y + 14, 12, base - 16, 'mc-axis'));
-    out.push(...text(116, y + 22, L(t.name), { anchor: 'start', width: 180, cls: 'mc-b' }));
-    out.push(...small(116, y + 44, L(t.tool), { anchor: 'start', width: 176 }), ...small(116, y + 68, L(t.measure), { anchor: 'start', width: 176, cls: 'mc-m' }));
-  });
-  return [out, 292];
 }
 
 // Two round fracture faces after fatigue: a small piece that broke last, or a large one with steps round the rim.

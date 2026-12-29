@@ -7,7 +7,7 @@ const dot = (x, y, r, cls) => el('circle', { class: cls, cx: r1(x), cy: r1(y), r
 const trace = (pts, cls) => path(`M${pts.map((p) => p.map(r1).join(' ')).join('L')}`, cls);
 
 // One or two lines over the same axis, points 0 to 100 in both directions. The second line is dashed. level: a named
-// line across; band: a named strip between two heights; marks: a named point; zones: names along the foot.
+// line across; band: a named strip between two heights; marks: a named point; spans: a measured height; zones: names along the foot.
 export function duo(m, L) {
   const { lines, level, band, marks = [], zones = [] } = m;
   need(lines.length >= 1 && lines.length <= 2 && lines.every((l) => l.pts.length > 1), 'lines: one or two, each of two points or more');
@@ -29,6 +29,10 @@ export function duo(m, L) {
   for (const k of marks) {
     if (k.dot !== false) out.push(dot(X(k.x), Y(k.y), 4.5, 'mc-dot-on'));
     if (k.label) out.push(...small(X(k.x) + (k.dx || 0), Y(k.y) + (k.dy ?? -14), L(k.label), { anchor: k.anchor || 'middle', width: k.width || 130 }));
+  }
+  for (const s of m.spans || []) {
+    for (const end of [s.from, s.to]) out.push(line(X(s.x) - 6, Y(end), X(s.x) + 6, Y(end), 'mc-line'));
+    out.push(line(X(s.x), Y(s.from), X(s.x), Y(s.to), 'mc-line'), ...small(X(s.x) + 8, Y((s.from + s.to) / 2) + (s.dy || 0), L(s.label), { anchor: 'start', width: s.width || 90 }));
   }
   zones.forEach((z) => out.push(...small(X(z.x), y0 + 14, L(z.label), { width: z.width || 90, cls: 'mc-m' })));
   out.push(...small(x0 + 5, 14, `${L(m.y)} ↑`, { anchor: 'start', width: 280, cls: 'mc-m' }));

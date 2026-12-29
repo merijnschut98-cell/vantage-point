@@ -71,4 +71,178 @@ export default {
     ],
     work: L('Een order zegt alleen S355 voor plaat van 30 mm. Vraag naar de kwaliteitsklasse. Bij die dikte is de vloeigrens minstens 345 MPa.', 'An order says only S355 for 30 mm plate. Ask which quality grade goes with it. At that thickness the yield strength is at least 345 MPa, not 355.'),
   },
+
+  // Sling angle: the wider the legs, the more each leg carries; at 120 degrees each carries the full load (lesson; the
+  // shares are geometry). OSHA safe sling use shows rated loads falling with the angle. Opened 2026-12-29.
+  'eng.mechanics.forces.lift': {
+    shape: 'slings',
+    name: L('De stroppenhoek', 'The sling angle'),
+    own: true,
+    alt: L('Drie keer dezelfde last aan twee stroppen. Hoe verder de poten uit elkaar staan, hoe groter de kracht in elke poot.', 'The same load on two slings three times. The wider the legs, the larger the force in each leg.'),
+    draw: { angles: [0, 90, 120], per: L('kracht in elke poot, als deel van de last', 'force in each leg, as a share of the load') },
+    parts: [
+      P('Recht omhoog', 'Straight up', 'Twee poten naast elkaar delen de last eerlijk: ieder de helft.', 'Two legs side by side share the load fairly: half each.'),
+      P('Wijder', 'Wider', 'De poten trekken nu ook naar elkaar toe. Die extra kracht tilt niets op.', 'The legs now also pull towards each other. That extra force lifts nothing.'),
+      P('120 graden', '120 degrees', 'De kracht in elke poot, als deel van de last, is hier alles: twee stroppen helpen niet meer.', 'The force in each leg, as a share of the load, is everything: two slings stop helping.'),
+    ],
+    work: L('Iemand pakt een kortere strop omdat die toevallig klaarligt. De poten komen dan wijder te staan. Vraag of de strop daarvoor gemaakt is.', 'Someone grabs a shorter sling because it is at hand. The legs then spread wider. Ask whether the sling is made for that.'),
+  },
+
+  // Bending: stress is largest at the outer fibres, furthest from the neutral axis (section modulus, c = distance to the
+  // outermost fibre). https://en.wikipedia.org/wiki/Section_modulus opened 2026-12-29.
+  'eng.mechanics.bending.section': {
+    shape: 'beamstress',
+    name: L('Spanning over de hoogte', 'Stress over the height'),
+    own: true,
+    alt: L('Een doorsnede met de spanning ernaast: groot aan de boven- en onderkant, nul in het midden. Rechts een I-profiel.', 'A section with its stress beside it: large at top and bottom, zero in the middle. On the right an I-beam.'),
+    draw: { push: L('uitgerekt', 'stretched'), pull: L('ingedrukt', 'squeezed'), neutral: L('neutrale lijn', 'neutral line'), beam: L('I-profiel', 'I-beam'), note: L('materiaal ver van het midden doet het werk', 'material far from the middle does the work') },
+    parts: [
+      P('Uitgerekt en ingedrukt', 'Stretched and squeezed', 'Bij een wandbeugel wordt de bovenkant uitgerekt en de onderkant ingedrukt.', 'On a wall bracket the top is stretched and the bottom is squeezed.'),
+      P('Neutrale lijn', 'Neutral line', 'In het midden van de hoogte gebeurt bijna niets. Materiaal daar draagt weinig bij.', 'In the middle of the height almost nothing happens. Material there adds little.'),
+      P('I-profiel', 'I-beam', 'Hier geldt: materiaal ver van het midden doet het werk. Met dezelfde kilo’s buigt hij minder.', 'Here material far from the middle does the work. With the same kilos it bends less.'),
+    ],
+    work: L('Een collega wil een gat in een beugel boren voor een kabel. Stel voor het midden van de hoogte: daar kost een gat veel minder dan aan de rand.', 'A colleague wants to drill a cable hole in a bracket. Suggest the middle of the height: a hole there costs far less than near an edge.'),
+  },
+
+  // A singularity keeps climbing with a finer mesh, a real peak settles.
+  // https://www.comsol.com/blogs/how-identify-resolve-singularities-model-meshing opened 2026-12-29.
+  'eng.mechanics.calccheck.singular': {
+    shape: 'duo',
+    name: L('Echte piek of valse piek', 'Real peak or false peak'),
+    own: true,
+    alt: L('Twee lijnen bij een steeds fijner mesh. De ene blijft klimmen, de gestippelde vlakt af.', 'Two lines as the mesh gets finer. One keeps climbing, the dashed one levels off.'),
+    draw: {
+      x: L('fijner mesh', 'finer mesh'), y: L('spanning in de piek', 'stress in the peak'),
+      lines: [
+        { name: L('blijft klimmen', 'keeps climbing'), pts: [[6, 24], [24, 38], [44, 52], [64, 66], [82, 79], [96, 92]] },
+        { name: L('stabiliseert', 'settles'), pts: [[6, 14], [24, 34], [44, 45], [64, 49], [82, 50], [96, 50]] },
+      ],
+    },
+    parts: [
+      P('Fijner mesh', 'Finer mesh', 'Je rekent hetzelfde onderdeel nog eens met kleinere stukjes rond de piek.', 'You run the same part again with smaller pieces around the peak.'),
+      P('Blijft klimmen', 'Keeps climbing', 'De spanning in de piek heeft geen eindwaarde. Het getal zegt iets over het model.', 'The stress in the peak has no final value. The number is about the model.'),
+      P('Stabiliseert', 'Settles', 'De uitkomst verandert nauwelijks meer. Die spanning zit echt in het onderdeel.', 'The result hardly changes any more. That stress is really in the part.'),
+    ],
+    work: L('Een leverancier toont een rode plek onder een puntlast. Vraag wat er met het getal gebeurde toen ze het mesh fijner maakten.', 'A supplier shows a red spot under a point load. Ask what happened to the number when they refined the mesh.'),
+  },
+
+  // EN 10204 types 2.1, 2.2, 3.1, 3.2. https://www.vanleeuwen.com/services/testing-and-material-inspections/en10204
+  // Opened 2026-12-29.
+  'eng.mechanics.traceability.docs': {
+    shape: 'stairs',
+    name: L('De keuringsdocumenten', 'The inspection documents'),
+    by: L('Europese norm EN 10204', 'European standard EN 10204'),
+    source: 'https://www.vanleeuwen.com/services/testing-and-material-inspections/en10204',
+    alt: L('Een trap van vier documenten: 2.1, 2.2, 3.1 en 3.2. Elke trede geeft meer zekerheid dan de vorige.', 'A staircase of four documents: 2.1, 2.2, 3.1 and 3.2. Each step gives more certainty than the one below.'),
+    draw: { steps: [
+      { mark: '2.1', label: L('verklaring', 'declaration'), sub: L('geen uitslagen', 'no results') },
+      { mark: '2.2', label: L('testrapport', 'test report'), sub: L('routinecontroles', 'routine tests') },
+      { mark: '3.1', label: L('certificaat', 'certificate'), sub: L('van de partij zelf', 'of the batch itself'), on: true },
+      { mark: '3.2', label: L('certificaat', 'certificate'), sub: L('tweede keurder', 'second inspector') },
+    ] },
+    parts: [
+      P('Verklaring', 'Declaration', 'De maker zegt dat het klopt met de order. Er staan geen uitslagen bij.', 'The maker says it matches the order. There are no results with it.'),
+      P('Testrapport', 'Test report', 'Uitslagen van routinecontroles bij de maker, niet per se van wat jij krijgt.', 'Results of routine tests at the maker, not necessarily of what you get.'),
+      P('Certificaat', 'Certificate', 'Uitslagen van de partij zelf. Bij 3.2 tekent ook een tweede keurder mee.', 'Results of the batch itself. With 3.2 a second inspector signs as well.'),
+    ],
+    work: L('Een monteur last een leuning en krijgt er een 2.2 bij. Voor een leuning kan dat genoeg zijn; vraag wat de order eist.', 'A fitter welds a handrail and gets a 2.2 with the steel. For a handrail that may be enough; ask what the order requires.'),
+  },
+
+  // Fatigue fracture faces: beach marks from the start, a final zone that broke at once; ratchet marks between several
+  // starts (lesson text). https://en.wikipedia.org/wiki/Fatigue_(material) (beach marks) opened 2026-12-29.
+  'eng.mechanics.fracture.fatigue': {
+    shape: 'fracfaces',
+    name: L('Twee vermoeiingsbreuken', 'Two fatigue fractures'),
+    own: true,
+    alt: L('Twee ronde breukvlakken. Links een startpunt met rustlijnen en een kleine restbreuk, rechts trapjes rondom en een grote restbreuk.', 'Two round fracture faces. Left one start with beach marks and a small final zone, right steps all round and a large one.'),
+    draw: {
+      left: { name: L('weinig rest', 'little left'), note: L('rustlijnen', 'beach marks') },
+      right: { name: L('veel rest', 'much left'), note: L('ratchetlijnen', 'ratchet marks') },
+      rest: L('restbreuk', 'final zone'),
+    },
+    parts: [
+      P('Rustlijnen', 'Beach marks', 'Bogen die de scheur achterliet. Ze wijzen als kringen terug naar het startpunt.', 'Arcs the crack left behind. Like ripples they point back to the start.'),
+      P('Ratchetlijnen', 'Ratchet marks', 'Trapjes aan de rand, waar twee scheuren die apart begonnen elkaar ontmoeten.', 'Little steps on the rim, where two cracks that started apart meet.'),
+      P('Restbreuk', 'Final zone', 'Het stuk dat het tot het laatst volhield. Hoe groter, hoe zwaarder de as het had.', 'The piece that held out to the end. The larger it is, the harder the shaft had it.'),
+      P('Weinig rest, veel rest', 'Little left, much left', 'De grootte van dat stuk vertelt iets over de belasting, niet over het staal.', 'The size of that piece tells you about the load, not about the steel.'),
+    ],
+    work: L('Na een breuk wil iemand de vlakken schoonborstelen voor een mooie foto. Houd hem tegen: de lijnen zijn het bewijs.', 'After a break someone wants to brush the faces clean for a nice photo. Stop him: the lines are the evidence.'),
+  },
+
+  // Stress range, amplitude and mean: definitions of the lesson. Fatigue (material), opened 2026-12-29.
+  'eng.mechanics.snlife.range': {
+    shape: 'duo',
+    name: L('De spanningscyclus', 'The stress cycle'),
+    own: true,
+    alt: L('Een golvende lijn rond een middenlijn. De hoogte van top tot dal is de wijdte, de helft daarvan de amplitude.', 'A wave around a middle line. The height from peak to trough is the range, half of that the amplitude.'),
+    draw: {
+      x: L('tijd', 'time'), y: L('spanning', 'stress'),
+      lines: [{ pts: [[0, 55], [4, 68], [8, 78], [12, 82], [16, 78], [20, 68], [24, 55], [28, 42], [32, 32], [36, 28], [40, 32], [44, 42], [48, 55], [52, 68], [56, 78], [60, 82], [64, 78], [68, 68], [72, 55]] }],
+      level: { y: 55, label: L('middenspanning', 'mean stress'), right: true },
+      spans: [{ x: 76, from: 55, to: 82, label: L('amplitude', 'amplitude'), width: 66 }, { x: 36, from: 28, to: 82, label: L('wijdte', 'range'), width: 60, dy: 22 }],
+    },
+    parts: [
+      P('Wijdte', 'Range', 'Van het laagste tot het hoogste punt van de spanning in de tijd. Voor lassen telt vooral dit.', 'From the lowest to the highest point of the stress over time. For welds this counts most.'),
+      P('Amplitude', 'Amplitude', 'De helft van de wijdte: hoe ver de spanning van het midden afwijkt.', 'Half the range: how far the stress moves from the middle.'),
+      P('Middenspanning', 'Mean stress', 'De hoogte waar de golf omheen beweegt.', 'The height the wave moves around.'),
+    ],
+    work: L('Een klant geeft alleen de hoogste spanning door. Vraag ook naar de laagste, want zonder die twee ken je de wijdte niet.', 'A customer gives only the highest stress. Ask for the lowest too, because without both you do not know the range.'),
+  },
+
+  // Weld toe: notch, residual stress and small flaws (lesson text). The weld transition as a fatigue spot:
+  // https://en.wikipedia.org/wiki/Fatigue_(material), opened 2026-12-29.
+  'eng.mechanics.weldfatigue.weak': {
+    shape: 'weldtoe',
+    name: L('De lasteen', 'The weld toe'),
+    own: true,
+    alt: L('Een staande plaat op een liggende, met een las aan weerszijden. Aan de rand van de las begint een scheur de plaat in.', 'An upright plate on a flat one, welded both sides. At the edge of the weld a crack starts into the plate.'),
+    draw: { toe: L('lasteen', 'weld toe'), weld: L('las', 'weld'), pull: L('wisselende trek', 'changing pull'), crack: L('scheur', 'crack'), plate: L('plaat', 'plate') },
+    parts: [
+      P('Lasteen', 'Weld toe', 'Hier gaat de las over in de plaat. De vorm verandert plotseling en de spanning hoopt op.', 'Here the weld meets the plate. The shape changes suddenly and stress piles up.'),
+      P('Restspanning', 'Residual stress', 'Bij het afkoelen krimpt de las en blijft hij aan zijn omgeving trekken.', 'As it cools the weld shrinks and keeps pulling on what is around it.'),
+      P('Kleine fouten', 'Small flaws', 'Met een foutje op die plek hoeft een scheur niet eerst te ontstaan.', 'With a flaw in that spot a crack does not have to form first.'),
+      P('Wisselende trek', 'Changing pull', 'Elke trilling trekt de scheur een stukje verder de plaat in.', 'Every vibration pulls the crack a little further into the plate.'),
+    ],
+    work: L('Een lasser wil een gescheurde beugel dichtlassen en klaar. Vraag wat er aan de vorm bij de teen of aan de spanning verandert.', 'A welder wants to weld a cracked bracket shut and be done. Ask what changes about the shape at the toe or the stress.'),
+  },
+
+  // Galvanic corrosion: the less noble metal is the anode and corrodes; an electrolyte and contact are needed.
+  // https://en.wikipedia.org/wiki/Galvanic_corrosion opened 2026-12-29.
+  'eng.mechanics.materials.galvanic': {
+    shape: 'twometals',
+    name: L('Twee metalen als batterij', 'Two metals as a battery'),
+    own: true,
+    alt: L('Twee metalen tegen elkaar onder een laagje water. Elektronen gaan van het minder edele naar het edele, en het minder edele lost op.', 'Two metals touching under a film of water. Electrons go from the less noble to the noble one, and the less noble one dissolves.'),
+    draw: { base: L('minder edel', 'less noble'), noble: L('edeler', 'more noble'), water: L('water', 'water'), current: L('elektronen', 'electrons'), eaten: L('lost op', 'dissolves'), kept: L('blijft heel', 'stays whole') },
+    parts: [
+      P('Contact', 'Contact', 'De twee metalen raken elkaar, zodat elektronen van de een naar de ander kunnen.', 'The two metals touch, so electrons can pass from one to the other.'),
+      P('Water', 'Water', 'Vocht sluit de kring. Houd je de plek droog, dan stopt het.', 'Moisture closes the circuit. Keep the spot dry and it stops.'),
+      P('Minder edel', 'Less noble', 'Dit metaal geeft elektronen af en lost op, bijvoorbeeld zink of aluminium.', 'This metal gives up electrons and dissolves, for example zinc or aluminium.'),
+      P('Edeler', 'More noble', 'Dit metaal blijft heel zolang het andere er is.', 'This metal stays whole as long as the other is there.'),
+    ],
+    work: L('Een koperen leiding rust op een verzinkte beugel in een vochtige kelder. Het zink gaat eraan. Vraag om een isolerende strip ertussen.', 'A copper pipe rests on a galvanised bracket in a damp cellar. The zinc will go. Ask for an insulating strip between them.'),
+  },
+
+  // Ashby plot: materials placed by two properties on log scales, a straight line for an equal index.
+  // https://en.wikipedia.org/wiki/Material_selection opened 2026-12-29. The patches are our own sketch.
+  'eng.mechanics.selection.function': {
+    shape: 'chartblobs',
+    name: L('De materiaalkaart van Ashby', 'Ashby’s materials chart'),
+    by: L('Michael Ashby, Cambridge', 'Michael Ashby, Cambridge'),
+    source: 'https://en.wikipedia.org/wiki/Material_selection',
+    alt: L('Een grafiek met dichtheid naar rechts en sterkte omhoog. Kunststof, composiet, aluminium en staal liggen als vlekken verspreid.', 'A chart with density to the right and strength upwards. Plastics, composites, aluminium and steel lie as separate patches.'),
+    draw: { x: L('dichtheid', 'density'), y: L('sterkte', 'strength'), guide: L('gelijke sterkte per kg', 'equal strength per kg'), groups: [
+      { name: L('kunststof', 'plastics'), at: [72, 188], size: [46, 26] },
+      { name: L('composiet', 'composites'), at: [112, 72], size: [48, 28] },
+      { name: L('aluminium', 'aluminium'), at: [178, 120], size: [46, 25] },
+      { name: L('staal', 'steel'), at: [248, 92], size: [36, 34] },
+    ] },
+    parts: [
+      P('Twee assen', 'Two axes', 'Dichtheid en sterkte, allebei op een schaal waar elke stap tien keer zo groot is.', 'Density and strength, both on a scale where each step is ten times larger.'),
+      P('Vlekken', 'Patches', 'Elke familie, zoals kunststof, composiet, aluminium of staal, heeft een eigen gebied.', 'Each family, such as plastics, composites, aluminium or steel, has its own area.'),
+      P('Lijn', 'Line', 'De lijn van gelijke sterkte per kg. Wat erboven ligt, doet het beter.', 'The line of equal strength per kg. Whatever lies above it does better.'),
+      P('Daarna', 'Then', 'De kaart maakt een korte lijst. Maakbaarheid, levering en prijs komen erna.', 'The chart makes a short list. Making it, supply and price come next.'),
+    ],
+    work: L('Een grijper moet lichter. Zoek linksboven, en vraag daarna of jouw werkplaats dat materiaal kan bewerken.', 'A gripper has to get lighter. Look top left, then ask whether your shop can work that material.'),
+  },
 };
