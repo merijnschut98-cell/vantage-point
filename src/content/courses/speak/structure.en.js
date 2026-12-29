@@ -40,6 +40,10 @@ export default {
     {
      "id": "behind",
      "title": "The question behind the question",
+     "model": {
+      "id": "speak.structure.first.behind",
+      "after": 0
+     },
      "teach": [
       "“Are you busy?” It sounds like friendly interest. Often your colleague wants to know if you can take something on.\n\nIf you hear a question behind the question, answer that one: “I can fit in one more small job this week.” If you’re not sure, say what you think you hear: “Are you asking if I can take something over?”\n\nDon’t spend long guessing. If someone asks yes or no, say yes or no first."
      ],
@@ -54,6 +58,10 @@ export default {
     {
      "id": "unknown",
      "title": "When you don’t know yet",
+     "model": {
+      "id": "speak.structure.first.unknown",
+      "after": 0
+     },
      "teach": [
       "You don’t know yet if Friday will work. Then that is your answer: “I don’t know yet. I’m ringing the supplier at three, and I’ll tell you right after.”\n\nDon’t say yes because she would like to hear it. And don’t start with everything you do know. She would listen for a minute to an answer that never comes."
      ],
@@ -230,6 +238,10 @@ export default {
     {
      "id": "steps",
      "title": "Point, reason, example, point",
+     "model": {
+      "id": "speak.structure.prep.steps",
+      "after": 0
+     },
      "teach": [
       "“Should new planners spend a week on the shop floor first?” Everyone looks at you. One sentence is a bit thin now.\n\nPREP gives you an order: point, reason, example, point. You say what you think and why. Then something that really happened. And you end where you began.\n\nYou don’t name the steps. Nobody in a meeting says: “And now for my reason.”"
      ],
@@ -433,6 +445,10 @@ export default {
     {
      "id": "four",
      "title": "What does he want to know?",
+     "model": {
+      "id": "speak.structure.pick.four",
+      "after": 0
+     },
      "teach": [
       "PREP fits when someone asks what you think. Often he wants to know something else, and then another frame fits: a fixed order for your story.\n\nWhat have you been through? STAR, from “Say what you did”: situation, task, action, result.\nWhat is going on? What, so what, now what.\nWhat do you suggest? Problem, solution, benefit.\n\nSo listen to the question first. Your favourite order can wait."
      ],
@@ -446,6 +462,10 @@ export default {
     {
      "id": "news",
      "title": "What, so what, now what",
+     "model": {
+      "id": "speak.structure.pick.news",
+      "after": 0
+     },
      "teach": [
       "“There were four lorries waiting at the gate this morning.” And? News alone is no use to anyone.\n\nSo what: what does this listener notice of it? For the warehouse it is a rush at half past seven. For the planner it is a run that leaves late. Here you choose, person by person.\n\nNow what: what are you going to do, or what do you want from him?"
      ],
@@ -644,6 +664,10 @@ export default {
     {
      "id": "build",
      "title": "From known to decision",
+     "model": {
+      "id": "speak.structure.mt.build",
+      "after": 1
+     },
      "teach": [
       "For a colleague, what, so what, now what is enough. A management team also has to choose, and then SCQA helps: situation, complication, question, answer.\n\nThe first three are Barbara Minto’s. You know them from Projects, from “Writing the proposal”. On paper you explain the situation. Here it gets one sentence, because they know it already.",
       "“In May the lab released a batch within three days. With the new sauces it’s back to five. Do we wait until the lab gets used to them, or do we help now? I advise helping: an extra analyst two days a week for four weeks, from Monday.”\n\nThe second sentence is the complication: it is why there is something to choose today. In the last one you hear who, how much and from when. That is something they can say yes to."
@@ -660,6 +684,10 @@ export default {
     {
      "id": "order",
      "title": "Decision first or last?",
+     "model": {
+      "id": "speak.structure.mt.order",
+      "after": 0
+     },
      "teach": [
       "With SCQA your advice comes last. In Projects, in “In front of the board”, you start with the decision instead. So which is it?\n\nIf they know there is something to choose, start with the decision: “I need an extra analyst today, for four weeks.” Only then say why.\n\nIf your request comes out of the blue, first give one sentence of situation and one of complication. When in doubt, the decision goes first: anyone who misses the build-up will ask for it."
      ],
@@ -898,6 +926,10 @@ export default {
     {
      "id": "term",
      "title": "Then name the word",
+     "model": {
+      "id": "speak.structure.picture.term",
+      "after": 0
+     },
      "teach": [
       "Once she has seen the ferry, give her the word too: “The parts that wait together, we call a batch.” She will hear it next week anyway.\n\nThe word from your trade is the technical term. Say it once and then stick to it. Switch between “batch”, “lot” and “run”, and she thinks they are three different things."
      ],
@@ -916,6 +948,10 @@ export default {
     {
      "id": "curse",
      "title": "Why knowing gets in the way",
+     "model": {
+      "id": "speak.structure.picture.curse",
+      "after": 0
+     },
      "teach": [
       "Tap a well-known song on the table. You hear the tune in your head; the other person hears tapping.\n\nElizabeth Newton had people do this at Stanford in 1990: of 120 songs, listeners guessed 3. The tappers expected about half.\n\n“Lead time” works the same way. You hear a whole process behind it, your colleague hears a word. This is called the curse of knowledge."
      ],
@@ -1111,6 +1147,10 @@ export default {
     {
      "id": "length",
      "title": "Keep it to a minute",
+     "model": {
+      "id": "speak.structure.floor.length",
+      "after": 0
+     },
      "teach": [
       "On the floor the line doesn’t stop for you. Three short pieces fit in a minute: what, where, today.\n\nLeave out what doesn’t help: where the method comes from, the Japanese name, your own project. If he wants to know, he asks.\n\nCatch yourself starting on the theory anyway? Say: “Come on, I’ll show you.”"
      ],
@@ -1308,6 +1348,10 @@ export default {
     {
      "id": "apply",
      "title": "Let her use it",
+     "model": {
+      "id": "speak.structure.check.apply",
+      "after": 0
+     },
      "teach": [
       "“Is that clear?” Nearly everyone says yes. Let her do something with what you said: “Say a point lands above the top line tomorrow. What would you do?” A question like that is an application question.\n\nIf she gets it wrong, that is your signal. Say: “Then I didn’t put that well”, and try another way."
      ],
@@ -1537,6 +1581,10 @@ export default {
     {
      "id": "advice",
      "title": "Give your advice",
+     "model": {
+      "id": "speak.structure.tradeoff.advice",
+      "after": 0
+     },
      "teach": [
       "After the comparison comes your advice, in one sentence with the reason and what you give up: “I advise two crews, because customers get power back sooner. It costs us two more fitters.”\n\nIf the director already knows a choice has to be made, the advice may go first. If you don’t know something yet, say what would change your advice.\n\nOptions plus advice you know from “Getting decisions made” in Projects."
      ],
@@ -1791,6 +1839,10 @@ export default {
     {
      "id": "start",
      "title": "Start just before the turn",
+     "model": {
+      "id": "speak.structure.turn.start",
+      "after": 0
+     },
      "teach": [
       "Don’t start with how the project began. Start in a place and at a moment, just before something happens: “On Tuesday I was in the warehouse when a box came back.”\n\nThen the turn, and after that your point in one sentence."
      ],
@@ -1950,6 +2002,10 @@ export default {
     {
      "id": "steps",
      "title": "Situation, task, action, result",
+     "model": {
+      "id": "speak.structure.star.steps",
+      "after": "example"
+     },
      "teach": [
       "“What did you do there?” For a question like that there is STAR, four pieces in a fixed order.\n\nSituation: where you were and what was going on, in one or two sentences. Task: what you had to do. Action: what you did, step by step. Result: what was different afterwards.\n\nMost of the time goes to the action. That’s where the other person hears how you work."
      ],
@@ -2169,6 +2225,10 @@ export default {
     {
      "id": "cut",
      "title": "What can go?",
+     "model": {
+      "id": "speak.structure.detail.cut",
+      "after": 0
+     },
      "teach": [
       "Test each detail: take it out and say your point. If it stands just as well, that was a side detail.\n\nOften the one you liked most is what goes, such as everything you had to do yourself to find it out."
      ],
@@ -2429,6 +2489,10 @@ export default {
     {
      "id": "ask",
      "title": "Ask permission",
+     "model": {
+      "id": "speak.structure.move.ask",
+      "after": 0
+     },
      "teach": [
       "Ask beforehand and in private: “On Thursday I’d like to tell them about Saturday. Is that all right, with your name? No is fine too.”\n\nAlso tell him what you’re going to say. Permission for “something about Saturday” is not permission for his grumbling about someone else.\n\nIf it’s no, you don’t tell it, not even half."
      ],
@@ -2643,6 +2707,10 @@ export default {
     {
      "id": "close",
      "title": "A close that asks something",
+     "model": {
+      "id": "speak.structure.shape.close",
+      "after": 0
+     },
      "teach": [
       "“Well, that was about it. Any questions?” That is how a talk drains away. Your close says what happens now, who does something and by when.\n\n“This week, write down where you get stuck. On Tuesday we look at it together.”\n\nWant to collect questions? Do that before your close. Then the last sentence of the afternoon is yours."
      ],
@@ -2841,6 +2909,10 @@ export default {
     {
      "id": "why",
      "title": "Let them hear the link",
+     "model": {
+      "id": "speak.structure.bridge.why",
+      "after": 0
+     },
      "teach": [
       "“And point two” is allowed, but a bridge with a link says more: “So the boxes are sorted. Only: what time do they have to leave?”\n\nThat keeps a thread: every point hangs on the one before or on your opening.\n\nIf you can’t find a link between two points, check whether one of them belongs in this talk at all."
      ],
@@ -3082,6 +3154,10 @@ export default {
     {
      "id": "step",
      "title": "Ask for one next step",
+     "model": {
+      "id": "speak.structure.pitch.step",
+      "after": 0
+     },
      "teach": [
       "Tom says: “Interesting.” And nothing happens, because you asked for nothing.\n\nAsk for one next step, small enough to say yes to now, with what and when: “May I try it on table three for two weeks, from Monday?”\n\nYou know the written version from Projects, from “Writing the proposal”. Here you have two minutes and no paper."
      ],
@@ -3095,6 +3171,10 @@ export default {
     {
      "id": "objection",
      "title": "When he objects",
+     "model": {
+      "id": "speak.structure.pitch.objection",
+      "after": 0
+     },
      "teach": [
       "Tom says: “Another size? Then my people have to choose again.” That isn’t a no yet. It is what he needs to hear about before he says yes.\n\nAgree where he is right, say what you’ll do about it and ask for your step again: “True. That’s why we try one extra size, on one table. All right?”"
      ],
@@ -3273,6 +3353,10 @@ export default {
     {
      "id": "stays",
      "title": "What stays in",
+     "model": {
+      "id": "speak.structure.cut.stays",
+      "after": 0
+     },
      "teach": [
       "“We’ve run over: you get three minutes instead of ten.” You had eight slides.\n\nWhat stays: your request, the strongest reason and the one number or example that carries that reason. That is your core version. Make it in advance, on half a card, even when nobody asks.\n\nThe background, the measuring and the second idea don’t come along."
      ],

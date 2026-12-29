@@ -23,6 +23,7 @@ export default {
         {
           id: 'inside',
           title: 'Louder inside than outside',
+          model: { id: 'speak.pressure.visible.inside', after: 0 },
           teach: [
             'Your first update for the management team of a big laundry. Your heart is pounding, your mouth is dry, and you think: they can all see this.\n\nIt’s not that bad. You feel your heart. They only see what gets out: a rushed sentence, a hand that moves. Thinking that they see it all is called the illusion of transparency.\n\nLess visible isn’t invisible. Sometimes someone does notice. Your news about the sheets stays the same.',
           ],
@@ -45,6 +46,7 @@ export default {
         {
           id: 'them',
           title: 'From yourself to them',
+          model: { id: 'speak.pressure.visible.them', after: 0 },
           teach: [
             '“How am I coming across?” As long as you think that, you’re half listening to yourself. Give your head another question: what do they need to know from me now?\n\nThat is called moving your attention. Pick one person and finish your sentence for him. Theo from dispatch wants to know what time his trolleys will be ready. You have an answer to that.',
           ],
@@ -221,6 +223,7 @@ export default {
         {
           id: 'stand',
           title: 'Stand first, then talk',
+          model: { id: 'speak.pressure.start.stand', after: 0 },
           teach: [
             'Many people start on the way there: they talk to the projector cable. Use the same fixed start every time instead:\n\n1. Stand in your spot, with your hands empty.\n2. Breathe out calmly.\n3. Look at one person, preferably someone with a friendly face.\n4. Say your first sentence.\n\nIt takes a few seconds. To you that feels long. To them, someone is about to begin.',
           ],
@@ -447,6 +450,7 @@ export default {
         {
           id: 'choose',
           title: 'Which one suits this room?',
+          model: { id: 'speak.pressure.blank.choose', after: 0 },
           teach: [
             'First look at what you still have, and then at who is there.\n\nYou still have your last point: pick it up. That works anywhere.\nYou have nothing left, and they’re about to decide: your core sentence.\nIt has been quiet for a while and everyone can see it: your emergency sentence. Pretending now costs more than one honest line.\n\nWith three colleagues you can also ask: “Where was I?” In a boardroom, reach for your own notes first.',
           ],
@@ -644,6 +648,7 @@ export default {
         {
           id: 'fixed',
           title: 'What is fixed, what stays loose?',
+          model: { id: 'speak.pressure.longday.fixed', after: 0 },
           teach: [
             'You can’t learn three stories word for word in an hour. You don’t need to.\n\nWrite out two sentences for each moment: your first one, and the one in which you ask for something. In between, a few words are enough.\n\nLeave loose what depends on the other person. Answers to questions no one has asked yet sound like a tape. And a talk to your team is allowed to creak a bit.',
           ],
@@ -655,6 +660,7 @@ export default {
         {
           id: 'close',
           title: 'Put a full stop after it',
+          model: { id: 'speak.pressure.longday.close', after: 0 },
           teach: [
             'The meeting is over, but in your head it’s still running. Should I have said that differently? In a moment you’ll be with the client with half a mind.\n\nTake a minute and write a closing note, three lines:\n1. What do I still have to do here?\n2. When will I do it?\n3. Where will I start then?\n\nFold it, put it away, and read the first sentence of the next moment.',
           ],
@@ -666,6 +672,7 @@ export default {
         {
           id: 'repair',
           title: 'Now, or tonight?',
+          model: { id: 'speak.pressure.longday.repair', after: 0 },
           teach: [
             'A bad moment asks for two things, and they’re easy to mix up.\n\nPutting something right for someone else can be urgent. If somebody is working with your wrong figure today, you ring now: one sentence, the right figure, done.\n\nPutting something right for yourself can wait: how you came across, what you wish you had said. Do that tonight or tomorrow. How is in Projects, in “Leading yourself”.',
           ],

@@ -23,6 +23,10 @@ export default {
     {
      "id": "inside",
      "title": "Louder inside than outside",
+     "model": {
+      "id": "speak.pressure.visible.inside",
+      "after": 0
+     },
      "teach": [
       "Your first update for the management team of a big laundry. Your heart is pounding, your mouth is dry, and you think: they can all see this.\n\nIt’s not that bad. You feel your heart. They only see what gets out: a rushed sentence, a hand that moves. Thinking that they see it all is called the illusion of transparency.\n\nLess visible isn’t invisible. Sometimes someone does notice. Your news about the sheets stays the same."
      ],
@@ -49,6 +53,10 @@ export default {
     {
      "id": "them",
      "title": "From yourself to them",
+     "model": {
+      "id": "speak.pressure.visible.them",
+      "after": 0
+     },
      "teach": [
       "“How am I coming across?” As long as you think that, you’re half listening to yourself. Give your head another question: what do they need to know from me now?\n\nThat is called moving your attention. Pick one person and finish your sentence for him. Theo from dispatch wants to know what time his trolleys will be ready. You have an answer to that."
      ],
@@ -255,6 +263,10 @@ export default {
     {
      "id": "stand",
      "title": "Stand first, then talk",
+     "model": {
+      "id": "speak.pressure.start.stand",
+      "after": 0
+     },
      "teach": [
       "Many people start on the way there: they talk to the projector cable. Use the same fixed start every time instead:\n\n1. Stand in your spot, with your hands empty.\n2. Breathe out calmly.\n3. Look at one person, preferably someone with a friendly face.\n4. Say your first sentence.\n\nIt takes a few seconds. To you that feels long. To them, someone is about to begin."
      ],
@@ -513,6 +525,10 @@ export default {
     {
      "id": "choose",
      "title": "Which one suits this room?",
+     "model": {
+      "id": "speak.pressure.blank.choose",
+      "after": 0
+     },
      "teach": [
       "First look at what you still have, and then at who is there.\n\nYou still have your last point: pick it up. That works anywhere.\nYou have nothing left, and they’re about to decide: your core sentence.\nIt has been quiet for a while and everyone can see it: your emergency sentence. Pretending now costs more than one honest line.\n\nWith three colleagues you can also ask: “Where was I?” In a boardroom, reach for your own notes first."
      ],
@@ -740,6 +756,10 @@ export default {
     {
      "id": "fixed",
      "title": "What is fixed, what stays loose?",
+     "model": {
+      "id": "speak.pressure.longday.fixed",
+      "after": 0
+     },
      "teach": [
       "You can’t learn three stories word for word in an hour. You don’t need to.\n\nWrite out two sentences for each moment: your first one, and the one in which you ask for something. In between, a few words are enough.\n\nLeave loose what depends on the other person. Answers to questions no one has asked yet sound like a tape. And a talk to your team is allowed to creak a bit."
      ],
@@ -753,6 +773,10 @@ export default {
     {
      "id": "close",
      "title": "Put a full stop after it",
+     "model": {
+      "id": "speak.pressure.longday.close",
+      "after": 0
+     },
      "teach": [
       "The meeting is over, but in your head it’s still running. Should I have said that differently? In a moment you’ll be with the client with half a mind.\n\nTake a minute and write a closing note, three lines:\n1. What do I still have to do here?\n2. When will I do it?\n3. Where will I start then?\n\nFold it, put it away, and read the first sentence of the next moment."
      ],
@@ -766,6 +790,10 @@ export default {
     {
      "id": "repair",
      "title": "Now, or tonight?",
+     "model": {
+      "id": "speak.pressure.longday.repair",
+      "after": 0
+     },
      "teach": [
       "A bad moment asks for two things, and they’re easy to mix up.\n\nPutting something right for someone else can be urgent. If somebody is working with your wrong figure today, you ring now: one sentence, the right figure, done.\n\nPutting something right for yourself can wait: how you came across, what you wish you had said. Do that tonight or tomorrow. How is in Projects, in “Leading yourself”."
      ],
@@ -1030,6 +1058,10 @@ export default {
     {
      "id": "enough",
      "title": "Good enough, or not",
+     "model": {
+      "id": "speak.pressure.choice.enough",
+      "after": 0
+     },
      "teach": [
       "For a walk round, a date or a font, good enough really is enough. You can change it tomorrow.\n\nMoney or someone’s job is different. You don’t choose those off the top of your head. Do say when you will: “I want to check the figures first. You’ll have it Friday at ten.”\n\nIf you see a danger, there is nothing to choose: you report it to the shift leader straight away."
      ],
@@ -1224,6 +1256,10 @@ export default {
     {
      "id": "praise",
      "title": "No compliment for the question",
+     "model": {
+      "id": "speak.pressure.holding.praise",
+      "after": 0
+     },
      "teach": [
       "“Good question.” Everyone knows that sentence, and the other person knows you’re buying time. By the third time it sounds like a tic. And once you call one question good, it’s hard to call the next one anything else.\n\nSay what you’re doing instead: “Let me find the right example.” Or name the core. If the question really is new to you, say why: “I hadn’t thought of that yet.”"
      ],
@@ -1413,6 +1449,10 @@ export default {
     {
      "id": "word",
      "title": "One word picks your peg",
+     "model": {
+      "id": "speak.pressure.hanger.word",
+      "after": 0
+     },
      "teach": [
       "A peg is a fixed order to hang your words on. You know a few from Structures already. Under pressure you pick one from a single word in the question.\n\n“Why” asks for a reason: point, reason, example. “How did it go” or “since” asks for time: then, now, next. “What does it mean for us” asks for what, so what, now what. “Or” asks for two options side by side."
      ],
@@ -1426,6 +1466,10 @@ export default {
     {
      "id": "two",
      "title": "Two that nearly always work",
+     "model": {
+      "id": "speak.pressure.hanger.two",
+      "after": 0
+     },
      "teach": [
       "Remembering six pegs won’t work while your heart is thumping. Keep two ready that nearly always fit.\n\nThen, now, next: for anything that changes. “Last month the cardboard stood by the door, now it’s at the tables, next week we measure whether that helps.”\n\nTwo sides: for anything someone is unsure about. “On one hand it saves walking, on the other it takes space.” End with what you would do."
      ],
@@ -1657,6 +1701,10 @@ export default {
     {
      "id": "yours",
      "title": "Is this your moment?",
+     "model": {
+      "id": "speak.pressure.impromptu.yours",
+      "after": 0
+     },
      "teach": [
       "Someone calls your name. One quick question: do I have something true to say here?\n\nWere you there, or do you know something nobody else saw? Then yes. Is someone far closer to him standing by and hasn’t spoken? Then pass it on: “Marleen has known him longer, she goes first.” You don’t have to refuse.\n\nIf it doesn’t fit because you know nothing about it, just say: “Cheers to Wim.”"
      ],
@@ -1683,6 +1731,10 @@ export default {
     {
      "id": "wish",
      "title": "One wish",
+     "model": {
+      "id": "speak.pressure.impromptu.wish",
+      "after": 0
+     },
      "teach": [
       "End with one wish that fits the moment. Not three, not “all the very best”.\n\n“Wim, I wish your grandson a teacher like that in the shed.” Or simpler: “I hope they let you look first in your new job too.”\n\nA wish looks ahead and is the last sentence. Then you raise your glass or step back. No “well, that’s all I wanted to say”."
      ],
@@ -1896,6 +1948,10 @@ export default {
     {
      "id": "check",
      "title": "Ask if that is enough",
+     "model": {
+      "id": "speak.pressure.abc.check",
+      "after": 0
+     },
      "teach": [
       "After your answer you don’t know whether that was her question. So ask: “Is that enough for now?” or “Does that help?” Then stay quiet.\n\nIf she says yes, go back with one sentence: “Right, the second table.” If she says no, you hear what is still missing.\n\nThis is checking. “Do you follow?” doesn’t do it: it sounds as if you are testing her."
      ],
@@ -2097,6 +2153,10 @@ export default {
     {
      "id": "back",
      "title": "Then take it back",
+     "model": {
+      "id": "speak.pressure.floor.back",
+      "after": 0
+     },
      "teach": [
       "Niels has finished. Wait now and the talk drifts his way.\n\nRepeat his point in a few words, then where you were: “The ink, I’ve noted that. I was on the second cause.” That is taking the floor back.\n\nNo “as I was saying” and no “may I now”. The first sounds like a telling-off, the second like a schoolboy."
      ],
@@ -2368,6 +2428,10 @@ export default {
     {
      "id": "dodge",
      "title": "Don’t dodge",
+     "model": {
+      "id": "speak.pressure.loaded.dodge",
+      "after": 0
+     },
      "teach": [
       "After the assumption comes an answer. You can dodge in three ways: start on something else, throw a question back, or only say the assumption is wrong and stop there.\n\n“That’s not how it is” is no answer. “That’s not how it is: the old scanner stays beside it until April” is.\n\nIf the assumption is simply true, skip the correcting and answer."
      ],
@@ -2598,6 +2662,10 @@ export default {
     {
      "id": "split",
      "title": "Know, think, don’t know",
+     "model": {
+      "id": "speak.pressure.dontknow.split",
+      "after": 0
+     },
      "teach": [
       "Jaap, the water company’s leak expert, asks what is going on in West. Put a label in front of each sentence: “We can see the meter reading higher three nights running. I think it’s a leak. Where, I don’t know.”\n\nKnowing and thinking get different words, so nobody has to guess which is which. In “Buying time professionally”, in Projects, you saw this for one question. Here a whole room is listening."
      ],
@@ -2624,6 +2692,10 @@ export default {
     {
      "id": "trust",
      "title": "Is it still about the leak?",
+     "model": {
+      "id": "speak.pressure.dontknow.trust",
+      "after": 0
+     },
      "teach": [
       "Sometimes a question isn’t asking for a fact: “Did you even measure this properly?” Or the same doubt returns in other words. Then it is a trust question.\n\nOne more figure does little. Show how you know what you know: who measured, with what, what could be wrong. And ask their expert to look with you. If the question assumes something untrue, say so calmly."
      ],
@@ -2833,6 +2905,10 @@ export default {
     {
      "id": "three",
      "title": "Three different things",
+     "model": {
+      "id": "speak.pressure.claim.three",
+      "after": 0
+     },
      "teach": [
       "Morning stand-up at a firm that maintains lifts. You say: “The vans should be loaded the evening before.” Arjan shrugs: “Says you.”\n\nHe is right. You only gave a claim: what you think. Two things go with it.\n\nThe reason: why. “Then the engineers don’t drive back to the stores.”\n\nThe evidence: how he can see it. “On Tuesday one of them went back twice for a door roller.”",
       "A no about your own time, such as “I can’t take on another client”, needs no proof. A view on how others should work does.\n\nFor the shape to say this in thirty seconds, see “Thirty seconds with PREP”. Here it is about what goes inside: which reason and which evidence can carry your point."
@@ -3042,6 +3118,10 @@ export default {
     {
      "id": "nod",
      "title": "Until he nods",
+     "model": {
+      "id": "speak.pressure.both.nod",
+      "after": 0
+     },
      "teach": [
       "The packing hall of a web shop. You want every table laid out the same way. Ruben shakes his head: “My people pack different things in the evening than in the morning.”\n\nDon’t respond yet. Say his side first: “One layout suits the morning and gets in the way in the evening. Have I got that right?”\n\nIf he says no, you don’t know yet what it is about. Adjust until he nods. Leave out motives: “You don’t like change” is not his side."
      ],
@@ -3074,6 +3154,10 @@ export default {
     {
      "id": "weak",
      "title": "And where are you shaky?",
+     "model": {
+      "id": "speak.pressure.both.weak",
+      "after": 0
+     },
      "teach": [
       "Now look at your own case through their eyes. Which piece stands least firmly: your claim, your reason or your evidence? That is your weak spot.\n\nOften it is the evidence: you saw one shift, or counted one quiet day.\n\nFind it before the meeting. Measure more, ask around, or work out what you will honestly say if it comes up. Hiding it does not help: they will find it too."
      ],
@@ -3244,6 +3328,10 @@ export default {
     {
      "id": "which",
      "title": "Concede or rebut?",
+     "model": {
+      "id": "speak.pressure.concede.which",
+      "after": 0
+     },
      "teach": [
       "A hospital kitchen. You want patients to choose lunch on the day itself. The objections come fast.\n\nFor each one, check whether it is true.\n\nTrue, and your plan can cope: concede.\nNot true, and you can show it: rebut.\nTrue, and it breaks your plan: the proposal no longer works, so change it.\nYou don’t know: say what you will check.\n\nConceding just to be nice does not count."
      ],
@@ -3511,6 +3599,10 @@ export default {
     {
      "id": "bend",
      "title": "Bend without shrinking",
+     "model": {
+      "id": "speak.pressure.yield.bend",
+      "after": 0
+     },
      "teach": [
       "When your tipping point is reached, say so out loud and sitting up: “That changes my advice.” Then what changed it, and what you propose now.\n\nNo long sorry, no “I got that completely wrong”. You said in advance what would convince you, and it happened.\n\nAnd if it did not happen? Then don’t change your advice a little either, just to stop the nagging."
      ],
@@ -3531,6 +3623,10 @@ export default {
     {
      "id": "truth",
      "title": "What cannot come out",
+     "model": {
+      "id": "speak.pressure.yield.truth",
+      "after": 0
+     },
      "teach": [
       "A client asks: “Take that finding out.” A lot is open to discussion: the words, the place in the report, the tone, what they are already doing about it, what does go well.\n\nWhether it happened is not. If it is true, it stays in, number and all.\n\nIf the client insists, don’t decide that on your own. Say you will take it to your own project lead, and do."
      ],

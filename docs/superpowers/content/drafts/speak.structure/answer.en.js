@@ -38,6 +38,7 @@ export default {
         {
           id: 'behind',
           title: 'The question behind the question',
+          model: { id: 'speak.structure.first.behind', after: 0 },
           teach: [
             '“Are you busy?” It sounds like friendly interest. Often your colleague wants to know if you can take something on.\n\nIf you hear a question behind the question, answer that one: “I can fit in one more small job this week.” If you’re not sure, say what you think you hear: “Are you asking if I can take something over?”\n\nDon’t spend long guessing. If someone asks yes or no, say yes or no first.',
           ],
@@ -49,6 +50,7 @@ export default {
         {
           id: 'unknown',
           title: 'When you don’t know yet',
+          model: { id: 'speak.structure.first.unknown', after: 0 },
           teach: [
             'You don’t know yet if Friday will work. Then that is your answer: “I don’t know yet. I’m ringing the supplier at three, and I’ll tell you right after.”\n\nDon’t say yes because she would like to hear it. And don’t start with everything you do know. She would listen for a minute to an answer that never comes.',
           ],
@@ -198,6 +200,7 @@ export default {
         {
           id: 'steps',
           title: 'Point, reason, example, point',
+          model: { id: 'speak.structure.prep.steps', after: 0 },
           teach: [
             '“Should new planners spend a week on the shop floor first?” Everyone looks at you. One sentence is a bit thin now.\n\nPREP gives you an order: point, reason, example, point. You say what you think and why. Then something that really happened. And you end where you began.\n\nYou don’t name the steps. Nobody in a meeting says: “And now for my reason.”',
           ],
@@ -374,6 +377,7 @@ export default {
         {
           id: 'four',
           title: 'What does he want to know?',
+          model: { id: 'speak.structure.pick.four', after: 0 },
           teach: [
             'PREP fits when someone asks what you think. Often he wants to know something else, and then another frame fits: a fixed order for your story.\n\nWhat have you been through? STAR, from “Say what you did”: situation, task, action, result.\nWhat is going on? What, so what, now what.\nWhat do you suggest? Problem, solution, benefit.\n\nSo listen to the question first. Your favourite order can wait.',
           ],
@@ -385,6 +389,7 @@ export default {
         {
           id: 'news',
           title: 'What, so what, now what',
+          model: { id: 'speak.structure.pick.news', after: 0 },
           teach: [
             '“There were four lorries waiting at the gate this morning.” And? News alone is no use to anyone.\n\nSo what: what does this listener notice of it? For the warehouse it is a rush at half past seven. For the planner it is a run that leaves late. Here you choose, person by person.\n\nNow what: what are you going to do, or what do you want from him?',
           ],
@@ -553,6 +558,7 @@ export default {
         {
           id: 'build',
           title: 'From known to decision',
+          model: { id: 'speak.structure.mt.build', after: 1 },
           teach: [
             'For a colleague, what, so what, now what is enough. A management team also has to choose, and then SCQA helps: situation, complication, question, answer.\n\nThe first three are Barbara Minto’s. You know them from Projects, from “Writing the proposal”. On paper you explain the situation. Here it gets one sentence, because they know it already.',
             '“In May the lab released a batch within three days. With the new sauces it’s back to five. Do we wait until the lab gets used to them, or do we help now? I advise helping: an extra analyst two days a week for four weeks, from Monday.”\n\nThe second sentence is the complication: it is why there is something to choose today. In the last one you hear who, how much and from when. That is something they can say yes to.',
@@ -566,6 +572,7 @@ export default {
         {
           id: 'order',
           title: 'Decision first or last?',
+          model: { id: 'speak.structure.mt.order', after: 0 },
           teach: [
             'With SCQA your advice comes last. In Projects, in “In front of the board”, you start with the decision instead. So which is it?\n\nIf they know there is something to choose, start with the decision: “I need an extra analyst today, for four weeks.” Only then say why.\n\nIf your request comes out of the blue, first give one sentence of situation and one of complication. When in doubt, the decision goes first: anyone who misses the build-up will ask for it.',
           ],

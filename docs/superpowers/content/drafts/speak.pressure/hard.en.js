@@ -45,6 +45,7 @@ export default {
         {
           id: 'check',
           title: 'Ask if that is enough',
+          model: { id: 'speak.pressure.abc.check', after: 0 },
           teach: [
             'After your answer you don’t know whether that was her question. So ask: “Is that enough for now?” or “Does that help?” Then stay quiet.\n\nIf she says yes, go back with one sentence: “Right, the second table.” If she says no, you hear what is still missing.\n\nThis is checking. “Do you follow?” doesn’t do it: it sounds as if you are testing her.',
           ],
@@ -215,6 +216,7 @@ export default {
         {
           id: 'back',
           title: 'Then take it back',
+          model: { id: 'speak.pressure.floor.back', after: 0 },
           teach: [
             'Niels has finished. Wait now and the talk drifts his way.\n\nRepeat his point in a few words, then where you were: “The ink, I’ve noted that. I was on the second cause.” That is taking the floor back.\n\nNo “as I was saying” and no “may I now”. The first sounds like a telling-off, the second like a schoolboy.',
           ],
@@ -444,6 +446,7 @@ export default {
         {
           id: 'dodge',
           title: 'Don’t dodge',
+          model: { id: 'speak.pressure.loaded.dodge', after: 0 },
           teach: [
             'After the assumption comes an answer. You can dodge in three ways: start on something else, throw a question back, or only say the assumption is wrong and stop there.\n\n“That’s not how it is” is no answer. “That’s not how it is: the old scanner stays beside it until April” is.\n\nIf the assumption is simply true, skip the correcting and answer.',
           ],
@@ -640,6 +643,7 @@ export default {
         {
           id: 'split',
           title: 'Know, think, don’t know',
+          model: { id: 'speak.pressure.dontknow.split', after: 0 },
           teach: [
             'Jaap, the water company’s leak expert, asks what is going on in West. Put a label in front of each sentence: “We can see the meter reading higher three nights running. I think it’s a leak. Where, I don’t know.”\n\nKnowing and thinking get different words, so nobody has to guess which is which. In “Buying time professionally”, in Projects, you saw this for one question. Here a whole room is listening.',
           ],
@@ -662,6 +666,7 @@ export default {
         {
           id: 'trust',
           title: 'Is it still about the leak?',
+          model: { id: 'speak.pressure.dontknow.trust', after: 0 },
           teach: [
             'Sometimes a question isn’t asking for a fact: “Did you even measure this properly?” Or the same doubt returns in other words. Then it is a trust question.\n\nOne more figure does little. Show how you know what you know: who measured, with what, what could be wrong. And ask their expert to look with you. If the question assumes something untrue, say so calmly.',
           ],
