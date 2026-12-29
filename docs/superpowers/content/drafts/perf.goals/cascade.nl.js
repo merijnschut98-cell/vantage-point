@@ -340,10 +340,11 @@ export default {
       title: 'Hoshin kanri en catchball',
       pre: [
         {
-          q: 'Wat is catchball in hoshin kanri?', hint: 'Denk aan de naam: wat doe je met een bal nadat je hem hebt gevangen?',
-          options: ['Een jaarlijkse bijeenkomst waarin de directie de doelen presenteert', 'Iedere afdeling maandelijks scoren op haar doelen', 'Het doel van de fabriek gelijk verdelen over de afdelingen', 'Conceptdoelen heen en weer spelen tot beide niveaus akkoord zijn'],
-          answer: 'Conceptdoelen heen en weer spelen tot beide niveaus akkoord zijn',
-          why: 'Het concept gaat omlaag, het niveau eronder antwoordt met wat het kan en wat het nodig heeft, en het concept gaat weer omhoog.',
+          q: 'Een fabriek verdeelt haar jaardoelen over de afdelingen met een Japanse methode, hoshin kanri. Een vaste stap daarin heet “catchball”, naar het overgooien van een bal. Wat gebeurt er in die stap?',
+          hint: 'Denk aan de naam: wat doe je met een bal nadat je hem hebt gevangen?',
+          options: ['De directie presenteert de doelen op een jaarlijkse bijeenkomst', 'De afdelingen krijgen iedere maand een score op hun doelen', 'Het doel van de fabriek wordt gelijk verdeeld over de afdelingen', 'Een voorstel gaat heen en weer tot directie en afdeling akkoord zijn'],
+          answer: 'Een voorstel gaat heen en weer tot directie en afdeling akkoord zijn',
+          why: 'De directie doet een voorstel, en de afdeling zegt wat ze kan en wat ze daarvoor nodig heeft. Daarna gaat het weer terug naar de directie. Zo hoor je vroeg dat een doel niet kan. Bij alleen presenteren of verdelen merk je dat pas als het misgaat.',
         },
       ],
       parts: [
@@ -422,30 +423,31 @@ export default {
       said: 'Wat je hoort in projecten: “Dat is het doel. Vertel me nu met welke middelen je er komt.”',
       recall: [
         {
-          q: 'De faalkosten van een fabriek (uitval, herstelwerk en klachten) zijn €2,5 miljoen per jaar. Het concern vraagt 20% minder. Na catchball zeggen drie afdelingen besparingen toe van €220.000, €150.000 en €80.000. Hoeveel van de gevraagde besparing is nog niet gedekt, in duizenden euro’s?',
+          q: 'Een fabriek verliest €2,5 miljoen per jaar aan uitval, herstelwerk en klachten, en het concern wil dat 20% lager. Drie afdelingen zeggen besparingen toe van €220.000, €150.000 en €80.000. Hoeveel duizend euro is nog niet gedekt?',
+          hint: 'Reken eerst de gevraagde besparing in euro’s uit, en trek daar af wat de afdelingen hebben toegezegd.',
           number: 50,
           tolerance: 0.5,
           unit: 'duizend euro',
-          hint: 'Reken eerst de gevraagde besparing in euro’s uit, en trek daar af wat de afdelingen hebben toegezegd.',
           why: '20% × €2.500.000 = €500.000 gevraagd; 220 + 150 + 80 = €450.000 toegezegd; €50.000 nog niet gedekt.',
         },
         {
-          q: 'Wat onderscheidt een doorbraakdoel in het jaarplan van de dagelijkse sturing aan het bord?', hint: 'Denk aan wat dagelijkse sturing doet, en wat daar niet in past.',
-          options: ['De plantmanager is eigenaar in plaats van de teamleiders', 'Het wordt in geld gemeten, terwijl dagelijkse sturing aantallen gebruikt', 'Het vraagt een nieuwe werkwijze, niet alleen standaard houden', 'Het wordt elke dag aan het tier 1-bord besproken in plaats van elke maand'],
-          answer: 'Het vraagt een nieuwe werkwijze, niet alleen standaard houden',
-          why: 'Dagelijkse sturing houdt het gewone werk op standaard; een doorbraak vraagt dat de werkwijze zelf verandert.',
+          q: 'Een fabriek kiest voor dit jaar één doorbraakdoel: orders in 5 dagen leveren in plaats van in 15. Daarnaast bespreekt het team iedere ochtend het gewone werk bij het bord. Wat is er anders aan het doorbraakdoel?',
+          hint: 'Denk aan wat dagelijkse sturing doet, en wat daar niet in past.',
+          options: ['De plantmanager gaat erover, en niet de teamleiders', 'Het wordt in geld gemeten, het gewone werk in aantallen', 'Het team moet er echt anders voor gaan werken', 'Het wordt dagelijks besproken, het gewone werk per maand'],
+          answer: 'Het team moet er echt anders voor gaan werken',
+          why: 'Vijftien dagen worden er geen vijf door hetzelfde werk wat beter te doen. Daarvoor moet je bijvoorbeeld in kleinere series gaan werken, en dat kost tijd en mensen. Bij het bord doe je iets anders: daar herstel je wat afwijkt, zodat het gewone werk goed blijft gaan.',
         },
         {
-          q: 'Een afdeling zegt in catchball dat een doel met de huidige mensen niet te halen is. Wat is de beste reactie?',
-          options: ['Het doel houden; catchball dient om het niveau eronder te informeren', 'Het doel stilletjes verlagen zodat de afdeling gemotiveerd blijft', 'Het afdelingshoofd bij de plantmanager melden wegens weerstand', 'Als informatie behandelen: middelen vinden of het doel open bijstellen'],
-          answer: 'Als informatie behandelen: middelen vinden of het doel open bijstellen',
-          why: 'Catchball is er precies om dit boven tafel te krijgen. Of de middelen veranderen, of het doel, zichtbaar.',
+          q: 'De plantmanager bespreekt de jaardoelen heen en weer met de afdelingen. Eén afdeling zegt dat een doel met de huidige mensen niet te halen is. Wat is de beste reactie?',
+          options: ['Het doel houden, want het hoort bij het doel van de fabriek', 'Het tekort verdelen over de andere afdelingen', 'De afdeling het eerst een kwartaal laten proberen', 'Samen kijken: meer middelen, of toch een ander doel'],
+          answer: 'Samen kijken: meer middelen, of toch een ander doel',
+          why: 'Dit heen-en-weer (catchball) is er om dit nu te horen, en niet in december. Er verandert dus iets: de middelen of het doel, en iedereen ziet dat. Eerst een kwartaal proberen klinkt redelijk, maar de afdeling heeft al gezegd dat het met deze mensen niet lukt.',
         },
         {
           q: 'Een fabriek heeft vijftien doorbraakdoelen voor volgend jaar. Wat is het meest waarschijnlijke gevolg?',
           options: ['Iedere afdeling vindt een doel waar ze zich verantwoordelijk voor voelt', 'De aandacht wordt zo dun verdeeld dat er weinig echt verandert', 'De fabriek verbetert sneller omdat er meer onderwerpen gedekt zijn', 'De X-matrix wordt de belangrijkste rapportage voor de raad van bestuur'],
           answer: 'De aandacht wordt zo dun verdeeld dat er weinig echt verandert',
-          why: 'Doorbraken vragen mensen en aandacht. Vijftien tegelijk betekent meestal dat geen enkele genoeg krijgt.',
+          why: 'Een doorbraak vraagt mensen, tijd en aandacht van de leiding. Met vijftien tegelijk krijgt elk doel een beetje, en ben je aan het eind van het jaar met alles begonnen en met niets klaar. Kies er liever een paar.',
         },
       ],
       practice: [

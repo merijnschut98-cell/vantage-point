@@ -1,16 +1,20 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { REEL_MODULES, reelOn, splitBlock, reelCards, firstCardOf, gated } from '../src/core/reel.js';
+import { reelOn, splitBlock, splitExample, EXAMPLE_WORDS, reelCards, wholePart, isLastRead, firstCardOf, gated } from '../src/core/reel.js';
 import { sampleLesson } from './fixtures/micro-sample.js';
+import { MODULES, loadModule } from '../src/content/courses/index.js';
 
 const words = (n, end = '.') => Array.from({ length: n }, (_, i) => `w${i}`).join(' ') + end;
 const sentences = (n, len) => Array.from({ length: n }, () => words(len)).join(' ');
 const wc = (s) => s.split(/\s+/).filter(Boolean).length;
 
-test('the pilot list holds eng.gridbasics only', () => {
-  assert.deepEqual(REEL_MODULES, ['eng.gridbasics']);
+test('a module with split lessons is on the reel (home card, trail, level-up); one without is not', () => {
+  for (const m of MODULES) assert.equal(reelOn(m.id), !!m.parts, m.id);
   assert.equal(reelOn('eng.gridbasics'), true);
-  assert.equal(reelOn('eng.ot'), false);
+  assert.equal(reelOn('eng.ot'), true);
+  assert.equal(reelOn('speak.voice'), true);
+  assert.equal(reelOn('pm.perform'), false);
+  assert.equal(reelOn('speak.structure'), true);
   assert.equal(reelOn(undefined), false);
 });
 
@@ -124,4 +128,34 @@ test('the again card sits right before done; a lesson without parts has none', (
   assert.equal(kinds.filter((k) => k === 'again').length, 1);
   assert.ok(!reelCards({ id: 'x', teach: ['a'] }).some((c) => c.kind === 'again'));
   assert.equal(gated({ kind: 'again', part: null }), true);
+});
+
+test('a lesson without parts is one stretch: guess, its blocks, its example, one question card, done', () => {
+  const lesson = { id: 'x', title: 'T', pre: [{}], teach: [words(60), words(70)], example: { kind: 'worked', text: words(40) } };
+  const cards = reelCards(lesson);
+  assert.deepEqual(cards.map((c) => c.kind), ['pre', 'teach', 'teach', 'example', 'quiz', 'done']);
+  assert.deepEqual(cards.filter((c) => c.kind === 'teach').map((c) => c.g), [0, 1]);
+  assert.ok(isLastRead(cards, 3), 'what closes the lesson stands on the example');
+  assert.deepEqual(reelCards({ ...lesson, film: 'eng.x.y' }, { filmMain: true }).map((c) => c.kind), ['pre', 'film', 'quiz', 'done']);
+});
+
+test('its long example is two cards, whole words, nothing lost; only the second of a faded one asks', () => {
+  const text = Array.from({ length: 8 }, (_, k) => `s${k} ${words(19)}`).join(' ');
+  for (const kind of ['worked', 'faded']) {
+    const lesson = { id: 'x', title: 'T', teach: ['a.'], example: { kind, text } };
+    const ex = reelCards(lesson).filter((c) => c.kind === 'example');
+    assert.equal(ex.length, 2);
+    assert.equal(ex.map((c) => c.text).join(' '), text);
+    assert.deepEqual(ex.map((c) => c.faded), [false, kind === 'faded']);
+  }
+  assert.equal(wholePart({ id: 'x', title: 'T', teach: [], example: { kind: 'worked', text: words(50) } }).example.split, undefined);
+});
+
+test('every lesson without micro lessons fits the cards: no example card above the limit', async () => {
+  for (const m of MODULES.filter((x) => !x.parts && !x.coming)) {
+    for (const lang of ['nl', 'en']) for (const l of (await loadModule(m.subject, m.id, lang)).lessons) {
+      for (const c of reelCards(l).filter((x) => x.text)) assert.ok(wc(c.text) <= (c.kind === 'example' ? EXAMPLE_WORDS : 90), `${lang} ${l.id} ${c.kind}: ${wc(c.text)}`);
+      assert.equal(splitExample(wholePart(l).example).join(' ').split(/\s+/).join(' '), l.example.text.split(/\s+/).join(' '), l.id);
+    }
+  }
 });

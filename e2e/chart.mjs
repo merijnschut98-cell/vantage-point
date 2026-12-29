@@ -32,8 +32,8 @@ async function measure(lang) {
     main.append(card);
   }
   // The four forms of a chart question on the real question screens: asked in a test and on a reel card, and
-  // after the answer with the chart's fold open (the review of a test, the back of a card).
-  const { renderQuiz } = await import('/src/ui/quiz.js');
+  // after the answer with the chart's fold open (the answer card of a test, the back of a card).
+  const { answerCard } = await import('/src/ui/answercard.js');
   const { renderFlashQuiz } = await import('/src/ui/flashquiz.js');
   const { withCharts } = await import('/src/core/chart.js');
   const { defaultState } = await import('/src/core/storage.js');
@@ -50,9 +50,13 @@ async function measure(lang) {
   const width = window.innerWidth;
   for (const form of forms) {
     const name = form.id.split('#')[1];
-    const test = document.createElement('div');
+    const test = document.createElement('section');
+    test.className = 'card reel-card quiz-pane';
     test.id = `ask-${name}`;
-    renderQuiz(app, { questions: [form], onePass: true, onDone() {} }, test);
+    if (width < 350) test.style.width = '268px';
+    const asked = document.createElement('div');
+    test.append(asked);
+    renderFlashQuiz(app, { questions: [form], silent: true }, asked);
     const reel = document.createElement('section');
     reel.className = 'card reel-card quiz-pane';
     reel.id = `card-${name}`;
@@ -62,11 +66,13 @@ async function measure(lang) {
     renderFlashQuiz(app, { questions: [form], onDone() {} }, box);
     main.append(test, reel);
   }
-  const review = document.createElement('div');
+  const review = document.createElement('section');
+  review.className = 'card reel-card quiz-pane';
   review.id = 'review';
-  renderQuiz(app, { questions: [forms[0]], onePass: true, onDone() {} }, review);
+  if (width < 350) review.style.width = '268px';
+  answerCard(app, { q: forms[0], value: 'B', ok: false, count: '1/1' }, review);
   main.append(review);
-  review.querySelector('.opt').click();
+  review.querySelector('.answer-turn').click();
   const back = document.createElement('section');
   back.className = 'card reel-card quiz-pane';
   back.id = 'back';
@@ -76,7 +82,10 @@ async function measure(lang) {
   renderFlashQuiz(app, { questions: [forms[0]], onDone() {} }, backBox);
   main.append(back);
   backBox.querySelector('.opt').click();
-  for (let i = 0; i < 50 && !back.querySelector('.fc-back'); i += 1) await new Promise((r) => setTimeout(r, 100));
+  for (const el of [review, back]) {
+    for (let i = 0; i < 50 && !el.querySelector('.fc-back'); i += 1) await new Promise((r) => setTimeout(r, 100));
+    await Promise.all(el.getAnimations({ subtree: true }).map((x) => x.finished.catch(() => {}))); // the turn is over
+  }
   for (const d of main.querySelectorAll('#review details, #back details')) d.open = true;
   for (const id of ['review', 'back']) if (!main.querySelector(`#${id} details[open] svg`)) return [`${id}: no chart in the fold`];
 

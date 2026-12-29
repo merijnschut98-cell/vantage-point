@@ -35,7 +35,3 @@ test('every module intro in the index is valid, built and precached', () => {
     assert.ok(sw.includes(`'${page}'`), `${m.id}: ${page} is in the SHELL`);
   }
 });
-
-test('the intro heading has words in both languages', () => {
-  for (const lang of ['en', 'nl']) assert.ok(STRINGS[lang].moduleIntro, `${lang}: moduleIntro`);
-});

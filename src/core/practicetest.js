@@ -39,7 +39,7 @@ function shuffled(list, rng) {
 }
 
 // ---- The order of the options of a select-all item ----
-// The banks list the right options first, so a test shows them shuffled. Options that
+// The banks list the right options first (also the words of a gap), so a test shows them shuffled. Options that
 // belong in their order stay: letters that name panels, and a series going up or down.
 
 const MONTHS = ['january|januari', 'february|februari', 'march|maart', 'april', 'may|mei', 'june|juni', 'july|juli', 'august|augustus', 'september', 'october|oktober', 'november', 'december'];
@@ -80,10 +80,11 @@ export function keepsOrder(q) {
   return steps.every((s) => s !== 0 && s === steps[0]);
 }
 
-// A select-all item as a test shows it: the options shuffled by position, so nl and en
+// A select-all item, or the words to choose from for a gap, as a test shows it: shuffled by position, so nl and en
 // get the same order, and `answers` in that order for the review. Grading goes by text.
 // Anything else comes back as it is.
 export function shownOrder(q, seed) {
+  if (kindOf(q) === 'gap' && Array.isArray(q.choices)) return keepsOrder({ options: q.choices }) ? q : { ...q, choices: shuffled(q.choices, seededRng(seedOf(seed))) };
   if (kindOf(q) !== 'all' || keepsOrder(q)) return q;
   const options = shuffled(q.options, seededRng(seedOf(seed)));
   return { ...q, options, answers: options.filter((o) => q.answers.includes(o)) };
@@ -172,6 +173,43 @@ export function composeTest(spec, pool, { attempt = 0, lastIds = [] } = {}) {
   // The order of the options is part of the attempt: the same when it is drawn again (also in the other
   // language), another one next time.
   return shuffled(chosen, rng).map((q) => shownOrder(q, `${spec.id}|${attempt}|${q.id}`));
+}
+
+// ---- A test he finished but did not hand in ----
+// Until he hands in nothing is scored. The answers of a complete test stay on this device, so the phone's back or a
+// closed app does not cost him the test. One test at a time, never synced (removeLeftovers in syncer.js clears it).
+const KEPT = 'vp:test:kept';
+// The questions exactly as they were asked: another attempt, language or version of the bank is another test.
+const printOf = (testId, questions) => String(seedOf(JSON.stringify([testId, questions])));
+
+export function keepTest(storage, testId, questions, values) {
+  try { storage.setItem(KEPT, JSON.stringify({ testId, print: printOf(testId, questions), values })); } catch { /* full or blocked: then it is not kept */ }
+}
+export function dropKept(storage) {
+  try { storage.removeItem(KEPT); } catch { /* blocked */ }
+}
+// The value has the shape this question gives; what was stored is not trusted.
+function fits(q, v) {
+  const text = (x) => typeof x === 'string' && x.length > 0;
+  const list = (x, from) => Array.isArray(x) && new Set(x).size === x.length && x.every((y) => from.includes(y));
+  switch (kindOf(q)) {
+    case 'num': return text(v);
+    case 'gap': return text(v) && (!q.choices || q.choices.includes(v));
+    case 'all': return list(v, q.options) && v.length > 0;
+    case 'order': return list(v, q.items) && v.length === q.items.length;
+    case 'match': return Array.isArray(v) && v.length === q.pairs.length && v.every((p) => Array.isArray(p) && p.length === 2)
+      && list(v.map((p) => p[0]), q.pairs.map((p) => p[0])) && list(v.map((p) => p[1]), q.pairs.map((p) => p[1]));
+    default: return text(v) && q.options.includes(v);
+  }
+}
+// The answers kept for exactly this test, or null.
+export function readKept(storage, testId, questions) {
+  try {
+    const k = JSON.parse(storage.getItem(KEPT));
+    const ok = k && k.testId === testId && k.print === printOf(testId, questions)
+      && Array.isArray(k.values) && k.values.length === questions.length && questions.every((q, i) => fits(q, k.values[i]));
+    return ok ? k.values : null;
+  } catch { return null; }
 }
 
 // The score of an attempt: results maps a question id to right or wrong on the

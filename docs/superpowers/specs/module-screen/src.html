@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Module screen: five ideas</title>
+<style>
+@font-face{font-family:Figtree;src:url({{FIG}}) format('woff2');font-weight:300 900}
+@font-face{font-family:Fraunces;src:url({{FRA}}) format('woff2');font-weight:100 900}
+:root{--bg:#F4F1EA;--card:#FBF9F4;--ink:#17231C;--muted:#5C665F;--hair:rgba(20,32,26,.12);--pet:#276F81;--petd:#1C5563;--sand:#D9D0BB;--ease:cubic-bezier(.2,.7,.2,1);--pm:url({{PM}});--mt:url({{MT}})}
+*{box-sizing:border-box}body{margin:0;background:#E3DDCF;color:var(--ink);font:400 16px/1.45 Figtree,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid var(--pet);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:600;line-height:1.15;margin:0}
+.wrap{display:flex;flex-wrap:wrap;gap:44px 36px;justify-content:center;padding:36px 16px 60px}
+.idea{width:390px;max-width:100%}.idea>h2{font-size:25px}.idea>p{margin:6px 0 14px;min-height:70px;color:#3D4840}
+.ph{height:760px;background:var(--bg);border-radius:30px;border:1px solid rgba(20,32,26,.2);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:6px;padding:18px 16px 8px;flex:none}.top .bk{width:32px;height:44px;display:grid;place-items:center;color:var(--muted)}
+.top h1{font-size:25px;flex:1}.top span{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.q{color:var(--petd);font-size:15px;min-height:44px;display:flex;align-items:center;justify-content:center;width:100%}
+.m{color:var(--muted);font-size:14px}.ck{width:22px;height:22px;flex:none;border-radius:50%;border:1.5px solid var(--sand);display:grid;place-items:center}
+.ck svg{display:none}.done>.ck{background:var(--pet);border-color:var(--pet);color:#fff}.done>.ck svg{display:block}.next>.ck{border-color:var(--pet);border-width:2.5px}
+.seg{display:flex;gap:5px}.seg i{height:5px;flex:1;border-radius:3px;background:var(--sand)}.seg i.d{background:var(--pet)}.seg i.n{background:linear-gradient(90deg,var(--pet) 0 8px,var(--sand) 8px)}
+.crop{background:var(--pm) no-repeat;background-color:#e9e4d6}
+/* A */
+.a .rail{flex:1;position:relative;touch-action:pan-y;overflow:hidden}
+.a .cd{position:absolute;inset:6px 30px 10px;perspective:1400px;transition:transform .42s var(--ease),opacity .42s}
+.a .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s var(--ease)}.a .cd.f .in{transform:rotateY(180deg)}
+.a .s{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border:1px solid var(--hair);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;width:100%}
+.a .bk2{transform:rotateY(180deg);padding:22px 20px}.a .crop{height:330px;flex:none}.a .tx{padding:20px;display:flex;flex-direction:column;flex:1}.a h3{font-size:27px;margin-bottom:14px}
+.a .nx{margin-top:18px}.a .nx b{display:block;font-size:19px;font-weight:600;line-height:1.3}.a .hint{margin-top:auto}
+.row{display:flex;gap:13px;align-items:flex-start;padding:14px 0;width:100%;border-top:1px solid var(--hair)}.row:first-of-type{border:0}.row b{display:block;font-weight:500;line-height:1.3}.row.next b{font-weight:650}.row.later b{color:var(--muted)}
+.dots{display:flex;gap:8px;justify-content:center;height:18px;flex:none}.dots i{width:7px;height:7px;border-radius:50%;background:var(--sand);transition:.2s}.dots i.on{background:var(--pet)}
+/* B */
+.b .scene{position:relative;height:610px;background:var(--mt) -410px 0/auto 640px;flex:none;overflow:hidden}
+.b .top{position:absolute;z-index:3;left:0;right:0;background:linear-gradient(#F0EADC 40%,rgba(240,234,220,0))}
+.b svg.tr{position:absolute;inset:0;width:100%;height:100%}
+.b .st{position:absolute;width:44px;height:44px;margin:-22px;display:grid;place-items:center;z-index:2}
+.b .st u{width:20px;height:20px;border-radius:50%;background:rgba(251,249,244,.93);border:2px solid #6f7a72;display:grid;place-items:center;color:#fff;transition:.2s}.b .st.d u{background:var(--pet);border-color:#fff}.b .st.sel u{box-shadow:0 0 0 5px rgba(251,249,244,.85),0 0 0 7px var(--pet)}
+.b .lv{position:absolute;left:0;right:0;border-top:1px dashed rgba(251,249,244,.75)}.b .lv span{position:absolute;left:8px;top:-42px;max-width:84px;line-height:1.2;font-size:12.5px;font-weight:600;background:rgba(251,249,244,.9);padding:1px 7px;border-radius:5px}
+.b .ken{position:absolute;width:54px;z-index:2;pointer-events:none}.b .tn{position:absolute;bottom:8px;width:76px;margin-left:-38px;text-align:center;font-size:13.5px;font-weight:600;color:#fff;text-shadow:0 1px 5px #10201a,0 0 2px #10201a}
+.sheet{flex:1;padding:18px 20px;background:var(--card);border-top:1px solid var(--hair);display:flex;flex-direction:column}.sheet h3{font-size:22px;margin:3px 0}.sheet .go{margin-top:auto;color:var(--petd);font-weight:600;min-height:44px}
+/* C */
+.c .pt{position:relative;margin:4px 16px 0;height:358px;display:grid;grid-template:repeat(4,1fr)/repeat(4,1fr);border-radius:14px;overflow:hidden;flex:none}
+.c .t{position:relative;background:var(--pm) no-repeat;background-size:auto 358px;border:.5px solid rgba(251,249,244,.75);filter:grayscale(1) contrast(.55) brightness(1.42);transition:filter .7s}.c .t.d{filter:none;border-color:transparent}
+.c .fr{position:absolute;width:89.5px;height:89.5px;border:3px solid var(--pet);box-shadow:inset 0 0 0 2px #fff;pointer-events:none;transition:.3s var(--ease);border-radius:4px}
+.c .cols{display:grid;grid-template-columns:repeat(4,1fr);margin:8px 16px 0;text-align:center;font-size:14px;color:var(--muted)}.c .cols .on{color:var(--ink);font-weight:650}
+.c .box{margin:20px 16px;padding:18px 20px 8px;background:var(--card);border:1px solid var(--hair);border-radius:18px;display:flex;flex-direction:column}.c .box h3{font-size:22px;margin:4px 0}.c .go{margin-top:14px;color:var(--petd);font-weight:600;min-height:44px}
+/* D */
+.d .sc{overflow:auto;flex:1;padding-bottom:20px}.d .hero{margin:4px 16px 14px;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--hair);display:block;width:calc(100% - 32px)}
+.d .hero .crop{height:138px}.d .hero div.tx{padding:15px 18px 17px}.d .hero h3{font-size:24px;margin:2px 0 5px}
+.d .ch{margin:0 20px;border-top:1px solid var(--hair)}.d .hd{display:flex;width:100%;align-items:center;gap:14px;min-height:64px}.d .hd em{font:500 22px Fraunces,serif;color:var(--pet);width:20px}.d .hd b{font:600 18px/1.2 Fraunces,serif;flex:1}.d .hd .seg{width:62px}.d .hd .seg i{height:6px}
+.d .ls{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}.d .ls>div{overflow:hidden;padding-left:34px}.d .ch.o .ls{grid-template-rows:1fr}.d .row{padding:9px 0;border:0}
+/* E */
+.e .tabs{display:flex;padding:0 16px;gap:8px;flex:none}.e .tabs button{flex:1;padding:8px 0;min-height:56px;font-size:13px;line-height:1.2;color:var(--muted);display:flex;flex-direction:column;gap:8px}.e .tabs i{height:5px;width:100%;border-radius:3px;background:var(--sand);overflow:hidden;display:block}.e .tabs i s{display:block;height:100%;background:var(--pet)}.e .tabs .on{color:var(--ink);font-weight:650}
+.e .intro{padding:10px 20px 14px}.e .intro h3{font-size:27px;margin-bottom:5px}
+.e .vp{overflow:hidden;flex:1;touch-action:pan-y}.e .tk{display:flex;transition:transform .42s var(--ease)}.e .pg{width:100%;flex:none}
+.e .g{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}.e .k{background:var(--card);border:1px solid var(--hair);border-radius:16px;overflow:hidden;height:204px;display:flex;flex-direction:column;position:relative}.e .k .crop{height:96px;flex:none}.e .k div.x{padding:10px 12px}.e .k b{display:block;font-weight:600;line-height:1.25;font-size:16px}.e .k .ck{position:absolute;right:9px;top:9px;background:var(--card)}.e .k.done .ck{background:var(--pet)}.e .k.next{border:2px solid var(--pet)}.e .k.lock .crop{filter:grayscale(1) contrast(.6) brightness(1.35)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap" id="w"></div>
+<script>
+const CK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const BK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+const LV=['Basics','Working knowledge','Advanced','Expert'];
+const T=[
+ {n:'From question to problem',s:'Problem',d:2,p:[840,300,400],l:['What they ask vs what they need','The first conversation','A sharp problem statement','Working with hypotheses']},
+ {n:'Stakeholders and trust',s:'People',d:1,p:[150,265,560],l:['Who decides, who can stop it','The first weeks','Agreements with the sponsor','Building a coalition']},
+ {n:'Scope and charter',s:'Scope',d:1,p:[690,555,420],l:['Defining done','The one-page charter','Drawing boundaries with SIPOC','Phasing and change control']},
+ {n:'Business case and proposal',s:'Case',d:1,p:[80,500,540],l:['What it’s worth','Writing the proposal','Saying no, or reshaping','A business case that holds']}];
+const NEXT=[1,1];
+const st=(i,j)=>j<T[i].d?'done':(i===1&&j===1?'next':'later');
+const crop=(i,w)=>{const [x,y,cw]=T[i].p,k=w/cw;return `background-size:${1248*k}px auto;background-position:${-x*k}px ${-y*k}px`};
+const seg=i=>`<div class="seg" role="img" aria-label="${T[i].d} of 4 levels done">${[0,1,2,3].map(j=>`<i class="${j<T[i].d?'d':''}"></i>`).join('')}</div>`;
+const top_=(r='5 of 16')=>`<div class="top"><button class="bk" aria-label="Back">${BK}</button><h1>Intake</h1><span>${r}</span></div>`;
+const row=(i,j,sub=LV[j])=>`<button class="row ${st(i,j)}"><span class="ck">${CK}</span><span><b>${T[i].l[j]}</b><span class="m">${sub}${st(i,j)==='next'?' · next':''}</span></span></button>`;
+const W=document.getElementById('w');
+function idea(k,t,p,body){const e=document.createElement('section');e.className='idea';e.innerHTML=`<h2>${t}</h2><p>${p}</p><div class="ph ${k}">${body}</div>`;W.append(e);return e.querySelector('.ph')}
+function swipe(el,go){let x=null,m=false;el.addEventListener('pointerdown',e=>{x=e.clientX;m=false});el.addEventListener('pointerup',e=>{if(x===null)return;const d=e.clientX-x;x=null;if(Math.abs(d)>40){m=true;go(d<0?1:-1);setTimeout(()=>m=false,50)}});el.addEventListener('dragstart',e=>e.preventDefault());return()=>m}
+const what=(i,j)=>st(i,j)==='done'?'Finished. Read it again':st(i,j)==='next'?'Start':'Open';
+
+{ // A
+const a=idea('a','A. Topic cards','One big card per topic. Swipe for the next topic, tap to turn it over and see the four lessons.',
+ top_()+`<div class="rail">${T.map((t,i)=>`<div class="cd"><div class="in"><button class="s fr0"><span class="crop" style="${crop(i,330)}"></span><span class="tx"><h3>${t.n}</h3>${seg(i)}<span class="nx"><span class="m">Next · ${LV[t.d]}</span><b>${t.l[t.d]}</b></span><span class="m hint">Tap to see all four lessons</span></span></button><div class="s bk2"><h3>${t.n}</h3>${[0,1,2,3].map(j=>row(i,j)).join('')}<button class="q turn" style="margin-top:auto">Turn back</button></div></div></div>`).join('')}</div><div class="dots">${T.map(()=>'<i></i>').join('')}</div><button class="q">I know this already</button>`);
+let c=1;const cs=[...a.querySelectorAll('.cd')];const dr=()=>{cs.forEach((e,i)=>{e.style.transform=`translateX(${(i-c)*(100+3)}%) scale(${i===c?1:.95})`;e.style.opacity=i===c?1:.6;if(i!==c)e.classList.remove('f');e.querySelector('.bk2').inert=!e.classList.contains('f');e.querySelector('.fr0').inert=i!==c||e.classList.contains('f')});a.querySelectorAll('.dots i').forEach((e,i)=>e.classList.toggle('on',i===c))};
+const mv=swipe(a.querySelector('.rail'),d=>{c=Math.max(0,Math.min(3,c+d));dr()});
+cs.forEach(e=>{e.querySelector('.fr0').onclick=()=>{if(!mv()){e.classList.add('f');dr()}};e.querySelector('.turn').onclick=()=>{e.classList.remove('f');dr()}});dr();window.A={flip:()=>{cs[c].classList.add('f');dr()}}}
+
+{ // B
+const Y=[510,408,306,206],X=[[118,194,270,346],[128,196,264,332],[138,194,250,306],[150,186,222,258]];
+const path=i=>`M${X[0][i]} 575 L${[0,1,2,3].map(j=>`${X[j][i]} ${Y[j]}`).join(' L')} L195 104`;
+const b=idea('b','B. The climb','The module is one mountain. Four topics are four routes, each level is higher up. Ken stands at your next lesson.',
+ `<div class="scene">${top_()}${Y.map((y,j)=>`<div class="lv" style="top:${y+30}px"><span>${LV[j]}</span></div>`).join('')}<svg class="tr" viewBox="0 0 390 610" aria-hidden="true">${T.map((t,i)=>`<path d="${path(i)}" fill="none" stroke="#FBF9F4" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M${X[0][i]} 575 ${[...Array(t.d).keys()].map(j=>`L${X[j][i]} ${Y[j]}`).join(' ')}" fill="none" stroke="#276F81" stroke-width="4" stroke-linecap="round"/>`).join('')}</svg>${T.map((t,i)=>[0,1,2,3].map(j=>`<button class="st ${j<t.d?'d':''}" data-i="${i}" data-j="${j}" style="left:${X[j][i]}px;top:${Y[j]}px" aria-label="${t.n}, ${LV[j]}: ${t.l[j]}"><u>${j<t.d?CK:''}</u></button>`).join('')+`<div class="tn" style="left:${X[0][i]}px">${t.s}</div>`).join('')}<img class="ken" alt="Ken at your next lesson" src="{{KEN}}" style="left:${X[1][1]-22}px;top:${Y[1]-62}px"></div><div class="sheet"></div>`);
+const sh=b.querySelector('.sheet');const sel=(i,j)=>{b.querySelectorAll('.st').forEach(e=>e.classList.toggle('sel',+e.dataset.i===i&&+e.dataset.j===j));sh.innerHTML=`<span class="m">${T[i].n} · ${LV[j]}</span><h3>${T[i].l[j]}</h3><button class="go">${what(i,j)}</button>`};
+b.querySelectorAll('.st').forEach(e=>e.onclick=()=>sel(+e.dataset.i,+e.dataset.j));sel(1,1)}
+
+{ // C
+const w=89.5,ox=-40;
+const c=idea('c','C. The painting','Each module has one painting in 16 pieces. It starts as a pencil sketch, and every lesson you finish gets its colour.',
+ top_()+`<div class="pt">${[3,2,1,0].map((j,r)=>T.map((t,i)=>`<button class="t ${j<t.d?'d':''}" data-i="${i}" data-j="${j}" aria-label="${t.n}, ${LV[j]}: ${t.l[j]}" style="background-position:${ox-i*w}px ${-r*w}px"></button>`).join('')).join('')}<div class="fr"></div></div><div class="cols">${T.map(t=>`<span>${t.s}</span>`).join('')}</div><div class="box"></div><button class="q">I know this already</button>`);
+const bx=c.querySelector('.box'),fr=c.querySelector('.fr');const sel=(i,j)=>{fr.style.transform=`translate(${i*w}px,${(3-j)*w}px)`;c.querySelectorAll('.cols span').forEach((e,k)=>e.classList.toggle('on',k===i));bx.innerHTML=`<span class="m">${T[i].n} · ${LV[j]}</span><h3>${T[i].l[j]}</h3><button class="go">${j<T[i].d?'Finished. Read it again':'Finish this to colour the piece'}</button>`;bx.querySelector('.go').onclick=()=>{c.querySelector(`.t[data-i="${i}"][data-j="${j}"]`).classList.add('d')}};
+c.querySelectorAll('.t').forEach(e=>e.onclick=()=>sel(+e.dataset.i,+e.dataset.j));sel(1,1)}
+
+{ // D
+const d=idea('d','D. The contents page','Your next lesson on top, large. Below it the module reads like a book: four chapters, open one to see its lessons.',
+ top_()+`<div class="sc"><button class="hero"><div class="crop" style="${crop(1,358)}"></div><div class="tx"><span class="m">Next lesson</span><h3>The first weeks</h3><span class="m">Stakeholders and trust · Working knowledge · 5 cards</span></div></button>${T.map((t,i)=>`<div class="ch ${i===1?'o':''}"><button class="hd" aria-expanded="${i===1}"><em>${i+1}</em><b>${t.n}</b>${seg(i)}</button><div class="ls"><div>${[0,1,2,3].map(j=>row(i,j)).join('')}</div></div></div>`).join('')}<button class="q">I know this already</button></div>`);
+const ch=[...d.querySelectorAll('.ch')];const sy=()=>ch.forEach(e=>{const o=e.classList.contains('o');e.querySelector('.hd').setAttribute('aria-expanded',o);e.querySelector('.ls').inert=!o});ch.forEach(e=>e.querySelector('.hd').onclick=()=>{const o=e.classList.contains('o');ch.forEach(x=>x.classList.remove('o'));if(!o)e.classList.add('o');sy()});sy()}
+
+{ // E
+const say=['What every project lead should know.','What you use on the job every week.','For when it gets difficult.','Where you coach others.'];
+const cnt=j=>T.filter(t=>t.d>j).length;
+const e=idea('e','E. Level by level','One page per level, with four lessons on it. You finish a level as a whole, then swipe on to the next.',
+ top_()+`<div class="tabs">${LV.map((l,j)=>`<button><i><s style="width:${cnt(j)*25}%"></s></i>${l}</button>`).join('')}</div><div class="vp"><div class="tk">${LV.map((l,j)=>`<div class="pg"><div class="intro"><h3>${l}</h3><span class="m">${say[j]} ${cnt(j)} of 4 done.</span></div><div class="g">${T.map((t,i)=>`<button class="k ${st(i,j)==='later'&&t.d<j?'lock':st(i,j)}"><div class="crop" style="${crop(i,172)}"></div><span class="ck">${CK}</span><div class="x"><b>${t.l[j]}</b><span class="m">${t.s}</span></div></button>`).join('')}</div><button class="q" style="margin-top:8px">${cnt(j)===4?'Take the Basics test':`I know this already: ${l}`}</button></div>`).join('')}</div></div>`);
+let c=1;const tk=e.querySelector('.tk'),tb=[...e.querySelectorAll('.tabs button')],pg=[...e.querySelectorAll('.pg')];const dr=()=>{tk.style.transform=`translateX(${-100*c}%)`;tb.forEach((x,i)=>x.classList.toggle('on',i===c));pg.forEach((x,i)=>x.inert=i!==c)};tb.forEach((x,i)=>x.onclick=()=>{c=i;dr()});swipe(e.querySelector('.vp'),d=>{c=Math.max(0,Math.min(3,c+d));dr()});dr()}
+</script></body></html>

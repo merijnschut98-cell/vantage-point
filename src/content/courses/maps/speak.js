@@ -1,7 +1,7 @@
 // v19: the Speaking map. One zone, three rows that are the three tracks of the design
 // (De basis, Toepassen, Onder druk): what you say and how you say it, the structures and the
-// conversation, and the pressure module on its own. Four of the five places are `coming`
-// (the pilot opens only "Hoe je het zegt"); they are on the map so the whole road shows.
+// conversation, and the pressure module on its own. Places still to be written are `coming`;
+// they are on the map so the whole road shows.
 // Plain data: the drawer is src/ui/subjectmap.js, the rules are checkMap in validate.js.
 import { phoneLayout, wideLayout } from './layout.js';
 

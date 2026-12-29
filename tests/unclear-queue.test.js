@@ -82,3 +82,14 @@ test('the script on a CSV fixture writes the queue file; the fixture has no user
   assert.match(md, /\| Watch \|.*Weerstand en spanningsdaling \| 1 \|.*\| no \|/);
   assert.doesNotMatch(fs.readFileSync(new URL('./fixtures/unclear-taps.csv', import.meta.url), 'utf8'), /@|user/i);
 });
+
+test('a tap on a "Wereld nu" item names the item, to be checked against its sources', async () => {
+  const { samplePack } = await import('./fixtures/nowpack-sample.js');
+  const pack = samplePack();
+  const findNow = await contentFinder([pack]);
+  const key = unclearKey('nl', pack.id, 'i3', 0, pack.items[2].text.nl);
+  const [row] = buildQueue([{ block: key, learners: '1', after_simpler: '0', first_tap: '' }], new Map(), findNow);
+  assert.equal(row.status, 'Check news item');
+  assert.equal(row.part, 'Verkiezingsdatum staat vast');
+  assert.equal(findNow('nl', pack.id, 'i99', 0), null);
+});

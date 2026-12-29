@@ -246,15 +246,15 @@ export default {
    "title": "A rhythm that keeps running",
    "pre": [
     {
-     "q": "Six months after a consultant leaves, what most often kills a new performance review routine?",
+     "q": "A consultant set up a weekly meeting about the figures at a client. Half a year after he left, nobody comes any more. What is the most likely cause?",
      "options": [
-      "The KPIs turn out to be the wrong ones once the consultant is gone",
-      "The dashboard licence runs out and nobody renews it",
-      "Nobody in the line owns the meeting, so it slowly slips away",
-      "The targets were set too low, so the team loses interest in the meeting"
+      "The figures turned out to be the wrong ones when he was gone",
+      "The licence for the dashboard software expired and nobody renewed it",
+      "No manager at the client felt like the owner of the meeting",
+      "The targets were too low, so the team lost interest"
      ],
-     "answer": "Nobody in the line owns the meeting, so it slowly slips away",
-     "why": "A routine run by an outsider stops when the outsider stops. Ownership by a line manager, someone who runs the daily work, is what keeps it alive."
+     "answer": "No manager at the client felt like the owner of the meeting",
+     "why": "If the meeting ran on the consultant, there is nobody afterwards to call people together. First it is skipped once, and then every time. So let a line manager lead it while you are still there."
     }
    ],
    "parts": [
@@ -315,7 +315,8 @@ export default {
      ],
      "example": {
       "kind": "worked",
-      "text": "Made-up example of putting things right. At a parts manufacturer you set up a weekly KPI review. You have chaired it yourself for eight weeks and you update the spreadsheet every Monday morning. That is not how it should be: the production manager should have chaired from the start. He attends and is happy as it is. Your contract ends in four weeks.\n\nYou hand over in steps.\n• Week 1: the production manager chairs and you sit next to him.\n• Week 2: you only attend.\n• Weeks 3 and 4: you stay away and ask afterwards how it went.\n\nYou move the data refresh to an automatic export, or to the planner who owns the source, and test it while you’re still there. You write the one-pager. And you agree with the sponsor on a check four and twelve weeks after you leave. How results are kept up after a project is in Land (Sustaining results)."
+      "text": "Made-up example of putting things right. At a parts manufacturer you set up a weekly KPI review. You have chaired it yourself for eight weeks and you update the spreadsheet every Monday morning. That is not how it should be: the production manager should have chaired from the start. He attends and is happy as it is. Your contract ends in four weeks.\n\nYou hand over in steps.\n• Week 1: the production manager chairs and you sit next to him.\n• Week 2: you only attend.\n• Weeks 3 and 4: you stay away and ask afterwards how it went.\n\nBefore you leave you also arrange the data for the KPI review. You move the refresh to an automatic export, or to the planner who owns the source, and test it while you’re still there. You write the one-pager. And you agree with the sponsor on a check four and twelve weeks after you leave. How results are kept up after a project is in Land (Sustaining results).",
+      "split": "Before you leave you also"
      },
      "ask": [
       "r0",
@@ -344,37 +345,37 @@ export default {
    "said": "What you hear in projects: “If this meeting only happens when the consultant is here, we haven’t built anything.”",
    "recall": [
     {
-     "q": "Who should chair a new review meeting from the start?",
+     "q": "Next week a new meeting about the figures starts at your client. You leave in three months. Who do you let chair it from the first time?",
      "options": [
-      "The consultant, until the meeting runs smoothly on its own",
-      "A line manager who will own it after the consultant leaves",
-      "The most senior person who can attend weekly",
-      "Whoever in the team happens to have the most time that week"
+      "Yourself, until the meeting runs smoothly on its own",
+      "The department manager, who will keep doing it after you",
+      "The most senior person who is able to be there weekly",
+      "Whoever in the team has the most time that week"
      ],
-     "answer": "A line manager who will own it after the consultant leaves",
-     "why": "Ownership has to be built while you are still there to coach. Handing over at the end is too late."
+     "answer": "The department manager, who will keep doing it after you",
+     "why": "If the consultant runs the meeting, it stops when he leaves. A line manager is still there next year and can decide about his own people. So let him chair it himself from week one, and you can still help him while you are there."
     },
     {
-     "q": "Which of these numbers fits a monthly review rather than a daily one?",
+     "q": "A grid operator has a short daily meeting and a monthly one. The manager wants four figures in the daily meeting. Which figure do you move to the monthly meeting?",
      "options": [
       "Jobs started today",
       "Breakdowns on the bottleneck in the last shift",
       "Cost per completed connection",
-      "Crews available for tomorrow’s review"
+      "People available in the crews tomorrow"
      ],
      "answer": "Cost per completed connection",
-     "why": "Cost per connection moves slowly and needs a month of data to mean something. The others change every day."
+     "why": "One expensive connection says nothing yet; over a month you see whether costs are really rising. A breakdown last night or a crew missing tomorrow you need to know about today. After a month there is nothing you can do about it."
     },
     {
-     "q": "What comes first on the agenda of a good review meeting?",
+     "q": "A team discusses the numbers each week and comes up with new actions. After two months there are thirty actions on the list, and the numbers are still the same. What do you start the next meeting with?",
      "options": [
-      "The actions agreed last time",
-      "The new numbers",
-      "Announcements from management",
-      "A round on how the team is doing"
+      "With the actions from last time: have they been done?",
+      "With the new numbers: are they better than last week?",
+      "With the worst number: what causes it?",
+      "With a round: who has an idea for a new action?"
      ],
-     "answer": "The actions agreed last time",
-     "why": "Starting with last time’s actions shows they matter. Skip them and people stop closing them."
+     "answer": "With the actions from last time: have they been done?",
+     "why": "Thirty actions and no change: probably they are not being carried out. If people know you ask about them first, they do them more often. If you start with the numbers, the team adds a few more actions and time runs out."
     },
     {
      "q": "A team holds a 15-minute review every working day, 5 days a week. All 8 team members attend every meeting. How many person-hours per week does the review take?",
@@ -484,7 +485,7 @@ export default {
     },
     {
      "term": "Fixed agenda",
-     "def": "The same short order every meeting: last actions, numbers against target, problems, new actions."
+     "def": "A short fixed list of points for every meeting: last actions, numbers against target, problems, new actions."
     },
     {
      "term": "Action list",
@@ -2327,16 +2328,16 @@ export default {
    "title": "A monthly review that decides",
    "pre": [
     {
-     "q": "What is a bowling chart, in a monthly performance review?",
+     "q": "In bowling the score sheet has a row per player and a box per turn. In its monthly meeting a plant uses a “bowling chart” that looks just the same. What is on it?",
      "hint": "In bowling you fill in the sheet all game long, turn by turn. What would a company want to track that way?",
      "options": [
-      "A league table that ranks the teams on their monthly scores",
-      "A Pareto chart of the year’s biggest losses, largest first",
-      "A table of plan against actual per objective and month",
-      "A chart of the daily output per shift over the last month"
+      "Per team its place in this month’s ranking",
+      "Per machine the biggest loss of the year",
+      "Per objective and month the plan and the result",
+      "Per day what a shift at the plant produced"
      ],
-     "answer": "A table of plan against actual per objective and month",
-     "why": "One row per objective, twelve monthly columns, like the score sheet in bowling."
+     "answer": "Per objective and month the plan and the result",
+     "why": "A row per objective, a box per month, with green or red in it. So you see at once whether an objective is missed more often, and you do not see that if you look only at this month. A chart of days or losses does not show the plan next to it."
     }
    ],
    "parts": [
@@ -2453,12 +2454,12 @@ export default {
    "said": "What you hear in projects: “We’re green this month, so let’s move on to the next item.”",
    "recall": [
     {
-     "q": "The scrap plan is 3.0% every month. Actual: January 3.4%, February 3.1%, March 3.6%, April 2.9%, with the same volume each month. What is year-to-date scrap through April, in %?",
+     "q": "A plant wants to throw away no more than 3.0% of its parts. In January it was 3.4%, in February 3.1%, in March 3.6% and in April 2.9%. It made the same number of parts each month. What percentage is it over these four months together?",
+     "hint": "With equal volumes each month, take the plain average of the monthly values.",
      "number": 3.25,
      "tolerance": 0.01,
      "unit": "%",
-     "hint": "With equal volumes each month, take the plain average of the monthly values.",
-     "why": "3.4 + 3.1 + 3.6 + 2.9 = 13.0; 13.0 / 4 = 3.25%, still above the 3.0% plan."
+     "why": "3.4 + 3.1 + 3.6 + 2.9 = 13.0, and 13.0 ÷ 4 = 3.25%. So April was good, but over the year so far the plant is still above 3.0%. That is called year-to-date. You may take the plain average because it made the same number each month."
     },
     {
      "q": "A monthly review has twenty rows on the board and you have forty-five minutes. What does management by exception mean then?",
@@ -2470,10 +2471,10 @@ export default {
       "Handling exceptions once a quarter instead of monthly"
      ],
      "answer": "Discussing the red rows, and greens that look too good",
-     "why": "Time goes where action is needed; suspicious greens are checked too."
+     "why": "That way your time goes to the lines you can do something about. Also look at green that seems too good, because someone may count differently or leave something out. If you discuss all twenty lines, you have some two minutes for each and solve nothing."
     },
     {
-     "q": "A problem appears in the monthly review that no tier meeting raised during the month. What does that suggest?",
+     "q": "A problem appears in the monthly review that no daily or weekly meeting raised all month. What does that suggest?",
      "options": [
       "The monthly review is doing its job of finding problems",
       "The problem was too small for the daily meetings",
@@ -2481,19 +2482,19 @@ export default {
       "The plant manager should review this KPI weekly"
      ],
      "answer": "Escalation between the daily meetings isn’t working",
-     "why": "Problems should travel up within days. Reaching the monthly review first means they got stuck."
+     "why": "A crew that can’t solve something itself should pass it on the same day to someone who can. Passing it on is called escalating. If you hear about it only after a month, someone saw it and didn’t report it, or reported it and heard nothing back. Find out where it got stuck."
     },
     {
-     "q": "The monthly review looks at a red scrap row on line 2. Which countermeasure is usable?",
+     "q": "In the monthly review, line 2 is red because too many parts are thrown away. The team thinks about what to do. Which agreement really helps?",
      "hint": "Think of what you can check a few weeks later.",
      "options": [
-      "“Change the die-cleaning standard on line 2; Ana; by 15 May”",
-      "“Monitor scrap closely on line 2 in the coming weeks and report back”",
-      "“Raise awareness of scrap among the operators in the shifts”",
-      "“Discuss scrap again in next month’s review with the whole team”"
+      "“Ana will change the cleaning rules for the line 2 mould by 15 May”",
+      "“We will follow scrap on line 2 extra closely in the coming weeks”",
+      "“We will make the operators in the shifts more aware of the scrap”",
+      "“We will discuss scrap again next month with the whole team there”"
      ],
-     "answer": "“Change the die-cleaning standard on line 2; Ana; by 15 May”",
-     "why": "It names an action, an owner and a date. The others promise attention, not change."
+     "answer": "“Ana will change the cleaning rules for the line 2 mould by 15 May”",
+     "why": "You know what changes, who does it and when it is finished, so you can check whether fewer parts are thrown away afterwards. Following, discussing again and raising awareness sound active, but nothing on the line changes because of them."
     },
     {
      "q": "It is May. On-time delivery was red in April for the first time this year. The owner has four monthly figures and asks what else to bring. What do you say?",

@@ -26,6 +26,7 @@ Sources and checks for new facts:
 - Willis & Todorov, *Psychological Science* (2006): trait judgments of faces after 100 ms exposure.
 - Clance & Imes (1978): "impostor phenomenon"; stated it is not a medical diagnosis.
 - Brooks, *J. Exp. Psych.: General* (2014): "I am excited" reappraisal improved speech, karaoke and maths performance vs. calming.
+- Poynter & Pasqualini, *Psychology of Language and Communication* 29(1), 2025, doi:10.58734/plc-2025-0011: replication of Brooks study 2 (speech) only; 74 participants (71 rated). Self-reported excitement higher, no difference on any observer rating.
 - Slow breathing with long exhale: hedged to "can slow your heart rate within a minute or two" (recall #r2 why softened; answer unchanged).
 - Rules of thumb hedged: 10–15 names on a stakeholder map, fifteen minutes of preparation, count to five.
 - MORE PIES is not attributed to an author (origin uncertain).

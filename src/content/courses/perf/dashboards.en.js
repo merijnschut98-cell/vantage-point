@@ -3303,7 +3303,7 @@ export default {
       "The full monthly report, printed and pinned up for anyone to read"
      ],
      "answer": "Whether the team is on plan today, and what is being done where it isn’t",
-     "why": "A board steers when it shows the gap and the action at a glance. Everything else belongs in a report."
+     "why": "If you see that the team is twelve pieces behind and who will solve that this afternoon, the board works. If everything is on it, nobody can read it in a minute."
     }
    ],
    "parts": [
@@ -3371,7 +3371,8 @@ export default {
      ],
      "example": {
       "kind": "worked",
-      "text": "Made-up example. An assembly cell works to a takt of 1.5 minutes per unit. Every hour the team lead fills in plan, actual and reason.\n\nHour 7–8, no break: plan 60 / 1.5 = 40, actual 38. Reason: “jig changed”.\nHour 8–9: plan 40, actual 29. Reason: “waiting for housings”, the third time this week. At 8:45 the cell stands still and the team lead calls logistics; at 9:04 the housings arrive.\nHour 9–10, 15-minute break: plan 45 / 1.5 = 30, actual 27. Reason: “started at 9:04”.\n\nPer hour, plan and actual: 40 and 38, 40 and 29, 30 and 27. Together 94 of 110, so 16 behind. At the 10:00 meeting the action list gets: “Housings at the cell by 6:45, check for a week. Owner: logistics lead.”"
+      "text": "Made-up example. An assembly cell works to a takt of 1.5 minutes per unit. Every hour the team lead fills in plan, actual and reason.\n\nHour 7–8, no break: plan 60 / 1.5 = 40, actual 38. Reason: “jig changed”.\nHour 8–9: plan 40, actual 29. Reason: “waiting for housings”, the third time this week. At 8:45 the cell stands still and the team lead calls logistics; at 9:04 the housings arrive.\nHour 9–10, 15-minute break: plan 45 / 1.5 = 30, actual 27. Reason: “started at 9:04”.\n\nThe assembly cell per hour, plan and actual: 40 and 38, 40 and 29, 30 and 27. Together 94 of 110, so 16 behind. At the 10:00 meeting the action list gets: “Housings at the cell by 6:45, check for a week. Owner: logistics lead.”",
+      "split": "The assembly cell per hour, plan"
      },
      "ask": [
       "r0",
@@ -3430,38 +3431,38 @@ export default {
      "why": "60 − 10 = 50 working minutes; 50 / 2 = 25 parts."
     },
     {
-     "q": "What does SQDC stand for on a performance board?",
+     "q": "A crew’s board carries the letters SQDC: four topics it goes through every day, the most important one first. What do the letters stand for?",
      "hint": "Each letter is a row on the board. What does a team look at every day, from top to bottom?",
      "options": [
-      "Speed, quantity, downtime, cost",
-      "Safety, quantity, demand, capacity",
+      "Speed, quality, delivery, cost",
+      "Safety, quantity, delivery, cost",
       "Safety, quality, delivery, cost",
-      "Schedule, quality, delivery, customers"
+      "Safety, quality, downtime, cost"
      ],
      "answer": "Safety, quality, delivery, cost",
-     "why": "Four areas in a fixed order, with safety first."
+     "why": "Safety comes first, because no order is worth an accident. Then comes what the customer notices: is the product good, and is it on time? Quantities and downtime fall under delivery. Cost comes last. So a crew sees at once what takes priority when there is too little time."
     },
     {
-     "q": "A board shows a red day with no note or action next to it. What does that tell you?",
+     "q": "On a team’s board eight days were red this month: the target was missed then. The box “cause and action” stayed empty. The team leader now wants to lower the target. What do you advise him first?",
      "options": [
-      "The team had a bad day and will catch up tomorrow",
-      "The target on the board is set too high for this team",
-      "The data on the board was probably entered wrongly",
-      "The board is being filled in, but nobody is steering on it"
+      "Wait a month, because the team will make up for a bad one",
+      "Lower the target, because eight red days discourage people",
+      "Have the figures checked, because so much red cannot be right",
+      "Write down for each red day what went wrong and who acts on it"
      ],
-     "answer": "The board is being filled in, but nobody is steering on it",
-     "why": "The rule is that every red gets an action or a note. Without one, the board is only a record."
+     "answer": "Write down for each red day what went wrong and who acts on it",
+     "why": "Red means that something went wrong. If nobody asks what, it comes back tomorrow and the board is just paperwork. Whether the target really is too high, you know only once you know the causes. Lower it now, and the board turns green while nothing changes on the floor."
     },
     {
-     "q": "Why do many practitioners want the hour-by-hour chart filled in by hand at the line?",
+     "q": "A board at the line shows for each hour how many parts were planned and how many were made. A computer could keep track of that too. Why do many factories still have an operator write it down himself?",
      "options": [
-      "Auditors require a paper record of the hours on the chart",
-      "A handwritten chart is more accurate than the machine count",
+      "Auditors want to see a paper list, hour by hour",
+      "A handwritten number is more accurate than the count",
       "It is cheaper than buying a screen for the line",
-      "The person writing it sees the miss and can react that hour"
+      "He sees at once what is missing and can still adjust"
      ],
-     "answer": "The person writing it sees the miss and can react that hour",
-     "why": "Writing the number makes the gap personal and immediate, so the reaction comes within the hour."
+     "answer": "He sees at once what is missing and can still adjust",
+     "why": "If you write down 34 yourself where 40 was planned, you wonder what caused it. You can still do something about it that hour, or ask for help. A screen fills itself in, and then sometimes nobody looks for a whole shift. The machine does usually count more accurately."
     },
     {
      "q": "On a board, a missed hour has the note “within normal variation”. The red weekly complaints figure has the note “it was a busy week”. That figure shows no signal, the action line was not crossed and the level is good enough. What do you tell the team?",

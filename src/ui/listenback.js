@@ -9,6 +9,10 @@ import {
 import { analyze } from '../core/metrics.js';
 import { FIX_MODIFIER, queueModifier } from '../core/modifiers.js';
 import { isAndroid, deviceTrackInput } from '../core/micshare.js';
+import { reelPager } from './reelpager.js';
+import { flipTo, backFace, dropEarlyTaps } from './flashcard.js';
+import { swipeSeen, markSwipeSeen } from './guide.js';
+import { MOVE_MS } from './motion.js';
 
 export const SPEEDS = [1, 1.25];
 
@@ -17,12 +21,15 @@ function when(app, ts) {
 }
 
 // An audio player with a 1× / 1.25× switch. urls collects object URLs to revoke.
+// One recording at a time: starting one stops the others.
 function player(app, blob, urls, { autoplay = false, onPlay = null } = {}) {
   const t = app.t;
   const url = URL.createObjectURL(blob);
   urls.push(url);
   const audio = h('audio', { controls: true, src: url, preload: 'metadata', class: 'lb-audio' });
   if (onPlay) audio.addEventListener('play', onPlay, { once: true });
+  urls.audios = [...(urls.audios || []), audio];
+  audio.addEventListener('play', () => urls.audios.forEach((a) => { if (a !== audio) stopAudio(a); }));
   let rate = 1;
   const seg = h('div', { class: 'segmented lb-speed', role: 'radiogroup', 'aria-label': t('lbSpeed') },
     SPEEDS.map((s) => h('button', {
@@ -40,6 +47,8 @@ function player(app, blob, urls, { autoplay = false, onPlay = null } = {}) {
   return h('div', { class: 'lb-player' }, audio, seg);
 }
 
+const stopAudio = (a) => { if (a && a.paused === false) a.pause(); };
+
 const scoreText = (t, r) => [r.score != null ? t('lbScore', r.score) : null, r.coachScore != null ? t('lbCoach', r.coachScore) : null].filter(Boolean).join(' · ');
 
 function transcriptBlock(r) {
@@ -50,8 +59,8 @@ export function renderListenback(app, params, root) {
   const t = app.t;
   const seq = app.navSeq;
   const urls = [];
-  const store = recordings();
-  const main = h('main', { class: 'screen listenback' }, h('p', { class: 'muted loading' }, '…'));
+  const store = app.recordings || recordings(); // a test brings its own
+  const main = h('main', { class: 'screen listenback', 'data-step': params.id ? '1' : null }, h('p', { class: 'muted loading' }, '…'));
   const back = () => (params.id ? app.go('listenback') : app.go('home'));
   root.append(
     h('header', { class: 'top round-top' },
@@ -60,6 +69,8 @@ export function renderListenback(app, params, root) {
     main);
   const fill = (...nodes) => main.replaceChildren(...nodes.flat(Infinity).filter(Boolean));
 
+  let deck = null; // the exercise's pager
+  let left = false;
   store.list().then((list) => {
     if (seq !== app.navSeq) return;
     const r = params.id != null ? list.find((x) => x.id === params.id) : null;
@@ -115,6 +126,7 @@ export function renderListenback(app, params, root) {
             const btn = e.currentTarget;
             btn.disabled = true;
             const blob = await store.audio(x.id);
+            if (left) return; // or it would play on after he has gone
             if (!blob) { slot.replaceChildren(h('p', { class: 'note' }, t('lbNoAudio'))); return; }
             slot.replaceChildren(player(app, blob, urls, { autoplay: true }));
           },
@@ -124,128 +136,242 @@ export function renderListenback(app, params, root) {
     return row;
   }
 
+  // The exercise as cards (design 2026-12-24-everything-in-cards, 3.8): what he expects, with the player on its back; the
+  // checks while he listens; how it sounded now; the one point to take along; then, where there is one, the same prompt
+  // before and after. It is stored when the point is answered, as one thing; a later correction stores it again.
   async function exercise(r, list) {
     const blob = await store.audio(r.id);
-    if (seq !== app.navSeq) return;
-    const st = { before: r.score, after: null, checks: {}, fix: null, listened: false };
+    if (seq !== app.navSeq || left) return;
+    const st = { before: r.score, after: null, checks: {}, fix: null, listened: !blob, saved: false, queued: false, was: undefined };
     const m = analyze(r.transcript, r.durationS, r.lang);
-    const saveBtn = h('button', { class: 'btn btn-primary btn-big lb-save', disabled: true, onclick: save }, t('lbSave'));
+    let endAt = 0;
 
-    const rateRow = (pick, cls) => {
-      const btns = t('rate').map((label, i) => h('button', {
-        class: 'rate-btn',
-        'aria-pressed': 'false',
-        onclick: () => {
-          btns.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', String(k === i)); });
-          pick(i + 1);
-        },
-      }, h('b', {}, i + 1), h('span', {}, label)));
-      return h('div', { class: `rate-row ${cls}` }, btns);
+    const arrow = (dir, onclick, hidden = false) => h('button', { type: 'button', class: `btn btn-quiet reel-${dir}`, 'aria-label': t(dir === 'prev' ? 'reelPrevCard' : 'reelNextCard'), hidden, onclick }, ico(dir === 'prev' ? 'chevron-left' : 'chevron-right'));
+    // A host that turns: busy while it does, and it takes no early second tap.
+    const turner = () => {
+      const host = h('div', { class: 'fc' });
+      const me = { host, turning: false, at: 0 };
+      dropEarlyTaps(host, () => me.at);
+      me.turn = (face) => {
+        me.turning = true;
+        me.at = Date.now();
+        flipTo(host, face, { onShown: () => { me.turning = false; me.at = Date.now(); } });
+      };
+      return me;
     };
+    const rateRow = (cls, value, pick) => h('div', { class: `rate-row ${cls}` }, t('rate').map((label, i) => h('button', {
+      type: 'button', class: `rate-btn${value === i + 1 ? ' on' : ''}`, 'aria-pressed': String(value === i + 1), onclick: () => pick(i + 1),
+    }, h('b', {}, i + 1), h('span', {}, label))));
+    const change = (onclick) => h('button', { type: 'button', class: 'btn btn-quiet small turn-change', onclick }, t('roundChange'));
 
-    // Before: the rating he gave right after the round, or one now from memory.
-    const beforeCard = st.before == null ? h('section', { class: 'card lb-before' },
-      h('h2', { class: 'card-title' }, t('lbBeforeQ')),
-      rateRow((n) => { st.before = n; reveal(); }, 'lb-before-rate')) : null;
+    // Card 1: what he expects, from memory unless he rated the round right after it; on the back the player.
+    const first = turner();
+    let audio = null;
+    const listenBlock = blob ? player(app, blob, urls, { onPlay: () => { st.listened = true; sync(); } }) : h('p', { class: 'note' }, t('lbNoAudio'));
+    if (blob) {
+      audio = listenBlock.querySelector('audio');
+      // A recording this phone cannot play never sends "play": say so, and let him go on.
+      audio.addEventListener('error', () => {
+        if (!listenBlock.querySelector('.note')) listenBlock.append(h('p', { class: 'note' }, t('lbNoAudio')));
+        st.listened = true;
+        sync();
+      });
+    }
+    const promptNodes = () => [
+      h('p', { class: 'muted small' }, ico(DRILL_ICON[r.drill] || 'mic'), ` ${t(`drill_${r.drill}`)} · ${when(app, r.ts)} · ${r.durationS}s`),
+      h('p', { class: 'lb-body' }, r.body),
+    ];
+    const askFront = () => h('div', { class: 'fc-face fc-front' }, ...promptNodes(),
+      h('h2', { class: 'card-title fc-title', tabindex: '-1' }, t('lbBeforeQ')),
+      rateRow('lb-before-rate', st.before, (n) => {
+        if (first.turning) return;
+        st.before = n;
+        first.turn(listenBack());
+        if (second.host.querySelector('.fc-back')) second.host.replaceChildren(afterBack()); // the difference moved with it
+        if (st.saved) save();
+        sync();
+      }));
+    function listenBack() {
+      return h('div', { class: 'fc-face fc-back', role: 'group', 'data-result': 'noted' }, ...promptNodes(),
+        h('p', { class: 'muted small' }, r.score != null ? t('lbBeforeWas', r.score) : t('lbBeforeSaid', st.before)),
+        h('h2', { class: 'card-title fc-title', tabindex: '-1' }, t('lbListenTitle')),
+        listenBlock,
+        r.score != null ? null : change(() => { if (!first.turning) first.turn(askFront()); }));
+    }
+    first.host.replaceChildren(r.score != null ? listenBack() : askFront());
 
+    // Card 2: the checks, ticked while he listens. The player goes on from card 1; one quiet button stops and starts it.
     const hints = { fillers: t('lbHintFillers', m.fillerCount), pace: t('lbHintPace', m.wpm) };
-    const checkCard = h('section', { class: 'card lb-checks' },
-      h('h2', { class: 'card-title' }, t('lbChecksTitle')),
-      h('p', { class: 'muted small' }, t('lbChecksHelp')),
-      CHECKS.map((c) => h('label', { class: 'lb-check' },
-        h('input', { type: 'checkbox', onchange: (e) => { st.checks[c] = e.target.checked; drawFix(); } }),
-        h('span', {}, h('b', {}, t(`lbCheck_${c}`)), hints[c] ? h('small', { class: 'muted' }, ` · ${hints[c]}`) : null))));
+    const toggles = CHECKS.map((c) => h('button', {
+      type: 'button', class: 'btn btn-ghost small lb-check', 'aria-pressed': 'false', 'data-check': c,
+      onclick: (e) => {
+        st.checks[c] = !st.checks[c];
+        e.currentTarget.setAttribute('aria-pressed', String(st.checks[c]));
+        drawFix();
+        if (st.saved) save();
+      },
+    }, h('b', {}, t(`lbCheck_${c}`)), hints[c] ? h('small', { class: 'muted' }, ` · ${hints[c]}`) : null));
+    let again = null;
+    if (audio) {
+      const label = () => { again.replaceChildren(ico(audio.paused === false ? 'pause' : 'play'), ' ', t(audio.paused === false ? 'lbPause' : 'lbPlay')); };
+      again = h('button', { type: 'button', class: 'btn btn-quiet small lb-again', onclick: () => { if (audio.paused === false) audio.pause(); else Promise.resolve(audio.play && audio.play()).catch(() => {}); } });
+      for (const type of ['play', 'pause', 'ended']) audio.addEventListener(type, label);
+      label();
+    }
 
-    const gapLine = h('p', { class: 'lb-gap', 'aria-live': 'polite' });
-    const afterCard = h('section', { class: 'card lb-after', hidden: true },
-      h('h2', { class: 'card-title' }, t('lbAfterQ')),
-      rateRow((n) => {
+    // Card 3: how it sounded, and against the rating from before.
+    const second = turner();
+    const afterFront = () => h('div', { class: 'fc-face fc-front' },
+      h('h2', { class: 'card-title fc-title', tabindex: '-1' }, t('lbAfterQ')),
+      rateRow('lb-after-rate', st.after, (n) => {
+        if (second.turning) return;
         st.after = n;
-        const g = listenGap(st.before, n);
-        gapLine.className = `lb-gap ${g && g.verdict === 'fair' ? 'good-text' : 'note'}`;
-        gapLine.textContent = g ? t(`lbGap_${g.verdict}`, g.before, g.after, Math.abs(g.gap)) : '';
-        saveBtn.disabled = false;
-      }, 'lb-after-rate'),
-      gapLine);
+        second.turn(afterBack());
+        if (st.saved) save();
+        sync();
+      }));
+    function afterBack() {
+      const g = listenGap(st.before, st.after);
+      const back = backFace(app, { result: 'noted', ken: false, heading: t('roundNoted') });
+      back.append(
+        h('p', { class: `lb-gap ${g && g.verdict === 'fair' ? 'good-text' : 'note'}` }, g ? t(`lbGap_${g.verdict}`, g.before, g.after, Math.abs(g.gap)) : ''),
+        change(() => { if (!second.turning) second.turn(afterFront()); }));
+      return back;
+    }
+    second.host.replaceChildren(afterFront());
 
-    const fixSlot = h('div', { class: 'fix-options lb-fix-options' });
-    const fixCard = h('section', { class: 'card lb-fix' },
-      h('h2', { class: 'card-title' }, t('lbFixTitle')),
-      h('p', { class: 'muted small' }, t('lbFixHelp')),
-      fixSlot);
-    function drawFix() {
+    // Card 4: the one point for the next round. It becomes that round's condition.
+    const third = turner();
+    const fixFront = () => {
       const opts = fixOptions(st.checks);
-      const shown = opts.length ? opts : CHECKS;
-      if (!shown.includes(st.fix)) st.fix = opts[0] || null;
-      fixSlot.replaceChildren(...shown.map((c) => h('button', {
-        class: `btn btn-ghost small${st.fix === c ? ' on' : ''}`,
-        'aria-pressed': String(st.fix === c),
-        onclick: () => { st.fix = c; drawFix(); },
-      }, t(`lbCheck_${c}`))));
-    }
-    drawFix();
+      const option = (c, label) => h('button', {
+        type: 'button', class: `btn btn-ghost small lb-point${st.saved && st.fix === c ? ' on' : ''}`,
+        'aria-pressed': String(st.saved && st.fix === c), 'data-fix': c || 'none', onclick: () => pickFix(c),
+      }, label);
+      return h('div', { class: 'fc-face fc-front' },
+        h('h2', { class: 'card-title fc-title', tabindex: '-1' }, t('lbFixTitle')),
+        h('p', { class: 'muted small' }, t('lbFixHelp')),
+        h('div', { class: 'fix-options lb-fix-options' },
+          (opts.length ? opts : CHECKS).map((c) => option(c, t(`lbCheck_${c}`))),
+          opts.length ? null : option(null, t('lbFixNone'))));
+    };
+    // The ticks decide which points are offered; a card that has turned stays as it is.
+    function drawFix() { if (!third.turning && !third.host.querySelector('.fc-back')) third.host.replaceChildren(fixFront()); }
+    third.host.replaceChildren(fixFront());
 
-    function reveal() {
-      if (st.before == null) return;
-      if (st.listened) afterCard.hidden = false;
+    function pickFix(c) {
+      if (third.turning) return;
+      st.fix = c;
+      st.saved = true;
+      save();
+      const back = backFace(app, { result: 'noted', ken: false, heading: t('lbSaved') });
+      back.append(...[
+        c ? h('p', {}, t('lbNextRound', t(`mod_${FIX_MODIFIER[c]}`))) : null,
+        change(() => { if (!third.turning) third.turn(fixFront()); }),
+        h('button', { type: 'button', class: 'btn btn-quiet small lb-done', onclick: back2list }, ico('chevron-left'), ' ', t('lessonBack')),
+      ].filter(Boolean));
+      third.turn(back);
+      sync();
     }
-    const onPlay = () => { st.listened = true; reveal(); };
+    const back2list = () => app.go('listenback');
+
+    function save() {
+      const listen = { before: st.before, after: st.after, checks: { ...st.checks }, fix: st.fix, ts: Date.now() };
+      // Only the two ratings go into the (synced) history: they feed the calibration.
+      let next = { ...app.state, history: app.state.history.map((e) => (e.ts === r.ts ? { ...e, listen: { before: st.before, after: st.after } } : e)) };
+      if (st.fix) {
+        if (!st.queued) { st.queued = true; st.was = (next.ui || {}).nextModifier; }
+        next = queueModifier(next, FIX_MODIFIER[st.fix]);
+      } else if (st.queued) {
+        // "Nothing" after a point: what was waiting for the next round before this exercise comes back.
+        const { nextModifier, ...ui } = next.ui || {};
+        next = { ...next, ui: st.was ? { ...ui, nextModifier: st.was } : ui };
+        st.queued = false;
+      }
+      app.setState(next);
+      store.update(r.id, { listen });
+    }
 
     const pair = beforeAfter(list, r);
-    const compareCard = pair ? (() => {
+    const compareNodes = () => {
       const rows = compareRecordings(pair[0], pair[1]);
       const LABEL = { fillerRate: 'm_fillers', wpm: 'm_wpm', words: 'm_words' };
       const col = (x, label) => h('div', { class: 'lb-col' },
         h('p', { class: 'lb-col-head' }, h('b', {}, label), h('span', { class: 'muted small' }, ` · ${when(app, x.ts)}`)),
         h('button', {
-          class: 'btn btn-ghost small lb-col-play',
+          type: 'button', class: 'btn btn-ghost small lb-col-play',
           onclick: async (e) => {
+            const btn = e.currentTarget;
             const b = await store.audio(x.id);
-            if (b) e.currentTarget.replaceWith(player(app, b, urls, { autoplay: true }));
+            if (left) return;
+            if (b) btn.replaceWith(player(app, b, urls, { autoplay: true }));
           },
         }, ico('play'), ' ', t('lbPlay')),
         transcriptBlock(x));
-      return h('section', { class: 'card lb-compare' },
+      return [
         h('h2', { class: 'card-title' }, t('lbCompareTitle')),
         rows.filter((x) => LABEL[x.key]).map((x) => h('div', { class: 'week-row' },
           h('span', {}, t(LABEL[x.key])),
           h('b', { class: x.better === true ? 'good' : x.better === false ? 'bad' : '' }, `${t.num(x.before)} → ${t.num(x.now)} `, x.better === true ? ico('check') : null))),
         h('div', { class: 'lb-cols' }, col(pair[0], t('lbOld')), col(pair[1], t('lbNew'))),
-        h('p', { class: 'muted small' }, h('mark', {}, t('lbFillerLegend'))));
-    })() : null;
+        h('p', { class: 'muted small' }, h('mark', {}, t('lbFillerLegend')))];
+    };
 
-    async function save() {
-      saveBtn.disabled = true;
-      const listen = { before: st.before, after: st.after, checks: st.checks, fix: st.fix, ts: Date.now() };
-      await store.update(r.id, { listen });
-      // Only the two ratings go into the (synced) history: they feed the calibration.
-      let next = { ...app.state, history: app.state.history.map((e) => (e.ts === r.ts ? { ...e, listen: { before: st.before, after: st.after } } : e)) };
-      if (st.fix) next = queueModifier(next, FIX_MODIFIER[st.fix]);
-      app.setState(next);
-      app.toast(st.fix ? t('lbSavedFix', t(`mod_${FIX_MODIFIER[st.fix]}`)) : t('lbSaved'));
-      if (seq === app.navSeq) app.go('listenback');
+    const nextBtns = [];
+    const card = (cls, name, body, i, extra = null) => {
+      const last = i === (pair ? 4 : 3);
+      nextBtns[i] = last ? null : arrow('next', () => pager.next(), true);
+      return h('section', { class: `card ${cls}`, tabindex: '-1', 'aria-label': name }, body,
+        h('div', { class: 'reel-row' }, i ? arrow('prev', () => pager.prev()) : null, extra, nextBtns[i]));
+    };
+    const cards = [
+      card('lb-card lb-prompt', t('lbListenTitle'), first.host, 0),
+      card('lb-card lb-checks', t('lbChecksTitle'), [h('h2', { class: 'card-title' }, t('lbChecksTitle')), h('p', { class: 'muted small' }, t('lbChecksHelp')), h('div', { class: 'lb-toggles' }, toggles), again], 1),
+      card('lb-card lb-after', t('lbAfterQ'), second.host, 2),
+      card('lb-card lb-fix', t('lbFixTitle'), third.host, 3),
+      ...(pair ? [card('lb-card lb-compare', t('lbCompareTitle'), compareNodes().flat(), 4)] : []),
+    ];
+
+    // Card 1 asks for one play, card 3 and 4 for an answer: a swipe does not pass them.
+    const open = [() => st.before != null && st.listened, () => true, () => st.after != null, () => st.saved, () => true];
+    const pager = reelPager(app, {
+      axis: 'x',
+      surface: root.querySelector('header'),
+      tip: { text: t('deckSwipe'), due: () => !swipeSeen(app.state), done: () => app.setState(markSwipeSeen(app.state)) },
+      lockText: (i) => (i === 0 && st.before != null ? t('lbListenFirst') : null),
+      beforeNext: (i) => {
+        if (i !== cards.length - 1) return false;
+        // A swipe on past the last card goes back to the list. Not the second swipe of two quick ones.
+        if (st.saved && Date.now() - Math.max(endAt, third.at) >= MOVE_MS) back2list();
+        return true;
+      },
+      onEnter(i) {
+        // He ticks the checks while he listens; the cards after that have no button to stop the recording.
+        if (i > 1) stopAudio(audio);
+        if (i !== 4 && cards[4]) cards[4].querySelectorAll('.lb-col audio').forEach(stopAudio);
+        if (i === cards.length - 1) endAt = Date.now();
+        cards[i].scrollTop = 0;
+        if (typeof cards[i].focus === 'function') cards[i].focus({ preventScroll: true });
+      },
+    });
+    deck = pager;
+    function sync() {
+      cards.forEach((_, i) => {
+        const free = open[i]();
+        pager.lock(i, !free);
+        if (nextBtns[i]) nextBtns[i].hidden = !free;
+      });
     }
-
-    fill(
-      h('section', { class: 'card lb-prompt' },
-        h('p', { class: 'muted small' }, ico(DRILL_ICON[r.drill] || 'mic'), ` ${t(`drill_${r.drill}`)} · ${when(app, r.ts)} · ${r.durationS}s`),
-        h('p', { class: 'lb-body' }, r.body),
-        r.score != null ? h('p', { class: 'muted small' }, t('lbBeforeWas', r.score)) : null),
-      beforeCard,
-      h('section', { class: 'card lb-listen' },
-        h('h2', { class: 'card-title' }, t('lbListenTitle')),
-        blob ? player(app, blob, urls, { onPlay }) : h('p', { class: 'note' }, t('lbNoAudio'))),
-      checkCard,
-      afterCard,
-      fixCard,
-      compareCard,
-      saveBtn,
-    );
-    // Without audio there is nothing to wait for.
-    if (!blob) onPlay();
+    cards.forEach((c) => pager.add(c));
+    sync();
+    main.classList.add('reel-on');
+    fill(pager.el);
+    if (typeof pager.el.getBoundingClientRect === 'function' && typeof main.style.setProperty === 'function') {
+      main.style.setProperty('--reel-offset', `${Math.round(pager.el.getBoundingClientRect().top + (window.scrollY || 0) + 16)}px`);
+    }
   }
 
-  return () => { urls.forEach((u) => URL.revokeObjectURL(u)); };
+  return () => { left = true; if (deck) deck.destroy(); urls.forEach((u) => URL.revokeObjectURL(u)); };
 }
 
 // A compact way in from the Spreken home; the count fills in once the store answers.

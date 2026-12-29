@@ -47,14 +47,14 @@ test('two card types: every block in a section is an action card, a row (or a gr
 test('an action card has a title, one line and exactly one button; a row has icon, label and chevron', () => {
   const root = render(mkApp(returning()));
   const actions = root.querySelectorAll('.action-card');
-  assert.ok(actions.length >= 2, 'next round and the programme');
+  assert.ok(actions.length >= 1, 'the programme');
   for (const a of actions) {
     assert.ok(a.querySelector('.action-title'), `title in ${a.className}`);
     assert.ok(a.querySelector('.action-line'), `one line in ${a.className}`);
     assert.equal([...a.querySelectorAll('.btn')].filter((b) => !b.classList.contains('btn-quiet')).length, 1, `one button in ${a.className}`);
   }
   const rows = root.querySelectorAll('.row-card');
-  assert.ok(rows.length >= 5, 'lesson, quick round, modules, challenge and real-life entries are rows');
+  assert.ok(rows.length >= 5, 'lesson, quick round, challenge and real-life entries are rows');
   for (const r of rows) {
     assert.ok(r.querySelector('.row-icon'), `icon in ${r.className}`);
     assert.ok(r.querySelector('.row-label'), `label in ${r.className}`);
@@ -62,21 +62,22 @@ test('an action card has a title, one line and exactly one button; a row has ico
   }
 });
 
-test('Vandaag holds the next round, then the lesson of today, and the quests fold last; the quick round is a row', () => {
+test('the next round is the strip above the bands; Vandaag holds the lesson of today and the quests fold last; the quick round is a row', () => {
   const root = render(mkApp(returning()));
+  assert.equal(root.querySelectorAll('.today-card .today-go').length, 1);
+  assert.equal(root.querySelector('.bands .today-card'), null);
+  assert.equal(root.querySelectorAll('.btn-primary').length, 0, 'nothing is filled');
   const today = kidsOf(bandsOf(root)[0]);
-  assert.ok(today[0].classList.contains('today-card') && today[0].classList.contains('action-card'));
-  assert.ok(today[1].classList.contains('btn-hero') && today[1].classList.contains('row-card'));
+  assert.ok(today[0].classList.contains('btn-hero') && today[0].classList.contains('row-card'));
   assert.ok(today[today.length - 1].classList.contains('quest-card'));
   const quick = root.querySelector('.quick-btn');
   assert.ok(quick.classList.contains('row-card'));
   assert.ok(!quick.classList.contains('btn-ghost'), 'not a third button style');
 });
 
-test('Oefenen shows the modules as rows', () => {
+test('the modules are five cards above the bands', () => {
   const root = render(mkApp(returning()));
-  const mods = root.querySelectorAll('.band-practise .speak-modules .module-row');
-  assert.equal(mods.length, 5);
+  assert.equal(root.querySelectorAll('.theme-grid .theme-card').length, 5);
 });
 
 test('Andon: no introduction on the speaking home, and the intro is not used up there', () => {
@@ -126,4 +127,10 @@ test('a running programme lists the week\'s drills as buttons on its card (Merij
   assert.equal(btns.length, 3);
   btns[0].click();
   assert.deepEqual(started, ['frame']);
+});
+
+test('the streak in a subject header reads as a number, a space, then the words', () => {
+  const st = { ...returning(), streak: { count: 128, lastDay: TODAY } };
+  assert.equal(render(mkApp(st)).querySelector('.subject-top .streak').textContent, '128 dagen op rij');
+  assert.equal(render(mkApp(st, 'speak', tEn, 'en')).querySelector('.subject-top .streak').textContent, '128 day streak');
 });

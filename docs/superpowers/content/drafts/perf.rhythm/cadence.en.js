@@ -190,15 +190,10 @@ export default {
       title: 'A rhythm that keeps running',
       pre: [
         {
-          q: 'Six months after a consultant leaves, what most often kills a new performance review routine?',
-          options: [
-            'The KPIs turn out to be the wrong ones once the consultant is gone',
-            'The dashboard licence runs out and nobody renews it',
-            'Nobody in the line owns the meeting, so it slowly slips away',
-            'The targets were set too low, so the team loses interest in the meeting',
-          ],
-          answer: 'Nobody in the line owns the meeting, so it slowly slips away',
-          why: 'A routine run by an outsider stops when the outsider stops. Ownership by a line manager, someone who runs the daily work, is what keeps it alive.',
+          q: 'A consultant set up a weekly meeting about the figures at a client. Half a year after he left, nobody comes any more. What is the most likely cause?',
+          options: ['The figures turned out to be the wrong ones when he was gone', 'The licence for the dashboard software expired and nobody renewed it', 'No manager at the client felt like the owner of the meeting', 'The targets were too low, so the team lost interest'],
+          answer: 'No manager at the client felt like the owner of the meeting',
+          why: 'If the meeting ran on the consultant, there is nobody afterwards to call people together. First it is skipped once, and then every time. So let a line manager lead it while you are still there.',
         },
       ],
       parts: [
@@ -250,7 +245,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Made-up example of putting things right. At a parts manufacturer you set up a weekly KPI review. You have chaired it yourself for eight weeks and you update the spreadsheet every Monday morning. That is not how it should be: the production manager should have chaired from the start. He attends and is happy as it is. Your contract ends in four weeks.\n\nYou hand over in steps.\n• Week 1: the production manager chairs and you sit next to him.\n• Week 2: you only attend.\n• Weeks 3 and 4: you stay away and ask afterwards how it went.\n\nYou move the data refresh to an automatic export, or to the planner who owns the source, and test it while you’re still there. You write the one-pager. And you agree with the sponsor on a check four and twelve weeks after you leave. How results are kept up after a project is in Land (Sustaining results).',
+            text: 'Made-up example of putting things right. At a parts manufacturer you set up a weekly KPI review. You have chaired it yourself for eight weeks and you update the spreadsheet every Monday morning. That is not how it should be: the production manager should have chaired from the start. He attends and is happy as it is. Your contract ends in four weeks.\n\nYou hand over in steps.\n• Week 1: the production manager chairs and you sit next to him.\n• Week 2: you only attend.\n• Weeks 3 and 4: you stay away and ask afterwards how it went.\n\nBefore you leave you also arrange the data for the KPI review. You move the refresh to an automatic export, or to the planner who owns the source, and test it while you’re still there. You write the one-pager. And you agree with the sponsor on a check four and twelve weeks after you leave. How results are kept up after a project is in Land (Sustaining results).',
+            split: 'Before you leave you also',
           },
           ask: ['r0', 'c2', 'c4'],
         },
@@ -268,27 +264,22 @@ export default {
       said: 'What you hear in projects: “If this meeting only happens when the consultant is here, we haven’t built anything.”',
       recall: [
         {
-          q: 'Who should chair a new review meeting from the start?',
-          options: [
-            'The consultant, until the meeting runs smoothly on its own',
-            'A line manager who will own it after the consultant leaves',
-            'The most senior person who can attend weekly',
-            'Whoever in the team happens to have the most time that week',
-          ],
-          answer: 'A line manager who will own it after the consultant leaves',
-          why: 'Ownership has to be built while you are still there to coach. Handing over at the end is too late.',
+          q: 'Next week a new meeting about the figures starts at your client. You leave in three months. Who do you let chair it from the first time?',
+          options: ['Yourself, until the meeting runs smoothly on its own', 'The department manager, who will keep doing it after you', 'The most senior person who is able to be there weekly', 'Whoever in the team has the most time that week'],
+          answer: 'The department manager, who will keep doing it after you',
+          why: 'If the consultant runs the meeting, it stops when he leaves. A line manager is still there next year and can decide about his own people. So let him chair it himself from week one, and you can still help him while you are there.',
         },
         {
-          q: 'Which of these numbers fits a monthly review rather than a daily one?',
-          options: ['Jobs started today', 'Breakdowns on the bottleneck in the last shift', 'Cost per completed connection', 'Crews available for tomorrow’s review'],
+          q: 'A grid operator has a short daily meeting and a monthly one. The manager wants four figures in the daily meeting. Which figure do you move to the monthly meeting?',
+          options: ['Jobs started today', 'Breakdowns on the bottleneck in the last shift', 'Cost per completed connection', 'People available in the crews tomorrow'],
           answer: 'Cost per completed connection',
-          why: 'Cost per connection moves slowly and needs a month of data to mean something. The others change every day.',
+          why: 'One expensive connection says nothing yet; over a month you see whether costs are really rising. A breakdown last night or a crew missing tomorrow you need to know about today. After a month there is nothing you can do about it.',
         },
         {
-          q: 'What comes first on the agenda of a good review meeting?',
-          options: ['The actions agreed last time', 'The new numbers', 'Announcements from management', 'A round on how the team is doing'],
-          answer: 'The actions agreed last time',
-          why: 'Starting with last time’s actions shows they matter. Skip them and people stop closing them.',
+          q: 'A team discusses the numbers each week and comes up with new actions. After two months there are thirty actions on the list, and the numbers are still the same. What do you start the next meeting with?',
+          options: ['With the actions from last time: have they been done?', 'With the new numbers: are they better than last week?', 'With the worst number: what causes it?', 'With a round: who has an idea for a new action?'],
+          answer: 'With the actions from last time: have they been done?',
+          why: 'Thirty actions and no change: probably they are not being carried out. If people know you ask about them first, they do them more often. If you start with the numbers, the team adds a few more actions and time runs out.',
         },
         {
           q: 'A team holds a 15-minute review every working day, 5 days a week. All 8 team members attend every meeting. How many person-hours per week does the review take?',
@@ -383,7 +374,7 @@ export default {
       terms: [
         { term: 'Review cascade', def: 'A chain of short meetings at team, department and management level, each feeding the next.' },
         { term: 'Escalation', def: 'Moving a problem a team can’t solve to the next level, with a decision coming back.' },
-        { term: 'Fixed agenda', def: 'The same short order every meeting: last actions, numbers against target, problems, new actions.' },
+        { term: 'Fixed agenda', def: 'A short fixed list of points for every meeting: last actions, numbers against target, problems, new actions.' },
         { term: 'Action list', def: 'One visible list of who does what by when, opened at the start of every review.' },
         { term: 'Handover', def: 'Moving ownership of a routine to the line in steps, while the consultant can still coach.' },
       ],

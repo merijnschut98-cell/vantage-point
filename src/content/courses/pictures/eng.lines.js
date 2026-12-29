@@ -120,15 +120,6 @@ const PICTURES = {
       { label: L('warn and instruct', 'waarschuwen en instrueren') },
     ],
   },
-  'eng.lines.safety.level': {
-    kind: 'flow',
-    steps: [
-      { label: L('how severe is the injury', 'hoe ernstig is het letsel') },
-      { label: L('how often is someone exposed', 'hoe vaak loopt iemand het risico') },
-      { label: L('can they get out of the way', 'kan diegene nog wegkomen') },
-      { label: L('performance level', 'performance level') },
-    ],
-  },
 
   // stoppages: the same stops in a Pareto chart twice, and the daily routine at the line
   'eng.lines.stoppages.pareto': {

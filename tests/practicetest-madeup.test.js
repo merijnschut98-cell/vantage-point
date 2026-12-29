@@ -34,7 +34,7 @@ test('the start screen of a topic, a level and the final test holds the made-up 
   const ids = [topicTestId(META.id, topicsOf(META)[0].id), levelTestId(META.id, 1), finalTestId(META.id)];
   for (const lang of ['nl', 'en']) for (const id of ids) {
     const root = open(lang, id);
-    assert.ok(root.querySelector('.test-start'), `${lang} ${id}: the start screen`);
+    assert.ok(root.querySelector('.test-intro'), `${lang} ${id}: the start screen`);
     assert.equal(count(root, LINES[lang]), 1, `${lang} ${id}`);
     assert.equal(root.textContent.split(LINES[lang]).length, 2, `${lang} ${id}: nowhere else`);
   }

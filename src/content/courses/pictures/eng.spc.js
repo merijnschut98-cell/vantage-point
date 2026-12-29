@@ -1,6 +1,7 @@
 // Pictures of the SPC module (film split, 11 Dec 2026): the lesson that lost its film and became a text lesson. Plain data,
 // drawn by src/ui/picture.js; every label is { nl, en } and occurs in the text of the lesson that shows it
-// (tests/picture.test.js). Charts: which control chart for which data, and what mixing cavities in one subgroup does.
+// (tests/picture.test.js). Charts: which control chart for which data. What mixing streams in one subgroup does is a
+// model card now (models/eng.spc.js).
 const L = (en, nl) => ({ en, nl });
 
 const PICTURES = {
@@ -18,15 +19,6 @@ const PICTURES = {
     ],
   },
 
-  // charts: the mould with four cavities, from the mistake to the fix
-  'eng.spc.charts.cavity': {
-    kind: 'flow',
-    steps: [
-      { label: L('the subgroup mixes four cavities', 'de subgroep mengt vier holtes') },
-      { label: L('the range measures the difference between cavities', 'de range meet het verschil tussen de holtes') },
-      { label: L('chart per cavity', 'een kaart per holte') },
-    ],
-  },
 };
 
 // One casing rule for every picture: a table's headings and its first column, and each step of a flow, start with a capital.
