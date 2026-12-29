@@ -49,7 +49,7 @@ export function lessonView(app, { lesson, partsDone = 0, partsTotal = 1, place =
     class: `route-dot${i < doneN ? ' done' : ''}${i === total - 1 ? ' summit' : ''}`,
     style: { left: pct(p.x), top: pct(p.y) },
   }));
-  const wolf = guide(app.state, { mood: 'view', size: 124, flip: true });
+  const wolf = guide(app.state, { mood: 'view', size: 124, flip: true, sober: !!lesson && lesson.sober === true });
   const hero = h('div', { class: 'view-hero' },
     h('img', { class: 'view-mountain', src: 'brand/mountain.webp', alt: '', width: 1248, height: 832, draggable: 'false' }),
     routeLine(), dots,

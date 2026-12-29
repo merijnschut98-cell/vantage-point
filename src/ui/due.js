@@ -12,6 +12,7 @@ import { dueSession, isOwned } from '../core/coursereview.js';
 import { hasChart, withCharts } from '../core/chart.js';
 import { moduleOf, subjectOf, lessonOf, loadPictures } from '../content/courses/index.js';
 import { seededRng } from '../core/lesson.js';
+import { isSober } from '../core/micro.js';
 
 const seedOf = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 const only = (map, ids) => Object.fromEntries(ids.map((id) => [id, map[id]]));
@@ -38,6 +39,7 @@ export function renderDue(app, { subject, questionIds = null, maintenance = fals
 
   const lang = app.lang;
   let questions = [];
+  let sober = () => false; // is this question from a sober lesson; known once the modules are in
   const first = {}; // question id -> right on the first try
   const sure = {}; // question id -> that try was without a hint
   const saved = new Set(); // the ids that are recorded
@@ -74,10 +76,11 @@ export function renderDue(app, { subject, questionIds = null, maintenance = fals
       return title;
     }
     const title = head(t('dueDone'));
-    const mark = guide(app.state, { mood: 'celebrate', size: 72 }) || h('p', { class: 'done-mark' }, ico('brain'));
-    const c = celebration(app, { goalReached: got.goalReached, xp: 0 }, { mark, subject, gained: got.xp });
+    const calm = questions.some((q) => sober(q)); // the end of a session with a sober card stays sober too
+    const mark = guide(app.state, { mood: 'celebrate', size: 72, sober: calm }) || h('p', { class: 'done-mark' }, ico('brain'));
+    const c = celebration(app, { goalReached: got.goalReached, xp: 0 }, { mark, subject, gained: got.xp, sober: calm });
     const skipped = questions.length - answered;
-    el.classList.toggle('celebrate', !!c.big);
+    el.classList.toggle('celebrate', !!c.big && !calm);
     el.replaceChildren(...[
       c.nodes[0],
       title,
@@ -108,11 +111,13 @@ export function renderDue(app, { subject, questionIds = null, maintenance = fals
       return;
     }
     const lessons = loaded.flatMap((m) => m.lessons || []);
+    sober = (q) => isSober(lessons, q.id);
     deck = cardRun(app, { root, main, name: t('dueTitle'), result });
     deck.open({
       questions,
       termsOf: (q) => (lessons.find((l) => l.id === lessonOf(q.id)) || {}).terms || [],
       stakeOf: () => 'none',
+      sober,
       lookBack: true,
       skippable: true, // v18: a skipped question stays due
       onFirst: ({ q, ok, sure: s }) => { first[q.id] = ok; sure[q.id] = s; },

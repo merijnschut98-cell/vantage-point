@@ -2419,6 +2419,7 @@ export default {
     },
     {
       id: 'world.power.war',
+      sober: true,
       gist: 'Oorlog kost beide kanten veel, dus vraag wat elk niet weet, niet vertrouwt of uit angst doet.',
       title: 'Waarom oorlogen beginnen en eindigen',
       pre: [
@@ -2799,6 +2800,7 @@ export default {
     },
     {
       id: 'world.power.wartypes',
+      sober: true,
       gist: 'Conflict, oorlog, bestand en vrede zijn vier verschillende dingen, en wie het woord kiest doet ertoe.',
       title: 'Wat we oorlog noemen',
       pre: [
@@ -2966,6 +2968,7 @@ export default {
     },
     {
       id: 'world.power.closed',
+      sober: true,
       gist: 'Een oorlog stopt door een overwinning, een bestand of een akkoord, of valt gewoon stil, en meestal blijft de vraag erachter open.',
       title: 'Drie oorlogen die voorbij zijn',
       pre: [
@@ -3140,6 +3143,7 @@ export default {
     },
     {
       id: 'world.power.today',
+      sober: true,
       gist: 'Bij een oorlog van nu kijk je wat anders is dan vroeger en wat gelijk bleef, voordat je zegt dat alles nieuw is.',
       title: 'De oorlogen van nu',
       pre: [
@@ -3330,6 +3334,7 @@ export default {
     },
     {
       id: 'world.power.warnews',
+      sober: true,
       gist: 'Van elk cijfer en elke oorzaak in oorlogsnieuws kun je vragen wie het zegt, hoe hij het weet en welk woord hij gebruikt.',
       title: 'Oorlogsnieuws lezen',
       pre: [
