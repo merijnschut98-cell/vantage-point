@@ -36,6 +36,7 @@ export default {
         {
           id: 'meaning',
           title: 'What it means for them',
+          model: { id: 'speak.words.core.meaning', after: 0 },
           teach: [
             'After your point, say what it means for this listener: “The changeover time has halved, so you can fit in an extra order on Friday.”\n\nShort is not the goal in itself: three words without a consequence help nobody. You may know “conclusion first” from Projects, in the lesson “Communicating with stakeholders”. Here you practise saying it aloud.',
           ],
@@ -201,6 +202,7 @@ export default {
         {
           id: 'shape',
           title: 'Core sentence, three points, stop',
+          model: { id: 'speak.words.trim.shape', after: 0 },
           teach: [
             'An update is your core sentence, then at most three points that support it or affect someone today, and then you stop.\n\nThree is a rule of thumb from practice, not science. The gain is in choosing: if you have five points and must drop two, you decide what counts instead of leaving that to your listener.',
           ],
@@ -212,6 +214,7 @@ export default {
         {
           id: 'cut',
           title: 'Warm-up, repeats, back story',
+          model: { id: 'speak.words.trim.cut', after: 0 },
           teach: [
             'Three things can almost always go. The warm-up: “Yeah, so, just about yesterday...” The repeat: the same thing again in other words. The back story: everything you did before you found something.\n\nBut shorter is not automatically better; we found no good study that shows it is. A reason the other person needs in order to believe you or decide stays in.',
           ],
@@ -397,6 +400,7 @@ export default {
         {
           id: 'keep',
           title: 'Three things stay in',
+          model: { id: 'speak.words.leaveout.keep', after: 0 },
           teach: [
             'However short you are, three things stay. Danger: if someone can get hurt, say so as its own sentence, at once, and tell the supervisor on the floor.\n\nThe ask stays too: what you need from the other person. So does your caveat on figures: “That is from six readings.” This list of three comes from practice, not from research.',
           ],
@@ -584,6 +588,7 @@ export default {
         {
           id: 'name',
           title: 'Name what you leave out',
+          model: { id: 'speak.words.nuance.name', after: 0 },
           teach: [
             'You do not have to tell everything to be honest. In three short pieces, say what you are not going into now, why not, and when they will hear it. Here we call that leaving out openly.\n\n“There is an issue on the evening shift. I want to go through it with them first. You’ll have it on Thursday.” What someone told you in confidence you do not pass on without asking them.',
           ],
@@ -954,6 +959,7 @@ export default {
         {
           id: 'question',
           title: 'Who, what, when',
+          model: { id: 'speak.words.ask.question', after: 0 },
           teach: [
             'A one-sentence request works if it holds three things: who, what and when.\n\n“Could we have a look at the breakdown list some time?” sounds friendly, but nobody has to do anything. “Karin, will you complete the breakdown list for line 2 by twelve on Thursday?” is just as friendly, and now Karin can say yes or no. Either way, you know whether the list will be there on Thursday.',
           ],
@@ -965,6 +971,7 @@ export default {
         {
           id: 'refuse',
           title: 'A no people can hear',
+          model: { id: 'speak.words.ask.refuse', after: 0 },
           teach: [
             'An audible no fits in one sentence too: something kind that is true, a clear “I won’t”, and one reason at most. “Nice of you to ask me, but I won’t be doing this, because my report is due on Friday.”\n\n“That’s going to be tricky” is a no to you and a maybe to the other person.\n\nWhy one reason is enough, and how to offer something else, is in Projects, in the lesson “Saying no and offering a trade”.',
           ],
@@ -1137,6 +1144,7 @@ export default {
         {
           id: 'repeat',
           title: 'Acknowledge, repeat, stop',
+          model: { id: 'speak.words.hold.repeat', after: 0 },
           teach: [
             'Someone pushes. You do three things. You acknowledge one thing he says: “I can hear you’re stuck with this.” You repeat your boundary in other words: “I’m not adding anything this month.” And you stop.\n\nAcknowledging is not giving in. You show that it got through to you.\n\nDon’t give a new reason. And watch your tone: it stays as friendly as the first time. This is experience from practice, not a tested recipe.',
           ],
@@ -1151,6 +1159,7 @@ export default {
         {
           id: 'choose',
           title: 'Hold, trade or change',
+          model: { id: 'speak.words.hold.choose', after: 0 },
           teach: [
             'Holding is not always right. Ask yourself: am I hearing something new, or the same thing with more pressure?\n\nThe same with more pressure, such as a compliment, “oh, come on” or “everyone does it”: hold.\nSomething else can go or move: trade.\nA new fact turns up and your reason or your plan no longer stands: change your answer.\n\nHow to build a trade is in Projects, in the lesson “Saying no and offering a trade”. Here it is about the choice.',
           ],
@@ -1322,6 +1331,7 @@ export default {
         {
           id: 'friend',
           title: 'Your friend on the bench',
+          model: { id: 'speak.words.rank.friend', after: 0 },
           teach: [
             'Your friend hears two people at once: the captain and his mate. The message is as clear for him as for anyone else. You adapt the rest: the place, the time you take, how you speak to him.\n\nSo before Sunday, just the two of you, and with the decision in your first sentence: “Bas, you’re starting on the bench on Sunday. I wanted you to hear it from me.”\n\nDoes he ask why? Give one honest reason. And don’t start with ten minutes about something else: he will notice.',
           ],
@@ -1518,6 +1528,7 @@ export default {
         {
           id: 'kinds',
           title: 'Four kinds',
+          model: { id: 'speak.words.spot.kinds', after: 0 },
           teach: [
             'Four kinds to recognise:\n\n- Hedge: “maybe”, “I think”, “I guess”.\n- Shrinking word: “just”, “kind of”, “a quick question”.\n- Tag question: “right?” or “no?” after your own point.\n- Needless sorry: apologising when you did nothing wrong.\n\nNot every case does harm. What matters is whether your message gets smaller.',
           ],
@@ -1780,6 +1791,7 @@ export default {
         {
           id: 'once',
           title: 'Once, with a reason',
+          model: { id: 'speak.words.fair.once', after: 0 },
           teach: [
             'Say your hedge once, where the doubt is, next to what you do know.\n\nStacked: “I think it’s maybe kind of the supply?” Aimed: “On Tuesday the line waited two hours for material. I don’t know yet whether that happens often.”\n\nIn eleven studies on forecasts, advisers who said they were “not sure” were rated lower. Giving a range or a probability was not held against them (Gaertig and Simmons, 2018).',
           ],
@@ -1918,6 +1930,7 @@ export default {
         {
           id: 'build',
           title: 'Range, condition, date',
+          model: { id: 'speak.words.range.build', after: 0 },
           teach: [
             'Say three things in one go:\n\n1. The range: “between 20 and 35 thousand a year”.\n2. What it depends on: “whether the night shift uses the sequence too”.\n3. What would change your view: “after three weeks of measuring at night I can narrow it”.\n\nThis is practice, not a proven formula.',
           ],
@@ -2054,6 +2067,7 @@ export default {
         {
           id: 'two',
           title: 'Two sentences',
+          model: { id: 'speak.words.differ.two', after: 0 },
           teach: [
             'Disagreeing fits in two sentences. First what you understood from the other person or share with them. Then your view, with one reason.\n\n“Yes, but” does the first in one word and takes it straight back: people mostly hear what comes after “but”. This is practice, not proof.\n\nSo make it two separate sentences, with a short silence between them.\n\nIn a short no, “but” is fine. Here you want the other person to keep talking with you.',
           ],
@@ -2264,6 +2278,7 @@ export default {
         {
           id: 'rest',
           title: 'Effect and request',
+          model: { id: 'speak.words.feedback.rest', after: 0 },
           teach: [
             'The effect is something you saw happen or noticed yourself, not what “everyone” thinks. The request is one thing, with a moment.\n\nWarmth is fine if it is true and about them: “Your explanation of line 2 really helped the new operator last week.” Don’t use a sentence like that as wrapping. Say it because you mean it.',
           ],
@@ -2436,6 +2451,7 @@ export default {
         {
           id: 'choose',
           title: 'Choose per person and moment',
+          model: { id: 'speak.words.askortell.choose', after: 0 },
           teach: [
             'Whether to ask or tell is a choice you make per person and per moment.\n\nAsk when they know something you don’t, when they have to learn to do it themselves, and when there is time. Tell when you have a fact they lack, when time is short, or when they ask for your view. If someone can get hurt, say it at once.\n\nWhich style suits whom is in Projects, in the lesson “Coach, direct or delegate”. This is practice, not proof.',
           ],
@@ -2654,6 +2670,7 @@ export default {
         {
           id: 'silence',
           title: 'Then silence',
+          model: { id: 'speak.words.badnews.silence', after: 0 },
           teach: [
             'After the news you stop. Not the cause straight away, not your recovery plan, no “but the good news is”.\n\nThey are busy: with their diary, their boss, the client they promised something. What you say now they half hear. Count to five in your head. If nothing comes, ask: “Do you want the cause first, or what I suggest?”',
           ],

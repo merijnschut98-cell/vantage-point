@@ -36,6 +36,7 @@ export default {
         },
         {
           id: 'make',
+          model: { id: 'speak.talk.open.make', after: 0 },
           title: 'Rebuild with what or how',
           teach: [
             'You already have the closed question in your head. Turn it round: take the answer out and put what or how in front.\n\n“Was it the traffic?” becomes: “What held him up?”\n\nOften this works: “Are you happy with it?” becomes “What do you make of it?”\n\nNot every question has to be open. To check or to decide, closed is fine: “Have the couplers been counted?” or “Do we load at seven or at eight?”',
@@ -241,6 +242,7 @@ export default {
         },
         {
           id: 'which',
+          model: { id: 'speak.talk.hook.which', after: 0 },
           title: 'Which word holds most',
           teach: [
             'One sentence often has several hooks. Pick the word with something still behind it.\n\nWatch for: a judgement (disaster, hassle), a repeat (again, always), or something unfinished (actually, to be honest, as long as…).\n\nNumbers and names usually hold less. You can ask those later.',
@@ -424,6 +426,7 @@ export default {
         },
         {
           id: 'precise',
+          model: { id: 'speak.talk.funnel.precise', after: 0 },
           title: 'Narrow, then check',
           teach: [
             'Now you pick one piece: “Which list was missing?” That is narrow.\n\n“The flamingos’. And the new colleague gave them some of the penguins’.”\n\nLast, you check: say in one sentence what you heard and ask if it is right. “So the flamingos got penguin feed this morning, because the list wasn’t there. Is that right?”\n\nWide, narrow, check: that is the funnel.',
@@ -646,6 +649,7 @@ export default {
         },
         {
           id: 'quiet',
+          model: { id: 'speak.talk.upward.quiet', after: 0 },
           title: 'One question, then nothing',
           teach: [
             'You have asked it. Now comes the hardest count.\n\nDon’t fill the silence with: “…or maybe it’s too early, I understand that too.” That hands her the way out she didn’t need.\n\nLook at her and wait. In “Silence as an instrument” you practise that silence with your voice.',

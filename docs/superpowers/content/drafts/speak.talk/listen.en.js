@@ -44,6 +44,7 @@ export default {
         },
         {
           id: 'wrong',
+          model: { id: 'speak.talk.summary.wrong', after: 0 },
           title: 'You may get it wrong',
           teach: [
             '“No, I don’t mind the trimming. But nobody tells me why they don’t fit.”\n\nYou were off, and now you know. Give this back too: “Ah, you want to know what’s causing it.” No need to say sorry.\n\nThis is where it goes wrong more often:\n1. You say something he didn’t say. “So the drawing is no good.” That is your conclusion.\n2. You repeat everything word for word, like a parrot.\n3. You ask “is that it?” and go on talking yourself.',
@@ -228,6 +229,7 @@ export default {
       parts: [
         {
           id: 'two',
+          model: { id: 'speak.talk.feeling.two', after: 0 },
           title: 'Two messages in one sentence',
           teach: [
             'Gerrit, an operator in a crisps factory, says: “The slicer has been fixed.” Or he says: “Well, that miserable slicer has finally been fixed.”\n\nThe news is the same. Yet the second sentence tells you more. A message often has two halves, content and feeling: what happened, and what it does to him.\n\nIf all you say is “Good, then we can carry on”, you leave the half lying there that he just took trouble over.',
@@ -454,6 +456,7 @@ export default {
         },
         {
           id: 'under',
+          model: { id: 'speak.talk.worry.under', after: 0 },
           title: 'Ask about it, don’t guess',
           teach: [
             '“You’re afraid your mechanics will be judged.” Perhaps it’s true. But you are telling Rianne what she thinks.\n\nBetter to ask one layer deeper. MORE PIES calls that inquiry: “Suppose the board is up. What must not happen then?” If you have a hunch, put it on the table as a question: “Does it play a part that everyone sees the delays?”\n\nAnd then silence. What comes, you give back. You talk about your board after that.',
@@ -676,6 +679,7 @@ export default {
         },
         {
           id: 'invite',
+          model: { id: 'speak.talk.room.invite', after: 0 },
           title: 'An invitation with a way out',
           teach: [
             '“Omar, you’re not saying anything. What do you think?” Five heads turn. Omar thinks it’s fine, he says.\n\nDo it like this: say why you ask him, ask something small, and give him a way out. “Omar, you walked the route yesterday. Is there anything we should know? Later over coffee is fine too.”\n\nIf he says no, it is no. Drop by later. If he tells you something there, first ask: “May I pass that on, without your name?”',

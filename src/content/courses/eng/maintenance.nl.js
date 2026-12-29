@@ -70,6 +70,7 @@ export default {
             kind: 'worked',
             text: 'Een stansbedrijf heeft twee kandidaten. Eerst de hoofdtandwielkast van de bottleneckpers: €60.000 nieuw, 10 weken levertijd. Laten draaien tot hij stuk gaat legt de fabriek wekenlang stil: geen optie.\n\nPreventief reviseren (helemaal uit elkaar halen en opnieuw opbouwen) elke 2 jaar kost €25.000 en maakt een gezonde kast open. Een maandelijkse trillingsronde (een monteur die elke machine op een vaste ronde meet, €3.000 per jaar) plus elk kwartaal olieanalyse (€400 per jaar) ziet lagerschade maanden van tevoren; een lager wisselen in een gepland weekend kost €4.000. Keuze: toestandsafhankelijk.\n\nDan de transportbandmotoren op de inpaklijn: €400, reserves op voorraad, 15 minuten wisselen. Keuze: laten draaien tot hij stuk gaat.',
           },
+          model: { id: 'eng.maintenance.strategies.choose', after: 0 },
           ask: ['r0'],
         },
       ],
@@ -188,6 +189,7 @@ export default {
           ],
           why: ['Onderdelen die schuren, snijden of last dragen verliezen gelijkmatig materiaal, dus de leeftijd voorspelt hun einde. Elektronica en complexe samenstellingen vallen uit door plotselinge oorzaken, dus een oud exemplaar heeft niet meer kans dan een jong.'],
           simpler: ['Denk aan een potlood en een keramische mok. Een potlood wordt bij elke lijn korter, dus de leeftijd zegt wanneer het op is. Een mok kan op elke dag barsten door een klap, nieuw of oud, dus de leeftijd zegt weinig.'],
+          model: { id: 'eng.maintenance.failure.patterns', after: 0 },
           ask: ['r3', 'c0'],
         },
         {
@@ -214,6 +216,7 @@ export default {
               alt: 'Tabel: Weibull β onder, rond en boven 1 betekent vroege uitval, willekeurig falen of slijtage, elk met een eigen aanpak.',
             },
           ],
+          model: { id: 'eng.maintenance.failure.weibull', after: 0 },
           ask: ['r1'],
         },
         {
@@ -489,6 +492,7 @@ export default {
           ],
           why: ['Hoe een onderdeel faalt bepaalt welke check het kan vangen: slijtage zie je na verloop van tijd, een verborgen fout vraagt een test. Het juiste interval volgt dus uit de storing, niet uit gewoonte.'],
           simpler: ['Denk aan de abonnementen op je telefoon. Je bekijkt ze stuk voor stuk en houdt sommige, zegt andere op, zet een deel op een goedkoper pakket, of ruilt ze in voor een app die het beter doet.'],
+          model: { id: 'eng.maintenance.pmreview.outcomes', after: 0 },
           ask: ['r1'],
         },
         {
@@ -655,6 +659,7 @@ export default {
           ],
           why: ['Een operator is de hele dag bij de machine en merkt wat verandert, terwijl een monteur af en toe langskomt. Schoonmaken, inspecteren, smeren en aandraaien zijn eenvoudig genoeg om over te dragen, en schoonmaken dwingt tot goed kijken.'],
           simpler: ['Denk aan een piloot die voor elke vlucht rond het vliegtuig loopt en naar de wielen, de vleugels en de brandstof kijkt. De werkplaats ziet het vliegtuig alleen bij de grote controle. De piloot merkt het losse of lekkende onderdeel dus op tijd.'],
+          model: { id: 'eng.maintenance.tpm.pillars', after: 0 },
           ask: ['r2'],
         },
         {
@@ -792,6 +797,7 @@ export default {
           ],
           why: ['Een vage opdracht als “zorg ervoor” laat iedereen zelf bepalen wat dat betekent. Een blad dat de controle, de plek, de methode en de grens noemt, maakt het resultaat voor iedereen gelijk.'],
           simpler: ['Denk aan een breipatroon met het aantal steken, de stappen en een foto van de afgewerkte trui. Iedereen breit dezelfde trui, in plaats van te raden bij een vaag “brei iets warms”.'],
+          model: { id: 'eng.maintenance.cilt.standard', after: 0 },
           ask: ['r4'],
         },
         {
@@ -802,6 +808,7 @@ export default {
           ],
           why: ['Een check die gereedschap of een getraind oog vraagt, wordt overgeslagen. Een streep, markering of gekleurde zone maakt normaal zichtbaar in een oogopslag, dus iedereen ziet wanneer er iets is veranderd.'],
           simpler: ['Denk aan een aquariumthermometer met een groene band. Je leest geen getal af. Je ziet in een oogopslag dat de naald de band verlaten heeft en het water te warm of te koud is.'],
+          model: { id: 'eng.maintenance.cilt.visual', after: 0 },
           ask: ['r2'],
         },
         {
@@ -939,6 +946,7 @@ export default {
           ],
           why: ['Een grote verandering houdt beter in kleine, geordende stappen. Elke stap bouwt voort op de vorige: schoonmaken laat de fouten zien, dan worden de bronnen opgelost, dan komen de standaarden, dan wordt de inspectievaardigheid opgebouwd.'],
           simpler: ['Denk aan het beklimmen van een ladder. Je komt niet bij de hoogste sport zonder op de sporten eronder te staan, en elke sport draagt je pas als de sport eronder houdt.'],
+          model: { id: 'eng.maintenance.amsteps.steps', after: 0 },
           ask: ['r4'],
         },
         {
@@ -1092,6 +1100,7 @@ export default {
           ],
           why: ['Elke pijler dekt een andere kant van het machineleven, van dagelijkse zorg tot ontwerp en training. Een nette werkplek eronder maakt problemen zichtbaar, zodat elke pijler iets stevigs heeft om op te bouwen.'],
           simpler: ['Denk aan een tafel. Het blad ligt alleen recht als alle poten er zijn en op een vlakke vloer staan, dus de poten en de vloer eronder tellen zwaarder dan het blad.'],
+          model: { id: 'eng.maintenance.pillars.pillars', after: 0 },
           ask: ['r4'],
         },
         {
@@ -1102,6 +1111,7 @@ export default {
           ],
           why: ['Gereedschappen laten alleen zien wat mensen deden. Een verlies in uren of euro’s laat zien wat de machine niet opleverde, zodat de inzet naar het grootste gat gaat en voortgang later te controleren is.'],
           simpler: ['Denk aan een emmer met gaten. Voordat je meer water erin giet, kijk je waar het eruit loopt en hoe snel. Zo stop je het grootste gat dicht en niet een onbelangrijk spleetje.'],
+          model: { id: 'eng.maintenance.pillars.losses', after: 0 },
           ask: ['r0', 'r1'],
         },
         {
@@ -1268,6 +1278,7 @@ export default {
           ],
           why: ['Elke fase laat zien wie op wie wacht en waar klussen blijven hangen. Terugkoppeling en storingscodes maken van een gesloten klus data, zodat terugkerende storingen en hun oorzaken zichtbaar worden in plaats van te verdwijnen achter het woord gemaakt.'],
           simpler: ['Denk aan het volgen van een pakket. Elke fase wordt vastgelegd, van afgegeven tot bezorgd, en een notitie aan het eind over wat er gebeurde laat zien waar pakketten steeds weer misgaan.'],
+          model: { id: 'eng.maintenance.cmms.flow', after: 0 },
           ask: ['r3', 'c0', 'c1'],
         },
         {
@@ -1278,6 +1289,7 @@ export default {
           ],
           why: ['Zorg en reservedelen kosten geld, dus ze gaan naar waar uitval het zwaarst weegt: veiligheid, kwaliteit, output en geen tweede machine. Asset voor asset scoren vervangt de luidste stem door een rangorde die je kunt vergelijken.'],
           simpler: ['Denk aan triage op een spoedeisende hulp. De verpleegkundige sorteert binnenkomers op hoe ernstig het is en hoe snel het erger wordt, zodat de schaarse artsen naar de gevallen gaan waar wachten de meeste schade doet.'],
+          model: { id: 'eng.maintenance.cmms.criticality', after: 0 },
           ask: ['r2'],
         },
         {
@@ -1288,6 +1300,7 @@ export default {
           ],
           why: ['Delen door de uren van de ploeg per week maakt van een stapel uren de tijd die de ploeg nodig heeft om die weg te werken. PM-compliance voegt de andere helft toe: worden de geplande preventieve taken ook echt gedaan.'],
           simpler: ['Denk aan een wasmand. Een mand die altijd leeg is, betekent dat er kleren niet worden verzameld, en een mand die overloopt betekent dat het wassen het niet bijhoudt.'],
+          model: { id: 'eng.maintenance.cmms.backlog', after: 0 },
           ask: ['r0', 'r1'],
         },
         {
@@ -1731,6 +1744,7 @@ export default {
           ],
           why: ['Output gaat verloren als een lijn stilstaat, dus werk dat alleen in een stop kan wordt in één geplande periode verzameld. Fasen dwingen af dat de klussenlijst kritisch bekeken en voorbereid wordt voordat de lijn stopt.'],
           simpler: ['Denk aan een winkel die dicht is voor verbouwing. Elke dag dicht kost de omzet en het loon van de bouwers, dus het werk wordt tot op het uur gepland.'],
+          model: { id: 'eng.maintenance.shutdown.scope', after: 0 },
           ask: ['r4', 'c0'],
         },
         {
@@ -1751,6 +1765,7 @@ export default {
           ],
           why: ['Een deel van de groei kun je niet wegbevriezen: emergent work gaat eerder stuk en discovery work blijft verborgen tot installaties open zijn. Een reserve dekt dat af, en de langste keten van afhankelijke klussen bepaalt de einddatum.'],
           simpler: ['Denk aan een kleermaker die een oude jas vermaakt. Sommige mottengaten zie je pas als de voering open is, dus de offerte laat ruimte voor verrassingen.'],
+          model: { id: 'eng.maintenance.shutdown.growth', after: 0 },
           ask: ['r1', 'r2'],
         },
         {
@@ -1891,6 +1906,7 @@ export default {
           ],
           why: ['Tijd delen door het aantal storingen maakt van een lang logboek een typische tijd tussen storingen of een typische reparatie. Betrouwbaarheid en onderhoudbaarheid worden aparte getallen, zodat een team ziet welke van de twee beter moet.'],
           simpler: ['Denk aan een kantoorprinter die af en toe vastloopt. De printtijd gedeeld door het aantal keer vastlopen zegt hoe lang de printer gewoonlijk draait tussen storingen, en de gemiddelde tijd om een storing te verhelpen is de andere maat.'],
+          model: { id: 'eng.maintenance.metrics.defs', after: 0 },
           ask: ['r0'],
         },
         {
@@ -1901,6 +1917,7 @@ export default {
           ],
           why: ['Reparatietijd is meer dan de reparatie zelf: de klok loopt terwijl mensen merken, bellen, lopen, wachten en testen. Het grootste deel is meestal wachten, dus het wachten verkorten wint vaak van sneller werken.'],
           simpler: ['Denk aan een ambulance-oproep. Van de hele tijd vanaf de oproep tot de patiënt behandeld wordt, is maar een klein deel de behandeling zelf; de rest is rijden, het adres vinden en binnenkomen.'],
+          model: { id: 'eng.maintenance.metrics.repair', after: 0 },
           ask: ['r2', 'c0'],
         },
         {
@@ -2044,6 +2061,7 @@ export default {
           ],
           why: ['De norm splitst werk naar het moment ten opzichte van een fout, zodat iedereen dezelfde woorden gebruikt. Correctief werk splitsen naar urgentie scheidt de reparatie die niet kan wachten van die welke wel kan.'],
           simpler: ['Denk aan een lift in een kantoorgebouw. Een onderhoudsbeurt voordat de lift stukgaat is de ene soort werk, en een reparatie nadat de lift vastzit is een andere. Als de lift vastzit, repareert de monteur meteen, of blijft de lift tot het weekend buiten gebruik.'],
+          model: { id: 'eng.maintenance.workmix.kinds', after: 0 },
           ask: ['r6'],
         },
         {
@@ -2054,6 +2072,7 @@ export default {
           ],
           why: ['Voorbereiding is een andere vraag dan timing. Werk kan correctief en toch voorbereid zijn, of preventief en toch niet voorbereid, dus geplande tegen ongeplande uren laten zien hoeveel brandjes blussen verborgen zit.'],
           simpler: ['Denk aan een gebarsten raam. Je kunt volgende week een glaszetter inplannen, die het glas opmeet en op de dag zelf meebrengt, of je plakt vanavond in de haast een plastic folie voor het raam. Beide zijn reparaties, maar alleen de eerste is voorbereid werk.'],
+          model: { id: 'eng.maintenance.workmix.planned', after: 0 },
           ask: ['r2', 'r4'],
         },
         {
@@ -2223,6 +2242,7 @@ export default {
           ],
           why: ['Maten die eerst bewegen laten een team bijsturen, terwijl maten die het resultaat tonen bewijzen of het sturen werkte. Een kleine set van beide, elk met een kaart, houdt de aandacht bij wat telt.'],
           simpler: ['Denk aan een wandelaar. Het kompas laat zien welke kant je nu op gaat, terwijl de stappenteller laat zien hoe ver je gekomen bent. Een goede set maten heeft beide soorten nodig.'],
+          model: { id: 'eng.maintenance.kpiset.set', after: 0 },
           ask: ['r2', 'c1'],
         },
         {

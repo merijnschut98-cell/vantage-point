@@ -45,6 +45,7 @@ export default {
         },
         {
           id: 'detail',
+          model: { id: 'speak.talk.opener.detail', after: 0 },
           title: 'Eén ding van jezelf, dan terug',
           teach: [
             'Na de opener geef je iets kleins van jezelf, je eigen detail: “Ik kwam op de fiets, dat was een vergissing.” Dan één vraag terug: “Jij ook nat geworden?”\n\nHet detail geeft haar iets om op te reageren. De vraag laat zien dat het niet alleen over jou gaat.\n\nHoud het klein. Eén detail is genoeg; je levensverhaal bewaar je voor een lange treinreis. En één vraag, geen rijtje.',
@@ -239,6 +240,7 @@ export default {
         },
         {
           id: 'stop',
+          model: { id: 'speak.talk.exit.stop', after: 0 },
           title: 'Eén slotzin, met een echte reden',
           teach: [
             'Een praatje mag op. Sluit het zelf af met een slotzin: iets aardigs over wat hij vertelde, plus waarom je gaat. “Ik moet om één uur aan de testbank staan. Succes met je caravan.”\n\nNeem de echte reden. Wie “even koffie halen” zegt en aan zijn bureau gaat zitten, wordt gezien. Niets bijzonders te doen? “Ik ga weer aan de slag” is waar genoeg.\n\nEn dan ga je ook echt.',
@@ -441,6 +443,7 @@ export default {
         },
         {
           id: 'curious',
+          model: { id: 'speak.talk.floor.curious', after: 0 },
           title: 'Nieuwsgierig, niet wroeten',
           teach: [
             'Vraag naar wat voor je neus gebeurt: “Waar kijk je naar, bij zo’n fles?” Daar weet hij alles van en jij niets, en dat mag je laten merken.\n\nLaat nog weg: wie er slordig werkt, wat hij verdient, hoe het thuis is, en wat hij van zijn baas vindt. Schrijf je iets op, zeg dan waarvoor en of zijn naam erbij staat. Weet je dat niet, zeg dat ook, en zoek het uit.',
@@ -687,6 +690,7 @@ export default {
         },
         {
           id: 'tactic',
+          model: { id: 'speak.talk.business.tactic', after: 0 },
           title: 'Als gezelligheid een truc wordt',
           teach: [
             'Belangstelling wordt een truc als er een bijbedoeling achter zit die je niet hardop zou zeggen.\n\nToets jezelf. Had je naar het examen van haar zoon gevraagd als er nooit een opdracht in zat? Zou je kunnen zeggen waarom je het vraagt?\n\nAlarmbellen: je onthoudt privézaken om ze te gebruiken, je bent het ineens met alles eens, of elk gezellig gesprek eindigt bij jullie diensten.\n\nBetrap je jezelf? Laat het aanbod vandaag zitten.',

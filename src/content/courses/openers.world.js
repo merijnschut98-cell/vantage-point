@@ -169,4 +169,74 @@ export default {
       en: 'At Expert you set the figures next to work, pensions and housing. You learn to ask what a headline number counts, over which years and with what margin. That way you can push back well on a client who plans ahead.',
     },
   },
+  'world.power/netherlands': {
+    2: {
+      nl: 'Welke weg legt een wet af? Op Werkkennis volg je hem van ministerie tot Staatsblad. Je ziet wie wat mag en welke laag over een probleem gaat. Zo kun je vragen in welke stap iets zit.',
+      en: 'Which way does a law travel? At Working knowledge you follow it from ministry to gazette. You see who may do what and which level of government handles a problem. That way you can ask which step something is at.',
+    },
+    3: {
+      nl: 'Hoe ontstaat een kabinet, en hoe eindigt het? Dat is Gevorderd. Je leert vier manieren van vallen en wat een demissionair kabinet nog doet. Daarna weeg je wat een akkoord of een val voor een dossier betekent.',
+      en: 'How is a cabinet born, and how does it end? That is Advanced. You learn four ways to fall and what a caretaker cabinet still does. Then you can weigh what an agreement or a fall means for a file.',
+    },
+    4: {
+      nl: 'Wie wordt er gehoord voor een besluit valt? Dat vraag je bij Expert. Je ziet de polder, de adviseurs en de lobby, met de netsector als voorbeeld. Daarna weet je via wie, op welke stap en wat een advies waard is.',
+      en: 'Who is heard before a decision is made? That is the Expert question. You see the polder, the advisers and lobbying, with the grid sector as the example. Afterwards you know through whom, at which step and what an advice is worth.',
+    },
+  },
+  'world.power/eu': {
+    2: {
+      nl: 'Op Werkkennis kijk je wie wat doet in de EU. Je ziet wie voorstelt, wie beslist en waarom er drie raden zijn. Daarna kun je bij een nieuwsbericht vragen wie er iets besloot.',
+      en: 'At Working knowledge you look at who does what in the EU. You see who proposes, who decides and why there are three councils. Afterwards you can ask of a news item who decided something.',
+    },
+    3: {
+      nl: 'Met Gevorderd volg je een EU-regel tot op de fabrieksvloer. Je ziet waarom dezelfde regel soms per land anders is en soms niet. Daarna weet je welke tekst voor je klant geldt.',
+      en: 'With Advanced you follow an EU rule down to the factory floor. You see why the same rule sometimes differs by country and sometimes not. Afterwards you know which text binds your client.',
+    },
+    4: {
+      nl: 'Bij Expert vraag je wie het laatste woord heeft. Je weegt meerderheid tegen veto, ziet hoe een land lid wordt en hoort wie wat vindt over meer of minder EU. Daarna kun je het aan tafel uitleggen zonder kant te kiezen.',
+      en: 'With Expert you ask who has the last word. You weigh majority against veto, see how a country joins and hear who thinks what about more or less EU. Afterwards you can explain it at the table without taking sides.',
+    },
+  },
+  'world.power/systems': {
+    2: {
+      nl: 'Hoe worden stemmen zetels? Op Werkkennis zie je evenredig tellen, districten, drempels en de Amerikaanse kiesmannen. Daarna kun je uitleggen waarom meer stemmen niet altijd meer zetels geven.',
+      en: 'How do votes become seats? At Working knowledge you see proportional counting, districts, thresholds and the American electors. Afterwards you can explain why more votes do not always mean more seats.',
+    },
+    3: {
+      nl: 'Hoe verzwakt of herstelt een democratie? Op Gevorderd leer je hoe onderzoekers dat meten en waar critici aan twijfelen. Bij een kop met een percentage vraag je dan wie er telde.',
+      en: 'How does a democracy weaken or recover? With Advanced you learn how researchers measure it and where critics have doubts. Then you can ask of a headline with a percentage who did the counting.',
+    },
+    4: {
+      nl: 'Peilingen en uitslagen lees je bij Expert. Je ziet waar de marge vandaan komt en waarom een land veel of weinig partijen heeft. Daarna weet je welke vraag je bij een zetelverschil eerst stelt.',
+      en: 'Reading polls and results is what you do at Expert. You see where the margin comes from and why a country has many or few parties. Afterwards you know which question to ask first about a gap in seats.',
+    },
+  },
+  'world.power/order': {
+    2: {
+      nl: 'Op Werkkennis lees je twee regels die mensen vaak aanhalen, over het veto en over artikel 5. Je ziet wat er nodig is voor een besluit en wat hulp na een aanval wel en niet betekent.',
+      en: 'At Working knowledge you read two rules people often quote, on the veto and on Article 5. You see what a decision needs and what help after an attack does and does not mean.',
+    },
+    3: {
+      nl: 'Met Gevorderd kijk je waarom oorlogen beginnen terwijl ze beide kanten duur komen te staan, en hoe ze ophouden. Daarna kun je bij zo’n gesprek een rustige vraag stellen over wat partijen niet weten of niet vertrouwen.',
+      en: 'With Advanced you look at why wars start although they cost both sides dearly, and how they stop. Afterwards you can ask a calm question about what the sides do not know or do not trust.',
+    },
+    4: {
+      nl: 'Bij Expert bekijk je hetzelfde nieuws door drie brillen. Je leert wat elke bril vraagt en wat hij mist. Daarna kun je bij een stellige uitspraak een vraag stellen die het gesprek verder helpt.',
+      en: 'With Expert you look at the same news through three lenses. You learn what each lens asks and what it misses. Afterwards you can answer a firm statement with a question that moves the talk on.',
+    },
+  },
+  'world.power/conflict': {
+    2: {
+      nl: 'Hoe loopt een oorlog af? Op Werkkennis volg je er drie die voorbij zijn, van het eerste schot tot wat openbleef. Je ziet drie manieren waarop het vechten stopt. Straks kun je zeggen welk einde iemand eigenlijk verwacht.',
+      en: 'How does a war end? At Working knowledge you follow three that are over, from the first shot to what stayed open. You see three ways the fighting stops. Then you can say which ending someone is really expecting.',
+    },
+    3: {
+      nl: 'Wat is er anders aan de oorlogen van nu? Op Gevorderd kijk je naar twee ervan. Je ziet ook wat gelijk bleef. Daarna kun je uitleggen waarom een oorlog jaren kan duren.',
+      en: 'What is different about the wars of today? With Advanced you look at two of them. You also see what stayed the same. Then you can explain why a war can last for years.',
+    },
+    4: {
+      nl: 'Oorlogsnieuws leren wegen doe je bij Expert. Je leert drie soorten dodentallen, woorden die een rechter moet vaststellen en de ruzie over oorzaak en einde. Daarna weet je wat je bij een getal eerst vraagt.',
+      en: 'Weighing war news is what you do at Expert. You learn three kinds of death count, words a court has to establish and the dispute about cause and ending. Afterwards you know what to ask first about a number.',
+    },
+  },
 };
