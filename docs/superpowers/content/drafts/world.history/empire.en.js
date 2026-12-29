@@ -186,7 +186,7 @@ export default {
     },
     {
       id: 'world.history.ending',
-      gist: 'The Netherlands earned from its colonies, paid the owners in 1863 and lost Indonesia after a war between 1945 and 1949.',
+      gist: 'The Netherlands earned from its colonies, paid the owners in 1863 and handed over power in Indonesia after a war (1945-1949).',
       title: 'How it worked and how it ended',
       noModel: 'A timeline from 1945 to 1949 as a picture is enough; there is no model or framework for a separate card.',
       pre: [

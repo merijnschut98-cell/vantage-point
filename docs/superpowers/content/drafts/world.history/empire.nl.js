@@ -186,7 +186,7 @@ export default {
     },
     {
       id: 'world.history.ending',
-      gist: 'Nederland verdiende aan zijn koloniën, betaalde in 1863 de eigenaren en verloor Indonesië na een oorlog tussen 1945 en 1949.',
+      gist: 'Nederland verdiende aan zijn koloniën, betaalde in 1863 de eigenaren en droeg na een oorlog (1945-1949) de macht in Indonesië over.',
       title: 'Hoe het werkte en hoe het eindigde',
       noModel: 'Een tijdlijn van 1945 tot 1949 als plaatje volstaat; er is geen model of kader voor een aparte kaart.',
       pre: [
