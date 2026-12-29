@@ -36,7 +36,7 @@ export function certline(m, L) {
   out.push(...text(150, 104, L(m.confirm), { width: 260, cls: 'mc-m' }));
   out.push(line(8, 134, 292, 134, 'mc-rule'));
   out.push(line(24, 176, 130, 176, 'mc-spine'), circle(24, 176, 10, 'mc-node-on'), line(130, 176, 232, 176, 'mc-thin'), path('M232 164L252 188M252 164L232 188', 'mc-curve'));
-  out.push(...text(168, 158, L(m.still), { width: 240, cls: 'mc-m' }), ...text(276, 214, L(m.lapsed), { width: 250, anchor: 'end', cls: 'mc-b' }));
+  out.push(...text(150, 153, L(m.still), { width: 240, cls: 'mc-m' }), ...text(276, 214, L(m.lapsed), { width: 250, anchor: 'end', cls: 'mc-b' }));
   return [out, 236];
 }
 
