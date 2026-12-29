@@ -77,7 +77,7 @@ export default {
           hint: 'Denk aan de vragen die een minister in zo’n debat krijgt.',
           options: ['Zij benoemt de ministers en kan hen na een verkiezing vervangen', 'Zij controleert of de regering haar werk goed doet', 'Zij voert de wetten uit die zij zelf heeft gemaakt', 'Zij controleert of de rechters de wetten goed toepassen'],
           answer: 'Zij controleert of de regering haar werk goed doet',
-          why: 'De Kamer maakt wetten samen met de regering en controleert of zij haar werk goed doet. Ministeries worden door ministers geleid, en de Koning en de minister tekenen de wet.',
+          why: 'De Kamer maakt wetten samen met de regering en controleert of zij haar werk goed doet. De Kamer benoemt de ministers niet, en wetten uitvoeren is het werk van de regering.',
         },
         {
           q: 'Een collega zegt aan de koffietafel: “Bij de verkiezingen kies ik de minister die ik wil.” Wat leg je hem uit?',
@@ -169,7 +169,7 @@ export default {
       pre: [
         {
           q: 'Raad eens: een wetsvoorstel is door de Tweede Kamer. Wat mag de Eerste Kamer er nog aan veranderen?',
-          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
+          lintOk: 'Uitvoering is echt waar de senaat op let, en kleine fouten herstellen klinkt redelijk; het recht van amendement ontbreekt.',
           hint: 'Denk aan wat de Eerste Kamer wel en niet mag doen met een tekst.',
           options: ['Kleine fouten, als de minister en de Tweede Kamer het goedvinden', 'De delen over uitvoering, want daar let zij vooral op', 'Niets, zij kan het voorstel alleen aannemen of verwerpen', 'Niets, zij mag alleen advies geven aan de Tweede Kamer'],
           answer: 'Niets, zij kan het voorstel alleen aannemen of verwerpen',
@@ -221,7 +221,7 @@ export default {
           id: 'layers',
           title: 'Meer dan Den Haag',
           teach: [
-            'Nederland kent het Rijk, 12 provincies, 342 gemeenten (stand januari 2026) en 21 waterschappen. Een waterschap zorgt voor dijken, sluizen, het waterpeil en het zuiveren van afvalwater. Het grootste deel van het bestuur wordt gekozen.\n\nRijk, provincie en gemeente heten ook wel het Huis van Thorbecke, naar de minister die in 1848 de basis legde. De waterschappen zijn daarin geen eigen verdieping: zie ze als het gemaal naast het huis.',
+            'Nederland kent het Rijk, 12 provincies, 341 gemeenten (vanaf 1 januari 2027, in 2026 waren het er 342) en 21 waterschappen. Een waterschap zorgt voor dijken, sluizen, het waterpeil en het zuiveren van afvalwater. Het grootste deel van het bestuur wordt gekozen.\n\nRijk, provincie en gemeente heten ook wel het Huis van Thorbecke, naar de minister die in 1848 de basis legde. De waterschappen zijn daarin geen eigen verdieping: zie ze als het gemaal naast het huis.',
           ],
           why: ['Elke laag heeft eigen taken. Wie aan het verkeerde loket klopt, verliest tijd, hoe goed de vraag ook is.'],
           simpler: ['Denk aan een groot bedrijf: hoofdkantoor, regio, vestiging en een aparte dienst voor het water. Een klacht over de dijk hoort niet bij de vestigingsmanager.'],
@@ -257,7 +257,7 @@ export default {
         },
         {
           q: 'Een collega zegt over de provinciale verkiezingen: “Dat gaat alleen over de provincie, dus mij maakt het niet uit.” Wat vertel je hem?',
-          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
+          lintOk: 'Informateur en advies komen uit de lessen ernaast; wie de provincie met Den Haag verbindt, vult daar zo iets in.',
           hint: 'Wie kiest de 75 leden van de senaat?',
           options: ['De Statenleden geven ook advies over wetsvoorstellen uit Den Haag', 'De Statenleden kiezen ook wie er in de Eerste Kamer komt', 'De Statenleden keuren ook landelijke wetten goed voordat die ingaan', 'De Statenleden stemmen ook mee over wie er informateur wordt'],
           answer: 'De Statenleden kiezen ook wie er in de Eerste Kamer komt',
@@ -1105,7 +1105,7 @@ export default {
           hint: 'Bij welk soort moet een land eerst zelf een wet schrijven?',
           options: ['Een richtlijn, omdat de EU-tekst voor beide dezelfde uiterste datum noemt', 'Een verordening, omdat de EU-tekst zelf in beide landen geldt', 'Een verordening, omdat beide landen de tekst in een eigen wet overnemen', 'Een richtlijn, omdat de EU-tekst zelf aan beide dezelfde eisen stelt'],
           answer: 'Een verordening, omdat de EU-tekst zelf in beide landen geldt',
-          why: 'Een verordening geldt rechtstreeks en in haar geheel, dus met dezelfde tekst. Een richtlijn wordt per land een eigen wet, ook als beide landen op tijd zijn. Een voorstel verplicht nog niets.',
+          why: 'Een verordening geldt rechtstreeks en in haar geheel, dus met dezelfde tekst. Een richtlijn wordt per land een eigen wet, ook als beide landen op tijd zijn.',
         },
         {
           q: 'Een klant vraagt in 2026 vanaf wanneer een EU-richtlijn zijn Nederlandse fabriek plichten geeft. Nederland heeft haar intussen in een wet omgezet. Wat is de beste plek om de datum na te kijken?',
@@ -1125,7 +1125,7 @@ export default {
         },
         {
           q: 'Een klant met fabrieken in Nederland en Duitsland ziet dat dezelfde EU-richtlijn in Nederland strengere eisen geeft dan in Duitsland. Zijn directeur wil weten waar dat verschil vandaan komt. Wat is de beste eerste stap?',
-          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
+          lintOk: 'Beide wetten of toezichthouders vergelijken is een echte eerste reflex; het laat niet zien wat Nederland zelf toevoegde.',
           kind: 'best',
           hint: 'Welke twee teksten moet je naast elkaar zien om de vraag van de directeur te beantwoorden?',
           options: ['De ingangsdatum van de Nederlandse wet naast die van de Duitse leggen', 'De Nederlandse toezichthouder naast de Duitse leggen: wie is strenger?', 'In de EU-richtlijn nalezen welk doel de landen moeten halen', 'De Nederlandse eisen naast die uit de EU-richtlijn leggen'],
@@ -1535,7 +1535,7 @@ export default {
       pre: [
         {
           q: 'Raad eens: bij de Britse verkiezingen van 2024 kreeg de grootste partij 33,7 procent van de stemmen. Welk deel van de zetels kreeg zij?',
-          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
+          lintOk: 'De andere antwoorden zijn delen van een geheel, zoals een schatting ze vraagt; een derde is wat evenredig tellen zou geven.',
           hint: 'In Groot-Brittannië telt men per district, niet landelijk.',
           options: ['Ongeveer een derde', 'Ongeveer de helft', 'Bijna twee derde', 'Meer dan drie kwart'],
           answer: 'Bijna twee derde',
@@ -1721,8 +1721,8 @@ export default {
           id: 'measure',
           title: 'Hoe men meet',
           teach: [
-            'V-Dem, met een instituut aan de universiteit van Göteborg, vraagt ruim 4.200 wetenschappers en landenexperts om scores op meer dan 600 kenmerken. Veel is niet direct te zien: dat een parlement de regering mag onderzoeken staat in de wet, of het dat doet, vraagt een expertoordeel. Een rekenmodel voegt de scores samen, met een onzekerheid. Elk jaar rekent V-Dem ook oudere jaren opnieuw uit.',
-            'Het rapport gebruikt vier hokjes, uit Regimes of the World (2018): gesloten autocratie (geen verkiezingen met meer partijen), electorale autocratie (wel, maar niet vrij genoeg), electorale democratie (vrije verkiezingen) en liberale democratie (ook rechters en parlement houden de regering in toom). 21 landen zitten in een grijze zone: onzeker is aan welke kant van de lijn ze horen. Freedom House telt anders: punten voor politieke rechten en burgerlijke vrijheden.',
+            'V-Dem, met een instituut aan de universiteit van Göteborg, vraagt ruim 4.200 wetenschappers en landenexperts om scores op meer dan 600 kenmerken. Veel is niet direct te zien. In de wet staat dat een parlement de regering mag onderzoeken; of het dat ook doet, moet een kenner beoordelen (een expertoordeel). Een rekenmodel voegt de scores samen, met een onzekerheid. Elk jaar rekent V-Dem ook oudere jaren opnieuw uit.',
+            'Het rapport gebruikt vier hokjes, uit Regimes of the World (2018): gesloten autocratie (geen verkiezingen met meer partijen), electorale autocratie (wel, maar niet vrij genoeg), electorale democratie (vrije verkiezingen) en liberale democratie (ook rechters en parlement houden de regering in toom). 21 landen zitten in een grijze zone: het is onzeker aan welke kant van de lijn ze horen. Freedom House telt anders: punten voor politieke rechten en burgerlijke vrijheden.',
           ],
           why: ['Vrijheid van pers of rechtspraak kun je niet wegen op een weegschaal. Iemand moet oordelen, en dan is de vraag hoe zorgvuldig.', 'Vakjes maken een ingewikkeld beeld leesbaar. Vlak bij een grens kan een klein verschil het hele etiket omdraaien.'],
           simpler: ['Zie het als een audit: sommige dingen kun je uit papier halen, voor andere vraag je mensen die de praktijk kennen, en je telt hun antwoorden samen.', 'Het is als energielabels: handig om te vergelijken, maar een huis op de grens tussen twee letters zegt dat de letter niet alles vertelt.'],
@@ -2068,7 +2068,7 @@ export default {
       pre: [
         {
           q: 'Raad eens: de Verenigde Naties (VN) hebben zes hoofdorganen. Vijf zitten in New York. Waar zit de zesde?',
-          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
+          lintOk: 'Genève, Wenen en Brussel huisvesten echt grote internationale organisaties, dus ze liggen voor de hand.',
           hint: 'Het is het orgaan dat juridische uitspraken doet.',
           options: ['In de Zwitserse stad Genève', 'In de Oostenrijkse stad Wenen', 'In de Nederlandse stad Den Haag', 'In de Belgische stad Brussel'],
           answer: 'In de Nederlandse stad Den Haag',
@@ -2143,7 +2143,7 @@ export default {
         },
         {
           q: 'In de Algemene Vergadering van de VN stemmen een land met ruim een miljard inwoners en een eilandstaat met honderdduizend inwoners over hetzelfde voorstel. Hoe zwaar tellen hun stemmen?',
-          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
+          lintOk: 'Naar inwoners of betaling wegen gebeurt in andere organisaties, zoals bij de dubbele meerderheid in de EU.',
           hint: 'De VN rekent in staten.',
           options: ['Naar inwoners, dus die van het grote land zwaarder', 'Naar betaling, dus die van de grootste betaler zwaarder', 'Even zwaar, maar het eiland mag alleen adviseren', 'Even zwaar, want elk lid heeft daar één stem'],
           answer: 'Even zwaar, want elk lid heeft daar één stem',
@@ -2249,7 +2249,7 @@ export default {
           id: 'nine',
           title: 'Negen en geen nee',
           teach: [
-            'Voor een besluit, zoals een resolutie, zijn negen stemmen voor nodig. Gaat het om meer dan de werkwijze van de Raad, dan mag ook geen permanent lid tegen stemmen. Dat is het veto.\n\nWil een permanent lid niet voor zijn en ook niet blokkeren, dan kan het zich onthouden. Zijn er negen stemmen voor, dan gaat het besluit door.',
+            'Een resolutie is de tekst van een besluit. Om die aan te nemen, moeten minstens negen leden voorstemmen. Gaat het om meer dan de werkwijze van de Raad, dan mag ook geen permanent lid tegenstemmen. Dat is het veto.\n\nWil een permanent lid niet voor zijn en ook niet blokkeren, dan kan het zich onthouden. Zijn er negen stemmen voor, dan gaat het besluit door.',
           ],
           why: ['De twee eisen werken samen. Een grote meerderheid helpt niet als één permanent lid nee zegt, en zonder negen stemmen voor helpt het niet dat niemand nee zegt.'],
           simpler: ['Stel je twee sloten op één deur voor: het eerste slot vraagt negen stemmen voor, het tweede dat geen van de vijf permanente leden tegenstemt.'],
@@ -2398,7 +2398,7 @@ export default {
       pre: [
         {
           q: 'Een onderzoeker keek hoe gewapende conflicten tussen 1946 en 2005 eindigden. Wat gebeurde het vaakst, denk je?',
-          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
+          lintOk: 'Winnen, tekenen en ingrijpen zijn de eindes die iedereen kent; dat het vechten gewoon ophoudt, verwacht bijna niemand.',
           hint: 'Het gebeurt vaak zonder dat het groot in het nieuws komt.',
           options: ['Een van de partijen won, maar pas na jaren', 'De partijen tekenden een vredesakkoord', 'Het vechten hield gewoon op', 'Een buitenlands leger greep in'],
           answer: 'Het vechten hield gewoon op',
@@ -2457,7 +2457,7 @@ export default {
           id: 'deter',
           title: 'Afschrikken',
           teach: [
-            'Afschrikking is de ander van een stap afhouden door duidelijk te maken wat die hem kost. Daarvoor moet je het kunnen, je hebt geloofwaardigheid nodig (de ander moet geloven dat je het doet), en de boodschap moet aankomen. Thomas Schelling (1966) schreef over militaire macht als onderhandelingsmacht.\n\nHet faalt als niemand de dreiging gelooft of niemand weet waar de grens ligt.',
+            'Afschrikking is de ander van een stap afhouden door duidelijk te maken wat die hem kost. Daar zijn drie dingen voor nodig: je moet het kunnen, de ander moet geloven dat je het doet (geloofwaardigheid), en de boodschap moet aankomen. Thomas Schelling (1966) schreef over militaire macht als onderhandelingsmacht.\n\nHet faalt als niemand de dreiging gelooft of niemand weet waar de grens ligt.',
             'Beide rapporten over de Falklandoorlog gaan ook hierover. Franks: de Britten hadden Argentinië gewaarschuwd voor de gevolgen. Hun regering had begin maart 1982 breder kunnen nadenken over een extra afschrikkende stap. Of dat de landing had voorkomen, valt niet te zeggen.\n\nRattenbach: de Argentijnse regering rekende niet op een militair antwoord.\n\nOnze lezing: een waarschuwing schrikt alleen af als de ander haar gelooft.',
           ],
           why: ['Afschrikking draait om wat de ander gelooft, niet alleen om wat je bezit.', 'Een onderzoek achteraf kan zeggen wat er anders had kunnen gaan, en toch niet weten of het had geholpen.'],
@@ -2479,7 +2479,7 @@ export default {
           title: 'Hoe het ophoudt',
           teach: [
             'Joakim Kreutz (2010) telde hoe gewapende conflicten van 1946 tot 2005 eindigden. Vaker dan met een overwinning of een vredesakkoord hield het vechten gewoon op. Overwinningen kwamen meer voor bij korte conflicten.',
-            'Drie soorten einde. Een overwinning: in de Falklandoorlog gaven de Argentijnse troepen zich op 14 juni 1982 over. Een bestand: Iran en Irak, 20 augustus 1988, zonder dat een van beide zich overgaf. Een vredesakkoord: voor Bosnië, getekend in Parijs op 14 december 1995.\n\nOver die drie gaat de les Drie oorlogen die voorbij zijn. Een oorlog zonder vredesverdrag komt ook terug in de module Hoe we hier kwamen.',
+            'Drie soorten einde. Een overwinning: in de Falklandoorlog gaven de Argentijnse troepen zich op 14 juni 1982 over. Een bestand: Iran en Irak, 20 augustus 1988, zonder dat een van beide zich overgaf. Een vredesakkoord: voor Bosnië, getekend in Parijs op 14 december 1995.\n\nOver die drie gaat de les Drie oorlogen die voorbij zijn.',
           ],
           why: ['Wie alleen “winnen of verliezen” ziet, mist de meest voorkomende manier waarop het stopt.', 'Elk soort einde laat iets anders open. Vraag dus niet alleen of het ophield, maar hoe.'],
           simpler: ['Ruzies op het werk eindigen ook niet altijd met een winnaar of een afspraak. Vaak dooft het gewoon uit, en kan het terugkomen.', 'Stel je drie deuren voor: de een wint, beide stoppen met schieten zonder dat iemand wint, of ze tekenen samen een afspraak.'],
@@ -2682,7 +2682,7 @@ export default {
         },
         {
           q: 'Twee landen richten samen een instantie op die hun wapenvoorraden controleert. Iemand die met de liberale bril van de internationale theorie kijkt, zou vooral wat benadrukken?',
-          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
+          lintOk: 'Klein houden hoort bij realisme en gedeelde waarden bij constructivisme; deze vraag test of je de brillen uit elkaar houdt.',
           hint: 'Denk aan wat deze bril van instellingen verwacht.',
           options: ['Dat de een de ander zo klein houdt', 'Dat ze dezelfde waarden delen, al wisten ze dat niet', 'Dat bedrog eerder opvalt, al kan het nog wel', 'Dat een rechter nu niet meer nodig is'],
           answer: 'Dat bedrog eerder opvalt, al kan het nog wel',
@@ -2735,7 +2735,7 @@ export default {
         },
         {
           q: 'Een land verkoopt een belangrijke technologie niet langer aan andere landen. Een collega zegt: “Het wil gewoon voorblijven.” Welke vraag zou iemand met de liberale bril van de internationale theorie erbij stellen?',
-          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
+          lintOk: 'Wie is de sterkste is de vraag van realisme, vriend of rivaal die van constructivisme; de partij is de verwarring met liberaal.',
           hint: 'Deze bril kijkt naar wat afspraken en handel veranderen.',
           options: ['Wat loopt dat land daardoor zelf mis?', 'Wie is nu de sterkste, en hoe lang nog?', 'Zien die landen elkaar als vriend of als rivaal?', 'Welke partij regeert daar nu?'],
           answer: 'Wat loopt dat land daardoor zelf mis?',
@@ -2860,7 +2860,7 @@ export default {
         },
         {
           q: 'Op het journaal hoor je dat een leger en een rebellengroep een bestand hebben getekend. Je huisgenoot zegt: “Mooi, die oorlog is voorbij.” Wat kun je het beste antwoorden?',
-          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
+          lintOk: 'Waarnemers horen bij een bestand, dus ze lijken te bewijzen dat het voorbij is; ze zien alleen of het schieten stilligt.',
           kind: 'best',
           hint: 'Vraag je af wat ze precies hebben afgesproken.',
           options: ['Nog niet, want ze stoppen alleen met schieten', 'Nog niet, maar wel als waarnemers zien dat ze zich eraan houden', 'Klopt, want ze hebben allebei getekend', 'Klopt, al moet er later nog wel een vredesakkoord komen'],
@@ -2870,7 +2870,7 @@ export default {
         },
         {
           q: 'Twee landen hebben een bestand getekend, dus het schieten is gestopt. Nu praten ze over een vredesakkoord. Wat regelt zo’n vredesakkoord wat een bestand nog niet regelt?',
-          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
+          lintOk: 'Duur, lijn en toezicht staan ook in een getekende tekst, maar horen al bij het bestand; dat verschil test de vraag.',
           hint: 'Het schieten was al gestopt. Wat is er dan nog niet geregeld?',
           options: ['Hoe lang er niet geschoten mag worden', 'Tot welke lijn de soldaten teruggaan', 'Wie er op het stoppen blijft toezien', 'Hoe het na de oorlog verdergaat'],
           answer: 'Hoe het na de oorlog verdergaat',
@@ -2878,7 +2878,7 @@ export default {
         },
         {
           q: 'Een land wordt aangevallen door het leger van een ander land en schiet terug. De Veiligheidsraad van de VN heeft nog niets besloten. Mag dat terugschieten volgens het Handvest, de basisregels van de VN?',
-          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
+          lintOk: 'Dat de Raad eerst toestemming moet geven is een gewoon misverstand; het mandaat is de andere uitzondering.',
           hint: 'Op het verbod op geweld bestaan twee uitzonderingen.',
           options: ['Nee, want ook een aangevallen land mag niet schieten', 'Nee, want de Raad moet eerst toestemming geven', 'Ja, want een aangevallen land mag zich verdedigen', 'Ja, want zonder besluit van de Raad geldt er geen regel'],
           answer: 'Ja, want een aangevallen land mag zich verdedigen',
@@ -2933,12 +2933,12 @@ export default {
     },
     {
       id: 'world.power.closed',
-      gist: 'Een oorlog stopt door een overwinning, een bestand of een akkoord, en meestal blijft de vraag erachter open.',
+      gist: 'Een oorlog stopt door een overwinning, een bestand of een akkoord, of valt gewoon stil, en meestal blijft de vraag erachter open.',
       title: 'Drie oorlogen die voorbij zijn',
       pre: [
         {
           q: 'In 1982 vochten Argentinië en het Verenigd Koninkrijk om de Falklandeilanden. Hoe lang duurde die oorlog, denk je?',
-          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
+          lintOk: 'De andere antwoorden zijn tijden, zoals een schatting ze vraagt; ze delen dus geen woorden met de les.',
           hint: 'Een oorlog kan ook kort zijn.',
           options: ['Ongeveer twee weken', 'Ongeveer een maand', 'Ongeveer tien weken', 'Ongeveer acht maanden'],
           answer: 'Ongeveer tien weken',
@@ -2950,7 +2950,7 @@ export default {
           id: 'five',
           title: 'Vijf vragen',
           teach: [
-            'Elke oorlog haal je uit elkaar met vijf vragen.\n\nWie vecht er? Waarover? Wie helpt er van buiten, ook als bemiddelaar? Hoe stopte het vechten? Wat bleef open?\n\nOp drie oorlogen die voorbij zijn kun je ze oefenen: de Falklandoorlog (1982), Iran en Irak (1980 tot 1988) en Bosnië (1992 tot 1995).',
+            'Elke oorlog haal je uit elkaar met vijf vragen.\n\nWie vecht er? Waarover? Wie helpt er van buiten? Hoe stopte het vechten? Wat bleef open?\n\nOp drie oorlogen die voorbij zijn kun je ze oefenen: de Falklandoorlog (1982), Iran en Irak (1980 tot 1988) en Bosnië (1992 tot 1995).',
           ],
           why: ['Bij een oorlog in het nieuws hoor je vooral wie er vecht. De andere vier vragen laten zien wat er nodig is om hem te stoppen.'],
           simpler: ['Zo pak je ook een vastgelopen project aan: wie ruziet, waarover, wie duwt mee, hoe kwam het stil te liggen en wat is nog niet opgelost?'],
@@ -2960,7 +2960,7 @@ export default {
           id: 'falklands',
           title: 'De Falklandoorlog, 1982',
           teach: [
-            'De Falklandeilanden (in Argentinië: Malvinas) liggen in de Zuid-Atlantische Oceaan. Argentinië en het Verenigd Koninkrijk eisen allebei de soevereiniteit over de eilanden op.\n\nOp 2 april 1982 landden Argentijnse troepen. Een dag later eiste de Veiligheidsraad in resolutie 502 dat zij meteen vertrokken. Er voer een Britse vloot uit. Op 14 juni gaven de Argentijnse troepen op de eilanden zich over, na 74 dagen.',
+            'De Falklandeilanden (in Argentinië: Malvinas) liggen in de Zuid-Atlantische Oceaan. Argentinië en het Verenigd Koninkrijk zeggen allebei dat de eilanden van hen zijn.\n\nOp 2 april 1982 landden Argentijnse troepen. Een dag later eiste de Veiligheidsraad in resolutie 502 dat zij meteen vertrokken. Er voer een Britse vloot uit. Op 14 juni gaven de Argentijnse troepen op de eilanden zich over, na 74 dagen.',
             'Volgens het Britse oorlogsmuseum, een museum van een van de twee staten, kwamen 907 mensen om: 649 Argentijnen, 255 Britten en 3 eilandbewoners.\n\nHet vechten stopte dus door een overwinning op het slagveld: één kant kon niet verder en gaf zich over.',
           ],
           why: ['Zo zie je wat een besluit van de Raad wel en niet doet. De eis lag er op dag twee, het vechten duurde nog ruim twee maanden.', 'Een overgave beslist wie er op dat moment de baas is op de grond. Wie er gelijk heeft, beslist zij niet.'],
@@ -3007,7 +3007,7 @@ export default {
           id: 'open',
           title: 'Wat openbleef',
           teach: [
-            'Argentinië zegt dat de eilanden deel van zijn grondgebied zijn, wil ze volgens het internationaal recht terugkrijgen, met respect voor de leefwijze van de bewoners, en vraagt om onderhandelingen.\n\nHet Verenigd Koninkrijk zegt geen twijfel te hebben over zijn gezag, en dat de eilandbewoners zelf beslissen. In 2013 wilde 99,8 procent van de stemmers Brits overzees gebied blijven.',
+            'Argentinië zegt dat de eilanden deel van zijn grondgebied zijn, wil ze volgens het internationaal recht terugkrijgen, met respect voor de leefwijze van de bewoners, en vraagt om onderhandelingen.\n\nHet Verenigd Koninkrijk zegt geen twijfel te hebben over zijn soevereiniteit, het hoogste gezag over de eilanden, en dat de eilandbewoners zelf beslissen. In 2013 wilde 99,8 procent van de stemmers Brits overzees gebied blijven.',
             'Iran en Irak gaven elk de ander de schuld van het begin. De secretaris-generaal van de VN rapporteerde in december 1991 dat de Iraakse aanval van 22 september 1980 niet te rechtvaardigen was.\n\nBosnië: in een zaak voor het Internationaal Gerechtshof hield Bosnië Servië verantwoordelijk, onder meer om wapens en officieren. Servië sprak van een burgeroorlog.',
           ],
           why: ['Stoppen met vechten lost de vraag erachter niet vanzelf op. Daarom kan een oud geschil weer opspelen zonder dat er geschoten wordt.', 'Over het verleden kunnen partijen jaren later nog van mening verschillen. Het helpt te weten wie wat zegt.'],
@@ -3033,7 +3033,7 @@ export default {
         },
         {
           q: 'In 1987 eiste de Veiligheidsraad van de VN dat Iran en Irak zouden stoppen met vechten. Het bestand kwam er pas ruim een jaar later. Hoe kan dat, als de Raad het al had geëist?',
-          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
+          lintOk: 'Denken dat de Raad maar advies geeft of een termijn stelde, is een logische uitleg voor een jaar wachten.',
           hint: 'Wie moet er na de eis nog iets doen?',
           options: ['De eis was maar een advies, al klonk hij streng', 'De eis gold pas als er waarnemers waren', 'De Raad gaf ze een jaar, maar dat bleek te kort', 'De landen moesten er zelf nog mee instemmen'],
           answer: 'De landen moesten er zelf nog mee instemmen',
@@ -3041,7 +3041,7 @@ export default {
         },
         {
           q: 'In 1995 maakte een akkoord een einde aan de oorlog in Bosnië. Niet alleen Bosnië en Herzegovina tekende, ook de buurlanden Kroatië en Joegoslavië. Waarom moesten die erbij zijn?',
-          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
+          lintOk: 'Buurlanden bemiddelen, zien toe of vangen vluchtelingen op bij andere oorlogen; hier waren ze zelf partij.',
           hint: 'Wat deden die landen tijdens de oorlog?',
           options: ['Ze gingen daarna op de vrede toezien', 'Ze waren zelf bij de oorlog betrokken', 'Ze hadden samen met de VN bemiddeld', 'Ze waren neutraal in de oorlog, maar vingen veel vluchtelingen op'],
           answer: 'Ze waren zelf bij de oorlog betrokken',
@@ -3101,7 +3101,6 @@ export default {
       terms: [
         { term: 'Overgave', def: 'Het moment waarop een leger of troep opgeeft en de wapens neerlegt.' },
         { term: 'Waarnemers', def: 'Mensen die toezien op een afspraak, bij de VN vaak blauwhelmen genoemd.' },
-        { term: 'Bemiddelaar', def: 'Een derde die partijen helpt om tot een afspraak te komen.' },
         { term: 'Soevereiniteit', def: 'Het hoogste gezag van een staat over een gebied.' },
         { term: 'Vredesmacht', def: 'Troepen van buiten die toezien dat een vredesafspraak wordt nagekomen.' },
       ],
@@ -3124,7 +3123,7 @@ export default {
           id: 'two',
           title: 'Twee oorlogen, waarom deze',
           teach: [
-            'Twee oorlogen volgen we hier. Die tussen Rusland en Oekraïne gaat tussen staten, een soort die lang zeldzaam was, en raakt de prijzen van je klanten. Die in Soedan is van de soort die het meest voorkomt: binnen één land. Je hoort er minder over.\n\nToen deze les werd geschreven (december 2026) werd er nog gevochten; hoe het er nu voor staat, lees je in Wereld nu.',
+            'Twee oorlogen volgen we hier. Die tussen Rusland en Oekraïne gaat tussen staten, een soort die lang zeldzaam was, en raakt de prijzen van je klanten. Die in Soedan is van de soort die het meest voorkomt: binnen één land. Je hoort er minder over.\n\nToen deze les werd geschreven (december 2026) werd er nog gevochten; hoe het er nu voor staat, zie je in het nieuws.',
           ],
           why: ['Wie alleen de oorlog volgt die het nieuws vult, denkt dat die de regel is. De meeste oorlogen zien er anders uit.'],
           simpler: ['Denk aan klachten op het werk: de luidste is niet de meest voorkomende. Je kijkt naar allebei, en je zegt niet te snel wie gelijk heeft.'],
@@ -3134,7 +3133,7 @@ export default {
           id: 'ukraine',
           title: 'Rusland en Oekraïne',
           teach: [
-            'Op 24 februari 2022 kondigde de Russische president aan wat Rusland een "speciale militaire operatie" noemde; Russische troepen vielen Oekraïne binnen: een invasie. Een dag later hield Rusland met zijn veto een tekst in de Veiligheidsraad tegen (hoe een veto werkt: zie de les over de Raad).\n\nOp 2 maart 2022 noemde de Algemene Vergadering het agressie: 141 voor, 5 tegen, 35 onthoudingen. In 2025 telde Uppsala minstens 94.700 doden door gevechten.',
+            'Op 24 februari 2022 kondigde de Russische president aan wat Rusland een “speciale militaire operatie” noemde; Russische troepen vielen Oekraïne binnen: een invasie. Een dag later hield Rusland met zijn veto een tekst in de Veiligheidsraad tegen (hoe een veto werkt: zie de les over de Raad).\n\nOp 2 maart 2022 noemde de Algemene Vergadering het agressie: 141 voor, 5 tegen, 35 onthoudingen. In 2025 telde Uppsala minstens 94.700 doden door gevechten.',
           ],
           why: ['De data, de stemmingen en de telling staan vast. Waarom het begon en hoe het moet eindigen, blijft een twistpunt dat je apart houdt.'],
           simpler: ['Zet in een verslag eerst de vaste gegevens: wanneer, wat er gestemd werd, wie telde. Meningen komen daarna, met een naam erbij, en niet door elkaar.'],
@@ -3314,7 +3313,7 @@ export default {
           id: 'fog',
           title: 'Waarom het eerste bericht vaak misgaat',
           teach: [
-            'Wie in een oorlog het meeste weet, vecht vaak zelf mee. Verslaggevers komen niet overal. En elke partij heeft iets te winnen bij een getal: eigen verliezen klein, die van de ander groot. Zo’n boodschap om je te bewegen heet propaganda, waar of niet.\n\nMaak er een gewoonte van, geen wet: wacht op een tweede bron die geen partij is, voordat je een cijfer doorvertelt.',
+            'Wie in een oorlog het meeste weet, vecht vaak zelf mee. Verslaggevers komen niet overal. En elke partij heeft iets te winnen bij een getal: eigen verliezen klein, die van de ander groot. Een boodschap die jou voor één partij moet winnen, heet propaganda, ook als zij waar is.\n\nMaak er een gewoonte van, geen wet: wacht op een tweede bron die geen partij is, voordat je een cijfer doorvertelt.',
           ],
           why: ['Zo verspreid je minder snel iets wat een dag later wordt bijgesteld. Dat een partij een bericht brengt, maakt het niet automatisch onwaar.'],
           simpler: ['Het is als bij een storing op het werk: de eerste melding komt van iemand die er middenin zit en nog niet alles ziet. Je wacht tot een tweede het bevestigt.'],
@@ -3324,14 +3323,14 @@ export default {
           id: 'counts',
           title: 'Drie soorten cijfers',
           teach: [
-            'Bij doden en gewonden lopen drie soorten door elkaar. Een geverifieerd minimum: een VN-kantoor gaat geval voor geval na. Een schatting van onderzoekers, die bij hun cijfer vaak "minstens" zetten. En een claim van een partij over eigen of andermans verliezen.',
+            'Bij doden en gewonden lopen drie soorten door elkaar. Een geverifieerd minimum: een VN-kantoor gaat geval voor geval na. Een schatting van onderzoekers, die bij hun cijfer vaak “minstens” zetten. En een claim van een partij over eigen of andermans verliezen.',
             'De drie kunnen over dezelfde week ver uit elkaar liggen, zonder dat iemand liegt: ze meten niet hetzelfde. Vraag daarom altijd welk soort cijfer je voor je hebt, wie telde, hoe en over welke periode.',
           ],
           why: ['Een controle geval voor geval loopt achter op het nieuws. Een laag getal betekent daarom niet dat er weinig gebeurde.', 'Wie twee cijfers van verschillende soort vergelijkt, ziet een tegenspraak die er misschien niet is.'],
           simpler: ['Het ene getal is nageteld, het tweede is berekend en het derde komt van iemand die meevecht. Drie soorten getallen, drie vragen.', 'Als twee getallen niet kloppen, kijk je eerst of ze hetzelfde meten, over dezelfde dagen. Pas daarna denk je aan een fout of een leugen.'],
           example: {
             kind: 'faded',
-            text: 'Kop: “Minstens 40 doden na aanval.” Soort: gecontroleerd minimum of schatting, want er staat “minstens”. Vraag: wie telde?\n\nKop: “Leger zegt 300 vijanden te hebben gedood.”',
+            text: 'Kop: “Minstens 40 doden na aanval.” Soort: geverifieerd minimum of schatting, want er staat “minstens”. Vraag: wie telde?\n\nKop: “Leger zegt 300 vijanden te hebben gedood.”',
             ask: 'Welke soort is de tweede kop, en welke vraag stel je?',
             reveal: 'Dit is een claim van een partij: het leger vecht zelf mee. Je vraagt of iemand anders dit kan nagaan.',
           },
@@ -3341,18 +3340,18 @@ export default {
           id: 'words',
           title: 'Beschrijving of juridisch woord',
           teach: [
-            '"Invasie" beschrijft wat je ziet: een leger trekt een ander land in. "Agressie", "oorlogsmisdaad" en "genocide" zijn woorden met een juridische lading. De Algemene Vergadering van de VN noemde de aanval op Oekraïne op 2 maart 2022 agressie.\n\nOorlogsmisdaad en genocide zijn misdrijven; of iemand er een beging, stelt een rechtbank vast.',
-            'Twee rechtbanken in Den Haag worden vaak verward. Het Internationaal Gerechtshof oordeelt in zaken tussen staten. Het Internationaal Strafhof vervolgt mensen.\n\nZolang geen rechter heeft gesproken, zeg je wie het woord gebruikt: "volgens de VN", "volgens de regering".',
+            '“Invasie” beschrijft wat je ziet: een leger trekt een ander land in. “Agressie”, “oorlogsmisdaad” en “genocide” zijn woorden met een juridische lading. De Algemene Vergadering van de VN noemde de aanval op Oekraïne op 2 maart 2022 agressie.\n\nOorlogsmisdaad en genocide zijn misdrijven; of iemand er een beging, stelt een rechtbank vast.',
+            'Twee rechtbanken in Den Haag worden vaak verward. Het Internationaal Gerechtshof oordeelt in zaken tussen staten. Het Internationaal Strafhof vervolgt mensen.\n\nZolang geen rechter heeft gesproken, zeg je wie het woord gebruikt: “volgens de VN”, “volgens de regering”.',
           ],
           why: ['Zo blijft duidelijk of je iets beschrijft of iemand beschuldigt. Voor de tweede is meer bewijs nodig dan voor de eerste.', 'Een vonnis bindt anders dan een uitspraak van een politicus. Daarom maakt het uit wie een zwaar woord heeft uitgesproken.'],
-          simpler: ['"Er is geld weg" beschrijft iets. "Het is diefstal" is een oordeel dat iemand nog moet bewijzen. Zo werkt het ook met zware woorden in oorlogsnieuws.', 'Het ene gaat over ruzie tussen landen, het andere over schuld van een persoon. Zoals een zaak tussen bedrijven iets anders is dan een strafzaak tegen iemand.'],
+          simpler: ['“Er is geld weg” beschrijft iets. “Het is diefstal” is een oordeel dat iemand nog moet bewijzen. Zo werkt het ook met zware woorden in oorlogsnieuws.', 'Het ene gaat over ruzie tussen landen, het andere over schuld van een persoon. Zoals een zaak tussen bedrijven iets anders is dan een strafzaak tegen iemand.'],
           ask: ['r2', 'c2'],
         },
         {
           id: 'whyua',
           title: 'Waarom begon de oorlog in Oekraïne?',
           teach: [
-            'Op 24 februari 2022 viel Rusland Oekraïne binnen: dat staat vast. Het waarom is omstreden. Eerst de regeringen zelf.\n\nOekraïne (VN, 28 februari 2022): Rusland alleen begon deze oorlog. Hij is niet uitgelokt maar gekozen; een grote gewapende macht viel een kleiner buurland aan. Oekraïne verdedigt zich.\n\nRusland (24 en 28 februari 2022): de NAVO rukte op naar zijn grens, en het moest de mensen in de Donbas beschermen. Doel: ontwapening en "denazificatie". Het sprak van een "speciale militaire operatie".',
+            'Op 24 februari 2022 viel Rusland Oekraïne binnen: dat staat vast. Het waarom is omstreden. Eerst de regeringen zelf.\n\nOekraïne (VN, 28 februari 2022): Rusland alleen begon deze oorlog. Hij is niet uitgelokt maar gekozen; een grote gewapende macht viel een kleiner buurland aan. Oekraïne verdedigt zich.\n\nRusland (24 en 28 februari 2022): de NAVO rukte op naar zijn grens, en het moest de mensen in de Donbas beschermen. Doel: ontwapening en “denazificatie”. Het sprak van een “speciale militaire operatie”.',
             'Andere landen (2 maart 2022): 141 VN-staten noemden het agressie, 5 stemden tegen, 35 onthielden zich. Belarus (tegen): Kyiv weigerde acht jaar te praten met Donetsk en Loehansk. China (onthouding): de tekst keek te weinig naar de geschiedenis.\n\nJohn Mearsheimer, Amerikaanse politicoloog (2022): vooral het Amerikaanse streven om Oekraïne in de NAVO te krijgen veroorzaakte de crisis, al begon Rusland de oorlog. Serhii Plokhy, historicus aan Harvard (2023): een ouderwetse imperiale oorlog, gevoerd door Russische leiders die zich erfgenamen van een rijk zien.\n\nUitleggen is niet: ermee eens zijn.',
           ],
           why: ['Wie alleen één versie kent, kan de ander niet uitleggen. Dan weet je ook niet wat die partij zou moeten horen om te stoppen.', 'Ook onder mensen die het bestuderen is dit een geschil. Vraag bij elke uitleg wie haar geeft en waar hij op steunt.'],
@@ -3366,7 +3365,7 @@ export default {
             'Oekraïne zei op 14 december 2026 klaar te zijn voor een volledig bestand zonder voorwaarden langs de huidige frontlijn, als eerste stap naar een blijvende vrede.\n\nRusland stelde in juni 2024 als voorwaarde: eerst moest Oekraïne zich uit vier gebieden terugtrekken en van de NAVO afzien, dan kwam een bestand. Op 9 november 2026 zei het dat zijn doelen en voorwaarden niet waren veranderd, en dat “bevriezen” de oorzaken laat bestaan.',
             'Ook andere staten stelden iets voor. China (14 december 2026): blijven praten en de diepere oorzaken aanpakken. De Verenigde Staten (27 juli 2026): een onmiddellijk bestand en onderhandelen.\n\nHet verschil zit vaak in de volgorde: eerst stoppen en dan praten, of eerst voorwaarden en dan stoppen.',
           ],
-          why: ['Twee kanten kunnen allebei "vrede" zeggen en toch iets heel anders vragen. Daarom vraag je wat er eerst moet gebeuren.', 'De volgorde bepaalt wie iets opgeeft vóór er zekerheid is. Daar draait veel onderhandelen om.'],
+          why: ['Twee kanten kunnen allebei “vrede” zeggen en toch iets heel anders vragen. Daarom vraag je wat er eerst moet gebeuren.', 'De volgorde bepaalt wie iets opgeeft vóór er zekerheid is. Daar draait veel onderhandelen om.'],
           simpler: ['Bij een schadeclaim kan de een eerst willen betalen en dan praten, en de ander andersom. Beide zeggen dat ze eruit willen komen.', 'Het is als een huurconflict: wie eerst iets doet, loopt het risico. Daarom ligt zo veel ruzie bij de volgorde van de stappen.'],
           ask: ['r4'],
         },
@@ -3385,7 +3384,7 @@ export default {
           id: 'ask',
           title: 'Vijf vragen bij elke kop',
           teach: [
-            'Voor elke oorlogskop: wie zegt het? Kon die het weten? Hoe is er geteld? Welk woord gebruikt hij, en wie noemt het zo? Wat zou de andere kant zeggen?\n\nJe hoeft niet alle vijf te beantwoorden. Al de eerste twee maken duidelijk hoe stevig een bericht staat.\n\nToen deze les werd geschreven (december 2026) werd er in Oekraïne en Soedan nog gevochten; hoe het er nu voor staat, lees je in Wereld nu.',
+            'Voor elke oorlogskop: wie zegt het? Kon die het weten? Hoe is er geteld? Welk woord gebruikt hij, en wie noemt het zo? Wat zou de andere kant zeggen?\n\nJe hoeft niet alle vijf te beantwoorden. Al de eerste twee maken duidelijk hoe stevig een bericht staat.\n\nToen deze les werd geschreven (december 2026) werd er in Oekraïne en Soedan nog gevochten; hoe het er nu voor staat, zie je in het nieuws.',
           ],
           why: ['Zo kun je iets doorvertellen met het juiste gewicht: als vaststaand, als schatting of als wat één partij zegt.'],
           simpler: ['Het is als bij een roddel op kantoor: wie zei het, was hij erbij, en wat zegt de ander? Met die drie ben je al een eind.'],
@@ -3420,7 +3419,7 @@ export default {
         {
           q: 'Op 24 februari 2022 viel Rusland Oekraïne binnen. Dat staat vast. Aan tafel zeggen vier mensen er nog iets over. Wie noemt een feit dat je kunt nazoeken, en geen verklaring voor het waarom?',
           hint: 'Een verklaring geeft een reden, een feit kun je opzoeken.',
-          options: ['“Het kwam door de NAVO, die dichter naar de grens kwam.”', '“In de VN noemden 141 landen het agressie.”', '“Het ging om de mensen in de Donbas.”', '“Het kwam door leiders die in een groot rijk geloven.”'],
+          options: ['“Het kwam door de NAVO, die dichter bij de Russische grens kwam.”', '“In de VN noemden 141 landen het agressie.”', '“Het ging om de mensen in de Donbas.”', '“Het kwam door leiders die in een groot rijk geloven.”'],
           answer: '“In de VN noemden 141 landen het agressie.”',
           why: 'De stemming van 2 maart 2022 kun je nazoeken. De andere drie zijn verklaringen, en daarover verschilt men. De NAVO en de Donbas noemt Rusland. Het rijk noemt historicus Serhii Plokhy. Oekraïne zegt: Rusland koos hier zelf voor. Zeg er dus bij van wie een verklaring komt.',
         },
@@ -3442,7 +3441,7 @@ export default {
         },
         {
           q: 'Een missie van de VN onderzocht wat de RSF, een gewapende groep in Soedan, in de stad El Fasher deed. In 2026 schreef zij dat het kenmerken van genocide heeft. Een vriend vraagt: “Is dat nu bewezen voor een rechter?” Wat zeg je?',
-          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
+          lintOk: 'Een missie van de VN klinkt als een rechtbank, en bij een rechtbank hoort beroep; dat misverstand test de vraag.',
           hint: 'Een missie doet onderzoek. Wat doet een rechter?',
           options: ['Ja, want zo’n missie spreekt recht namens de VN', 'Nee, al weegt wat zo’n missie schrijft wel zwaar', 'Ja, al kan de RSF nog wel in beroep gaan', 'Nee, dus je hoeft het rapport niet serieus te nemen'],
           answer: 'Nee, al weegt wat zo’n missie schrijft wel zwaar',
@@ -3472,7 +3471,7 @@ export default {
         },
         {
           q: 'Een soldaat wordt verdacht van een oorlogsmisdaad. Welke internationale instelling in Den Haag kan zo iemand vervolgen?',
-          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
+          lintOk: 'Arbitragehof en Europol zitten ook in Den Haag, dus wie alleen de stad onthoudt haalt ze door elkaar.',
           hint: 'Het gaat om één persoon, niet om een ruzie tussen landen.',
           options: ['Het Internationaal Strafhof', 'Het Internationaal Gerechtshof', 'Het Permanent Hof van Arbitrage', 'Het hoofdkantoor van Europol'],
           answer: 'Het Internationaal Strafhof',

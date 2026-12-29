@@ -77,7 +77,7 @@ export default {
           hint: 'Think of the questions a minister gets in such a debate.',
           options: ['It appoints the ministers and can replace them after an election', 'It checks that the government is doing its work properly', 'It carries out the laws that it has made itself', 'It checks that judges apply the laws correctly'],
           answer: 'It checks that the government is doing its work properly',
-          why: 'The house makes laws with the government and checks whether it does its work properly. Ministers run the ministries, and the King and a minister sign the law.',
+          why: 'The house makes laws with the government and checks whether it does its work properly. The house does not appoint the ministers, and carrying out the laws is the work of the government.',
         },
         {
           q: 'A colleague says at the coffee table: “At the election I vote for the minister I want.” What do you explain?',
@@ -169,7 +169,7 @@ export default {
       pre: [
         {
           q: 'Have a guess: a bill has passed the Tweede Kamer, the lower house. What may the Eerste Kamer, the Senate, still change in it?',
-          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
+          lintOk: 'The Senate does look at whether a law can be carried out, and mending small errors sounds fair; it has no right to amend.',
           hint: 'Think of what the Senate may and may not do with a text.',
           options: ['Small errors, if the minister and the lower house agree', 'The parts about carrying it out, since that is what it watches', 'Nothing, it can only adopt the bill or reject it', 'Nothing, it may only give advice to the lower house'],
           answer: 'Nothing, it can only adopt the bill or reject it',
@@ -221,7 +221,7 @@ export default {
           id: 'layers',
           title: 'More than The Hague',
           teach: [
-            'The Netherlands has the national government, 12 provinces, 342 municipalities (as of January 2026) and 21 water boards. A water board looks after dykes, sluices, water levels and treating waste water. Most of its board is elected.\n\nState, provinces and municipalities are also called the House of Thorbecke, after the minister who laid its base in 1848. Water boards are not a floor of that house: see them as the pumping station beside it.',
+            'The Netherlands has the national government, 12 provinces, 341 municipalities (from 1 January 2027; in 2026 there were 342) and 21 water boards. A water board looks after dykes, sluices, water levels and treating waste water. Most of its board is elected.\n\nState, provinces and municipalities are also called the House of Thorbecke, after the minister who laid its base in 1848. Water boards are not a floor of that house: see them as the pumping station beside it.',
           ],
           why: ['Each level of government has its own tasks. Knock at the wrong counter and you lose time, however good your question is.'],
           simpler: ['Think of a large company: head office, region, site and a separate water service. A complaint about the dyke does not belong with the site manager.'],
@@ -615,7 +615,7 @@ export default {
         },
         {
           q: 'A colleague wants to know how people lobbied on a new Dutch law. He opens the public lobby register of the lower house. What does he find there?',
-          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
+          lintOk: 'Letters, meetings and money are what people expect in a lobby register; this one only lists passes.',
           hint: 'The register belongs to the door of the building, not to a law.',
           options: ['Who has a fixed access pass, and for which organisation', 'Who spoke with which member, and on which day that was', 'Who sent a letter about the law, and what was in it', 'Which organisation lobbies, and how much money it spends on that'],
           answer: 'Who has a fixed access pass, and for which organisation',
@@ -1035,7 +1035,7 @@ export default {
           id: 'two',
           title: 'Two kinds of rule',
           teach: [
-            'On the shop floor you meet two kinds of EU rule.\n\nA regulation is binding and applies in its entirety, directly, in every member state. A directive sets a goal, and each country writes its own law to reach that goal. The verb for that is transpose.\n\nSo ask first: which of the two is it?',
+            'On the shop floor you meet two kinds of EU rule.\n\nA regulation is binding and applies in its entirety, directly, in every member state. A directive sets a goal, and each country writes its own law to reach that goal. That is called transposing: each country has to transpose the directive.\n\nSo ask first: which of the two is it?',
           ],
           why: ['A directive leaves room to fit in with existing national laws. A regulation chooses one text for all countries.'],
           simpler: ['A regulation is a work instruction everyone follows to the letter. A directive is a goal from management, for which each department writes its own instruction.'],
@@ -1105,7 +1105,7 @@ export default {
           hint: 'For which kind does a country first have to write a law of its own?',
           options: ['A directive, because the EU text names the same final date for both', 'A regulation, because the EU text itself applies in both countries', 'A regulation, because both countries copy the text into their own law', 'A directive, because the EU text itself sets both the same requirements'],
           answer: 'A regulation, because the EU text itself applies in both countries',
-          why: 'A regulation applies directly and in its entirety, so with the same text. A directive becomes a law of its own per country, even when both are on time. A proposal binds nobody yet.',
+          why: 'A regulation applies directly and in its entirety, so with the same text. A directive becomes a law of its own per country, even when both are on time.',
         },
         {
           q: 'A client asks in 2026 from when an EU directive puts duties on his Dutch factory. The Netherlands has since turned it into a national law. What is the best place to check the date?',
@@ -1719,7 +1719,7 @@ export default {
           id: 'measure',
           title: 'How it is measured',
           teach: [
-            'V-Dem, with an institute at the University of Gothenburg, asks over 4,200 scholars and country experts to score more than 600 features. Much cannot be seen directly: the law may let parliament investigate the government, but whether it does needs an expert judgement. A model combines the scores and gives an uncertainty. Each year V-Dem also recalculates earlier years.',
+            'V-Dem, with an institute at the University of Gothenburg, asks over 4,200 scholars and country experts to score more than 600 features. Much cannot be seen directly. The law may let parliament investigate the government; whether it really does so, someone who knows the country has to judge (an expert judgement). A model combines the scores and gives an uncertainty. Each year V-Dem also recalculates earlier years.',
             'The report uses four boxes, from Regimes of the World (2018): closed autocracy (no elections with several parties), electoral autocracy (there are, but not free enough), electoral democracy (free elections) and liberal democracy (judges and parliament also rein in the government). 21 countries are in a grey zone: it is uncertain which side of the line they are on. Freedom House counts differently: points for political rights and civil liberties.',
           ],
           why: ['You cannot weigh a free press or free courts on a scale. Someone has to judge, and the question is how carefully.', 'Boxes make a complex picture readable. Close to a line a small difference can flip the whole label.'],
@@ -2066,7 +2066,7 @@ export default {
       pre: [
         {
           q: 'Take a guess: the United Nations (UN) has six main bodies. Five of them are in New York. Where is the sixth?',
-          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
+          lintOk: 'Geneva, Vienna and Brussels do host large international bodies, so they come to mind first.',
           hint: 'It is the body that gives legal rulings.',
           options: ['In the Swiss city of Geneva', 'In the Austrian city of Vienna', 'In the Dutch city of The Hague', 'In the Belgian city of Brussels'],
           answer: 'In the Dutch city of The Hague',
@@ -2225,7 +2225,7 @@ export default {
       pre: [
         {
           q: 'Take a guess: NATO has Article 5, about help after an attack on a member. How often has it been invoked in more than 75 years?',
-          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
+          lintOk: 'The other answers are counts, as an estimate asks for; so they share no words with the lesson.',
           hint: 'Count only the times NATO itself put the article into effect.',
           options: ['Not once', 'Once', 'Four times', 'Eleven times'],
           answer: 'Once',
@@ -2247,7 +2247,7 @@ export default {
           id: 'nine',
           title: 'Nine and no no',
           teach: [
-            'A decision needs nine votes in favour, for instance to pass a resolution. On anything more than the Council’s own way of working, no permanent member may vote against either. That is the veto.\n\nA permanent member that does not want to vote for it, and does not want to block it, can abstain. If there are nine votes in favour, the decision passes.',
+            'A resolution is the text of a decision. To pass one, at least nine members must vote in favour. On anything more than the Council’s own way of working, no permanent member may vote against either. That is the veto.\n\nA permanent member that does not want to vote for it, and does not want to block it, can abstain. If there are nine votes in favour, the decision passes.',
           ],
           why: ['The two conditions work together. A large majority does not help if one permanent member says no, and without nine votes in favour it does not help that nobody says no.'],
           simpler: ['Picture two locks on one door: the first asks for nine votes in favour, the second that none of the five permanent members votes against.'],
@@ -2396,7 +2396,7 @@ export default {
       pre: [
         {
           q: 'A researcher looked at how armed conflicts between 1946 and 2005 ended. What happened most often, do you think?',
-          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
+          lintOk: 'Winning, signing and stepping in are the endings everyone knows; few expect that the fighting simply stops.',
           hint: 'It often happens without making big news.',
           options: ['One of the sides won, but after several years', 'The sides signed a peace agreement', 'The fighting simply stopped', 'A foreign army stepped in'],
           answer: 'The fighting simply stopped',
@@ -2455,7 +2455,7 @@ export default {
           id: 'deter',
           title: 'Deterrence',
           teach: [
-            'Deterrence is keeping the other from a step by making clear what it would cost. For that you must be able to do it, you need credibility (the other must believe you will), and the message must arrive. Thomas Schelling (1966) wrote about military power as bargaining power.\n\nIt fails when nobody believes the threat or nobody knows where the line is.',
+            'Deterrence is keeping the other from a step by making clear what it would cost. That takes three things: you must be able to do it, the other must believe you will (credibility), and the message must arrive. Thomas Schelling (1966) wrote about military power as bargaining power.\n\nIt fails when nobody believes the threat or nobody knows where the line is.',
             'Both reports on the Falklands war deal with this too. Franks: the British had warned Argentina of the consequences. Their government could have thought more widely in early March 1982 about an extra deterrent step. Whether that would have prevented the landing cannot be said.\n\nRattenbach: the Argentine government did not expect a military answer.\n\nOur reading: a warning deters only if the other believes it.',
           ],
           why: ['Deterrence turns on what the other believes, not only on what you own.', 'An inquiry afterwards can say what could have gone differently and still not know whether it would have helped.'],
@@ -2477,7 +2477,7 @@ export default {
           title: 'How it stops',
           teach: [
             'Joakim Kreutz (2010) counted how armed conflicts from 1946 to 2005 ended. More often than with a victory or a peace agreement, the fighting simply stopped. Victories were more common in short conflicts.',
-            'Three kinds of ending. A victory: in the Falklands war the Argentine forces surrendered on 14 June 1982. A ceasefire: Iran and Iraq, 20 August 1988, without either of them surrendering. A peace agreement: for Bosnia, signed in Paris on 14 December 1995.\n\nThose three are told in the lesson Three wars that are over. A war without a peace treaty also returns in the module How we got here.',
+            'Three kinds of ending. A victory: in the Falklands war the Argentine forces surrendered on 14 June 1982. A ceasefire: Iran and Iraq, 20 August 1988, without either of them surrendering. A peace agreement: for Bosnia, signed in Paris on 14 December 1995.\n\nThose three are told in the lesson Three wars that are over.',
           ],
           why: ['If you only see “win or lose”, you miss the most common way fighting stops.', 'Each kind of ending leaves something else open. So ask not only whether it stopped, but how.'],
           simpler: ['Quarrels at work do not always end with a winner or a deal either. Often they just die down, and can come back.', 'Picture three doors: one side wins, both stop shooting without anyone winning, or the two of them sign an agreement on paper.'],
@@ -2680,7 +2680,7 @@ export default {
         },
         {
           q: 'Two countries set up a joint body that checks their arms stocks. What would someone using the liberal lens of international theory stress most?',
-          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
+          lintOk: 'Keeping the other small is realism and shared values constructivism; the question tests telling the lenses apart.',
           hint: 'Think of what this lens expects from institutions.',
           options: ['That one keeps the other small this way', 'That they share the same values, though they did not know it', 'That cheating is noticed sooner, though it can still happen', 'That a court is no longer needed now'],
           answer: 'That cheating is noticed sooner, though it can still happen',
@@ -2688,7 +2688,7 @@ export default {
         },
         {
           q: 'Country A sleeps soundly next to the large army of neighbour B, but worries about the small army of country C. Where does a constructivist look for the explanation?',
-          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
+          lintOk: 'Strength of armies is the realist answer and agreements the liberal one; the question tests telling the lenses apart.',
           hint: 'Army size cannot explain the difference. What can?',
           options: ['In the strength of their armies', 'In how A sees the two countries', 'In the deals A has with B, but not with C', 'In the location, if C lies closer than B'],
           answer: 'In how A sees the two countries',
@@ -2844,7 +2844,7 @@ export default {
         },
         {
           q: 'In Veldria, an invented country, the army is fighting an armed group from that same country. A neighbouring country sends soldiers to help the government. Has it now become a war between two countries?',
-          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
+          lintOk: 'Two armies in one war looks like a war between two countries; who fights whom decides, and that is what this tests.',
           hint: 'Look at who is facing whom.',
           options: ['Yes, armies of two countries are now fighting in it', 'No, though a foreign army is now taking part', 'Yes, even though the neighbour joined in later', 'No, unless the neighbour officially declares war'],
           answer: 'No, though a foreign army is now taking part',
@@ -2929,7 +2929,7 @@ export default {
     },
     {
       id: 'world.power.closed',
-      gist: 'A war stops through victory, a ceasefire or an agreement, and the question behind it usually stays open.',
+      gist: 'A war stops through victory, a ceasefire or an agreement, or the fighting just fades out, and the question behind it usually stays open.',
       title: 'Three wars that are over',
       pre: [
         {
@@ -2945,7 +2945,7 @@ export default {
           id: 'five',
           title: 'Five questions',
           teach: [
-            'Five questions take any war apart.\n\nWho is fighting? Over what? Who is helping from outside, also as a mediator? How did the fighting stop? What stayed open?\n\nYou can practise them on three wars that are over: the Falklands war (1982), Iran and Iraq (1980 to 1988) and Bosnia (1992 to 1995).',
+            'Five questions take any war apart.\n\nWho is fighting? Over what? Who is helping from outside? How did the fighting stop? What stayed open?\n\nYou can practise them on three wars that are over: the Falklands war (1982), Iran and Iraq (1980 to 1988) and Bosnia (1992 to 1995).',
           ],
           why: ['With a war in the news you mostly hear who is fighting. The other four questions show what it would take to stop it.'],
           simpler: ['You handle a stalled project the same way: who is quarrelling, over what, who is pushing along, how did it stop and what is still unsolved?'],
@@ -2978,7 +2978,7 @@ export default {
           title: 'Bosnia, 1992 to 1995',
           teach: [
             'A war inside a new state, with the neighbours involved. According to the UN tribunal for Yugoslavia, Bosnian Serbs rebelled in April 1992, backed by the Yugoslav army and Serbia. Bosnian Croats followed, backed by Croatia. It became a three-sided fight.\n\nThe tribunal estimates that more than 100,000 people were killed and that two million people, more than half the population, had to flee.',
-            'It ended at a negotiating table. An agreement was reached in Dayton on 21 November 1995 and signed in Paris on 14 December by Bosnia and Herzegovina, Croatia and Yugoslavia. The EU and five countries signed as witnesses.\n\nA NATO-led peace force came to oversee it, and an international High Representative was appointed for the civilian side.',
+            'It ended at a negotiating table. An agreement was reached in Dayton on 21 November 1995 and signed in Paris on 14 December by Bosnia and Herzegovina, Croatia and Yugoslavia. The EU and five countries signed as witnesses.\n\nA NATO-led peacekeeping force came to oversee it, and an international High Representative was appointed for the civilian side.',
           ],
           why: ['In a war with three sides and neighbours involved, more than one government has to sign, or part of it simply goes on.', 'A signature forces nobody. That is why troops and oversight come with an agreement like this.'],
           simpler: ['Three groups fought in one country, and neighbours backed two of them. That is why an ending needed more signatures.', 'It is like a mediated contract with a supervisor: the text on its own holds nobody to the deal they made.'],
@@ -3014,7 +3014,7 @@ export default {
       recall: [
         {
           q: 'In an article about a war you read one sentence: “After the ceasefire both armies pulled back, watched by the UN.” What do you now know about that war?',
-          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
+          lintOk: 'These are the other things you want to know about a war; the sentence only tells how it stopped.',
           hint: 'Which moment of the war does the sentence describe?',
           options: ['Which countries supplied weapons', 'What the quarrel was really about', 'How the fighting came to a stop', 'Which side had won the war'],
           answer: 'How the fighting came to a stop',
@@ -3029,7 +3029,7 @@ export default {
         },
         {
           q: 'In 1987 the UN Security Council demanded that Iran and Iraq stop fighting. The ceasefire did not come until more than a year later. How is that possible, if the Council had already demanded it?',
-          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
+          lintOk: 'That the Council only advises, or set a deadline, is a logical guess for a year of waiting.',
           hint: 'After the demand, who still has to do something?',
           options: ['The demand was just advice, though it sounded strict', 'The demand did not count until observers were there', 'The Council gave them a year, but that was too short', 'The countries themselves still had to agree'],
           answer: 'The countries themselves still had to agree',
@@ -3037,7 +3037,7 @@ export default {
         },
         {
           q: 'In 1995 an agreement put an end to the war in Bosnia. Not only Bosnia and Herzegovina signed it, but also its neighbours Croatia and Yugoslavia. Why did they have to be there?',
-          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
+          lintOk: 'Neighbours mediate, keep watch or take in refugees in other wars; here they were a side themselves.',
           hint: 'What did those countries do during the war?',
           options: ['They were going to oversee the peace', 'They were involved in the war themselves', 'They had mediated together with the UN', 'They were neutral in the war, but took in many refugees'],
           answer: 'They were involved in the war themselves',
@@ -3097,9 +3097,8 @@ export default {
       terms: [
         { term: 'Surrender', def: 'The moment an army or unit gives up and lays down its arms.' },
         { term: 'Observers', def: 'People who watch over a deal, at the UN often called blue helmets.' },
-        { term: 'Mediator', def: 'A third party that helps the sides reach a deal.' },
         { term: 'Sovereignty', def: 'A state’s highest authority over a territory.' },
-        { term: 'Peace force', def: 'Troops from outside who see that a peace deal is kept.' },
+        { term: 'Peacekeeping force', def: 'Troops from outside who see that a peace deal is kept.' },
       ],
     },
     {
@@ -3120,7 +3119,7 @@ export default {
           id: 'two',
           title: 'Two wars, and why these',
           teach: [
-            'We follow two wars here. The one between Russia and Ukraine is between states, a kind that was rare for a long time, and it reaches your clients\' prices. The one in Sudan is of the kind that is most common: inside one country. You hear less about it.\n\nWhen this lesson was written (December 2026) there was still fighting; how things stand now, you will find in World now.',
+            'We follow two wars here. The one between Russia and Ukraine is between states, a kind that was rare for a long time, and it reaches your clients\' prices. The one in Sudan is of the kind that is most common: inside one country. You hear less about it.\n\nWhen this lesson was written (December 2026) there was still fighting; for how things stand now, check the news.',
           ],
           why: ['If you only follow the war that fills the news, you think it is the rule. Most wars look different.'],
           simpler: ['Think of complaints at work: the loudest is not the most common one. You look at both, and you do not decide too fast who is right.'],
@@ -3130,7 +3129,7 @@ export default {
           id: 'ukraine',
           title: 'Russia and Ukraine',
           teach: [
-            'On 24 February 2022 the Russian president announced what Russia called a "special military operation"; Russian troops invaded Ukraine: an invasion. A day later Russia used its veto to block a text in the Security Council (for the veto, see the lesson on the Council).\n\nOn 2 March 2022 the General Assembly called it aggression: 141 for, 5 against, 35 abstentions. For 2025, Uppsala counted at least 94,700 deaths in fighting.',
+            'On 24 February 2022 the Russian president announced what Russia called a “special military operation”; with that, the Russian invasion of Ukraine began. A day later Russia used its veto to block a text in the Security Council (for the veto, see the lesson on the Council).\n\nOn 2 March 2022 the General Assembly called it aggression: 141 for, 5 against, 35 abstentions. For 2025, Uppsala counted at least 94,700 deaths in fighting.',
           ],
           why: ['The dates, the votes and the count are settled. Why it started and how it should end remain a dispute that you keep apart.'],
           simpler: ['In a report you put the fixed facts first: when, what was voted, who counted. Views come after, with a name attached, and not mixed in.'],
@@ -3204,7 +3203,7 @@ export default {
         },
         {
           q: 'You find an old article from March 2022: “The UN General Assembly calls the Russian attack on Ukraine aggression.” What does that tell you for certain about that attack?',
-          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
+          lintOk: 'A vote, a Council decision and a court ruling are often mixed up; the article only reports the vote.',
           hint: 'In the General Assembly all UN countries vote.',
           options: ['What most UN countries think of it today', 'What the Security Council decided on it then', 'What an international judge said about it then', 'What most UN countries thought of it then'],
           answer: 'What most UN countries thought of it then',
@@ -3212,7 +3211,7 @@ export default {
         },
         {
           q: 'Since April 2023 two sides have been fighting each other in Sudan: the army and the RSF, an armed group. What did those two have to do with each other before that war?',
-          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
+          lintOk: 'Enemies, neighbours or strangers are what people expect of two sides at war; these two had ruled together.',
           hint: 'Look at who held power in Sudan before the fighting began.',
           options: ['They held power in the country together', 'They were enemies, though there was a ceasefire', 'They were the armies of two neighbours', 'They had no ties before the war'],
           answer: 'They held power in the country together',
@@ -3312,7 +3311,7 @@ export default {
           id: 'fog',
           title: 'Why first reports often go wrong',
           teach: [
-            'In a war, the people who know most are often fighting in it. Reporters cannot get everywhere. And each side has something to gain from a number: its own losses small, the enemy\'s large. A message meant to move you that way is called propaganda, true or not.\n\nMake it a habit, not a law: wait for a second source that is not a side before you pass a figure on.',
+            'In a war, the people who know most are often fighting in it. Reporters cannot get everywhere. And each side has something to gain from a number: its own losses small, the enemy\'s large. A message meant to win you over to one side is called propaganda, even when it is true.\n\nMake it a habit, not a law: wait for a second source that is not a side before you pass a figure on.',
           ],
           why: ['That way you spread less of what is revised a day later. A report coming from a side does not make it false by itself.'],
           simpler: ['It is like a breakdown at work: the first report comes from someone in the middle of it who cannot see everything yet. You wait until a second person confirms it.'],
@@ -3322,14 +3321,14 @@ export default {
           id: 'counts',
           title: 'Three kinds of figure',
           teach: [
-            'With dead and wounded, three kinds get mixed up. A verified minimum: a UN office goes through case by case. An estimate by researchers, who often put "at least" next to it. And a claim by one side about its own losses or the other\'s.',
+            'With dead and wounded, three kinds get mixed up. A verified minimum: a UN office goes through case by case. An estimate by researchers, who often put “at least” next to it. And a claim by one side about its own losses or the other\'s.',
             'The three can be far apart for the same week without anyone lying: they do not measure the same thing. So always ask which kind of figure you are looking at, who counted, how, and over which period.',
           ],
           why: ['Checking case by case runs behind the news. A low number therefore does not mean that little happened.', 'Comparing two figures of different kinds can show a contradiction that may not be there at all.'],
           simpler: ['One number has been counted, the second has been worked out and the third comes from someone in the fight. Three kinds of number, three questions.', 'When two numbers do not match, first see whether they measure the same thing over the same days. Only then think of a mistake or a lie.'],
           example: {
             kind: 'faded',
-            text: 'Headline: “At least 40 dead after attack.” Kind: checked minimum or estimate, because it says “at least”. Question: who counted?\n\nHeadline: “Army says it killed 300 enemy fighters.”',
+            text: 'Headline: “At least 40 dead after attack.” Kind: verified minimum or estimate, because it says “at least”. Question: who counted?\n\nHeadline: “Army says it killed 300 enemy fighters.”',
             ask: 'Which kind is the second headline, and what do you ask?',
             reveal: 'This is a claim by one side: the army itself is in the fight. You ask whether anyone else can check it.',
           },
@@ -3339,18 +3338,18 @@ export default {
           id: 'words',
           title: 'Description or legal word',
           teach: [
-            '"Invasion" describes what you see: an army moves into another country. "Aggression", "war crime" and "genocide" carry legal weight. The UN General Assembly called the attack on Ukraine aggression on 2 March 2022.\n\nWar crimes and genocide are crimes; whether someone committed one is for a court to establish.',
-            'Two courts in The Hague are often confused. The International Court of Justice rules in cases between states. The International Criminal Court prosecutes people.\n\nUntil a court has ruled, you say who uses the word: "according to the UN", "according to the government".',
+            '“Invasion” describes what you see: an army moves into another country. “Aggression”, “war crime” and “genocide” carry legal weight. The UN General Assembly called the attack on Ukraine aggression on 2 March 2022.\n\nWar crimes and genocide are crimes; whether someone committed one is for a court to establish.',
+            'Two courts in The Hague are often confused. The International Court of Justice rules in cases between states. The International Criminal Court prosecutes people.\n\nUntil a court has ruled, you say who uses the word: “according to the UN”, “according to the government”.',
           ],
           why: ['It keeps clear whether you are describing something or accusing someone. The second needs more proof than the first.', 'A judgment binds differently from a politician\'s remark. So it matters who has said a heavy word.'],
-          simpler: ['"Money is missing" describes something. "It is theft" is a judgment someone still has to prove. Heavy words in war news work the same way.', 'One is about a quarrel between countries, the other about one person\'s guilt. Just as a case between companies is not a criminal case against a person.'],
+          simpler: ['“Money is missing” describes something. “It is theft” is a judgment someone still has to prove. Heavy words in war news work the same way.', 'One is about a quarrel between countries, the other about one person\'s guilt. Just as a case between companies is not a criminal case against a person.'],
           ask: ['r2', 'c2'],
         },
         {
           id: 'whyua',
           title: 'Why the war in Ukraine started',
           teach: [
-            'On 24 February 2022 Russia invaded Ukraine: that is settled. Why is disputed. First the governments themselves.\n\nRussia (24 and 28 February 2022): NATO was moving toward its border, and it had to protect the people of the Donbas. Its aim was demilitarisation and "denazification". It called this a "special military operation".\n\nUkraine (UN, 28 February 2022): Russia alone started this war. It was not provoked but chosen; a large armed power attacked a smaller neighbour. Ukraine is defending itself.',
+            'On 24 February 2022 Russia invaded Ukraine: that is settled. Why is disputed. First the governments themselves.\n\nRussia (24 and 28 February 2022): NATO was moving toward its border, and it had to protect the people of the Donbas. Its aim was demilitarisation and “denazification”. It called this a “special military operation”.\n\nUkraine (UN, 28 February 2022): Russia alone started this war. It was not provoked but chosen; a large armed power attacked a smaller neighbour. Ukraine is defending itself.',
             'Other countries (2 March 2022): 141 UN members called it aggression, 5 voted against, 35 abstained. Belarus (against): for eight years Kyiv refused to talk with Donetsk and Luhansk. China (abstained): the text took too little account of the history.\n\nJohn Mearsheimer, American political scientist (2022): mainly the American drive to bring Ukraine into NATO caused the crisis, though Russia started the war. Serhii Plokhy, historian at Harvard (2023): an old-fashioned imperial war, waged by Russian leaders who see themselves as heirs of an empire.\n\nExplaining is not agreeing.',
           ],
           why: ['Someone who knows only one version cannot explain the other. Then you also do not know what that side would need to hear in order to stop.', 'Among the people who study it this is also a dispute. With each explanation, ask who gives it and what it rests on.'],
@@ -3364,7 +3363,7 @@ export default {
             'Russia set a condition in June 2024: Ukraine first had to pull out of four regions and drop NATO, then there would be a ceasefire. On 9 November 2026 it said its goals and conditions had not changed, and that a “freeze” leaves the causes in place.\n\nUkraine said on 14 December 2026 that it was ready for a full ceasefire without conditions along the present front line, as a first step towards a lasting peace.',
             'Other states made proposals too. China (14 December 2026): keep talking and address the deeper causes. The United States (27 July 2026): an immediate ceasefire and negotiation.\n\nThe difference often lies in the order: stop first and then talk, or set conditions first and then stop.',
           ],
-          why: ['Two sides can both say "peace" and still ask for very different things. So you ask what has to happen first.', 'The order decides who gives something up before there is certainty. Much of negotiating turns on that.'],
+          why: ['Two sides can both say “peace” and still ask for very different things. So you ask what has to happen first.', 'The order decides who gives something up before there is certainty. Much of negotiating turns on that.'],
           simpler: ['In a damage claim one person may want to pay first and then talk, and the other the reverse. Both say they want to sort it out.', 'It is like a tenancy dispute: whoever moves first takes the risk. That is why so much of the quarrel is about the order of the steps.'],
           ask: ['r4'],
         },
@@ -3383,7 +3382,7 @@ export default {
           id: 'ask',
           title: 'Five questions for any headline',
           teach: [
-            'For any war headline: who says it? Could they know? How was it counted? Which word do they use, and who calls it that? What would the other side say?\n\nYou do not need to answer all five. The first two alone show how solid a report is.\n\nWhen this lesson was written (December 2026) there was still fighting in Ukraine and Sudan; how things stand now, you will find in World now.',
+            'For any war headline: who says it? Could they know? How was it counted? Which word do they use, and who calls it that? What would the other side say?\n\nYou do not need to answer all five. The first two alone show how solid a report is.\n\nWhen this lesson was written (December 2026) there was still fighting in Ukraine and Sudan; for how things stand now, check the news.',
           ],
           why: ['That way you can pass something on with the right weight: as settled, as an estimate or as what one side says.'],
           simpler: ['It is like office gossip: who said it, were they there, and what does the other person say? With those three you are a long way.'],
@@ -3418,7 +3417,7 @@ export default {
         {
           q: 'On 24 February 2022 Russia invaded Ukraine. That is not in dispute. At the table four people add something. Who gives a fact you can look up, and not an explanation of why it happened?',
           hint: 'An explanation gives a reason, a fact can be looked up.',
-          options: ['“It was because of NATO, which kept coming closer.”', '“In the UN 141 countries called it aggression.”', '“It was about the people of the Donbas.”', '“It was because of leaders who believe in a great empire.”'],
+          options: ['“It was because of NATO, which came closer to Russia’s border.”', '“In the UN 141 countries called it aggression.”', '“It was about the people of the Donbas.”', '“It was because of leaders who believe in a great empire.”'],
           answer: '“In the UN 141 countries called it aggression.”',
           why: 'You can look up the vote of 2 March 2022. The other three are explanations, and people differ on those. NATO and the Donbas are what Russia names. The empire comes from historian Serhii Plokhy. Ukraine says Russia itself chose this. So say whose explanation it is.',
         },
@@ -3469,7 +3468,7 @@ export default {
         },
         {
           q: 'A soldier is suspected of a war crime. Which international body in The Hague can prosecute someone like that?',
-          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
+          lintOk: 'The arbitration court and Europol are in The Hague too, so someone who only remembers the city mixes them up.',
           hint: 'It is about one person, not about a quarrel between countries.',
           options: ['The International Criminal Court', 'The International Court of Justice', 'The Permanent Court of Arbitration', 'The headquarters of Europol'],
           answer: 'The International Criminal Court',

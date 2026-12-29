@@ -171,8 +171,8 @@ export default {
   },
   'world.power/netherlands': {
     2: {
-      nl: 'Nu op Werkkennis volg je een wet van ministerie tot Staatsblad. Je ziet wie wat mag en welke laag over een probleem gaat. Zo kun je vragen in welke stap iets zit.',
-      en: 'Now at Working knowledge you follow a law from ministry to gazette. You see who may do what and which level of government handles a problem. That way you can ask which step something is at.',
+      nl: 'Welke weg legt een wet af? Op Werkkennis volg je hem van ministerie tot Staatsblad. Je ziet wie wat mag en welke laag over een probleem gaat. Zo kun je vragen in welke stap iets zit.',
+      en: 'Which way does a law travel? At Working knowledge you follow it from ministry to gazette. You see who may do what and which level of government handles a problem. That way you can ask which step something is at.',
     },
     3: {
       nl: 'Hoe ontstaat een kabinet, en hoe eindigt het? Dat is Gevorderd. Je leert vier manieren van vallen en wat een demissionair kabinet nog doet. Daarna weeg je wat een akkoord of een val voor een dossier betekent.',
@@ -208,7 +208,7 @@ export default {
     },
     4: {
       nl: 'Peilingen en uitslagen lees je bij Expert. Je ziet waar de marge vandaan komt en waarom een land veel of weinig partijen heeft. Daarna weet je welke vraag je bij een zetelverschil eerst stelt.',
-      en: 'Polls and results come at Expert. You see where the margin comes from and why a country has many or few parties. Afterwards you know which question to ask first about a gap in seats.',
+      en: 'Reading polls and results is what you do at Expert. You see where the margin comes from and why a country has many or few parties. Afterwards you know which question to ask first about a gap in seats.',
     },
   },
   'world.power/order': {
@@ -227,16 +227,16 @@ export default {
   },
   'world.power/conflict': {
     2: {
-      nl: 'Drie oorlogen die voorbij zijn volg je op Werkkennis, van het eerste schot tot wat openbleef. Je ziet drie manieren waarop het vechten stopt. Straks kun je zeggen welk einde iemand eigenlijk verwacht.',
-      en: 'Three wars that are over come at Working knowledge, from the first shot to what stayed open. You see three ways the fighting stops. Then you can say which ending someone is really expecting.',
+      nl: 'Hoe loopt een oorlog af? Op Werkkennis volg je er drie die voorbij zijn, van het eerste schot tot wat openbleef. Je ziet drie manieren waarop het vechten stopt. Straks kun je zeggen welk einde iemand eigenlijk verwacht.',
+      en: 'How does a war end? At Working knowledge you follow three that are over, from the first shot to what stayed open. You see three ways the fighting stops. Then you can say which ending someone is really expecting.',
     },
     3: {
-      nl: 'Twee oorlogen van nu komen op Gevorderd langs, met wat er anders is dan vroeger. Je ziet ook wat gelijk bleef. Daarna kun je uitleggen waarom een oorlog jaren kan duren.',
-      en: 'Two wars of today come at Advanced, with what differs from the past. You also see what stayed the same. Then you can explain why a war can last for years.',
+      nl: 'Wat is er anders aan de oorlogen van nu? Op Gevorderd kijk je naar twee ervan. Je ziet ook wat gelijk bleef. Daarna kun je uitleggen waarom een oorlog jaren kan duren.',
+      en: 'What is different about the wars of today? With Advanced you look at two of them. You also see what stayed the same. Then you can explain why a war can last for years.',
     },
     4: {
-      nl: 'Oorlogsnieuws wegen, dat doe je bij Expert. Je leert drie soorten dodentallen, woorden die een rechter moet vaststellen en de ruzie over oorzaak en einde. Daarna weet je wat je bij een getal eerst vraagt.',
-      en: 'War news is what you weigh at Expert. You learn three kinds of death count, words a court has to establish and the dispute about cause and ending. Afterwards you know what to ask first about a number.',
+      nl: 'Oorlogsnieuws leren wegen doe je bij Expert. Je leert drie soorten dodentallen, woorden die een rechter moet vaststellen en de ruzie over oorzaak en einde. Daarna weet je wat je bij een getal eerst vraagt.',
+      en: 'Weighing war news is what you do at Expert. You learn three kinds of death count, words a court has to establish and the dispute about cause and ending. Afterwards you know what to ask first about a number.',
     },
   },
 };

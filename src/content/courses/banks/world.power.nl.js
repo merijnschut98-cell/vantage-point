@@ -572,7 +572,7 @@ export default {
       id: 'b52',
       topic: 'conflict',
       level: 2,
-      source: { lesson: 'world.power.closed', quote: 'Wie vecht er? Waarover? Wie helpt er van buiten, ook als bemiddelaar? Hoe stopte het vechten? Wat bleef open?' },
+      source: { lesson: 'world.power.closed', quote: 'Wie vecht er? Waarover? Wie helpt er van buiten? Hoe stopte het vechten? Wat bleef open?' },
       kind: 'mc',
       q: 'Over een verzonnen oorlog lees je: “Rebellen vochten tegen de regering om de macht. Een buurland stuurde de rebellen wapens. Sinds maart is er een bestand.” Je wilt een compleet beeld van deze oorlog. Wat staat er nog niet?',
       options: ['Waarover de twee kanten het nu nog oneens zijn', 'Welke twee kanten er tegen elkaar vochten', 'Wie er een van de twee kanten van buiten hielp', 'Op welke manier het vechten is gestopt'],

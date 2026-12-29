@@ -572,7 +572,7 @@ export default {
       id: 'b52',
       topic: 'conflict',
       level: 2,
-      source: { lesson: 'world.power.closed', quote: 'Who is fighting? Over what? Who is helping from outside, also as a mediator? How did the fighting stop? What stayed open?' },
+      source: { lesson: 'world.power.closed', quote: 'Who is fighting? Over what? Who is helping from outside? How did the fighting stop? What stayed open?' },
       kind: 'mc',
       q: 'About an invented war you read: “Rebels fought the government for power. A neighbouring country sent the rebels weapons. Since March there has been a ceasefire.” You want a complete picture of this war. What is not there yet?',
       options: ['What the two sides still disagree about now', 'Which two sides were fighting one another', 'Who helped one of the two sides from outside', 'In what way the fighting came to a stop'],
