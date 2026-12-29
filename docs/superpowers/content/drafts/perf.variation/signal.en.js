@@ -98,17 +98,17 @@ export default {
         },
         {
           kind: 'order',
-          q: 'A manager rings about a bad week. Put your steps in the right order.',
+          q: 'A manager rings to say that last week’s number was bad. You want to check whether that is unusual. Put your steps in the right order.',
           items: [
             'Ask for the weekly values of the last few months',
-            'Put them in time order in a chart',
-            'Compare the last week with what you see in that line',
-            'Say whether you see anything unusual',
+            'Put those values in a chart, in time order',
+            'In that chart, compare the last week with the weeks before',
+            'Tell the manager whether you see anything unusual',
           ],
           why: 'Without the values there is no chart, and without a chart there is nothing to compare. Only after comparing do you have something to say.',
         },
         {
-          q: 'Why do you not look only at this week and last week?',
+          q: 'A manager compares this week’s number with last week’s and gets a fright. Why does that comparison say too little by itself?',
           options: [
             'Because the number can then no longer be compared with the target',
             'Because last week is usually measured worse than this week',
@@ -133,13 +133,13 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Match each term with what it means.',
+          q: 'You are looking at a number that is measured every week. Match each word with what it means.',
           pairs: [
             ['Noise', 'The ordinary ups and downs of a number'],
-            ['Signal', 'A change that does not fit those ordinary moves'],
+            ['Signal', 'A change that does not fit the ordinary ups and downs'],
             ['The line', 'The weekly values in time order'],
           ],
-          why: 'Noise is always there, a signal calls for a look, and the line is what you need to tell them apart.',
+          why: 'Noise is always there and asks for nothing. A signal means you go and see what happened. You need the line of weeks to tell which of the two you have.',
         },
         {
           kind: 'best',
@@ -265,7 +265,7 @@ export default {
       said: 'What you hear at a client: “Is that red bad, or is it just one of those weeks?”',
       recall: [
         {
-          q: 'A chart of on-time delivery has limits at 77 and 93. This week is at 79. The weeks lie around the average. What do you read?',
+          q: 'A chart of on-time delivery has calculated limits at 77 and 93 percent. This week is at 79. The weeks before were above and below the average in turn. What do you read: is there a signal, a real change?',
           options: [
             'Nothing, because limits need a full year before you can trust them',
             'A signal, because 79 is below this plant’s average',
@@ -273,10 +273,10 @@ export default {
             'No signal: 79 is within the limits and there is no long run',
           ],
           answer: 'No signal: 79 is within the limits and there is no long run',
-          why: 'The two rules are a point outside the limits and a run of eight. Being below average or low is neither.',
+          why: 'There is a signal with a point outside the limits, or with eight weeks in a row on one side of the average. Being below average or low is neither.',
         },
         {
-          q: 'The limits of a number are 77 and 93. Week 9 is at 74, the other weeks lie around 85. What is week 9?',
+          q: 'A chart of a weekly number has limits at 77 and 93. In week 9 it is at 74, the weeks before and after lie around 85. Is week 9 noise, the ordinary ups and downs, or a signal that something happened?',
           options: [
             'Noise: one low week can happen to any process',
             'A signal: the point lies outside the limits',
@@ -284,10 +284,10 @@ export default {
             'Unclear: you wait for eight low weeks',
           ],
           answer: 'A signal: the point lies outside the limits',
-          why: 'A point outside the limits is a signal by itself, even if the weeks around it are ordinary. Eight in a row is a different rule.',
+          why: 'A point outside the limits is a signal by itself, even if the weeks around it are ordinary. Eight weeks in a row on one side is a separate rule: you do not wait for that.',
         },
         {
-          q: 'Lead time has been below the average for eight weeks in a row, always within the limits. The plant follows the rule of eight. What do you read?',
+          q: 'Lead time, the time from order to delivery, has been below the average for eight weeks in a row, but within the limits on the chart. The plant also watches for runs of eight weeks on one side. What do you read?',
           options: [
             'A mistake: the limits must be made wider',
             'No signal: not one point is outside the limits',
@@ -295,39 +295,39 @@ export default {
             'A signal: something has probably shifted',
           ],
           answer: 'A signal: something has probably shifted',
-          why: 'A long run is a signal, in the good direction too. Good news or not, something is different from before.',
+          why: 'Eight weeks in a row on one side of the average is a signal, even inside the limits and even in the good direction. Something is probably different from before.',
         },
         {
           kind: 'all',
-          q: 'You ask an analyst for a chart with limits. What do you ask for with it? Choose all the correct answers.',
+          q: 'You want to know whether on-time delivery has changed and ask an analyst for a chart with limits: lines that the number usually stays between. What do you ask for with it? Choose all the correct answers.',
           options: [
             'The weekly values in time order',
             'The weeks the limits were worked out from',
             'The best three weeks at the top',
-            'Limits from the change week to week',
+            'Limits worked out from the changes week to week',
             'The target for this number as the upper limit',
           ],
-          answers: ['The weekly values in time order', 'The weeks the limits were worked out from', 'Limits from the change week to week'],
-          why: 'Order, period and the right way of setting limits belong. Sorting by best week throws away time, and a target is not a limit of the process.',
+          answers: ['The weekly values in time order', 'The weeks the limits were worked out from', 'Limits worked out from the changes week to week'],
+          why: 'The weeks in time order, the period behind the limits and limits from the week-to-week changes belong. Sorting throws away time. A target says what you want, not how the number moves.',
         },
         {
           kind: 'best',
-          q: 'A team leader asks what you see in the chart. All weeks are within the limits and there is no long run. What is the best sentence?',
+          q: 'A team leader asks what you see in the chart of their weekly number, with limits from their own weeks. No week is outside them, and there are never eight in a row on one side of the average. What is the best sentence?',
           options: [
             '“The number is good, as nothing crosses the lines.”',
             '“The number looks fairly stable, but I would keep watching.”',
-            '“This is just ordinary noise, I see no signal.”',
+            '“This is the ordinary up and down, I see no change.”',
             '“You can say something after a year of weeks, not before.”',
           ],
-          answer: '“This is just ordinary noise, I see no signal.”',
+          answer: '“This is the ordinary up and down, I see no change.”',
           close: '“The number looks fairly stable, but I would keep watching.”',
-          why: 'The sentence says what you saw and what it means. Stable does not yet say it is good enough, and watching without a rule says nothing.',
+          why: 'The sentence says what you saw and what it means: no sign of change. “Stable” does not yet say it is good enough. Watching helps only if you say what you are watching for.',
         },
       ],
       practice: [
         {
           kind: 'match',
-          q: 'Match what you see in the chart with what it means.',
+          q: 'You look at a weekly number in a chart with limits. A signal is a sign that something has really changed. Match what you see with what it means.',
           pairs: [
             ['Long dashed line', 'The average'],
             ['Dotted lines', 'The upper and lower limits'],
@@ -338,13 +338,13 @@ export default {
         },
         {
           kind: 'order',
-          q: 'A client wants to know whether a number has changed, but has no chart. Put the steps in order.',
+          q: 'A client wants to know whether a number has really changed, but there is no chart yet. Put your steps in order.',
           items: [
             'Ask the analyst for a chart with limits',
-            'Read the chart with the two rules',
-            'Say what you see in one sentence',
+            'Look in the chart for a point outside the limits or a long run',
+            'Tell the client in one sentence what you see there',
           ],
-          why: 'The chart has to exist first. Only then can you use the two rules, and only then do you say something.',
+          why: 'The chart has to exist first. Only then can you look for a point outside the limits or eight weeks in a row on one side, and only then do you say something.',
         },
       ],
       situation: {
@@ -471,7 +471,7 @@ export default {
       said: 'What you hear in projects: “Before anyone explains this week, is it a signal or just a normal week for this process?”',
       recall: [
         {
-          q: 'Two plants deliver 85 percent on time on average. Plant A jumps about 2 points from week to week, plant B about 6. This week both are at 78. At which plant is that a signal?',
+          q: 'Two plants average 85 percent on time. Plant A goes up and down about 2 points a week, plant B about 6. Each has its own calculated limits. This week both are at 78. Where does that point to a real change first?',
           options: [
             'At B, because its number goes up and down the most',
             'At A, because its limits lie closer to the 85',
@@ -479,7 +479,7 @@ export default {
             'At neither, because one week does not make a run',
           ],
           answer: 'At A, because its limits lie closer to the 85',
-          why: 'The limits follow from the average moving range. Small jumps give narrow limits, so at A 78 falls outside them. At B such a week is ordinary noise.',
+          why: 'Small jumps from week to week give narrow limits, so at A 78 falls outside them: a signal. At B the limits are wider and such a week is part of the ordinary up and down.',
         },
         {
           q: 'A weekly figure has moved around 82% for half a year, without strange outliers. The target is 90%. The team faithfully discusses the bad weeks, but keeps finding a different cause. What brings the target closer?',
@@ -512,7 +512,7 @@ export default {
           why: 'Good enough and changed are two different questions. For change you look at the limits and at runs.',
         },
         {
-          q: 'At the daily board the line misses its hourly target today because a pallet was late. What do you do under the rule for red?',
+          q: 'Your crew notes on a daily board, hour by hour, whether the target was met. This hour is red: the line missed it, because a pallet came late. What do you do?',
           options: [
             'Start an improvement project at once with an owner and end date',
             'Note the reason while people know it, without hunting for causes',
@@ -520,21 +520,21 @@ export default {
             'Wait for the weekly review and then ask for an analysis',
           ],
           answer: 'Note the reason while people know it, without hunting for causes',
-          why: 'Writing it down takes a minute and helps later. Only a reason that keeps coming back becomes an action with an owner.',
+          why: 'Writing down the reason takes a minute, and now people still know it and someone can help. One missed hour starts no hunt for causes. A reason that keeps coming back becomes an action with an owner.',
         },
         {
-          q: 'A monthly number is red. There is no chart with limits yet and there are six months of values. What do you note?',
+          q: 'A monthly number is red: the target was missed. There are only six months of values and no chart with limits yet, which would show how far the number usually goes up and down. What do you note?',
           options: [
             '“Too early to tell”, with who makes the chart and when you look',
             '“Within normal variation”, since six months is enough',
-            '“Signal”, since the number is red and nobody can explain it',
+            '“Something changed”, as it is red and nobody knows why',
             '“Action: the team pays more attention until next month”',
           ],
           answer: '“Too early to tell”, with who makes the chart and when you look',
-          why: 'Six months is only six points, and without limits you cannot say whether it is noise. The rule asks for a name and a date, so the question does not just sit.',
+          why: 'Six months is only six points, and without limits you cannot say whether this is ordinary up and down or a change. With a name and a date the question does not just sit.',
         },
         {
-          q: 'Halfway through the year a team changes its way of working for good and the weeks move up. What do you do with the limits?',
+          q: 'Halfway through the year a team changes its way of working for good, and since then the weekly numbers are higher. The limits on the chart, which show what is ordinary, still come from before. What do you do with them?',
           options: [
             'Widen them so the new weeks fall inside',
             'Recompute them weekly to keep them current',
@@ -542,26 +542,26 @@ export default {
             'Rework them from the weeks since that change',
           ],
           answer: 'Rework them from the weeks since that change',
-          why: 'A real, explainable change gives a new normal. Recomputing every week or widening by hand hides changes.',
+          why: 'A lasting, explained change gives a new normal, and that needs new limits. Recomputing every week or widening them hides that something is changing.',
         },
       ],
       practice: [
         {
           kind: 'order',
-          q: 'A weekly number with no action line is red. It turns out to be a signal. Put the steps of the rule for red in order.',
-          items: ['Look in the chart for a signal', 'Check that the count is right', 'Look for the cause in the work'],
-          why: 'First find out whether there is something to look for, then whether the number is right, and only then the cause.',
+          q: 'A weekly number is red: the target was missed. There is a chart with limits, and no fixed action has been agreed. Put the steps in order.',
+          items: ['See in the chart whether this week differs from what is ordinary', 'If it differs, check that the number was counted right', 'If the count is right, look in the work for what went differently'],
+          why: 'First find out whether there is something special (a signal), then whether the number is right, and only then the cause. That way you do not chase ordinary ups and downs or a counting mistake.',
         },
         {
           kind: 'match',
-          q: 'Match each case with what you do under the rule for red.',
+          q: 'Not every case in the meeting asks for the same approach. Match each case with what you do.',
           pairs: [
             ['A safety incident, number not red', 'Always look into it'],
-            ['Action line crossed', 'Do what was agreed'],
-            ['No signal, level fine', 'Note it, no action'],
-            ['Level not good enough', 'Send it to an improvement project'],
+            ['The number drops below the value at which an action was agreed', 'Do what was agreed'],
+            ['A red week that fits the ordinary ups and downs, average good enough', 'Note it, no action'],
+            ['The average has not been good enough for months', 'Send it to an improvement project'],
           ],
-          why: 'Serious cases come first, an agreement is kept, noise is noted and left, and a level that is too low is a project.',
+          why: 'A serious case gets looked into, an agreement is kept, ordinary ups and downs are just noted, and a level that has long been too low needs a project.',
         },
       ],
       situation: {
@@ -693,68 +693,68 @@ export default {
         },
         {
           kind: 'best',
-          q: 'A management team wants to stop explaining every red week. What is the best first step for you to suggest?',
+          q: 'A management team wants to stop having every red week explained and is thinking of charts with limits, which show what is ordinary up and down. What is the best first step for you to suggest?',
           options: [
             'Turn the whole board into charts with limits at once',
-            'One often-red number with limits, next to the group report',
+            'One often-red number with limits, next to the current report',
             'Scrap the red-green report so nobody can fall back on it',
             'Offer the team leaders a day of training in statistics',
           ],
-          answer: 'One often-red number with limits, next to the group report',
+          answer: 'One often-red number with limits, next to the current report',
           close: 'Turn the whole board into charts with limits at once',
-          why: 'Starting small keeps the talk on the work. All at once, or scrapping the old, makes the chart itself the topic.',
+          why: 'Starting small keeps the talk on the work, and nobody gives anything up. Changing everything can come later, once the first chart has earned trust. Now the chart itself would become the topic.',
         },
         {
-          q: 'The director has had noise explained for months. How do you best put this without making him look a fool?',
+          q: 'For months a director has asked for an explanation every red week, even when the number was just going up and down. You want to show him with a chart without making him look a fool. How do you go about it?',
           options: [
             'Alone, with the chart as a new tool and his question as the start',
             'In the review, so the group sees in the chart what went wrong',
-            'No need, since he will see for himself that the chart differs',
-            'With a list of the times an explanation was about noise',
+            'You do not, as he will work it out from the chart by himself',
+            'With a list of the times his question was about nothing',
           ],
           answer: 'Alone, with the chart as a new tool and his question as the start',
-          why: 'Alone first, and without blame, he keeps room to ask the new question himself.',
+          why: 'Alone and without blame, he keeps room to start asking a different question himself. In the group, or faced with a list of his misses, he has to defend himself.',
         },
         {
           kind: 'all',
-          q: 'A statistician asks what is still open about these charts. What do you name? Choose all the correct answers from the list.',
+          q: 'You propose charts with limits, which tell ordinary ups and downs from real change. A statistician asks what experts do not agree on about this method. What do you name? Choose all the correct answers.',
           options: [
-            'How many weeks you need',
-            'Whether the limits suit figures that are not bell-shaped',
-            'Whether the weeks must be in time order',
-            'How many weeks in a row make a signal',
-            'Whether limits come from the process itself',
+            'How many weeks you need to work out the limits',
+            'Whether the limits hold when the figures are not bell-shaped',
+            'Whether the weeks have to be in time order',
+            'How many weeks in a row on one side mean a change',
+            'Whether the limits have to come from the figures themselves',
           ],
-          answers: ['How many weeks you need', 'Whether the limits suit figures that are not bell-shaped', 'How many weeks in a row make a signal'],
-          why: 'Specialists differ on the number of weeks, the shape of the spread and the length of a run. Time order and limits from the process itself are the core of the method.',
+          answers: ['How many weeks you need to work out the limits', 'Whether the limits hold when the figures are not bell-shaped', 'How many weeks in a row on one side mean a change'],
+          why: 'Experts differ on the number of weeks, figures that are not bell-shaped and the length of a run. Time order and limits from the figures themselves are the core of the method.',
         },
         {
-          q: 'A manager asks whether the charts have been shown to lead to better decisions. What is the truthful answer?',
+          q: 'A manager is thinking of adding limits to his weekly numbers, lines worked out from earlier weeks. He asks whether it has been proven that you decide better with them. What is the truthful answer?',
           options: [
             'That training in the charts surely improves decisions',
             'That hospital research shows decisions become better',
-            'They split noise from signal; better decisions are unproven',
+            'They show what is ordinary; better decisions are unproven',
             'That they work well in hospitals, so here as well',
           ],
-          answer: 'They split noise from signal; better decisions are unproven',
-          why: 'The hospital studies looked at use of the charts, not at decisions. Say what you know and no more.',
+          answer: 'They show what is ordinary; better decisions are unproven',
+          why: 'Hospital research looked at whether the charts were used, not at whether people decided better. Say what you know and no more, or you lose trust when someone asks further.',
         },
       ],
       practice: [
         {
           kind: 'match',
-          q: 'Match each risk with what you do about it.',
+          q: 'You want a management team to look at red numbers using charts with limits. Match each hurdle with what you do about it.',
           pairs: [
             ['A team gets too many charts at once', 'Start with one number'],
             ['The boss defends the old habit', 'Talk it over with him alone first'],
-            ['An expert probes the details', 'Say what is still open'],
+            ['A statistician presses on about the method', 'Say what experts still argue about'],
           ],
-          why: 'Starting small, saving face and being honest about the debate keep the talk on the work.',
+          why: 'Starting small, letting the boss save face and being honest about what is uncertain keep the talk on the work.',
         },
         {
           kind: 'order',
-          q: 'You want a management team to look at red differently. Put the steps in order.',
-          items: ['Pick one number that is often red', 'Have the analyst put limits on it', 'Talk the chart over with the boss alone first', 'Then ask the new question in the review'],
+          q: 'You want a management team to stop asking for an explanation at every red number. Put the steps in order.',
+          items: ['Pick one number that is often red', 'Have an analyst work out what is ordinary up and down for that number', 'Talk that chart over with the boss alone first', 'Get the question asked in the review whether the number really changed'],
           why: 'Without a number there is no chart, without a chart no talk with the boss, and only with his support does the question work in the group.',
         },
       ],

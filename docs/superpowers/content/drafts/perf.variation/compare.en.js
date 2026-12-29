@@ -84,11 +84,11 @@ export default {
           why: 'Counting, period and kind of work decide whether the figures can be compared. The number of people and the target do not tell you whether the figures measure the same thing.',
         },
         {
-          q: 'Team East is below team West in eleven of the twelve weeks. They count the same way and do the same kind of work. What do you say?',
+          q: 'Team East has a lower on-time percentage than team West in eleven of the twelve weeks. They count the same way and do the same kind of work. The manager asks what you make of it. What do you say?',
           options: [
             '“East does worse work, so East has to write a plan.”',
             '“This no longer looks like chance. I want to find out why.”',
-            '“With two teams one has to be below, so this is noise.”',
+            '“With two teams one has to be below, so this is chance.”',
             '“West was below for one week, so they just swap.”',
           ],
           answer: '“This no longer looks like chance. I want to find out why.”',
@@ -229,7 +229,7 @@ export default {
           why: 'After an extreme result upwards usually comes something more ordinary. Whether the compliment did anything cannot be seen from these two weeks.',
         },
         {
-          q: 'A manager says: “Since my telling-off, team B is better again.” What do you say?',
+          q: 'Team B had a bad week and got a telling-off from the manager. The week after, it went better. The manager says: “See, that works.” What do you say?',
           options: [
             '“Then we know a telling-off works, do it more often.”',
             '“Tellings-off do not work, that has been proven.”',
@@ -267,26 +267,26 @@ export default {
       practice: [
         {
           kind: 'best',
-          q: 'The director wants to roll out the action taken after the worst month to all teams at once. What is the best advice?',
+          q: 'After the worst month of the year one team brought in a new checklist. The month after, it went better. The director wants to bring the list in for all teams at once. What is the best advice?',
           options: [
             '“Good idea, the sooner the other teams join in, the better.”',
             '“Do not do it, the improvement was surely just chance.”',
-            '“First watch a few months, with a team without the action too.”',
-            '“First ask who likes the action, and then decide.”',
+            '“First watch a few months, with a team without the list too.”',
+            '“First ask who likes the list, and then decide.”',
           ],
-          answer: '“First watch a few months, with a team without the action too.”',
+          answer: '“First watch a few months, with a team without the list too.”',
           close: '“Good idea, the sooner the other teams join in, the better.”',
-          why: 'You do not yet know whether the action works, nor that it does nothing. Watching with a team without it costs little and stops you rolling out something on the strength of one month.',
+          why: 'After a very bad month usually comes a better one by itself. So you do not yet know whether the list helps, nor that it does nothing. Watching costs little. Roll it out if the difference stays.',
         },
         {
           kind: 'match',
-          q: 'Match each remark with what is probably going on.',
+          q: 'Three managers tell what happened to their weekly number after they did something. Match each remark with what is probably going on.',
           pairs: [
-            ['“After my talk it improved straight away.”', 'A more ordinary week after a bad one'],
-            ['“Since I praised them, they are slipping.”', 'A more ordinary week after a good one'],
-            ['“Since we measure it, it stays higher, months later too.”', 'Something seems to have really changed'],
+            ['“I gave them a stern talk and the week after it improved.”', 'A more ordinary week after a bad one'],
+            ['“I paid them a compliment and the week after it slipped.”', 'A more ordinary week after a good one'],
+            ['“Since we measure daily, it has been higher for months.”', 'Something seems to have really changed'],
           ],
-          why: 'One week after an extreme result says little. A difference that stays for months needs another explanation than chance.',
+          why: 'People usually give a stern talk or a compliment after an extreme week, and a more ordinary week follows. A difference that stays for months needs another explanation than chance.',
         },
       ],
       situation: {
@@ -389,7 +389,7 @@ export default {
           why: 'With few orders 100 percent is soon reached. Over a year you see whether it stays. Leaving it out or rewarding the largest does not change that you do not know yet.',
         },
         {
-          q: 'You have late orders and all orders per site for three months. How do you pool the months?',
+          q: 'A site has few orders, so you pool three months into one percentage of late orders. For each month you know how many orders there were and how many came late. How do you work it out?',
           options: [
             'Take the average of the three monthly percentages',
             'Use the month with the most orders as the figure',
@@ -397,23 +397,23 @@ export default {
             'Add up late orders and all orders and then divide',
           ],
           answer: 'Add up late orders and all orders and then divide',
-          why: 'A month with few orders should not weigh as much as a busy one. Adding and then dividing takes care of that.',
+          why: 'That way a busy month counts for more than a quiet one. With the average of three percentages a month with few orders weighs just as much, and that distorts the picture.',
         },
         {
           kind: 'all',
-          q: 'The manager asks for a ranking of eight depots. What can you better propose? Choose all correct answers.',
+          q: 'The manager wants eight depots ranked by the percentage of orders delivered on time. Some depots have only few orders. What can you better propose? Choose all correct answers.',
           options: [
             'A ranking that shows one decimal place more',
-            'The depots with their percentage and number beside them',
+            'The depots with their percentage and number of orders beside them',
             'The average of the eight percentages as one figure',
             'Three groups: clearly better, ordinary, clearly worse',
             'A list of the depots with the lowest percentage',
           ],
-          answers: ['The depots with their percentage and number beside them', 'Three groups: clearly better, ordinary, clearly worse'],
-          why: 'The number and the groups show what you can know. A ranking or a list of the lowest pretends the order means something, and an average hides which depot stands out.',
+          answers: ['The depots with their percentage and number of orders beside them', 'Three groups: clearly better, ordinary, clearly worse'],
+          why: 'The number of orders and the groups show what you really know. A ranking pretends every difference means something, and one average hides which depot stands out.',
         },
         {
-          q: 'All sites together reach 85 percent. A small one reaches 70; for its number of orders the limits are 55 and 100. What do you say?',
+          q: 'All sites together deliver 85 percent on time, one small site 70. An analyst worked out that an equally good site with so few orders can land between 55 and 100: its limits. What do you say?',
           options: [
             'It is 15 points lower, so something is wrong',
             'It is doing fine, because it is inside the limits',
@@ -421,7 +421,7 @@ export default {
             'The limits are too wide to be of any use here',
           ],
           answer: 'With so few orders, 70 can simply be chance',
-          why: 'Inside the limits the difference fits chance. That does not prove the site is doing well: more months together tell you more. The limits are this wide because there are so few orders.',
+          why: '70 is within what chance can give. That does not prove the site is doing well: more months together tell you more. With few orders each one weighs heavily, so the limits are that wide.',
         },
       ],
       practice: [
@@ -546,7 +546,7 @@ export default {
       said: 'What you hear in projects: “We have dropped eleven points against last year.”',
       recall: [
         {
-          q: 'Senior management says: “Eleven points down on last year.” You know that month last year was an outlier. What do you say?',
+          q: 'Senior management says: “On-time delivery is eleven points down on the same month last year.” You know that month last year was unusually high. What do you say?',
           options: [
             '“The fall is there, but that month last year was unusually high.”',
             '“That is just noise, a fall like this is part of the figure.”',
@@ -568,7 +568,7 @@ export default {
           why: 'A budget is an estimate. First find out whether the estimate or the work was off, then judge.',
         },
         {
-          q: 'The year to date is green, the last three months were below target. What do you show with it?',
+          q: 'You are making an overview for senior management. All months of this year together meet the target, but each of the last three months was below it. What do you show?',
           options: [
             'The year figure, because it sums the months up',
             'The three months apart, next to the year to date',
@@ -579,9 +579,9 @@ export default {
           why: 'Then the reader sees the good start and what happened after it. Lowering the target hides the problem.',
         },
         {
-          q: 'You find a director’s comparison misleading. What do you bring when you speak to them?',
+          q: 'A director compares this month with an exceptionally good month and is alarmed by the fall. You find that comparison misleading and are going to talk to him. What do you bring?',
           options: [
-            'An explanation of noise and signal, to judge the comparison',
+            'An explanation of statistics, so that he can judge the comparison',
             'A better comparison on one page, with source and period',
             'Colleagues’ opinion that the comparison is wrong',
             'A proposal to make the slides yourself from now on',
@@ -591,7 +591,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'In the meeting the director shows a comparison that misleads. Nothing is being decided today. What is the best thing to do?',
+          q: 'In the meeting the director compares this month with an exceptionally good month, so it looks bad. You know the other months were much like this one. Nothing is being decided today. What is the best thing to do?',
           options: [
             'I say so in the meeting, calmly and politely, with the others there',
             'I mail the better chart to everyone who was at the meeting',
@@ -606,24 +606,24 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'You want to show a director that their comparison misleads. Put the steps in order.',
+          q: 'A director has a slide ready that compares this month with an exceptionally good month. You want to show him that this misleads. Put the steps in order.',
           items: [
             'Ask for a short word in private before the meeting',
             'Start with what is right about their figure',
-            'Set the better comparison beside it as a question',
-            'Let them tell the others themselves',
+            'Set your own comparison beside it, with a question',
+            'Let him show your comparison to the others himself',
           ],
           why: 'First alone and safe, then agreeing with what is right, then the better picture, and it stays theirs.',
         },
         {
           kind: 'match',
-          q: 'Match each comparison with what it can hide.',
+          q: 'An overview sets a number beside something else in three ways. Match each comparison with what it can hide.',
           pairs: [
-            ['Against the same month last year', 'That this one month was an outlier'],
-            ['Against the budget', 'An estimate that was wrong'],
-            ['Year to date', 'A bad quarter after a good start'],
+            ['Against the same month last year', 'That the month back then was unusually high or low'],
+            ['Against the budget', 'That the estimate made beforehand was wrong'],
+            ['Year to date', 'That the last months were bad after a good start'],
           ],
-          why: 'Each yardstick has its own blind spot. If you know it, you know which question goes with it.',
+          why: 'Each yardstick has its own blind spot. If you know it, you know which question goes with it: was that month ordinary, how was the estimate made, and how did the last months go?',
         },
       ],
       situation: {
