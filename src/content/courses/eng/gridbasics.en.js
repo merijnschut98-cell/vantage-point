@@ -501,7 +501,7 @@ export default {
           title: 'The voltage band',
           teach: [
             'Appliances are built for 230 V, but they can cope with some slack. So there is an agreed margin: the voltage band. At every customer the voltage must stay between 207 and 253 V. That is 230 V with 10% slack up or down.\n\nIf the voltage falls below it, a heat pump or motor can start to falter. If it goes above, appliances wear faster and solar inverters switch themselves off.',
-            'The ACM, the Dutch regulator of the energy market, sets that band for every grid operator. A short spike is not a breach: the voltage is judged on ten-minute averages, and each week 5% of those may be below the band. No such average may be above 253 V.\n\nThe room from 207 to 253 V has to be shared by the whole grid. The MV cable, the transformer and the LV cable each take a slice. So a long street cable at the edge of a village has the least left.',
+            'The ACM, the Dutch regulator of the energy market, sets that band for every grid operator. A short spike is not a breach: the voltage is judged on ten-minute averages, and each week 5% of those may be below the band. No such average may be above 253 V.\n\nThe room from 207 to 253 V has to be shared by the whole grid. The MV cable, the transformer and the LV cable each take a slice. So a long cable at the village edge has the least left.',
           ],
           why: [
             'Appliances have parts designed for one voltage. Too low, and motors draw extra current and get warm; too high, and insulation and electronics wear out faster. So there is a limit on both sides.',
