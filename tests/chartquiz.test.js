@@ -1,4 +1,4 @@
-// Charts on the question screens: src/ui/quiz.js, src/ui/flashquiz.js, src/ui/practicetest.js.
+// Charts on the question screens: src/ui/flashquiz.js, src/ui/practicetest.js.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -11,10 +11,8 @@ import { normaliseModule } from '../src/content/courses/index.js';
 import { LESSON_ID, PART_IDS, sampleModule } from './fixtures/micro-sample.js';
 
 const { FakeElement } = installFakeDom();
-const { renderQuiz } = await import('../src/ui/quiz.js');
 const { renderFlashQuiz } = await import('../src/ui/flashquiz.js');
 const { renderLesson } = await import('../src/ui/lesson.js');
-const { DECK_OFF } = await import('../src/core/reel.js');
 const t = translator('nl');
 const app = () => ({ t, lang: 'nl', state: defaultState(), navSeq: 1, today: () => '2026-12-22', go() {}, setState(s) { this.state = s; } });
 const base = { q: 'Vraag', why: 'w', chart: 'm.x.choose', chartPic: CHARTS.choose };
@@ -26,30 +24,20 @@ const KINDS = {
   match: { ...base, id: 'm.x#b5', kind: 'match', pairs: [['a', 'b'], ['c', 'd'], ['e', 'f']] },
 };
 
-for (const [kind, q] of Object.entries(KINDS)) test(`${kind}: the chart is on the question in the quiz and on the card`, () => {
-  for (const draw of [renderQuiz, renderFlashQuiz]) {
-    const box = document.createElement('div');
-    draw(app(), { questions: [q], onDone() {} }, box);
-    const svg = box.querySelector('.quiz-card svg');
-    assert.equal(svg.getAttribute('aria-label'), t('chartInQuestion'));
-    assert.equal(box.querySelectorAll('.quiz-card .sr p').length, 5, 'title and four panels as text');
-    assert.equal(box.querySelector('.chart-numbers'), null, 'no fold before the answer');
-  }
+for (const [kind, q] of Object.entries(KINDS)) test(`${kind}: the chart is on the question card`, () => {
+  const box = document.createElement('div');
+  renderFlashQuiz(app(), { questions: [q], onDone() {} }, box);
+  const svg = box.querySelector('.quiz-card svg');
+  assert.equal(svg.getAttribute('aria-label'), t('chartInQuestion'));
+  assert.equal(box.querySelectorAll('.quiz-card .sr p').length, 5, 'title and four panels as text');
+  assert.equal(box.querySelector('.chart-numbers'), null, 'no fold before the answer');
 });
 
 test('a question without a chart is drawn as before', () => {
   const { chart, chartPic, ...plain } = KINDS.mc;
   const box = document.createElement('div');
-  renderQuiz(app(), { questions: [plain], onDone() {} }, box);
+  renderFlashQuiz(app(), { questions: [plain], onDone() {} }, box);
   assert.equal(box.querySelector('svg.chart-svg'), null);
-});
-
-test('the review shows the chart again in a fold', () => {
-  const box = document.createElement('div');
-  renderQuiz(app(), { questions: [KINDS.mc], onePass: true, onDone() {} }, box);
-  box.querySelectorAll('.opt')[1].click();
-  assert.equal(box.querySelector('.quiz-review summary').textContent, t('chartAgain'));
-  assert.ok(box.querySelector('.quiz-review svg.chart-svg'));
 });
 
 test('in the repeat series the letters stay in order', () => {
@@ -60,8 +48,8 @@ test('in the repeat series the letters stay in order', () => {
 
 test('the lesson puts the chart on every list of questions it asks', () => {
   const src = readFileSync(new URL('../src/ui/lesson.js', import.meta.url), 'utf8').split('export function renderLesson')[1];
-  assert.equal((src.match(/partQuizFor\(/g) || []).length, 2);
-  assert.equal((src.match(/charted\(partQuizFor\(/g) || []).length, 2);
+  assert.equal((src.match(/[qQ]uizFor\(/g) || []).length, 2);
+  assert.match(src, /charted\(whole \? quizFor\([^)]*\) : partQuizFor\(/);
   assert.equal((src.match(/lessonCards\(/g) || []).length, 2);
   assert.equal((src.match(/charted\(lessonCards\(/g) || []).length, 2, 'the repeat series and its count on the trail');
 });
@@ -69,7 +57,7 @@ test('the lesson puts the chart on every list of questions it asks', () => {
 test('nothing in the chart\'s markup says which option is right', () => {
   const q = { ...base, id: 'm.x#b6', options: ['Begin bij nul', 'Een kleur', 'Een titel', 'Een team'], answer: 'Begin bij nul', chart: 'm.x.cut', chartPic: CHARTS.mislead };
   const box = document.createElement('div');
-  renderQuiz(app(), { questions: [q], onDone() {} }, box);
+  renderFlashQuiz(app(), { questions: [q], onDone() {} }, box);
   const seen = [];
   const walk = (n) => { if (!n || !n.tagName) return; seen.push(n.textContent, ...['id', 'class', 'aria-label', 'data-answer', 'title'].map((a) => n.getAttribute(a) || '')); [...n.children].forEach(walk); };
   walk(box.querySelector('figure.chart'));
@@ -98,40 +86,7 @@ test('the next card opens at its top, also after scrolling down on the back of t
 // ---- a chart that did not load, and the focus after Verder (perf wiring, F6) ----
 const plainMc = { q: 'Zonder grafiek', why: 'w', id: 'm.x#c9', options: ['A', 'B', 'C', 'D'], answer: 'A' };
 
-test('a quiz whose only question lost its chart asks nothing and reports nothing wrong', () => {
-  const done = [];
-  const box = document.createElement('div');
-  renderQuiz(app(), { questions: withCharts([KINDS.mc], {}), onDone: (firstTry, sure) => done.push([firstTry, sure]) }, box);
-  assert.deepEqual(done, [[{}, {}]]);
-  assert.equal(box.querySelector('.quiz-card'), null);
-});
-
-test('a quiz of a lost chart question and a plain one asks one question', () => {
-  const box = document.createElement('div');
-  renderQuiz(app(), { questions: withCharts([KINDS.mc, plainMc], {}), onDone() {} }, box);
-  assert.equal(box.querySelector('.quiz-progress').textContent, '1/1');
-  assert.equal(box.querySelector('.quiz-q').textContent, plainMc.q);
-});
-
-test('a part with only a chart question, pictures not loaded: read, nothing scheduled, no throw', async () => {
-  const mod = normaliseModule(sampleModule('nl', (l) => { delete l.pre; l.practice[0].chart = 'eng.power.not-there'; l.parts[0].ask = ['c0']; }));
-  const a = { ...app(), setSubject() {}, openModule: async () => mod, openModuleTerms: async () => mod, startSayIt() {} };
-  const root = document.createElement('div');
-  DECK_OFF.push('eng.power'); // the step-by-step flow, which still serves a module without a deck
-  const stop = renderLesson(a, { subject: 'eng', moduleId: 'eng.power', lessonId: LESSON_ID }, root);
-  try {
-    await new Promise((r) => setTimeout(r, 50));
-    for (let i = 0; i < 8 && !root.querySelector('.part-finish'); i += 1) [...root.querySelectorAll('.btn-primary')].at(-1).click();
-    assert.ok(root.querySelector('.part-finish'), 'the part is finished, on to the next one');
-    assert.deepEqual(a.state.courseReviews, {});
-    const rec = a.state.courses.eng.lessons[LESSON_ID];
-    assert.deepEqual(Object.keys(rec.parts), [PART_IDS[0]]);
-    assert.equal(rec.parts[PART_IDS[0]].ok, false, 'no flawless mark for a question not asked');
-    assert.equal(rec.passed, undefined);
-  } finally { if (typeof stop === 'function') stop();  DECK_OFF.length = 0; }
-});
-
-test('the same on the deck: the question card is open, nothing scheduled, on to the next micro lesson', async () => {
+test('a part with only a chart question, pictures not loaded: the question card is open, nothing scheduled, on to the next micro lesson', async () => {
   const mod = normaliseModule(sampleModule('nl', (l) => { delete l.pre; l.practice[0].chart = 'eng.power.not-there'; l.parts[0].ask = ['c0']; }));
   const a = { ...app(), setSubject() {}, openModule: async () => mod, openModuleTerms: async () => mod, startSayIt() {} };
   const root = document.createElement('div');

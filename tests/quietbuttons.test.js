@@ -8,7 +8,7 @@ import { translator } from '../src/i18n.js';
 // Unslop phase 1 (11 Dec): one primary button, quiet text buttons for hint and back,
 // three button variants, one icon per card, upright glosses, scaleX bars.
 installFakeDom();
-const { renderQuiz } = await import('../src/ui/quiz.js');
+const { renderFlashQuiz } = await import('../src/ui/flashquiz.js');
 const tNl = translator('nl');
 const fakeApp = () => ({ t: tNl, lang: 'nl', state: defaultState(), navSeq: 1, today: () => '2026-11-02', go() {}, setState(s) { this.state = s; } });
 const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
@@ -20,35 +20,18 @@ const numQs = [
 ];
 const termsOf = () => [{ term: 'optelling', def: 'bij elkaar' }];
 
-test('quiz question: Verder is the only primary button and comes first; hint and back sit in one quiet row after it', () => {
+test('question card: the check is the only primary button and comes first; the hint is quiet text in the row after it', () => {
   const box = document.createElement('div');
-  renderQuiz(fakeApp(), { questions: numQs, termsOf, onDone() {} }, box);
-  box.querySelector('.quiz-num').value = '4';
-  box.querySelector('.quiz-actions .btn-primary').click();
-  const actions = box.querySelector('.quiz-actions');
-  const kids = [...actions.children];
-  assert.ok(kids[0].classList.contains('btn-primary'), 'Verder first (focus order)');
-  assert.equal(actions.querySelectorAll('.btn-primary').length, 1);
-  const row = kids[1];
-  assert.ok(row.classList.contains('quiet-row'));
+  renderFlashQuiz(fakeApp(), { questions: numQs, termsOf, onDone() {} }, box);
+  const face = box.querySelector('.fc-front');
+  const kids = [...face.children];
+  assert.equal(face.querySelectorAll('.btn-primary').length, 1);
+  assert.ok(face.querySelector('.quiz-actions .btn-primary'));
+  const row = face.querySelector('.quiet-row');
+  assert.ok(kids.indexOf(row) > kids.indexOf(face.querySelector('.quiz-actions')));
   const hint = row.querySelector('.quiz-hint-btn');
-  const back = row.querySelector('.quiz-back');
-  assert.ok(hint && back, 'hint and back live in the quiet row');
-  for (const b of [hint, back]) {
-    assert.ok(b.classList.contains('btn-quiet'));
-    assert.ok(!b.classList.contains('btn-ghost'), 'no outline on a quiet button');
-  }
-  assert.ok([...row.children].indexOf(hint) < [...row.children].indexOf(back), 'hint before back');
-  assert.equal(actions.querySelectorAll('.btn-ghost').length, 0);
-});
-
-test('choice question: hint is a quiet text button too', () => {
-  const qs = [{ id: 'eng.fx.c0', q: 'q optelling', options: ['a', 'b', 'c', 'd'], answer: 'a', why: 'w' }, { id: 'eng.fx.c1', q: 'q2', options: ['a', 'b', 'c', 'd'], answer: 'a', why: 'w' }];
-  const box = document.createElement('div');
-  renderQuiz(fakeApp(), { questions: qs, termsOf, onDone() {} }, box);
-  const hint = box.querySelector('.quiz-hint-btn');
   assert.ok(hint.classList.contains('btn-quiet'));
-  assert.ok(box.querySelector('.quiet-row .quiz-hint-btn'));
+  assert.ok(!hint.classList.contains('btn-ghost'), 'no outline on a quiet button');
 });
 
 test('the three button variants are defined together: primary, secondary (outline, .btn-ghost) and quiet (text)', () => {

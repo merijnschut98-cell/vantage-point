@@ -45,9 +45,9 @@ test('spacing is on the 4 px grid', () => {
   assert.deepEqual(bad, []);
 });
 
-test('uppercase mono is for eyebrows and data, not for section headings or stage tabs', () => {
-  // Section headings, fold titles (the Speaking folds), stage tabs and the module field line.
-  const plain = ['.band-title', '.speak-fold > .fold-head .card-title', '.step', '.module-field'];
+test('uppercase mono is for eyebrows and data, not for section headings', () => {
+  // Section headings, fold titles (the Speaking folds) and the module field line.
+  const plain = ['.band-title', '.speak-fold > .fold-head .card-title', '.module-field'];
   const has = (r, sel) => r.sel.split(',').map((x) => x.trim()).includes(sel);
   for (const sel of plain) {
     const own = rules.filter((r) => has(r, sel));

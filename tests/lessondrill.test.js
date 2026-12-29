@@ -1,6 +1,6 @@
 // A part that starts a drill, and the way back to it: the prompt, the visit record, the lesson screen,
 // the round's exits and a reload. Driven through the fake DOM with a fixture module.
-import { test } from 'node:test';
+import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { installFakeDom } from './fixtures/fakedom.js';
@@ -34,19 +34,24 @@ function fakeApp(state = defaultState(), mod = normaliseModule(drillModule('nl')
   };
   return { app, calls };
 }
-const primary = (root) => [...root.querySelectorAll('.btn-primary')].at(-1);
+const top = (root) => root.querySelector('.deck-top');
+const key = (k) => document.dispatchEvent('keydown', { key: k });
+const onward = (root) => !top(root).querySelector('.reel-next').hidden; // the arrow on: hidden while the card is locked
+const stops = [];
+afterEach(() => { while (stops.length) stops.pop()(); });
 const byText = (root, text) => [...root.querySelectorAll('button')].find((b) => b.textContent.trim() === text);
-const open = async (app, p = params) => { const root = document.createElement('div'); renderLesson(app, p, root); await tick(); return root; };
-// From the start of the lesson (guess, one read screen) to the drill screen of the first part.
-async function toDrill(app, root = null) {
-  const at = root || await open(app);
-  for (let i = 0; i < 6 && !at.querySelector('.drill-part'); i++) {
-    const opt = at.querySelector('.pre-card .opt');
-    if (opt) opt.click(); else primary(at).click();
-    await tick();
+const open = async (app, p = params) => { const root = document.createElement('div'); stops.push(renderLesson(app, p, root)); await tick(); return root; };
+// From the trail to the drill card of the first part (guess, one read card); `redo`: a part he did, played again.
+async function toDrill(app, { redo = false } = {}) {
+  const root = await open(app);
+  if (redo) { root.querySelector('button.trail-stop').click(); } else root.querySelector('.trail-go').click();
+  for (let i = 0; i < 6 && !top(root).classList.contains('drill-pane'); i++) {
+    const opt = top(root).classList.contains('pre-card') && top(root).querySelector('.opt');
+    if (opt) opt.click();
+    key('ArrowRight');
   }
-  assert.ok(at.querySelector('.drill-part'), 'the drill screen is reached');
-  return at;
+  assert.ok(top(root).classList.contains('drill-pane'), 'the drill card is reached');
+  return root;
 }
 
 test('the drill prompt is exactly the one asked for, in both languages, and null when it cannot be rebuilt', () => {
@@ -82,21 +87,21 @@ test('the visit record is untrusted: cleaned by shape on load, and only a fresh 
   assert.equal('drillVisit' in load1({ drillVisit: { lessonId: '<x>' } }), false);
 });
 
-test('the drill screen: the line about speech recognition, a start button, and Next only once it is done', async () => {
+test('the drill card: the line about speech recognition, a start button, and the way on only once it is done', async () => {
   const { app, calls } = fakeApp();
   const root = await toDrill(app);
   assert.ok(root.textContent.includes(t('drillSpeechNote')));
   assert.ok(root.textContent.includes(t('drill_real')));
-  assert.equal(primary(root).disabled, true);
+  assert.equal(onward(root), false);
   byText(root, t('drillSaid')).click();
   await tick();
-  assert.equal(primary(root).disabled, false);
+  assert.equal(onward(root), true);
   assert.ok(root.textContent.includes(t('drillDone')));
   assert.equal(app.state.history.length, 0, 'saying it aloud is not a round');
   assert.equal(calls.length, 0);
   // after a redraw (another visit) it is still done
   const again = await toDrill(app);
-  assert.equal(primary(again).disabled, false);
+  assert.equal(onward(again), true);
 });
 
 test('Start opens the round with exactly that prompt and remembers the way back', async () => {
@@ -118,10 +123,10 @@ test('Start opens the round with exactly that prompt and remembers the way back'
   assert.deepEqual(routeLeave(app, 'lesson', 'home', {}), ['home', {}], 'only the round screens redirect');
 
   const back = await open(app, p);
-  assert.ok(back.querySelector('.drill-part'), 'the same part, on the drill screen');
+  assert.ok(top(back).classList.contains('drill-pane'), 'the same part, on the drill card');
   assert.equal(app.state.ui.drillVisit.guesses.length, 1, 'the guess is kept');
   assert.equal(app.state.ui.drillVisit.pending, false);
-  assert.equal(primary(back).disabled, true, 'left early: not done yet');
+  assert.equal(onward(back), false, 'left early: not done yet');
   const kept = app.state.ui.drillVisit.guesses;
   byText(back, t('drillStart')).click();
   assert.deepEqual(app.state.ui.drillVisit.guesses, kept, 'the guess is back in the lesson, a second round keeps it too');
@@ -162,8 +167,8 @@ test('after a reload halfway the lesson opens on the same part, with the guesses
   assert.equal(resumeAtBoot(app, META), true);
   assert.deepEqual(calls.at(-1), ['lesson', params]);
   const root = await open(app);
-  assert.ok(root.querySelector('.drill-part'));
-  assert.equal(primary(root).disabled, false);
+  assert.ok(top(root).classList.contains('drill-pane'));
+  assert.equal(onward(root), true);
   assert.equal(app.state.ui.drillVisit.pending, false);
   assert.equal(resumeAtBoot(app, META), false, 'only once');
 });
@@ -176,17 +181,14 @@ test('the part gives its XP as any part, and finishing its questions forgets the
   const lesson = normaliseModule(drillModule('nl')).lessons[0];
   const all = [...lesson.recall, ...lesson.practice, ...lesson.pre];
   const xp = app.state.xp;
-  primary(root).click();
-  await tick();
-  for (let i = 0; i < 20 && !root.querySelector('.part-finish'); i++) {
-    if (root.querySelector('.quiz-card')) {
-      const q = all.find((x) => x.q === root.querySelector('.quiz-q').textContent);
-      const opt = [...root.querySelectorAll('.opt')].find((o) => o.textContent === q.answer);
-      if (!opt) break;
-      opt.click();
-    } else if (root.querySelector('.quiz-review')) root.querySelector('.quiz-review .btn-primary').click();
-    else primary(root).click();
-    await tick();
+  key('ArrowRight');
+  for (let i = 0; i < 20 && !app.state.courses.speak.lessons[LESSON_ID].parts; i++) {
+    const face = top(root).querySelector('.fc-front .quiz-q');
+    if (face) {
+      const q = all.find((x) => x.q === face.textContent);
+      [...top(root).querySelectorAll('.opt')].find((o) => o.textContent === q.answer).click();
+    }
+    key('ArrowRight');
   }
   assert.ok(app.state.courses.speak.lessons[LESSON_ID].parts[DRILL_PART], 'the part is recorded');
   assert.ok(app.state.xp > xp);
@@ -200,7 +202,7 @@ test('a prompt that cannot be rebuilt: only “I said it out loud”, and the le
   assert.ok(root.textContent.includes(t('drillGone')));
   byText(root, t('drillSaid')).click();
   await tick();
-  assert.equal(primary(root).disabled, false);
+  assert.equal(onward(root), true);
 });
 
 test('a long round keeps the visit fresh, and a "Say it" round of the done card is not sent to a lesson', () => {
@@ -216,8 +218,8 @@ test('a part he passed before: the way on is open, the drill can be done again',
   const passed = defaultState();
   passed.courses = { ...passed.courses, speak: { ...passed.courses.speak, lessons: { [LESSON_ID]: { opened: 1, passed: 1, parts: Object.fromEntries(drillModule('nl').lessons[0].parts.map((p) => [p.id, { ts: 1, ok: true }])) } } } };
   const { app } = fakeApp(passed);
-  const root = await toDrill(app);
-  assert.equal(primary(root).disabled, false);
+  const root = await toDrill(app, { redo: true });
+  assert.equal(onward(root), true);
   assert.ok(byText(root, t('drillAgain')));
 });
 

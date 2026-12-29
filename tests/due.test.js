@@ -4,10 +4,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { installFakeDom } from './fixtures/fakedom.js';
 import { defaultState } from '../src/core/storage.js';
-import { applyDue, startQuiz, answerQuiz, hintQuiz, skipQuiz, reviewsToday } from '../src/core/course.js';
+import { applyDue, reviewsToday } from '../src/core/course.js';
 import { translator } from '../src/i18n.js';
 
 installFakeDom();
+const { startQuiz, answerQuiz, hintQuiz, skipQuiz } = await import('./fixtures/oldquiz.js'); // the old session, as the reference
 const { renderDue } = await import('../src/ui/due.js');
 window.matchMedia = (q) => ({ matches: /reduce/.test(q) });
 
