@@ -365,7 +365,7 @@ export default {
       source: { lesson: 'world.history.nineties', quote: 'On new NATO members the treaty says nothing: not that they may come, and not that it is forbidden' },
       kind: 'best',
       q: 'At the table someone says: “The treaty on Germany is silent on new NATO members, so nobody spoke about that in 1990.” What is the best answer?',
-      options: ['It was talked about; the treaty itself says nothing on it', 'The treaty is what binds; a talk does not count so much in law', 'The treaty banned new members, so it had been discussed', 'Enlargement was only discussed in 1990 after the treaty'],
+      options: ['It was talked about; the treaty itself says nothing on it', 'The treaty is what binds; a talk does not count so much in law', 'The treaty banned new members, so it had been discussed', 'Enlargement came up in 1990 after the treaty, not before'],
       answer: 'It was talked about; the treaty itself says nothing on it',
       close: 'The treaty is what binds; a talk does not count so much in law',
       why: 'The claim is about what was said, and in February 1990 there was talk of NATO moving east. The treaty itself is silent. “The treaty is what binds” is right when the question is what someone is obliged to do.',
