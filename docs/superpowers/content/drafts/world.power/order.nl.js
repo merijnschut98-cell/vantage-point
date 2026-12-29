@@ -139,7 +139,7 @@ export default {
           why: 'De VN is breed en heeft een eigen gerechtshof. Een eigen leger heeft ze niet, en ze is geen regering boven de staten.',
         },
         {
-          q: 'Zuidland (verzonnen) is lid van de VN, niet van de NAVO, en wordt met wapens aangevallen. Volgens artikel 5 helpen NAVO-leden elkaar na zo’n aanval. Een collega zegt: “Dus de NAVO moet nu helpen.” Wat klopt?',
+          q: 'Zuidland (verzonnen) is lid van de VN, niet van de NAVO, en wordt door een ander leger aangevallen. Volgens artikel 5 helpen NAVO-leden elkaar na zo’n aanval. Een collega zegt: “Dus de NAVO moet nu helpen.” Wat klopt?',
           hint: 'Voor wie geldt artikel 5?',
           options: ['Artikel 5 geldt ook voor Zuidland, omdat het lid is van de VN', 'Artikel 5 geldt niet voor Zuidland, want het is geen lid', 'Artikel 5 geldt zodra de Algemene Vergadering daarom vraagt', 'Artikel 5 geldt voor de buurlanden van Zuidland in de EU'],
           answer: 'Artikel 5 geldt niet voor Zuidland, want het is geen lid',
@@ -273,7 +273,7 @@ export default {
           why: 'Het veto was de voorwaarde van de grote mogendheden om mee te doen. Kleinere landen stelden er in 1945 juist lastige vragen over. Of het nu nog goed werkt, is een andere vraag, waarover men verschilt.',
         },
         {
-          q: 'Een land dat lid is van de NAVO wordt met wapens aangevallen en vraagt hulp. Een huisgenoot zegt: “Nu moeten alle andere leden oorlog gaan voeren.” Wat klopt wel?',
+          q: 'Een land dat lid is van de NAVO wordt door een ander leger aangevallen en vraagt hulp. Een huisgenoot zegt: “Nu moeten alle andere leden oorlog gaan voeren.” Wat klopt wel?',
           hint: 'Wat moet elk lid doen, en wie bepaalt de vorm?',
           options: ['Elk lid moet helpen, en kiest zelf welke actie nodig is', 'Elk lid moet troepen sturen, naar de grootte van zijn leger', 'Elk lid mag helpen, maar is daartoe niet verplicht', 'Alleen de buurlanden van het slachtoffer moeten helpen'],
           answer: 'Elk lid moet helpen, en kiest zelf welke actie nodig is',
@@ -337,11 +337,11 @@ export default {
       title: 'Waarom oorlogen beginnen en eindigen',
       pre: [
         {
-          q: 'Wat denk je: een onderzoeker telde hoe gewapende conflicten tussen 1946 en 2005 eindigden. Wat kwam het vaakst voor?',
-          hint: 'Denk aan conflicten die nooit groot in het nieuws waren.',
-          options: ['Een van de partijen won het gevecht', 'De partijen tekenden een vredesakkoord', 'Het vechten doofde zonder uitslag', 'Een buitenlands leger maakte er een einde aan'],
-          answer: 'Het vechten doofde zonder uitslag',
-          why: 'Volgens Joakim Kreutz (2010) eindigden conflicten vaker met vechten dat gewoon ophield dan met een overwinning of een vredesakkoord.',
+          q: 'Een onderzoeker keek hoe gewapende conflicten tussen 1946 en 2005 eindigden. Wat gebeurde het vaakst, denk je?',
+          hint: 'Het gebeurt vaak zonder dat het groot in het nieuws komt.',
+          options: ['Een van de partijen won het gevecht', 'De partijen tekenden een vredesakkoord', 'Het vechten hield op, zonder winnaar of akkoord', 'Een buitenlands leger greep in en maakte er een einde aan'],
+          answer: 'Het vechten hield op, zonder winnaar of akkoord',
+          why: 'Volgens Joakim Kreutz (2010) eindigden conflicten vaker doordat het vechten gewoon ophield dan met een overwinning of een vredesakkoord.',
         },
       ],
       parts: [
@@ -418,7 +418,7 @@ export default {
           title: 'Hoe het ophoudt',
           teach: [
             'Joakim Kreutz (2010) telde hoe gewapende conflicten van 1946 tot 2005 eindigden. Vaker dan met een overwinning of een vredesakkoord hield het vechten gewoon op. Overwinningen kwamen meer voor bij korte conflicten.',
-            'Drie soorten einde. Een overwinning: in de Falklandoorlog gaven de Argentijnse troepen zich op 14 juni 1982 over. Een bestand zonder winnaar: Iran en Irak, 20 augustus 1988. Een vredesakkoord: voor Bosnië, getekend in Parijs op 14 december 1995.\n\nOver die drie gaat de les Drie oorlogen die voorbij zijn. Een oorlog zonder vredesverdrag komt ook terug in de module Hoe we hier kwamen.',
+            'Drie soorten einde. Een overwinning: in de Falklandoorlog gaven de Argentijnse troepen zich op 14 juni 1982 over. Een bestand: Iran en Irak, 20 augustus 1988, zonder dat een van beide zich overgaf. Een vredesakkoord: voor Bosnië, getekend in Parijs op 14 december 1995.\n\nOver die drie gaat de les Drie oorlogen die voorbij zijn. Een oorlog zonder vredesverdrag komt ook terug in de module Hoe we hier kwamen.',
           ],
           why: ['Wie alleen “winnen of verliezen” ziet, mist de meest voorkomende manier waarop het stopt.', 'Elk soort einde laat iets anders open. Vraag dus niet alleen of het ophield, maar hoe.'],
           simpler: ['Ruzies op het werk eindigen ook niet altijd met een winnaar of een afspraak. Vaak dooft het gewoon uit, en kan het terugkomen.', 'Stel je drie deuren voor: de een wint, beide stoppen met schieten zonder dat iemand wint, of ze tekenen samen een afspraak.'],
@@ -428,13 +428,13 @@ export default {
       said: 'Wat je hoort: “Die leiders zijn gewoon gek.” Vraag: wat weet elk niet, welke belofte gelooft geen van beide, en wat deed elk “voor de veiligheid”?',
       recall: [
         {
+          q: 'Een collega zegt bij de koffie: “Wie een oorlog begint, is gewoon gek.” Jij wilt weten waarom twee landen gingen vechten en niet samen tot een afspraak kwamen. Wat is de beste vraag?',
           kind: 'best',
-          q: 'Bij de koffie zegt een collega dat leiders die een oorlog beginnen gewoon gek zijn. Je wilt met één vraag uitzoeken waarom er geen afspraak kwam in plaats van oorlog. Wat is de beste vraag?',
-          hint: 'Ga na welke vraag kan uitleggen waarom er geen afspraak kwam.',
-          options: ['Wie van de twee is er eigenlijk als eerste begonnen?', 'Welke kant had op dat moment het grootste leger?', 'Waren die leiders al eerder onberekenbaar geweest?', 'Wat kon elk niet weten, of niet van de ander geloven?'],
-          answer: 'Wat kon elk niet weten, of niet van de ander geloven?',
-          close: 'Wie van de twee is er eigenlijk als eerste begonnen?',
-          why: 'Deze vraag zoekt waarom er geen afspraak kwam. “Wie begon?” gaat over verantwoordelijkheid en feiten, en is de goede vraag als je wilt vaststellen wie eerst geweld gebruikte, niet waarom een deal mislukte.',
+          hint: 'Welke vraag kan uitleggen waarom een afspraak mislukte?',
+          options: ['Wie van de twee landen begon er als eerste?', 'Welk van de twee landen had het grootste leger?', 'Waren de leiders al eerder onvoorspelbaar geweest?', 'Wat wisten of geloofden de landen niet van elkaar?'],
+          answer: 'Wat wisten of geloofden de landen niet van elkaar?',
+          close: 'Wie van de twee landen begon er als eerste?',
+          why: 'Weten twee landen niet hoe sterk de ander is, of geloven ze elkaars beloftes niet, dan mislukt een afspraak die voor beide beter was. “Wie begon?” is de beste vraag als je wilt vaststellen wie het eerst geweld gebruikte.',
         },
         {
           q: 'Noordland en Zuidland (verzonnen) twisten over visgronden. Noordland zegt dat het honderd boten kan inzetten, maar Zuidland kan dat niet controleren. Wat maakt een afspraak nu moeilijk?',
@@ -451,11 +451,11 @@ export default {
           why: 'Zuidland weet dat de belofte later niemand kan afdwingen. Dat is het probleem van de belofte. Dat de huidige kracht onbekend is, speelt hier niet: die staat in het verhaal niet ter discussie.',
         },
         {
-          q: 'Zuidland versterkt zijn kust uit zorg. Noordland koopt daarna extra schepen, waarop Zuidland nog meer bouwt. Geen van beide wil aanvallen. Wat is hier aan de hand?',
+          q: 'Zuidland (verzonnen) versterkt uit zorg zijn kust. Buurland Noordland schrikt daarvan en koopt extra schepen. Daarop bouwt Zuidland nog meer. Geen van beide wil aanvallen. Wat is hier aan de hand?',
           hint: 'Wat doet het ene land, en wat denkt het andere daarbij?',
-          options: ['Wat de een voor zijn veiligheid doet, maakt de ander onveiliger', 'Beide dreigen met iets wat de ander niet wil geloven van hen', 'Beide beloven iets wat ze later niet kunnen of willen nakomen', 'Beide doen zich sterker voor dan ze zijn om meer te krijgen'],
-          answer: 'Wat de een voor zijn veiligheid doet, maakt de ander onveiliger',
-          why: 'Dit is het veiligheidsdilemma van Jervis. Niemand bluft of dreigt hier: de maatregel van de een wordt door de ander als gevaar gezien.',
+          options: ['Wat het ene land veiliger maakt, voelt voor het andere als gevaar', 'Beide landen dreigen met iets wat het andere land niet gelooft', 'Beide landen beloven iets wat ze later niet kunnen nakomen', 'Beide landen doen zich sterker voor dan ze zijn, om meer te krijgen'],
+          answer: 'Wat het ene land veiliger maakt, voelt voor het andere als gevaar',
+          why: 'Dit heet het veiligheidsdilemma, naar politicoloog Robert Jervis. Niemand bluft of dreigt hier: elk land wil zich beschermen, en het andere ziet daarin een gevaar. Zo kunnen twee landen zich bewapenen zonder dat een van beide oorlog wil.',
         },
         {
           kind: 'best',
@@ -502,15 +502,16 @@ export default {
           why: 'Het rapport zegt dat de regering niet gewaarschuwd was, en ook niet kon zijn. Het zegt ook dat er wel waarschuwingen aan Argentinië gingen, en dat niet te zeggen is of anders handelen had geholpen.',
         },
         {
-          q: 'Drie oorlogen die voorbij zijn, eindigden op drie manieren. Koppel elke oorlog aan zijn einde.',
+          q: 'Een oorlog kan op verschillende manieren stoppen. Koppel elk nieuwsbericht over een verzonnen oorlog aan het soort einde.',
           kind: 'match',
-          hint: 'Begin met de oorlog waarin één leger zich overgaf.',
+          hint: 'Kijk of er iets is getekend, en wat dan.',
           pairs: [
-            ['Falklandoorlog (1982)', 'Overwinning: het ene leger gaf zich over'],
-            ['Iran en Irak (1980 tot 1988)', 'Bestand zonder winnaar'],
-            ['Bosnië (1992 tot 1995)', 'Een getekend vredesakkoord'],
+            ['“Het laatste leger van Zuidland gaf zich vandaag over.”', 'Een overwinning'],
+            ['“Vanaf middernacht wordt er niet meer geschoten.”', 'Een bestand'],
+            ['“Beide regeringen tekenden een verdrag over de tijd na de oorlog.”', 'Een vredesakkoord'],
+            ['“Er is al jaren niet gevochten, maar er is nooit iets afgesproken.”', 'Het vechten hield gewoon op'],
           ],
-          why: 'Drie soorten einde: winst, bestand en akkoord. Meer over hoe die oorlogen verliepen, lees je in de les Drie oorlogen die voorbij zijn.',
+          why: 'Elk einde laat iets anders open. Na een bestand of als het vechten gewoon ophoudt, is de ruzie zelf nog niet opgelost. Vraag dus niet alleen of een oorlog stopte, maar ook hoe.',
         },
       ],
       situation: {
@@ -678,12 +679,12 @@ export default {
           why: 'Een liberale lezing vraagt wat regels en onderlinge handel doen met wat loont. Sterkste plek is realistisch, rivaal of partner is constructivistisch.',
         },
         {
-          q: 'Realisme kijkt naar macht, liberalisme naar regels en handel, constructivisme naar hoe landen elkaar zien. Een vriend vraagt wat je over die drie kunt zeggen. Welke zinnen kloppen? Kies alle juiste antwoorden.',
+          q: 'Je kunt een oorlog verklaren vanuit macht, vanuit regels en handel, of vanuit hoe landen elkaar zien. Wat klopt er over zulke verklaringen? Kies alle juiste antwoorden.',
           kind: 'all',
-          hint: 'Denk aan wat een bril wel en niet doet.',
-          options: ['Elke bril kijkt naar iets anders', 'Een verklaring is geen goedkeuring', 'Achteraf uitleggen is makkelijker dan voorspellen', 'Een realist wil dat er oorlog komt', 'Zonder wereldregering is er vanzelf chaos en geweld'],
-          answers: ['Elke bril kijkt naar iets anders', 'Een verklaring is geen goedkeuring', 'Achteraf uitleggen is makkelijker dan voorspellen'],
-          why: 'Elke bril legt andere dingen bloot. Uitleggen is niet goedkeuren, en dat er geen wereldregering is (anarchie) betekent niet vanzelf chaos.',
+          hint: 'Wat doet een verklaring, en wat doet ze niet?',
+          options: ['Wie een oorlog verklaart, keurt hem daarmee nog niet goed', 'Achteraf verklaren is makkelijker dan vooraf voorspellen', 'Elke verklaring laat ook iets weg', 'Wie naar macht kijkt, wil graag oorlog', 'Als de ene verklaring klopt, zijn de andere fout'],
+          answers: ['Wie een oorlog verklaart, keurt hem daarmee nog niet goed', 'Achteraf verklaren is makkelijker dan vooraf voorspellen', 'Elke verklaring laat ook iets weg'],
+          why: 'Een verklaring zegt hoe iets kon gebeuren, niet dat het goed was. Elke verklaring let op iets anders en mist dus ook iets. Daarom kunnen er meer tegelijk waar zijn, en helpt het om er een tweede naast te leggen.',
         },
       ],
       situation: {
