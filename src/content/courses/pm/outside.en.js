@@ -1635,7 +1635,7 @@ export default {
             "Sunk costs: carrying on because of what was already put in"
           ],
           "answer": "The planning fallacy: judging your own task too rosily",
-          "why": "Named by Kahneman and Tversky (1979); experts are not immune. You recognise it by this: similar tasks ran late, and still the estimate for one’s own task comes out low."
+          "why": "Named by Kahneman and Tversky (1979); experts are not immune. You recognise it by this: similar tasks ran late, and still the estimate for one’s own task comes out low. Douglas Hofstadter made it a law: it always takes longer than you expect, even when you take Hofstadter’s law into account."
         },
         {
           "q": "An expert gives three estimates: 4 weeks if things go well, 6 weeks as most likely and 14 weeks if things go badly. You take a weighted average (PERT), in which the middle one counts four times. How many weeks is that?",

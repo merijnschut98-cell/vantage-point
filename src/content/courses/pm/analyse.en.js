@@ -1942,7 +1942,7 @@ export default {
             "That the forms are the cause, as soon as two colleagues confirm it"
           ],
           "answer": "That the forms may be the cause, and how you are going to check that",
-          "why": "Experience often points in the right direction, but proves nothing. So write it down as a possible cause, with a way to check it. Two colleagues who nod are still opinions."
+          "why": "Experience often points in the right direction, but proves nothing. So write it down as a possible cause, with a way to check it. Two colleagues who nod are still opinions. Twenty years is a long time not to count something."
         },
         {
           "q": "In your investigation you keep three lists: facts, theories and open questions. The system shows that 100 of the 300 requests were late last quarter. On which list do you put that?",

@@ -64,7 +64,7 @@ export default {
           q: 'At a bottling plant a finished pallet is driven to the warehouse, then back to the packing hall and then to the dock. The customer gets nothing from these trips. Which waste is this?',
           options: ['Motion: people walk more than the work needs', 'Transport: the pallet is moved without gaining anything', 'Inventory: finished goods pile up before they are wanted', 'Waiting: the pallet stands idle before the next step'],
           answer: 'Transport: the pallet is moved without gaining anything',
-          why: 'Moving things from place to place is transport. Motion is about people walking or reaching, so it fits a technician fetching a key, not a pallet on a truck.',
+          why: 'Moving things from place to place is transport. Motion is about people walking or reaching, so it fits a technician fetching a key, not a pallet on a truck. That pallet does get to see plenty of the company.',
         },
         {
           q: 'A planner retypes the data of a request into the design system, although it is already in another system. In Lean, work that brings the customer nothing is called waste. Which kind of waste is this mainly?',
