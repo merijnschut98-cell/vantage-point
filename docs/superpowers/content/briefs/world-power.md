@@ -1,20 +1,28 @@
 # world.power: Macht en politiek / Power and politics. The writing plan
 
-Status: plan only, written 26 December 2026. No lessons and no code. Four writers (one per topic), one reviewer per topic, a cold reader, then a bank writer work from this file.
+Status: plan only, written 26 December 2026 and brought in line with Merijn's answers of 29 December 2026 (section 8; verbatim at the end of `docs/superpowers/plans/2026-12-22-rulings.md`). No lessons and no code. Five writers (one per topic), one reviewer per topic, a cold reader, then a bank writer work from this file.
 
-The module and its table of four topics by four levels were approved by Merijn (`docs/superpowers/specs/2026-12-18-the-world-design.md`, 2.3). Nothing is added or dropped here. Topic ids are the ones already in `index.js`: `netherlands`, `eu`, `systems`, `order`.
+The module and its table of four topics by four levels were approved by Merijn (`docs/superpowers/specs/2026-12-18-the-world-design.md`, 2.3). His answer on war (29 December) asks for lessons about the wars of today next to the closed ones. That work is a **fifth topic, `conflict`, of four lessons**, so the module has 20 lessons in five topics; the four approved topics keep their sixteen lessons and their ids from `index.js`: `netherlands`, `eu`, `systems`, `order`.
 
-How to read the source marks: `[N3]`, `[E7]` and so on point to section 9, where every source has its address and the date it was opened (all on 26 December 2026). **(check)** means: not opened, or opened and refused. A writer opens it first; if it does not open, the fact goes out or is claimed less.
+Why a fifth topic and not a rebuilt `order`, and what it costs in the app:
+
+- The validator asks exactly four levels per topic and two to eight topics per module (`checkTopics` in `src/content/courses/validate.js`). A topic with a fifth lesson is refused there, and the level check, the openers and the bank all read a lesson's level from its place among those four. A fifth topic of four lessons breaks none of that and needs **no new app code**: `perf.goals` has five topics and four Engineering modules have six, all live.
+- Rebuilding `order` to make room would drop or halve the UN, the veto, Article 5 or the three lenses, which he approved, and would press closed wars, present wars and their reading into one lesson.
+- At wiring (step 8 of section 7.1) the fifth topic is one more entry in `comingTopics` and then in `topics` of `world.power` in `index.js`, and one more row in the table of the world design, 2.3. That is data and a document, no code.
+
+How to read the source marks: `[N3]`, `[E7]` and so on point to section 9, where every source has its address and the date it was opened (26 December 2026, or 29 December 2026 where the table says so). **(check)** means: not opened, or opened and refused; each has a number in the source run list at the end of section 9. A writer opens it first; if it does not open, the fact goes out or is claimed less.
 
 ## 0. The learner, and the three rules that decide most choices
 
 Merijn: 28, Dutch, junior Lean consultant at industrial and grid companies, reads on his phone in short sessions. He wants to follow the talk at a client's table and the news. He does not want to become a political scientist.
 
-1. **Rules and roles last, people and numbers of seats do not.** A lasting lesson names institutions, rules and closed events with their year. It never names a present office holder, a Dutch party, a seat count of a party or a poll standing. Those live in "Wereld nu" (`briefs/world-now-weekly.md`), where they expire.
-2. **The app never says who is right.** Section 3 lists the ten places where a writer slips, with the wording rule for each. No question has a view as its key.
+1. **Rules and roles last, people and numbers of seats do not.** A lasting lesson names institutions, organisations, rules and closed events with their year. It never names a living politician, a Dutch party, a seat count of a party or a poll standing. Those live in "Wereld nu" (`briefs/world-now-weekly.md`), where they expire. Where a government or an organisation is quoted, it is quoted by its office ("a spokesperson of the White House", "the association of grid operators"), with the date.
+2. **The app never says who is right.** Section 3 lists the twelve places where a writer slips, with the wording rule for each. No question has a view as its key. What a vote of the United Nations, a court or a dated record settles is a fact and may stand in the app's own voice, with its source; why it happened and what should follow are views, each with its holder, in words that holder would accept.
 3. **Every lesson ends at his table.** Each lesson has one scene from his work or his dinner table, and its questions make him weigh something there: which desk, which stage, which reading of a headline, which question to ask next.
 
-Israel and Palestine: nowhere in this module. No case, no example, no map, no question, not as "you see this today" (Merijn, 24 December). A writer who needs a veto example, a disputed border or a ceasefire takes one of the closed cases named in section 2.
+4. **Two running wars are named, in one topic only.** Merijn (29 December): "One or more wars that are over, but then there should also be lessons about wars these dates, and how they differ from the past." For this module that replaces the ruling of 23 December that running conflicts belong only in "Wereld nu". The three closed wars and the two running ones are fixed in section 2.1, with what is settled and what is disputed. A running war is named only in topic `conflict` (lessons 19 and 20); everywhere else the examples are closed. The state of this week stays in "Wereld nu": a lesson gives dated facts that stay true ("begon op", "stemde op") and says once that the war was still going on when the lesson was written.
+
+Israel and Palestine: nowhere in this module. No case, no example, no map, no question, not as "you see this today" (Merijn, 24 December, confirmed 29 December). A writer who needs a veto example, a disputed border or a ceasefire takes one of the closed cases of section 2.1. Mind the sources: the conflict counts of [W1] and [W2], the report of [S4] and the parlement.com list of cabinet crises [N12] (the crisis of August 2025) all name it. Those lines are not quoted, not summed up and not used as an example; a total that includes them may be used as a total.
 
 ## 1. Per topic: what each level adds, and why he wants it
 
@@ -24,8 +32,8 @@ Israel and Palestine: nowhere in this module. No case, no example, no map, no qu
 |---|---|---|---|
 | Basis | `world.power.hague` | The words: Tweede Kamer, kabinet, regering, coalitie, oppositie, and how 150 seats are filled | So he can follow the eight o'clock news and a colleague's "het kabinet wil..." without mixing up cabinet and parliament |
 | Werkkennis | `world.power.law` | The route of a law, step by step, and the other layers: Eerste Kamer, provinces, municipalities, water boards | A client waits for "the law" or a permit: he can ask at which step it is and which layer decides |
-| Gevorderd | `world.power.cabinet` | Why it goes the way it goes: forming a cabinet, what a coalition agreement binds, the routes by which a cabinet ends, and what "demissionair" means for a file | A cabinet falls: he can say what that does to the subsidy, the law or the grid plan his client depends on, and what it does not |
-| Expert | `world.power.polder` | Who is heard before a decision: polder, the advisers (Raad van State, SER, CPB), lobbying, and where in the route influence is still possible | A director says "we moeten in Den Haag gehoord worden": he can ask through whom, at which step, and what an advice is worth |
+| Gevorderd | `world.power.cabinet` | Why it goes the way it goes: forming a cabinet, what a coalition agreement binds, the routes by which a cabinet ends (real cabinets by year and subject), and what "demissionair" means for a file | A cabinet falls: he can say what that does to the subsidy, the law or the grid plan his client depends on, and what it does not |
+| Expert | `world.power.polder` | Who is heard before a decision: polder, the advisers (Raad van State, SER, CPB), lobbying, and where in the route influence is still possible, shown on the grid sector and the Energy Act with the real organisations | A director says "we moeten in Den Haag gehoord worden": he can ask through whom, at which step, and what an advice is worth; and he knows who speaks for whom in the sector he works in |
 
 ### eu: De Europese Unie / The European Union
 
@@ -42,7 +50,7 @@ Israel and Palestine: nowhere in this module. No case, no example, no map, no qu
 |---|---|---|---|
 | Basis | `world.power.regimes` | The words: democracy, autocracy, monarchy, republic; who holds power and who checks it; president against prime minister | Foreign news: he knows why a French president and a Dutch premier are not the same kind of job |
 | Werkkennis | `world.power.voting` | The mechanism: how the same votes give different seats under proportional rules, districts, a threshold and the American electoral college | Election night abroad: he can explain "meer stemmen, toch verloren" to the table |
-| Gevorderd | `world.power.backslide` | How a democracy weakens step by step or recovers, how an index such as V-Dem measures that, and what its critics say | A headline "driekwart van de wereld leeft in een autocratie": he can say who counted, how, and what the number hides |
+| Gevorderd | `world.power.backslide` | How a democracy weakens step by step or recovers, how an index such as V-Dem measures that, how five named countries score with each government's own reply, and what the critics say | A headline "driekwart van de wereld leeft in een autocratie" or "de VS zakt op de democratie-index": he can say who counted, how, what the country itself answers, and what the number hides |
 | Expert | `world.power.polls` | Reading a poll and a result as an informed person: margins, what a "shift" is worth, and why each voting system grows its own party landscape | "Partij X stijgt twee zetels": he can say whether that is news, and why the Netherlands has fifteen parties and the United States two |
 
 ### order: Internationale orde en conflict / World order and conflict
@@ -51,10 +59,21 @@ Israel and Palestine: nowhere in this module. No case, no example, no map, no qu
 |---|---|---|---|
 | Basis | `world.power.un` | What the UN and NATO are, what each is for, and what neither is | "Waarom doet de VN niets?" and "de NAVO moet ingrijpen" at the table: he knows which club can do what |
 | Werkkennis | `world.power.council` | The two rules people quote: the veto in the Security Council and Article 5, read from the text | He can correct "artikel 5 betekent automatisch oorlog" and explain why one country can stop a resolution |
-| Gevorderd | `world.power.war` | Mechanisms: why war happens although it is costly for both, deterrence, the security dilemma, the tools between words and war, and how wars usually end | A colleague says "ze zijn gewoon gek": he can offer the calmer question, what does each side not know or not trust? |
+| Gevorderd | `world.power.war` | Mechanisms: why war happens although it is costly for both, deterrence, the security dilemma, the tools between words and war, and how wars usually end; each shown on a closed war | A colleague says "ze zijn gewoon gek": he can offer the calmer question, what does each side not know or not trust? |
 | Expert | `world.power.lenses` | Three lenses (realism, liberalism, constructivism) to read the same news in more than one way, and what each leaves out | A manager states with great certainty "het gaat altijd om macht": he can name the lens and ask the question another lens would ask |
 
-Level check: in each topic Basis gives the words, Werkkennis the mechanism or the rule, Gevorderd the why and the Dutch or plant angle, Expert the weighing with views and limits. No two levels can be swapped.
+### conflict: Oorlog toen en nu / War then and now
+
+New on 29 December (Merijn's answer P3). The topic goes last in the module.
+
+| Level | Lesson | Adds | Why he wants it |
+|---|---|---|---|
+| Basis | `world.power.wartypes` | The words: conflict against war, a war between states against one inside a state, ceasefire against peace; how researchers count, and the two rules every report leans on (the ban on force, the protection of civilians) | The news says "conflict", "oorlog", "operatie" and "bestand" in one item: he knows what each word claims |
+| Werkkennis | `world.power.closed` | The course of a war from first shot to what stays open, on three wars that are over: the Falklands (1982), Iran and Iraq (1980 to 1988), Bosnia (1992 to 1995); three ways the fighting stopped | Someone says "dat eindigt pas als een van de twee wint": he has three real endings at hand, and what each left unsolved |
+| Gevorderd | `world.power.today` | Why the wars of today are not those of the past, on Ukraine (since 2022) and Sudan (since 2023): more conflicts, more parties, outside hands, cheap drones, and what stayed the same; what that does to energy, supply and defence orders | A client's planner asks why "that war" still moves his prices and his order book after four years: he can say what kind of war it is and why such wars last |
+| Expert | `world.power.warnews` | Weighing war news: three kinds of death count, words that are legal terms and who may rule on them, and the disputes about why a war began and how it should end, each with its holders | At a dinner two people quote two numbers and two causes with equal certainty: he can ask who counted, who says so, and what a court has and has not ruled |
+
+Level check: in each topic Basis gives the words, Werkkennis the mechanism or the rule, Gevorderd the why and the Dutch or plant angle, Expert the weighing with views and limits. No two levels can be swapped. In `conflict`: the words of lesson 17 are used and not explained again in 18; the three endings of 18 are the "past" that 19 compares with; the facts of 19 are what the claims of 20 are weighed against.
 
 ## 2. The sixteen lessons
 
