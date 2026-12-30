@@ -221,7 +221,7 @@ export default {
       [L('Mogen', 'Permission'), L('Mag hij het? Soms moet iemand anders eerst akkoord geven.', 'Is he allowed to? Sometimes someone else has to approve first.')],
       [L('De kruk', 'The stool'), L('Ontbreekt er één poot, dan valt de kruk om. Dan houdt het ja ook niet.', 'If one leg is missing, the stool falls over. Then the yes does not hold either.')],
     ],
-    work: L('Je vraagt je broer om zaterdag te helpen verhuizen. Hij kan goed rijden en hij mag de bus lenen, maar hij moet die dag werken. Dan zegt hij misschien ja, maar hij komt niet.', 'You ask your brother to help you move on Saturday. He drives well and may borrow the van, but he has to work that day. He may say yes, but he will not come.'),
+    work: L('Een camping vraagt een tuinman om zaterdag een boom te snoeien. Hij kan het goed en mag de ladder lenen, maar hij werkt die dag elders. Dan zegt hij misschien ja, maar hij komt niet.', 'A campsite asks a gardener to prune a tree on Saturday. He knows how and may borrow the ladder, but he works elsewhere that day. He may say yes, but he will not come.'),
   },
 
   'perf.conversation.agree.if': {
@@ -242,7 +242,7 @@ export default {
       [L('Wat onderzoek vond', 'What research found'), L('Zo’n plan hielp mensen te doen wat ze wilden, vooral bij persoonlijke doelen zoals sporten.', 'Such a plan helped people do what they meant to, mostly with personal goals such as exercise.')],
       [L('Bij werkafspraken', 'For work agreements'), L('Dat het daar ook helpt, is onze eigen stap. Dit onderzoek laat dat niet zien.', 'That it helps there too is our own step. This research does not show it.')],
     ],
-    work: L('Lies wil dinsdag gaan hardlopen. Ze bedenkt vooraf: “Als het stortregent, dan ga ik naar de sportschool.” Als het regent, hoeft ze niet meer te kiezen.', 'Lies wants to go running on Tuesday. She decides beforehand: “If it pours, then I go to the gym.” When it rains, she no longer has to choose.'),
+    work: L('Lies wast dinsdag de ramen van een winkel. Ze bedenkt vooraf: “Als het stortregent, dan doe ik eerst de binnenkant.” Als het regent, hoeft ze niet meer te kiezen.', 'Lies washes a shop’s windows on Tuesday. She decides beforehand: “If it pours, then I do the inside first.” When it rains, she no longer has to choose.'),
   },
 
   'perf.conversation.promise.older': {
@@ -259,7 +259,7 @@ export default {
       [L('Escaleer', 'Escalate'), L('Je gaat naar iemand die kan beslissen, en dat hoort de ander eerst van jou.', 'You go to someone who can decide, and you tell the other person first.')],
       [L('Een vuistregel', 'A rule of thumb'), L('Dit tellen komt uit de praktijk, niet uit onderzoek. Bij gevaar tel je niet.', 'This counting comes from practice, not research. In danger you do not count.')],
     ],
-    work: L('Een vriend zou je foto’s sturen. Eerst vraag je wat er tussenkwam. Blijven ze weer uit, dan zeg je dat het nu twee keer is misgegaan.', 'A friend was to send you photos. First you ask what came up. If they fail to come again, you say that it has now gone wrong twice.'),
+    work: L('Een fotograaf zou je de foto’s van de open dag sturen. Eerst vraag je wat er tussenkwam. Blijven ze weer uit, dan zeg je dat het nu twee keer is misgegaan.', 'A photographer was to send you the open day photos. First you ask what came up. If they fail to come again, you say that it has now gone wrong twice.'),
   },
 
   'perf.conversation.peers.back': {
