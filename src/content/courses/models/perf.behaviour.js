@@ -123,7 +123,7 @@ export default {
     },
     parts: [
       [L('Ouders te laat per crèche', 'Late parents per centre'), L('De lijnen tellen ze week na week.', 'The lines count them week by week.')],
-      [L('Zes crèches met een boete', 'Six centres with a fine'), L('Eerst kwamen per crèche zo’n acht ouders per week te laat. Met de boete werd dat ongeveer het dubbele.', 'At first about eight parents a week came late in each centre. With the fine that about doubled.')],
+      [L('Zes crèches met een boete', 'Six centres with a fine'), L('Eerst kwamen per crèche zo’n acht ouders per week te laat. Met de boete werden het er zestien.', 'At first about eight parents a week came late in each centre. With the fine that about doubled.')],
       [L('Erna', 'After'), L('De boete ging in week 17 weer weg. Het aantal daalde in de vier weken erna niet.', 'The fine was dropped in week 17. The next four weeks brought no fall.')],
       [L('Vier crèches zonder boete', 'Four centres without a fine'), L('Hier kwam nooit een boete. Het aantal veranderde er weinig.', 'These never had a fine. The number changed little there.')],
     ],
