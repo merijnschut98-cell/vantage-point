@@ -19,6 +19,7 @@ F=tests/fixtures/alias-shipped.json
 - From wave 2: the wave before it is live for at least a day, and Merijn has opened the app once on it.
 - Settings shows `vantage-point-v754` or higher on every device of Merijn. Phone and laptop were checked on 23 December; check a device added since.
 - Content: before wave 3 the funnel plot, before wave 6 the Dutch bill 35.592, before wave 7 the page of the Autoriteit Persoonsgegevens on sick leave.
+  - Bill 35.592 (confidential adviser): looked up on 30 December 2026, still not law. The Tweede Kamer passed it on 23 May 2023. The Eerste Kamer is still in the written preparation: its committee waits for the sponsor's reply, no vote, no Staatsblad, no starting date ([dossier Eerste Kamer](https://www.eerstekamer.nl/wetsvoorstel/35592_initiatiefvoorstel_patijn)). Lessons, cards and bank name no legal duty and keep a road for a company without an adviser (HR), so nothing had to change. If the release is weeks later, open the dossier once more.
 - The deploy branch is merged into the release branch, the final review is done, and the browser suites of `pages.yml` and `smoke.yml` are green on it.
 - The practice run went well.
 

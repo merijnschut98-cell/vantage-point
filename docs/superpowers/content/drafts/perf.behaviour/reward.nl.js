@@ -57,7 +57,7 @@ export default {
           title: 'Wat een bonus wel doet',
           teach: [
             'Een bonus kan zorgen voor meer van het werk waarvoor hij betaalt. Een Amerikaans bedrijf dat autoruiten vervangt, ging van uurloon naar betaling per ruit. De productie per monteur steeg met 44 procent. Ongeveer de helft daarvan kwam doordat er bekwamere mensen kwamen en bleven.',
-            'Dat was werk dat goed te tellen is, en wie een ruit fout plaatste, moest hem in eigen tijd overdoen. Waar kwaliteit of samenwerking moeilijk te zien is, is zo’n uitkomst niet vanzelfsprekend.\n\nWat er gebeurt met wat niet geteld wordt, staat in Gedrag en prikkels (Wat je meet, krijgt aandacht).',
+            'Dat was werk dat goed te tellen is, en wie een ruit fout plaatste, moest hem in eigen tijd overdoen. Waar kwaliteit of samenwerking moeilijk te zien is, is zo’n uitkomst niet vanzelfsprekend.\n\nWat er gebeurt met wat niet geteld wordt, staat in de les Wat je meet, krijgt aandacht.',
           ],
           why: ['Het laat de andere kant van de crèche zien: geld kan echt meer werk opleveren.', 'Anders neem je een uitkomst van het ene soort werk mee naar een soort werk waar ze niet past.'],
           simpler: ['Denk aan appels plukken per kist. Meer kisten, meer geld, dus mensen plukken sneller. Voor het verzorgen van een zieke boom zegt dat weinig.', null],
@@ -227,7 +227,7 @@ export default {
           title: 'De laatste week voorspellen',
           teach: [
             'Kijk vooruit naar de laatste week van de periode. Stel: de grens is 95 procent en de ploeg staat op 93. Dan kunnen ze de makkelijke orders eerst doen, of lastig werk naar de volgende periode schuiven.',
-            'Zeg je voorspelling als een vraag: “Wat gaan ze doen als ze net onder de grens staan?”\n\nAls een cijfer bespeeld wordt, lees dan Gedrag en prikkels (Als het cijfer het doel wordt).',
+            'Zeg je voorspelling als een vraag: “Wat gaan ze doen als ze net onder de grens staan?”\n\nAls een cijfer bespeeld wordt, lees dan de les Als het cijfer het doel wordt.',
           ],
           why: [
             'In de laatste week is het verschil tussen wel en geen geld het scherpst. Daar zie je wat de regeling uitlokt.',
@@ -615,7 +615,7 @@ export default {
           id: 'trial',
           title: 'Proef in plaats van een regeling',
           teach: [
-            'Stel eerst een goedkope proef voor: een paar maanden het cijfer op het bord, zonder geld. Kijk of het klopt en wat mensen ermee doen. Spreek vooraf een einddatum af.\n\nHoe je dat opzet, staat in Gedrag en prikkels (Een cijfer invoeren dat niet ontspoort).',
+            'Stel eerst een goedkope proef voor: een paar maanden het cijfer op het bord, zonder geld. Kijk of het klopt en wat mensen ermee doen. Spreek vooraf een einddatum af.\n\nHoe je dat opzet, staat in de les Een cijfer invoeren dat niet ontspoort.',
             'Een proef zonder geld laat niet zien wat mensen met geld gaan doen. Zeg dat erbij. Zodra er geld aan hangt, is het een regeling en loopt het via HR.',
           ],
           why: ['Een fout in het cijfer vind je goedkoper voordat er geld aan vastzit.', 'Zo verkoop je de proef niet als bewijs van iets wat ze niet kan laten zien.'],

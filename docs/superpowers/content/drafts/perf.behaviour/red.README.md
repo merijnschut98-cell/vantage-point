@@ -30,7 +30,7 @@ Left out: Rosen and Tesser 1970 (only second-hand accounts found), Detert and Ed
 ## Departures and doubts
 
 - `confidence` adds four things to ask at the start of an assignment (whom to tell about danger, where a suspicion of fraud goes, the confidential adviser at the client and at your own firm); the proposal does not say this.
-- **Before this ships:** someone checks the state of the Dutch bill on a mandatory confidential adviser (35.592, https://www.eerstekamer.nl/wetsvoorstel/35592_initiatiefvoorstel_patijn). At review time it was still before the Senate, seen in search results only. The lesson names no legal duty.
+- **Before this ships:** someone checks the state of the Dutch bill on a mandatory confidential adviser (35.592, https://www.eerstekamer.nl/wetsvoorstel/35592_initiatiefvoorstel_patijn). At review time it was still before the Senate, seen in search results only. The lesson names no legal duty. Done on 30 December 2026 in the dossier itself: still before the Senate, result in the release runbook.
 - The wording on danger, fraud and harassment has to be checked again before shipping, as the proposal says, against the rules then in force.
 - The four reasons, the signs of a blame culture, "start with one team" and the go / smaller / not yet advice are craft.
 - `blame` names the lesson on the daily board (`Een prestatiebord dat stuurt`). Lesson names `Psychologische veiligheid opbouwen` and `Eerlijke status` are used.

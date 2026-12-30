@@ -203,7 +203,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'This example is made up. A grid operator links a team bonus to the share of outages restored within 4 hours. In one quarter it goes from 88% to 97%. In the same quarter, outages that return at the same address within 30 days go from 6 to 14 per 100.\n\nThe suspicion: the clock is stopped with a temporary fix. Power is back, the real repair is left.\n\nThe grid operator with the team bonus: check first, do not accuse. You compare the outages with follow-up orders (jobs to finish a repair) and ask the crews what they do to make the 4 hours.\n\nOnly then change the goal: put returning outages beside the 4 hours and propose taking the bonus off that single number. That the work itself can suffer too is in the lesson Measuring to learn or to judge.',
+            text: 'This example is made up. A grid operator links a team bonus to the share of outages restored within 4 hours. In one quarter it goes from 88% to 97%. In the same quarter, outages that return at the same address within 30 days go from 6 to 14 per 100.\n\nThe suspicion: the clock is stopped with a temporary fix. Power is back, the real repair is left.\n\nThe grid operator with the team bonus: check first, do not accuse. You compare the outages with follow-up orders (jobs to finish a repair) and ask the crews what they do to make the 4 hours.\n\nOnly then change the goal: put returning outages beside the 4 hours and propose taking the bonus off that single number. The employer and HR, the personnel department, decide on that. That the work itself can suffer too is in the lesson Measuring to learn or to judge.',
             split: 'The grid operator with the team bonus:',
           },
           ask: ['r3', 'c1'],
@@ -421,7 +421,7 @@ export default {
             kind: 'faded',
             text: 'This example is made up. A metal plant has a board at the gate counting days without a lost-time injury, and a team bonus at every 100 days. Over two years, recordable injuries fell from 9 to 2 a year. In the same period, first-aid cases in the logbook rose from 30 to 55, and reported near misses fell from 120 to 40 a year. Headcount and hours stayed the same.',
             ask: 'What do you read in these numbers, and what do you propose?',
-            reveal: 'The pattern suggests silence rather than safety: first aid rising while recordables fall points to injuries being classified down, and the drop in near misses to people no longer reporting. Check a sample of first-aid cases with the safety officer, and ask people in confidence what happens when they report.\n\nPropose taking the bonus off the injury count, thanking teams for near misses reported, and putting leading numbers, like safety walks and actions closed, on the board next to the injuries.',
+            reveal: 'The pattern suggests silence rather than safety: first aid rising while recordables fall points to injuries being classified down, and the drop in near misses to people no longer reporting. Check a sample of first-aid cases with the safety officer, and ask people in confidence what happens when they report.\n\nPropose taking the bonus off the injury count, thanking teams for near misses reported, and putting leading numbers, like safety walks and actions closed, on the board next to the injuries. The employer and HR decide on the bonus.',
           },
           ask: ['r3', 'c3'],
         },
