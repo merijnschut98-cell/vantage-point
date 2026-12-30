@@ -35,13 +35,13 @@ test('every action is pinned to a commit', () => {
 });
 
 test('the deploy cannot run unless every gate command ran', () => {
-  const tests = job(pages, 'unit') + job(pages, 'e2e');
+  const tests = job(pages, 'unit') + job(pages, 'micro') + job(pages, 'e2e');
   for (const c of GATE) {
     assert.match(tests, new RegExp('^\\s*-?\\s*run: ' + esc(c) + '\\s*$', 'm'), c);
   }
-  assert.match(job(pages, 'build'), /^    needs: \[unit, e2e\]\s*$/m);
+  assert.match(job(pages, 'build'), /^    needs: \[unit, micro, e2e\]\s*$/m);
   assert.match(job(pages, 'deploy'), /^    needs: build\s*$/m);
-  for (const name of ['unit', 'e2e']) {
+  for (const name of ['unit', 'micro', 'e2e']) {
     assert.ok(!/upload-pages-artifact|deploy-pages/.test(job(pages, name)), name);
   }
   assert.equal((pages.match(/actions\/upload-pages-artifact/g) || []).length, 1);
@@ -58,7 +58,7 @@ test('a failing gate cannot be waved through', () => {
 });
 
 test('the test jobs cannot publish', () => {
-  for (const name of ['unit', 'e2e']) {
+  for (const name of ['unit', 'micro', 'e2e']) {
     const t = job(pages, name);
     assert.match(t, /permissions:\s*\n\s+contents: read/, name);
     assert.ok(!/pages:/.test(t) && !/id-token:/.test(t), name);
