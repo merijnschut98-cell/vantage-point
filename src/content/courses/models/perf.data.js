@@ -34,7 +34,7 @@ export default {
       [L('Proberen', 'Try'), L('Eén proefdienst, erbij staan en dezelfde week aanpassen.', 'One trial shift, be there, adjust the same week.')],
       [L('Terugzien', 'See back'), L('Zeg wat er met de regels gebeurt, of dat er niets aan te doen is.', 'Say what happens with the records, or that nothing can be done.')],
     ],
-    work: L('Een magazijn turft verkeerde picks. De teamleider zegt bij de dagstart dat stelling 4 opnieuw gelabeld wordt, en door wie.', 'A warehouse tallies wrong picks. At the start of the day the team lead says rack 4 gets new labels, and by whom.'),
+    work: L('Een magazijn turft verkeerde picks. De teamleider zegt bij de dagstart dat stelling 4 opnieuw gelabeld wordt, en door wie.', 'A warehouse tallies wrong picks. At the start of the day the team leader says rack 4 gets new labels, and by whom.'),
   },
 
   'perf.data.method.ways': {
