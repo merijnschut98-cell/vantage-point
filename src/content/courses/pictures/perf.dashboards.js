@@ -129,27 +129,27 @@ export default {
   "x": {
    "labels": [
     {
-     "en": "jan",
+     "en": "Jan",
      "nl": "jan"
     },
     {
-     "en": "feb",
+     "en": "Feb",
      "nl": "feb"
     },
     {
-     "en": "mar",
+     "en": "Mar",
      "nl": "mrt"
     },
     {
-     "en": "apr",
+     "en": "Apr",
      "nl": "apr"
     },
     {
-     "en": "may",
+     "en": "May",
      "nl": "mei"
     },
     {
-     "en": "jun",
+     "en": "Jun",
      "nl": "jun"
     }
    ]
@@ -227,7 +227,7 @@ export default {
   "rows": [
    [
     {
-     "en": "jan",
+     "en": "Jan",
      "nl": "jan"
     },
     {
@@ -241,7 +241,7 @@ export default {
    ],
    [
     {
-     "en": "feb",
+     "en": "Feb",
      "nl": "feb"
     },
     {
@@ -255,7 +255,7 @@ export default {
    ],
    [
     {
-     "en": "mar",
+     "en": "Mar",
      "nl": "mrt"
     },
     {
@@ -269,7 +269,7 @@ export default {
    ],
    [
     {
-     "en": "apr",
+     "en": "Apr",
      "nl": "apr"
     },
     {
@@ -283,7 +283,7 @@ export default {
    ],
    [
     {
-     "en": "may",
+     "en": "May",
      "nl": "mei"
     },
     {
@@ -297,7 +297,7 @@ export default {
    ],
    [
     {
-     "en": "jun",
+     "en": "Jun",
      "nl": "jun"
     },
     {
@@ -412,27 +412,27 @@ export default {
     "x": {
      "labels": [
       {
-       "en": "jan",
+       "en": "Jan",
        "nl": "jan"
       },
       {
-       "en": "feb",
+       "en": "Feb",
        "nl": "feb"
       },
       {
-       "en": "mar",
+       "en": "Mar",
        "nl": "mrt"
       },
       {
-       "en": "apr",
+       "en": "Apr",
        "nl": "apr"
       },
       {
-       "en": "may",
+       "en": "May",
        "nl": "mei"
       },
       {
-       "en": "jun",
+       "en": "Jun",
        "nl": "jun"
       }
      ]
@@ -464,27 +464,27 @@ export default {
     "x": {
      "labels": [
       {
-       "en": "jan",
+       "en": "Jan",
        "nl": "jan"
       },
       {
-       "en": "feb",
+       "en": "Feb",
        "nl": "feb"
       },
       {
-       "en": "mar",
+       "en": "Mar",
        "nl": "mrt"
       },
       {
-       "en": "apr",
+       "en": "Apr",
        "nl": "apr"
       },
       {
-       "en": "may",
+       "en": "May",
        "nl": "mei"
       },
       {
-       "en": "jun",
+       "en": "Jun",
        "nl": "jun"
       }
      ]
@@ -1148,27 +1148,27 @@ export default {
   "x": {
    "labels": [
     {
-     "en": "jan",
+     "en": "Jan",
      "nl": "jan"
     },
     {
-     "en": "feb",
+     "en": "Feb",
      "nl": "feb"
     },
     {
-     "en": "mar",
+     "en": "Mar",
      "nl": "mrt"
     },
     {
-     "en": "apr",
+     "en": "Apr",
      "nl": "apr"
     },
     {
-     "en": "may",
+     "en": "May",
      "nl": "mei"
     },
     {
-     "en": "jun",
+     "en": "Jun",
      "nl": "jun"
     }
    ]
@@ -1302,51 +1302,51 @@ export default {
   "x": {
    "labels": [
     {
-     "en": "jan",
+     "en": "Jan",
      "nl": "jan"
     },
     {
-     "en": "feb",
+     "en": "Feb",
      "nl": "feb"
     },
     {
-     "en": "mar",
+     "en": "Mar",
      "nl": "mrt"
     },
     {
-     "en": "apr",
+     "en": "Apr",
      "nl": "apr"
     },
     {
-     "en": "may",
+     "en": "May",
      "nl": "mei"
     },
     {
-     "en": "jun",
+     "en": "Jun",
      "nl": "jun"
     },
     {
-     "en": "jul",
+     "en": "Jul",
      "nl": "jul"
     },
     {
-     "en": "aug",
+     "en": "Aug",
      "nl": "aug"
     },
     {
-     "en": "sep",
+     "en": "Sep",
      "nl": "sep"
     },
     {
-     "en": "oct",
+     "en": "Oct",
      "nl": "okt"
     },
     {
-     "en": "nov",
+     "en": "Nov",
      "nl": "nov"
     },
     {
-     "en": "dec",
+     "en": "Dec",
      "nl": "dec"
     }
    ]
@@ -1461,15 +1461,15 @@ export default {
   "x": {
    "labels": [
     {
-     "en": "jan",
+     "en": "Jan",
      "nl": "jan"
     },
     {
-     "en": "feb",
+     "en": "Feb",
      "nl": "feb"
     },
     {
-     "en": "mar",
+     "en": "Mar",
      "nl": "mrt"
     }
    ]
@@ -1605,19 +1605,19 @@ export default {
   "x": {
    "labels": [
     {
-     "en": "jan",
+     "en": "Jan",
      "nl": "jan"
     },
     {
-     "en": "feb",
+     "en": "Feb",
      "nl": "feb"
     },
     {
-     "en": "mar",
+     "en": "Mar",
      "nl": "mrt"
     },
     {
-     "en": "apr",
+     "en": "Apr",
      "nl": "apr"
     }
    ]
@@ -1685,19 +1685,19 @@ export default {
     "x": {
      "labels": [
       {
-       "en": "jan, bad",
+       "en": "Jan, bad",
        "nl": "jan, slecht"
       },
       {
-       "en": "feb, good",
+       "en": "Feb, good",
        "nl": "feb, goed"
       },
       {
-       "en": "mar, bad",
+       "en": "Mar, bad",
        "nl": "mrt, slecht"
       },
       {
-       "en": "apr, good",
+       "en": "Apr, good",
        "nl": "apr, goed"
       }
      ]
@@ -1726,19 +1726,19 @@ export default {
     "x": {
      "labels": [
       {
-       "en": "jan, good",
+       "en": "Jan, good",
        "nl": "jan, goed"
       },
       {
-       "en": "feb, bad",
+       "en": "Feb, bad",
        "nl": "feb, slecht"
       },
       {
-       "en": "mar, good",
+       "en": "Mar, good",
        "nl": "mrt, goed"
       },
       {
-       "en": "apr, bad",
+       "en": "Apr, bad",
        "nl": "apr, slecht"
       }
      ]

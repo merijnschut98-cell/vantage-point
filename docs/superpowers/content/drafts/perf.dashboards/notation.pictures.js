@@ -6,7 +6,7 @@ const plan = L('plan');
 const lastYear = L('last year', 'vorig jaar');
 const forecast = L('forecast', 'verwachting');
 const difference = L('difference', 'verschil');
-const months = [L('jan'), L('feb'), L('mar', 'mrt'), L('apr')];
+const months = [L('Jan', 'jan'), L('Feb', 'feb'), L('Mar', 'mrt'), L('Apr', 'apr')];
 const money = L('× €1,000', '× €1.000');
 
 export default {
@@ -42,8 +42,8 @@ export default {
     kind: 'chart', type: 'bars', title: L('Difference with plan', 'Verschil met het plan'),
     axis: { min: -10, max: 10, step: 5, unit: money },
     panels: [
-      { title: L('Costs', 'Kosten'), x: { labels: [L('jan, bad', 'jan, slecht'), L('feb, good', 'feb, goed'), L('mar, bad', 'mrt, slecht'), L('apr, good', 'apr, goed')] }, series: [s('solid', difference, [3, -2, 6, -3])] },
-      { title: L('Sales', 'Omzet'), x: { labels: [L('jan, good', 'jan, goed'), L('feb, bad', 'feb, slecht'), L('mar, good', 'mrt, goed'), L('apr, bad', 'apr, slecht')] }, series: [s('solid', difference, [4, -2, 3, -5])] },
+      { title: L('Costs', 'Kosten'), x: { labels: [L('Jan, bad', 'jan, slecht'), L('Feb, good', 'feb, goed'), L('Mar, bad', 'mrt, slecht'), L('Apr, good', 'apr, goed')] }, series: [s('solid', difference, [3, -2, 6, -3])] },
+      { title: L('Sales', 'Omzet'), x: { labels: [L('Jan, good', 'jan, goed'), L('Feb, bad', 'feb, slecht'), L('Mar, good', 'mrt, goed'), L('Apr, bad', 'apr, slecht')] }, series: [s('solid', difference, [4, -2, 3, -5])] },
     ],
   },
   // question chart, variance c0: three differences without a judgement

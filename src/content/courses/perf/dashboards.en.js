@@ -1062,7 +1062,7 @@ export default {
      ],
      "example": {
       "kind": "worked",
-      "text": "Made-up example. A grid operator counts reports per month. North: jan 14, feb 16, mar 19, apr 21, may 24, jun 26. South: 22, 21, 23, 20, 22, 21. The table gives both numbers for each month.\n\nThree questions, three forms. Is North rising? The line. Who had more in April? The columns. Exactly how many did South have in May? The table: 22."
+      "text": "Made-up example. A grid operator counts reports per month. North: Jan 14, Feb 16, Mar 19, Apr 21, May 24, Jun 26. South: 22, 21, 23, 20, 22, 21. The table gives both numbers for each month.\n\nThree questions, three forms. Is North rising? The line. Who had more in April? The columns. Exactly how many did South have in May? The table: 22."
      },
      "pictures": [
       {

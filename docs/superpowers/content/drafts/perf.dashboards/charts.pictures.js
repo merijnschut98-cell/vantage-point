@@ -2,8 +2,8 @@
 const L = (en, nl = en) => ({ en, nl });
 const s = (look, label, values) => ({ look, label, values });
 const pct = L('%');
-const months = [L('jan'), L('feb'), L('mar', 'mrt'), L('apr'), L('may', 'mei'), L('jun')];
-const year = [...months, L('jul'), L('aug'), L('sep'), L('oct', 'okt'), L('nov'), L('dec')];
+const months = [L('Jan', 'jan'), L('Feb', 'feb'), L('Mar', 'mrt'), L('Apr', 'apr'), L('May', 'mei'), L('Jun', 'jun')];
+const year = [...months, L('Jul', 'jul'), L('Aug', 'aug'), L('Sep', 'sep'), L('Oct', 'okt'), L('Nov', 'nov'), L('Dec', 'dec')];
 const north = L('North', 'Noord');
 const south = L('South', 'Zuid');
 const nv = [14, 16, 19, 21, 24, 26];
