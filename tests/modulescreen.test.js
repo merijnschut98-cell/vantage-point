@@ -257,6 +257,23 @@ test('moduleModel: the field film of the module\'s field, or null for a field wi
 });
 
 
+// The people film still ends at Sturen op prestaties, which left Projecten with wave 7. The text by the film says so
+// until the film is rendered again (docs/superpowers/plans/2026-12-30-field-films-after-w7.md).
+test('page: by the people film stands where its last station went; the other field films have no such line', async () => {
+  for (const [id, lang, want] of [
+    ['pm.lead', 'nl', 'Het laatste station in de film heet Sturen op prestaties. Je vindt het nu bij het vak Prestaties.'],
+    ['pm.lead', 'en', 'The last station in the film is called Performance management. You now find it in the subject Performance.'],
+    ['pm.plan', 'nl', null], ['pm.agile', 'nl', null], ['pm.consult', 'nl', null],
+  ]) {
+    const state = defaultState();
+    const { root } = await page(id, { ...state, settings: { ...state.settings, lang } }, lang);
+    root.querySelector('.module-about').querySelector('.ch-head').click();
+    await tick(50);
+    const note = root.querySelector('.field-film-note');
+    assert.equal(note ? note.textContent : null, want, `${id} ${lang}`);
+  }
+});
+
 test('renderModule review: a module still to come never opens; it goes to the home of its subject', () => {
   const a = fakeApp(), soon = MODULES.find((m) => m.coming); // whichever is still to come
   renderModule(a.app, { subject: soon.subject, moduleId: soon.id }, fakeRoot());

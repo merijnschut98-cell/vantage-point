@@ -295,7 +295,7 @@ export default {
      "id": "nosignal",
      "title": "Geen signaal: wat zeg je dan?",
      "teach": [
-      "Is er geen signaal, zeg dat dan: “Binnen de gewone schommeling, deze week geen actie.” Vraag niet naar een oorzaak. Stop daar, of ga door naar het niveau.\n\nIs het niveau niet goed genoeg, spreek dan af wie het meeneemt naar een verbeterproject. Is er vooraf een grens afgesproken waarbij je iets doet, en is die overschreden, begin dan bij die afspraak.",
+      "Is er geen signaal, zeg dat dan: “Binnen de gewone schommeling, deze week geen actie.” Vraag niet naar een oorzaak. Stop daar, of kijk naar het niveau: waar het cijfer in gewone weken ligt.\n\nIs dat niveau niet goed genoeg, spreek dan af wie het meeneemt naar een verbeterproject. Is er vooraf een grens afgesproken waarbij je iets doet, en is die overschreden, begin dan bij die afspraak.",
       "Zijn er te weinig weken voor een grafiek met grenzen, minder dan ongeveer tien, spreek dan af wie de grafiek regelt en wanneer jullie weer kijken: “Dit is nog te vroeg om te zeggen. Sara maakt de grafiek, begin maart kijken we weer.”\n\nEén ernstig geval, zoals een veiligheidsincident, bespreek je altijd, ook zonder signaal. Over de notitie bij een rood cijfer gaat de les “Een prestatiebord dat stuurt”."
      ],
      "why": [

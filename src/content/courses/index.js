@@ -714,7 +714,9 @@ export const FIELDS = [
   { id: 'pm.field.people', subject: 'pm',
     title: { en: 'People and influence', nl: 'Mensen en invloed' },
     blurb: { en: 'When it is stuck, how you lead, negotiate and work outside your field.', nl: 'Als het vastloopt, hoe je leidt, onderhandelt en buiten je vak werkt.' },
-    modules: ['pm.stuck', 'pm.lead', 'pm.negotiate', 'pm.outside'], film: 'pm.field.people' },
+    modules: ['pm.stuck', 'pm.lead', 'pm.negotiate', 'pm.outside'], film: 'pm.field.people',
+    // filmNote: one line by the film. Take it away when the film is rendered without its last station (plans/2026-12-30-field-films-after-w7.md).
+    filmNote: { en: 'The last station in the film is called Performance management. You now find it in the subject Performance.', nl: 'Het laatste station in de film heet Sturen op prestaties. Je vindt het nu bij het vak Prestaties.' } },
   { id: 'pm.field.portfolio', subject: 'pm',
     title: { en: 'Portfolio and consulting', nl: 'Portfolio en advies' },
     blurb: { en: 'Choosing which projects to do, and advising the people who pay for them.', nl: 'Kiezen welke projecten je doet, en adviseren wie ze betaalt.' },

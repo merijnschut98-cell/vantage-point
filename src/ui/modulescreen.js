@@ -94,7 +94,8 @@ function aboutRow(app, meta, model, { ken = true } = {}) {
         : null,
       model.field ? h('p', { class: 'module-field muted small' }, model.field.title[app.lang] || model.field.title.en) : null,
       model.fieldFilm ? h('div', { class: 'field-film' },
-        filmButton(app, model.fieldFilm, null, { video: true, labelKey: 'fieldFilmWatch', text: () => h('p', { class: 'muted small' }, model.field.blurb[app.lang] || model.field.blurb.en) })) : null,
+        filmButton(app, model.fieldFilm, null, { video: true, labelKey: 'fieldFilmWatch', text: () => h('p', { class: 'muted small' }, model.field.blurb[app.lang] || model.field.blurb.en) }),
+        model.field.filmNote ? h('p', { class: 'field-film-note muted small' }, model.field.filmNote[app.lang] || model.field.filmNote.en) : null) : null,
       // last: it grows when its text has loaded, and nothing he can tap may move by that
       model.hasIntro ? null : textIntro(app, meta, model),
     ].filter(Boolean));

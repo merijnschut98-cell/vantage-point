@@ -70,7 +70,7 @@ export default {
 
   'perf.conversation.stuck.boss': {
     shape: 'talkfork',
-    name: L('Vier uitwegen', 'Four ways out'),
+    name: L('Vier keuzes', 'Four choices'),
     ...own,
     alt: L('Een vastgelopen gesprek in het midden, met vier pijlen naar vier keuzes: doorgaan, samen gaan kijken, stoppen en een tijd prikken, of met z’n tweeën verder.', 'A stuck conversation in the middle, with four arrows to four choices: go on, go and look together, stop and set a time, or just the two of you.'),
     draw: {

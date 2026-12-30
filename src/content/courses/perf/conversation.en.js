@@ -295,7 +295,7 @@ export default {
      "id": "nosignal",
      "title": "No signal: what do you say?",
      "teach": [
-      "If there is no signal, say so: “Within normal variation, no action this week.” Do not ask for a cause. Stop there, or move on to the level.\n\nIf the level is not good enough, agree who takes it to an improvement project. If you agreed beforehand on a line where you act, and it was crossed, start from that agreement.",
+      "If there is no signal, say so: “Within normal variation, no action this week.” Do not ask for a cause. Stop there, or look at the level: where the number lies in ordinary weeks.\n\nIf that level is not good enough, agree who takes it to an improvement project. If you agreed beforehand on a line where you act, and it was crossed, start from that agreement.",
       "With too few weeks for a chart with limits, fewer than about ten, agree who arranges the chart and when you look again: “It’s too early to tell. Sara will make the chart, and we’ll look again in early March.”\n\nOne serious case, such as a safety incident, is always discussed, also without a signal. For the note next to a red number, see the lesson “A performance board that steers”."
      ],
      "why": [

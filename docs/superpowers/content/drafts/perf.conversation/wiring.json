@@ -250,12 +250,12 @@
  ],
  "sizes": {
   "src/content/courses/perf/conversation.nl.js": {
-   "raw": 191671,
-   "gzip": 54441
+   "raw": 191706,
+   "gzip": 54455
   },
   "src/content/courses/perf/conversation.en.js": {
-   "raw": 187720,
-   "gzip": 51849
+   "raw": 187759,
+   "gzip": 51864
   },
   "src/content/courses/pictures/perf.conversation.js": {
    "raw": 3706,
@@ -275,7 +275,7 @@
   }
  },
  "total": {
-  "raw": 473361,
-  "gzip": 134486
+  "raw": 473435,
+  "gzip": 134515
  }
 }

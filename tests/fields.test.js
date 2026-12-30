@@ -16,6 +16,14 @@ test('the shipped fields are valid and cover every pm module exactly once', () =
   assert.deepEqual(FIELDS.filter((f) => f.subject === 'pm').flatMap((f) => f.modules).sort(), pm);
 });
 
+test('a line by the field film needs a film and both languages', () => {
+  const mods = [{ id: 'pm.plan', subject: 'pm' }];
+  const note = { en: 'n', nl: 'n' };
+  assert.deepEqual(checkFields([field({ film: 'pm.field.x', filmNote: note })], mods), []);
+  assert.equal(checkFields([field({ filmNote: note })], mods).length, 1);
+  assert.equal(checkFields([field({ film: 'pm.field.x', filmNote: { en: 'n' } })], mods).length, 1);
+});
+
 test('the four pm fields group the modules as agreed with Merijn (13 Nov)', () => {
   const by = Object.fromEntries(FIELDS.map((f) => [f.id, f.modules]));
   assert.deepEqual(by['pm.field.lifecycle'], ['pm.approach', 'pm.intake', 'pm.measure', 'pm.analyse', 'pm.plan', 'pm.run', 'pm.land', 'pm.close', 'pm.formats']);

@@ -622,6 +622,7 @@ export function checkFields(fields, modules) {
     for (const key of ['title', 'blurb']) {
       if (!f[key] || !str(f[key].en) || !str(f[key].nl)) errs.push(`${at}: ${key} needs en and nl`);
     }
+    if ('filmNote' in f && (!f.film || !f.filmNote || !str(f.filmNote.en) || !str(f.filmNote.nl))) errs.push(`${at}: filmNote needs a film, en and nl`);
     if ('film' in f && f.film !== f.id) errs.push(`${at}: film must be the field's own id`);
     for (const id of Array.isArray(f.modules) ? f.modules : []) {
       const m = modules.find((x) => x.id === id);
