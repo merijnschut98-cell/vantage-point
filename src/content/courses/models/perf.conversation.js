@@ -106,7 +106,7 @@ export default {
       [L('Bedrijfsarts', 'Company doctor'), L('Bij ziekte kan iemand daar zelf naartoe. Jij vraagt niet wat hij heeft.', 'With an illness, someone can go there himself. You do not ask what he has.')],
       [L('Vertrouwenspersoon', 'Confidential adviser'), L('Die helpt bij pesten of intimidatie. Is die er niet, dan kan iemand naar HR.', 'This is the person to see about bullying or harassment. If there is none, HR can help.')],
     ],
-    work: L('Jij bekijkt de routes van een koerier. Een bezorger wordt elke dag uitgelachen door een collega. Je wijst hem op de vertrouwenspersoon. De routes blijven jouw werk.', 'You look at a courier’s routes. A colleague laughs at one of the drivers every day. You point him to the confidential adviser. The routes remain your work.'),
+    work: L('Jij bekijkt de routes van een koerier. Een bezorger wordt elke dag uitgelachen door een collega. Je wijst hem op de vertrouwenspersoon. De routes blijven jouw werk.', 'You look at a courier’s routes. One driver is laughed at by a colleague every day. You point him to the confidential adviser. The routes remain your work.'),
   },
 
   'perf.conversation.task.work': {
