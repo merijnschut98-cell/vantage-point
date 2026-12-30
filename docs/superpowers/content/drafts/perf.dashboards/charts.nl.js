@@ -468,7 +468,7 @@ export default {
             ['In een lopende zin tonen dat de omzet stijgt', 'Sparklines: piepkleine lijntjes zonder assen'],
             ['De precieze waarde van één week nazoeken', 'Een tabel: rijen en kolommen met getallen'],
           ],
-          why: 'Elke vorm bewaart precies dat onderdeel dat de wens nodig heeft.',
+          why: 'De bulletgrafiek zet één stand naast doel en grenzen, maar toont geen verloop. In kleine grafieken op dezelfde schaal valt een dalend depot meteen op. Een sparkline past in een zin en toont alleen de richting. Uit een grafiek lees je een waarde maar ongeveer; in een tabel staat hij precies.',
         },
         {
           kind: 'best',

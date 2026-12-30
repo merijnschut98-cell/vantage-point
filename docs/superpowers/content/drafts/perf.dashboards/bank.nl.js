@@ -367,10 +367,10 @@ export default {
       pairs: [
         ['Een verpleegkundige prikte zich aan een naald', 'Veiligheid'],
         ['Een apotheker haalde een fout uit een recept', 'Kwaliteit'],
-        ['Patiënten wachtten vier uur op een arts', 'Levering'],
+        ['Brieven voor de huisarts waren later klaar dan afgesproken', 'Levering'],
         ['Het team maakte veel overuren', 'Kosten'],
       ],
-      why: 'Het recept kan ook over veiligheid lijken te gaan. Maar de fout is eruit gehaald voordat iemand het middel kreeg, dus het gaat om werk dat niet in één keer goed was. De prik verwondde wel iemand. Levering betekent hier dat patiënten op tijd geholpen worden, en overuren kosten geld.',
+      why: 'Het recept kan ook over veiligheid lijken te gaan. Maar de fout is eruit gehaald voordat iemand het middel kreeg, dus het gaat om werk dat niet in één keer goed was. De prik verwondde wel iemand. Levering gaat over wat op tijd klaar moet zijn, zoals die brieven, en overuren kosten geld.',
     }),
     q('b33', 'board', 1, 'readboard', 'Begin bovenaan, bij veiligheid. Lees dan per rij in een vaste volgorde: eerst het cijfer, dan het plan, dan de trend, dan de actie.', {
       q: 'Op een teambord is vandaag één vak rood: overuren, onder Kosten. Veiligheid, Kwaliteit en Levering zijn groen. Bij welke rij begin je met voorlezen?',

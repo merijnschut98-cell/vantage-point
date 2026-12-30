@@ -913,7 +913,7 @@ export default {
      "id": "dispute",
      "title": "Wat experts betwisten",
      "teach": [
-      "Experts zijn het niet overal eens. Wheeler houdt dat de grenzen ook werken als de cijfers niet klokvormig verdeeld zijn. Khakifirooz en collega’s (2021) raden voor cijfers die daar duidelijk van afwijken andere grenzen of een andere grafiek aan. Verkeerde grenzen kunnen loos alarm geven. Over het aantal weken is ook geen afspraak: van vijf of zes tot twintig of meer. En over de reeks: zeven, acht of negen."
+      "Experts zijn het niet overal eens. Wheeler houdt dat de grenzen ook werken als de cijfers niet klokvormig verdeeld zijn: de meeste rond het midden, steeds minder naar beide kanten. Khakifirooz en collega’s (2021) raden voor cijfers die daar duidelijk van afwijken andere grenzen of een andere grafiek aan. Verkeerde grenzen kunnen loos alarm geven. Over het aantal weken is ook geen afspraak: van vijf of zes tot twintig of meer. En over de reeks: zeven, acht of negen."
      ],
      "why": [
       "Een kritische statisticus kent deze discussie. Wie zelf zegt wat open ligt, is geloofwaardiger dan wie doet alsof alles vaststaat."
@@ -2633,11 +2633,11 @@ export default {
        "Later, verder van het gemiddelde"
       ],
       [
-       "Missen en vals alarm verschillen weinig in kosten",
+       "Missen en loos alarm verschillen weinig in kosten",
        "Waar het gewone op en neer van het cijfer ophoudt"
       ]
      ],
-     "why": "Waar het gewone op en neer ophoudt, is het vertrekpunt. Alleen een duidelijk verschil tussen de kosten van missen en van vals alarm is een reden om te schuiven."
+     "why": "Waar het gewone op en neer ophoudt, is het vertrekpunt. Alleen een duidelijk verschil tussen de kosten van missen en van loos alarm is een reden om te schuiven."
     },
     {
      "kind": "order",
@@ -2648,7 +2648,7 @@ export default {
       "Kies na die afweging de waarde waarbij iemand moet gaan kijken",
       "Spreek af wie wat doet als het cijfer die waarde passeert"
      ],
-     "why": "Wat gewoon is, is je vertrekpunt. De kosten van missen en vals alarm bepalen of je schuift, en de afspraak hoort bij de waarde die je kiest."
+     "why": "Wat gewoon is, is je vertrekpunt. De kosten van missen en loos alarm bepalen of je schuift, en de afspraak hoort bij de waarde die je kiest."
     }
    ],
    "situation": {

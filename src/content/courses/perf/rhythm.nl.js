@@ -22,7 +22,7 @@ export default {
      "id": "four",
      "title": "Vier ritmes",
      "teach": [
-      "Een fabriek of dienst overlegt meestal in vier ritmes: per dag, per week, per maand en per kwartaal. Een kwartaal is drie maanden.\n\nElk ritme beslist iets anders. Dat is een gangbare verdeling uit de praktijk, geen regel uit onderzoek. Bedrijven delen het soms anders in.",
+      "Een fabriek of dienst overlegt meestal in vier ritmes: per dag, per week, per maand en per kwartaal. Een kwartaal is drie maanden.\n\nHet dagoverleg heet vaak dagstart. Het maandoverleg en het kwartaaloverleg heten ook wel maandreview en kwartaalreview.\n\nElk ritme beslist iets anders. Dat is een gangbare verdeling uit de praktijk, geen regel uit onderzoek. Bedrijven delen het soms anders in.",
       "Dit is de kern:\n• Dag: wat vandaag anders moet. Voorbeeld: deze order vandaag redden.\n• Week: welke oorzaak terugkomt. Voorbeeld: waarom onderdelen te laat komen.\n• Maand: of de trend over maanden goed genoeg is. Voorbeeld: op tijd leveren per maand.\n• Kwartaal: grotere keuzes met geld of mensen. Voorbeeld: een tweede leverancier kiezen.\n\nDe trend is de richting van een cijfer over langere tijd."
      ],
      "why": [
@@ -468,9 +468,9 @@ export default {
     }
    ],
    "situation": {
-    "scene": "Bij een netbeheerder zegt de operationeel directeur in je laatste maand: “Dit werkt goed. Als jij weg bent, gaan we gewoon door. Stuur ons de maandanalyse maar vanuit jullie kant, zoals je nu ook doet.”",
+    "scene": "Bij een netbeheerder zegt de operationeel directeur drie maanden voor je vertrek: “Dit werkt goed. Als jij weg bent, gaan we gewoon door. Stuur ons de maandanalyse maar vanuit jullie kant, zoals je nu ook doet.”",
     "ask": "Wat antwoord je?",
-    "model": "Dank je, fijn om te horen. Alleen: als de analyse van mij komt, hangt het overleg van mij af. Kan een van je analisten het nu overnemen, terwijl ik er nog ben? De komende twee maandanalyses doen we samen, daarna doet zij het alleen en kijk ik mee. De afdelingshoofden blijven hun eigen overleg voorzitten, en wij tweeën praten over drie maanden even bij.",
+    "model": "Dank je, fijn om te horen. Alleen: als de analyse van mij komt, hangt het overleg van mij af. Kan een van je analisten het nu overnemen, terwijl ik er nog ben? De komende twee maandanalyses doen we samen, daarna doet zij het alleen en kijk ik mee. De afdelingshoofden blijven hun eigen overleg voorzitten, en een maand na mijn vertrek praten wij tweeën even bij.",
     "rubric": [
      "Benoemt de afhankelijkheid van de consultant",
      "Stelt voor het werk naar iemand in de lijn te verplaatsen terwijl de consultant er nog is",

@@ -518,15 +518,15 @@ export default {
           why: 'Het onderzoek met studenten komt van een bureau dat zulke rapporten ontwerpt. In dat met twaalf medewerkers waren de meesten juist sneller, maar niet bij het opzoeken. Een norm is geen bewijs dat lezen sneller gaat.',
         },
         {
-          q: 'De merkkleur van een klant is rood en hij wil rode staven voor alle werkelijke cijfers. Wat doe je?',
+          q: 'Een klant kleurt in zijn rapporten alles rood wat slechter is dan het plan. Rood is ook zijn merkkleur. Nu wil hij de staven van alle werkelijke cijfers rood. Wat doe je?',
           options: [
             'De rode staven tekenen, want de huisstijl gaat voor de cijfers',
             'Zelf een andere merkkleur kiezen en die in de rapporten gebruiken',
-            'Rood houden en eronder schrijven dat rood hier niet slecht betekent',
-            'Uitleggen dat rood al “slecht” betekent, en waar het merk wel kan',
+            'Rood gebruiken en eronder schrijven dat het hier alleen het merk is',
+            'Uitleggen dat elk cijfer dan slecht lijkt, en waar het merk wel kan',
           ],
-          answer: 'Uitleggen dat rood al “slecht” betekent, en waar het merk wel kan',
-          why: 'Rood leest als “slecht”. Een zin eronder helpt niet bij elke blik. De merkkleur kan in kop en logo. Wie over de huisstijl gaat, beslist; jij en je projectleider leggen het voor.',
+          answer: 'Uitleggen dat elk cijfer dan slecht lijkt, en waar het merk wel kan',
+          why: 'Met rode staven lijkt elk cijfer slechter dan het plan, ook een goed cijfer. Een zin eronder lost dat niet op, want de lezer ziet eerst de kleur. De merkkleur kan in kop en logo. Wie over de huisstijl gaat, beslist; jij en je projectleider leggen het voor.',
         },
         {
           q: 'Een ploegleider kijkt elke dag op zijn telefoon of hij moet bijsturen. De grafiek is te vol. Wat laat je als eerste weg?',

@@ -913,7 +913,7 @@ export default {
      "id": "dispute",
      "title": "What experts dispute",
      "teach": [
-      "Experts do not agree on everything. Wheeler holds that the limits work even when the figures are not bell-shaped. Khakifirooz and colleagues (2021) advise other limits or another chart for figures that clearly differ from that shape. Wrong limits can give false alarms. There is no agreement on how many weeks you need, from five or six up to twenty or more. And on the run: seven, eight or nine."
+      "Experts do not agree on everything. Wheeler holds that the limits work even when the figures are not bell-shaped: most around the middle, fewer and fewer towards both sides. Khakifirooz and colleagues (2021) advise other limits or another chart for figures that clearly differ from that shape. Wrong limits can give false alarms. There is no agreement on how many weeks you need, from five or six up to twenty or more. And on the run: seven, eight or nine."
      ],
      "why": [
       "A critical statistician knows this debate. Saying yourself what is still open is more credible than acting as if it is all settled."
