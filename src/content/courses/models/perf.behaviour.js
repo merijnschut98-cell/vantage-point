@@ -77,7 +77,7 @@ export default {
       [L('Informatief meten', 'Informational measurement'), L('Je wilt het proces leren kennen en verbeteren. Het cijfer helpt je daarbij.', 'This is for getting to know the process and improving it. The number helps you do that.')],
       [L('Motiverend meten', 'Motivational measurement'), L('Het cijfer is bedoeld om te sturen wat mensen doen, bijvoorbeeld met een beloning.', 'The number is for steering what people do, for instance with a reward.')],
       [L('Hetzelfde cijfer', 'The same number'), L('Aan het cijfer zelf zie je niet waarvoor het dient.', 'The number itself does not show what it is for.')],
-      [L('Waar het misgaat', 'Where it goes wrong'), L('Stuur je op een cijfer dat niet alles dekt, dan gaan mensen soms het cijfer dienen.', 'If you steer on a number that does not cover everything, people may start serving the number.')],
+      [L('Waar het misgaat', 'Where it goes wrong'), L('Stuur je op een cijfer dat niet alles dekt, dan gaan mensen soms het cijfer dienen.', 'If you steer by a number that does not cover everything, people may start serving the number.')],
     ],
     work: L('Een museum meet de wachttijd bij de kassa. Plant het daarmee een tweede kassa, dan is dat informatief. Een bonus voor de snelste kassier is motiverend.', 'A museum times its ticket queue. Using that to plan a second desk is informational. Giving the fastest cashier a bonus is motivational.'),
   },

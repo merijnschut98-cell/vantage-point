@@ -104,7 +104,7 @@ export default {
     {
      "q": "A team leader put up the number of late orders. Now he is alarmed: in the daily stand-up the crew talks of little else. What do you say?",
      "options": [
-      "Take the number down before the crew starts steering on nothing else",
+      "Take the number down before the crew starts steering by nothing else",
       "That is why you put it up; now see what has to give way for it",
       "Just wait, it will fade once the novelty of the number wears off",
       "Good, so the work is better now and there is nothing left to check"
@@ -298,7 +298,7 @@ export default {
       "Then ask on the floor, without blame: “What do you have to do to get this green?” And ask yourself: “If I wanted to hit this number without improving anything, how would I do it?”"
      ],
      "why": [
-      "Ordinary results are spread out, around a line too. A gap below and a peak above points to steering on the line itself.",
+      "Ordinary results are spread out, around a line too. A gap below and a peak above points to steering by the line itself.",
       "The people who do the work know how the number comes about. Without blame they tell you sooner."
      ],
      "simpler": [
@@ -467,7 +467,7 @@ export default {
    "terms": [
     {
      "term": "Goodhart’s law",
-     "def": "Once you judge people by a number, that number says less and less about how things really are, because everyone starts to steer on the number."
+     "def": "Once you judge people by a number, that number says less and less about how things really are, because everyone starts to steer by the number."
     },
     {
      "term": "Gaming",
@@ -563,7 +563,7 @@ export default {
       "after": 0
      },
      "teach": [
-      "You can use the same number in two ways; Robert Austin (1996) wrote about this. Informational measurement is for getting to know the process and improving it. Motivational measurement is meant to steer what the measured people do, for instance by rewarding or punishing them. If a number does not cover everything that matters and you steer on it anyway, people may start serving the number instead of the work.",
+      "You can use the same number in two ways; Robert Austin (1996) wrote about this. Informational measurement is for getting to know the process and improving it. Motivational measurement is meant to steer what the measured people do, for instance by rewarding or punishing them. If a number does not cover everything that matters and you steer by it anyway, people may start serving the number instead of the work.",
       "So choose before the start which use a number has, and say it out loud: “This is for learning; nobody is judged on it.” Say it only if it is true. If the number turns up in an appraisal later, nobody will believe you next time. Experts disagree on whether one number can serve both uses. If in doubt, keep it for learning."
      ],
      "why": [
