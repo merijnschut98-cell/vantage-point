@@ -939,7 +939,7 @@ export default {
           id: 'chaos',
           title: 'Kleine fout, groot gevolg',
           teach: [
-            'De lucht is een chaotisch systeem: een heel klein verschil bij het begin kan later een heel ander weer geven. We kennen de toestand van nu nooit helemaal, want metingen zijn beperkt en ongelijk verdeeld.\n\nIn de praktijk houdt een gedetailleerde verwachting daarom na ongeveer een week op. Het KNMI noemt gemiddeld ongeveer zes dagen. Daarna blijft er hooguit een trend over.',
+            'De lucht is een chaotisch systeem: een heel klein verschil bij het begin kan later een heel ander weer geven. We kennen de toestand van nu nooit helemaal, want metingen zijn beperkt en ongelijk verdeeld. Meteoroloog Edward Lorenz gaf in 1972 een lezing met de titel “Veroorzaakt de vleugelslag van een vlinder in Brazilië een tornado in Texas?”\n\nIn de praktijk houdt een gedetailleerde verwachting daarom na ongeveer een week op. Het KNMI noemt gemiddeld ongeveer zes dagen. Daarna blijft er hooguit een trend over.',
           ],
           why: ['Elke rekenstap bouwt voort op de vorige. Een kleine meetfout wordt zo stap voor stap groter.'],
           simpler: ['Denk aan een flipperkast: schiet de bal een millimeter anders af en hij komt heel ergens anders uit. Daarom lukt die ene perfecte bal nooit twee keer.'],
@@ -2688,7 +2688,7 @@ export default {
           id: 'invent',
           title: 'Zeker en toch fout',
           teach: [
-            'Een model kan iets verzinnen en het stellig brengen: een cijfer, een bron, een citaat. Dat heet hallucineren. Het Amerikaanse instituut NIST noemt het een natuurlijk gevolg van hoe deze modellen werken. Onderzoekers van OpenAI schreven in 2025 dat training en testen gokken meer belonen dan “ik weet het niet”.\n\nZoek wat je gaat gebruiken op bij de bron.',
+            'Een model kan iets verzinnen en het stellig brengen: een cijfer, een bron, een citaat. Dat heet hallucineren. Het Amerikaanse instituut NIST noemt het een natuurlijk gevolg van hoe deze modellen werken. Onderzoekers van OpenAI schreven in 2025 dat training en testen gokken meer belonen dan “ik weet het niet”. Net als bij een meerkeuzetoets: een gok kan punten opleveren, leeg laten nooit.\n\nZoek wat je gaat gebruiken op bij de bron.',
           ],
           why: ['Aan de toon hoor je niets. Een verzonnen getal staat er net zo stellig als een echt getal.'],
           simpler: ['Een leerling die bij een meerkeuzetoets gokt in plaats van een vraag leeg te laten, scoort gemiddeld hoger. Zo leer je vanzelf gokken.'],

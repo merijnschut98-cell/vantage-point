@@ -2580,7 +2580,7 @@ export default {
           q: 'A controller has three parts. P looks at how big the error is now, I adds up the error over time and D looks at how fast it changes. A tank stays 2 degrees too cold all day. Which part solves that?',
           options: ['P, as 2 degrees is a fixed error', 'D, as that part reacts fastest of the three', 'I, as its correction grows with time', 'No part does, as the measurement is wrong'],
           answer: 'I, as its correction grows with time',
-          why: 'P sees the same 2 degrees all day and so does the same thing all day. D sees nothing change. With I every minute counts, so the valve opens further until the 2 degrees are gone.',
+          why: 'P sees the same 2 degrees all day and so does the same thing all day. D sees nothing change. With I every minute counts, so the valve opens further until the 2 degrees are gone. I is the colleague who keeps coming back until it is really sorted.',
         },
         {
           q: 'The temperature of an oven goes up and down, a little further each time. A controller steers the burner. What is probably going on?',

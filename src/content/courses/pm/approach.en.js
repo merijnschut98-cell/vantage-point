@@ -2087,7 +2087,7 @@ export default {
           id: 'labels',
           title: 'Labels and decisions',
           teach: [
-            'A label is a coloured marker, for example for a workstream or a risk. Use three to five, not fifteen. Too many colours make the board unreadable and nobody filters on them any more.\n\nDecisions and agreements do not belong on cards but in the documentation tool next to it, for example a shared page with a link from the board.',
+            'A label is a coloured marker, for example for a workstream or a risk. Use three to five, not fifteen. Too many colours make the board unreadable and nobody filters on them any more. With fifteen colours you have a Christmas tree, not an overview.\n\nDecisions and agreements do not belong on cards but in the documentation tool next to it, for example a shared page with a link from the board.',
           ],
           why: [
             'A label only works if you see the difference at a glance; with fifteen colours they look alike. A card disappears when the work is done, but a decision must stay findable.',

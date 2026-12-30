@@ -2581,7 +2581,7 @@ export default {
           q: 'Een regelaar heeft drie delen. P kijkt hoe groot de afwijking nu is, I telt de afwijking op in de tijd en D kijkt hoe snel ze verandert. Een tank blijft de hele dag 2 graden te koud. Welk deel lost dat op?',
           options: ['P, want 2 graden is een vaste en kleine afwijking', 'D, want dat deel reageert van de drie het snelst', 'I, want daar wordt de correctie met de tijd groter', 'Geen van de drie, want de meting staat verkeerd'],
           answer: 'I, want daar wordt de correctie met de tijd groter',
-          why: 'P ziet de hele dag dezelfde 2 graden en doet dus de hele dag hetzelfde. D ziet niets veranderen. Bij I telt elke minuut mee, dus de klep gaat verder open tot de 2 graden weg zijn.',
+          why: 'P ziet de hele dag dezelfde 2 graden en doet dus de hele dag hetzelfde. D ziet niets veranderen. Bij I telt elke minuut mee, dus de klep gaat verder open tot de 2 graden weg zijn. I is de collega die blijft terugkomen tot het echt geregeld is.',
         },
         {
           q: 'De temperatuur van een oven gaat op en neer, en elke keer een stukje verder. Een regelaar stuurt de brander. Wat is er waarschijnlijk aan de hand?',

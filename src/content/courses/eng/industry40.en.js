@@ -2929,7 +2929,7 @@ export default {
         {
           hint: 'A pupil who already knows the exam questions scores high. How do you prevent that with a model?',
           "q": "An analyst keeps a fifth of 2,400 batch records apart as a test set and trains the model on the rest. What is the test set for?",
-          "why": "Records the model never saw show what to expect on new data. If it were trained on them, the score would only show how well it remembered.",
+          "why": "Records the model never saw show what to expect on new data. If it were trained on them, the score would only show how well it remembered. Test a class on exactly the practice questions and you mostly get lovely marks.",
           "options": [
             "To give the model extra examples to learn from during training",
             "To give an honest score on data the model never saw",
@@ -3440,7 +3440,7 @@ export default {
             "A camera that passes every product also scores 99%"
           ],
           "answer": "A camera that passes every product also scores 99%",
-          "why": "If the camera passes everything, it is right about 99 out of 100 and still misses the only fault. So ask for two numbers: how many faulty products slip through, and how many good products does it throw away?"
+          "why": "If the camera passes everything, it is right about 99 out of 100 and still misses the only fault. So ask for two numbers: how many faulty products slip through, and how many good products does it throw away? A rubber stamp saying “passed” scores just as high, and costs a lot less."
         },
         {
           hint: 'You want it on the real line but do not trust it yet. What do those two wishes ask of the setup?',

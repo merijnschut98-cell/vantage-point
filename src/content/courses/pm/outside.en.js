@@ -1892,7 +1892,7 @@ export default {
         },
         {
           "lintOk": "Other useful question sets (owner and blocker, repeated why, scope and sign-off) that do not lead to date, cost and risk.",
-          "q": "An expert uses jargon you do not follow. Which three questions do you ask to hear how it affects the project?",
+          "q": "An expert has been talking about latency and failover for ten minutes, and you just nod. Which three questions do you ask to hear how it affects the project?",
           "options": [
             "Who owns it, what does it need, where is it stuck?",
             "Why, why and why again, until you reach the root cause?",

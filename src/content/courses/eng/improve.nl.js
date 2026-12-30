@@ -1265,7 +1265,7 @@ export default {
           why: "Is 5% fout, dan kom je er na een paar tientallen delen meestal wel een tegen. Bij 0,5% kunnen honderd goede delen op rij nog toeval zijn. Een tien keer zo klein percentage aantonen vraagt ongeveer tien keer zo veel goede delen. De vuistregel daarvoor heet de regel van drie.",
         },
         {
-          q: "Een team ziet de weekuitval de week na een wijziging dalen van 5% naar 4%. Normaal ligt de weekuitval tussen 3,5% en 6%. Wat is de eerlijke samenvatting?",
+          q: "Een team ziet de weekuitval de week na een wijziging dalen van 5% naar 4% en denkt aan gebak. Normaal ligt de weekuitval tussen 3,5% en 6%. Wat is de eerlijke samenvatting?",
           options: [
             "De uitval daalde met 20%, dus de wijziging werkt duidelijk en kan uitgerold worden",
             "Het resultaat valt binnen de normale variatie; blijf meten",

@@ -3082,7 +3082,7 @@ export default {
             "Nothing is wrong: the request was received and processed"
           ],
           "answer": "The program is not logged in or uses an invalid key",
-          "why": "401 means the other system does not know who is asking. So look at the program’s password or key. The system itself still works, because it answered. A crash often shows as 500, a wrong address as 404, and 200 means success."
+          "why": "401 means the other system does not know who is asking. So look at the program’s password or key. The system itself still works, because it answered. A crash often shows as 500, a wrong address as 404, and 200 means success. 401 is the counter saying: ID first, please."
         },
         {
           "q": "An order is finished on the line. The production system (MES) reports that to the business system (ERP), which keeps track of stock and purchasing. Which data goes along?",

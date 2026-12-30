@@ -1036,7 +1036,7 @@ export default {
             'Calm, with small moves and enough time in between',
           ],
           answer: 'Calm, with small moves and enough time in between',
-          why: 'While the effect is still on its way (the dead time), an aggressive controller thinks its move did not help. It opens the valve further and the product gets too hot. A calm controller waits until it sees the effect before it makes the next move.',
+          why: 'While the effect is still on its way (the dead time), an aggressive controller thinks its move did not help. It opens the valve further and the product gets too hot. A calm controller waits until it sees the effect before it makes the next move. Ever used a slow shower? Freezing first, then far too hot.',
         },
         {
           q: 'A control loop measures something and corrects it, with a valve for example. Which of these loops usually responds the slowest?',

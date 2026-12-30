@@ -1036,7 +1036,7 @@ export default {
             'Rustig, met kleine stappen en tijd ertussen',
           ],
           answer: 'Rustig, met kleine stappen en tijd ertussen',
-          why: 'Zolang het effect nog onderweg is (de dode tijd), denkt een felle regelaar dat zijn stap niet hielp. Hij zet de klep verder open en het product wordt te heet. Een rustige regelaar wacht tot hij het effect ziet, voordat hij de volgende stap zet.',
+          why: 'Zolang het effect nog onderweg is (de dode tijd), denkt een felle regelaar dat zijn stap niet hielp. Hij zet de klep verder open en het product wordt te heet. Een rustige regelaar wacht tot hij het effect ziet, voordat hij de volgende stap zet. Ken je die trage douche? Eerst ijskoud, dan veel te heet.',
         },
         {
           q: 'Een regelkring meet iets en stuurt bij, bijvoorbeeld met een klep. Welke van deze kringen reageert meestal het traagst?',

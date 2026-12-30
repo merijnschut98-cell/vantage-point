@@ -2929,7 +2929,7 @@ export default {
         {
           hint: 'Een leerling die de examenvragen al kent, scoort hoog. Hoe voorkom je dat bij een model?',
           "q": "Een analist houdt een vijfde van 2.400 batchrecords apart als testset en traint het model op de rest. Waar is de testset voor?",
-          "why": "Records die het model nooit zag laten zien wat je op nieuwe data mag verwachten. Had het erop getraind, dan zou de score alleen laten zien hoe goed het ze onthield.",
+          "why": "Records die het model nooit zag laten zien wat je op nieuwe data mag verwachten. Had het erop getraind, dan zou de score alleen laten zien hoe goed het ze onthield. Wie een klas overhoort met precies de oefenvragen, krijgt vooral mooie cijfers.",
           "options": [
             "Om het model extra voorbeelden te geven om tijdens het trainen van te leren",
             "Om een eerlijke score te geven op data die het model nooit zag",
@@ -3440,7 +3440,7 @@ export default {
             "Een camera die elk product goedkeurt, haalt ook 99%"
           ],
           "answer": "Een camera die elk product goedkeurt, haalt ook 99%",
-          "why": "Keurt de camera alles goed, dan heeft hij het bij 99 van de 100 bij het rechte eind en mist hij toch de enige fout. Vraag daarom naar twee getallen: hoeveel foute producten glippen erdoor, en hoeveel goede producten gooit hij weg?"
+          "why": "Keurt de camera alles goed, dan heeft hij het bij 99 van de 100 bij het rechte eind en mist hij toch de enige fout. Vraag daarom naar twee getallen: hoeveel foute producten glippen erdoor, en hoeveel goede producten gooit hij weg? Een stempel met “goedgekeurd” scoort net zo hoog, en kost een stuk minder."
         },
         {
           hint: 'Je wilt het op de echte lijn proberen, maar vertrouwt het nog niet. Wat vraagt elk van die twee van de opstelling?',

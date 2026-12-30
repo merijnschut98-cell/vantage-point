@@ -2679,7 +2679,7 @@ export default {
           title: 'Een datum met zekerheid',
           model: { id: 'pm.plan.spread.confidence', after: 0 },
           teach: [
-            'Met een gemiddelde en een spreiding kun je een zekerheidsniveau (confidence level) noemen. Neem je aan dat de projectduur ongeveer normaal verdeeld is, dan heb je op het gemiddelde zo’n 50% kans, en op gemiddelde plus één standaarddeviatie ongeveer 84%.\n\nVeel organisaties plannen op P80: de datum die je in ongeveer 80% van de gevallen haalt. Een P50-datum mis je net zo vaak als je hem haalt.',
+            'Met een gemiddelde en een spreiding kun je een zekerheidsniveau (confidence level) noemen. Neem je aan dat de projectduur ongeveer normaal verdeeld is, dan heb je op het gemiddelde zo’n 50% kans, en op gemiddelde plus één standaarddeviatie ongeveer 84%.\n\nVeel organisaties plannen op P80: de datum die je in ongeveer 80% van de gevallen haalt. Een P50-datum mis je net zo vaak als je hem haalt. Vertrek je zo naar een sollicitatiegesprek, dan kom je de helft van de keren te laat.',
           ],
           why: [
             'Een datum zonder kans zegt niet hoeveel ruimte erin zit. Door te kiezen op welk kansniveau je plant, besluit je bewust hoeveel risico op uitloop je neemt.',

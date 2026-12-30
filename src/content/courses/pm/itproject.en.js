@@ -2215,7 +2215,7 @@ export default {
           id: 'cleanse',
           title: 'Cleanse first, by the business',
           teach: [
-            'Before you move data, you clean it. Data cleansing means removing duplicates, articles nobody has used for years, wrong units and empty fields. Rubbish in the old system becomes rubbish in the new one.\n\nCleaning is work for the business, the people who own the data, such as purchasing for suppliers and engineering for bills of materials. IT can show what is wrong, but cannot know which of two near-identical articles is the real one.',
+            'Before you move data, you clean it. Data cleansing means removing duplicates, articles nobody has used for years, wrong units and empty fields. Rubbish in the old system becomes rubbish in the new one. A migration is a removal van, not a washing machine.\n\nCleaning is work for the business, the people who own the data, such as purchasing for suppliers and engineering for bills of materials. IT can show what is wrong, but cannot know which of two near-identical articles is the real one.',
           ],
           why: [
             'What is messy in the old system becomes messy in the new one. Only people who know the work can see which of two almost identical items is the real one, so the business has to cleanse.',

@@ -743,7 +743,7 @@ export default {
           hint: 'Over welk bedrag wordt het percentage in het tweede jaar gerekend?',
           options: ['Evenveel, want het percentage blijft gelijk', 'Iets minder, want de bank heeft al een keer betaald', 'Iets meer, want het saldo is groter geworden', 'Twee keer zoveel, want het is het tweede jaar'],
           answer: 'Iets meer, want het saldo is groter geworden',
-          why: 'Na een jaar staat er €1.050. 5 procent daarvan is €52,50, iets meer dan de eerste €50.',
+          why: 'Na een jaar staat er €1.050. 5 procent daarvan is €52,50, iets meer dan de eerste €50. Die extra €2,50 is verdiend door de €50 van vorig jaar: je rente heeft een kleintje gekregen.',
         },
         {
           q: 'Je kunt een lening op twee manieren terugbetalen. Lineair: je lost elke maand evenveel af. Annuïteit: je betaalt elke maand hetzelfde totaal aan rente en aflossing. Rente en looptijd zijn gelijk, en jij kiest lineair. Wat merk je, vergeleken met een annuïteit?',
@@ -753,7 +753,7 @@ export default {
           why: 'Je lost vanaf het begin meer af, dus je schuld daalt sneller. Over een kleinere schuld betaal je minder rente: je maandbedrag zakt en in totaal ben je minder rente kwijt. Je moet in het begin dan wel meer per maand kunnen betalen.',
         },
         {
-          q: 'Een vriendin kiest een rentevaste periode van tien jaar. Na drie jaar daalt de rente in de markt flink. Wat geldt voor haar?',
+          q: 'Een vriendin kiest een rentevaste periode van tien jaar. Na drie jaar daalt de rente in de markt flink, en haar buurman vertelt op elke verjaardag hoe weinig hij nu betaalt. Wat geldt voor haar?',
           hint: 'Lees wat de afspraak vastlegt, en voor hoe lang.',
           options: ['De bank verlaagt haar rente vanzelf mee', 'Haar rente blijft wat ze is afgesproken', 'Ze betaalt vanaf nu geen rente meer', 'Haar schuld wordt kleiner gemaakt'],
           answer: 'Haar rente blijft wat ze is afgesproken',

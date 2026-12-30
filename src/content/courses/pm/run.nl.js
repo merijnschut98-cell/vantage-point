@@ -107,7 +107,7 @@ export default {
           q: 'Een project is vijf maanden groen gemeld en springt twee weken voor de deadline op rood. Wat maakt dit zo duur?',
           options: ['De opties om bij te sturen zijn dan grotendeels verdwenen', 'Het team raakt gedemotiveerd doordat het project zo lang goed leek', 'De kleuren zijn niet meer te vergelijken met die van andere projecten', 'De rapportage over het slechte nieuws kost meer tijd dan eerdere updates'],
           answer: 'De opties om bij te sturen zijn dan grotendeels verdwenen',
-          why: 'Vroeg kun je nog schuiven, hulp vragen of minder doen. Twee weken voor de deadline lukt dat bijna niet meer, en wat nog kan, kost veel geld. Een teleurgesteld team is vervelend, maar daar zit de rekening niet.',
+          why: 'Vroeg kun je nog schuiven, hulp vragen of minder doen. Twee weken voor de deadline lukt dat bijna niet meer, en wat nog kan, kost veel geld. Een teleurgesteld team is vervelend, maar daar zit de rekening niet. Een watermeloen kun je dus beter vroeg aansnijden.',
         },
         {
           q: 'Je moet de stuurgroep slecht nieuws melden over een late levering. In welke volgorde breng je het?',

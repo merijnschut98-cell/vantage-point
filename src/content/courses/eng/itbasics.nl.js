@@ -3082,7 +3082,7 @@ export default {
             "Er is niets mis: de vraag is gelukt en verwerkt"
           ],
           "answer": "Het programma is niet of verkeerd ingelogd",
-          "why": "401 betekent dat het andere systeem niet weet wie er vraagt. Kijk dus naar het wachtwoord of de sleutel van het programma. Het systeem zelf werkt nog, want het gaf antwoord. Bij een crash zie je vaak 500, bij een verkeerd adres 404, en 200 betekent gelukt."
+          "why": "401 betekent dat het andere systeem niet weet wie er vraagt. Kijk dus naar het wachtwoord of de sleutel van het programma. Het systeem zelf werkt nog, want het gaf antwoord. Bij een crash zie je vaak 500, bij een verkeerd adres 404, en 200 betekent gelukt. 401 is het loket dat zegt: eerst even legitimeren."
         },
         {
           "q": "Op de lijn is een order klaar. Het productiesysteem (MES) meldt dat aan het bedrijfssysteem (ERP), dat de voorraad en de inkoop bijhoudt. Welke gegevens gaan er mee?",

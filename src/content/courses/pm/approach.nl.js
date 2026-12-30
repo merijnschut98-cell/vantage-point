@@ -2079,7 +2079,7 @@ export default {
           id: 'labels',
           title: 'Labels en besluiten',
           teach: [
-            'Een label is een gekleurde markering, bijvoorbeeld voor een werkstroom of een risico. Gebruik er drie tot vijf, niet vijftien. Te veel kleuren maken het bord onleesbaar en niemand filtert er nog op.\n\nBesluiten en afspraken horen niet op kaarten maar in de documentatietool ernaast, bijvoorbeeld een gedeelde pagina met een link vanuit het bord.',
+            'Een label is een gekleurde markering, bijvoorbeeld voor een werkstroom of een risico. Gebruik er drie tot vijf, niet vijftien. Te veel kleuren maken het bord onleesbaar en niemand filtert er nog op. Met vijftien kleuren heb je een kerstboom, geen overzicht.\n\nBesluiten en afspraken horen niet op kaarten maar in de documentatietool ernaast, bijvoorbeeld een gedeelde pagina met een link vanuit het bord.',
           ],
           why: [
             'Een label werkt alleen als je het verschil in één blik ziet; bij vijftien kleuren lijken ze op elkaar. Een kaart verdwijnt als het werk af is, maar een besluit moet vindbaar blijven.',

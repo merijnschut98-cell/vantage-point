@@ -87,7 +87,7 @@ export default {
           hint: 'What amount is the percentage taken of in the second year?',
           options: ['The same amount, because the rate is the same', 'Slightly less, because the bank has paid once', 'Slightly more, because the balance has grown', 'Twice as much, because it is the second year'],
           answer: 'Slightly more, because the balance has grown',
-          why: 'After a year there is €1,050. 5 percent of that is €52.50, a little more than the first €50.',
+          why: 'After a year there is €1,050. 5 percent of that is €52.50, a little more than the first €50. The extra €2.50 was earned by last year’s €50: your interest has had a baby.',
         },
         {
           q: 'You can pay back a loan in two ways. Linear: you repay the same amount of debt each month. Annuity: you pay the same total of interest and repayment each month. Rate and term are equal, and you choose linear. What do you notice, compared with an annuity?',
@@ -97,7 +97,7 @@ export default {
           why: 'You repay more from the start, so your debt falls faster. On a smaller debt you pay less interest: your monthly payment falls and you pay less interest overall. You do need to be able to pay more per month at the start.',
         },
         {
-          q: 'A friend picks a ten-year fixed-rate period. After three years market rates fall sharply. What applies to her?',
+          q: 'A friend picks a ten-year fixed-rate period. After three years market rates fall sharply, and her neighbour boasts at every birthday party about how little he pays now. What applies to her?',
           hint: 'Look at what the agreement fixes, and for how long.',
           options: ['The bank lowers her rate along with them', 'Her rate stays what was agreed', 'She pays no interest from now on', 'Her debt is made smaller'],
           answer: 'Her rate stays what was agreed',
