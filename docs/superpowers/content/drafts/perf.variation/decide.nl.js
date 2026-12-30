@@ -458,15 +458,15 @@ export default {
           pairs: [
             ['Een probleem missen is duur, nakijken is goedkoop', 'Eerder, dichter bij het gemiddelde'],
             ['Elk alarm is duur, een gemiste week is weinig erg', 'Later, verder van het gemiddelde'],
-            ['Missen en vals alarm verschillen weinig in kosten', 'Waar het gewone op en neer van het cijfer ophoudt'],
+            ['Missen en loos alarm verschillen weinig in kosten', 'Waar het gewone op en neer van het cijfer ophoudt'],
           ],
-          why: 'Waar het gewone op en neer ophoudt, is het vertrekpunt. Alleen een duidelijk verschil tussen de kosten van missen en van vals alarm is een reden om te schuiven.',
+          why: 'Waar het gewone op en neer ophoudt, is het vertrekpunt. Alleen een duidelijk verschil tussen de kosten van missen en van loos alarm is een reden om te schuiven.',
         },
         {
           kind: 'order',
           q: 'Een team wil afspreken bij welke waarde van een weekcijfer iemand iets gaat doen. Zet de stappen in volgorde.',
           items: ['Laat berekenen tot hoe laag het cijfer gewoonlijk zakt', 'Ga na of de kosten een reden zijn om daarvan af te wijken', 'Kies na die afweging de waarde waarbij iemand moet gaan kijken', 'Spreek af wie wat doet als het cijfer die waarde passeert'],
-          why: 'Wat gewoon is, is je vertrekpunt. De kosten van missen en vals alarm bepalen of je schuift, en de afspraak hoort bij de waarde die je kiest.',
+          why: 'Wat gewoon is, is je vertrekpunt. De kosten van missen en loos alarm bepalen of je schuift, en de afspraak hoort bij de waarde die je kiest.',
         },
       ],
       situation: {

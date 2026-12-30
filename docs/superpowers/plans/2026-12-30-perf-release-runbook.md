@@ -19,6 +19,7 @@ F=tests/fixtures/alias-shipped.json
 - From wave 2: the wave before it is live for at least a day, and Merijn has opened the app once on it.
 - Settings shows `vantage-point-v754` or higher on every device of Merijn. Phone and laptop were checked on 23 December; check a device added since.
 - Content: before wave 3 the funnel plot, before wave 6 the Dutch bill 35.592, before wave 7 the page of the Autoriteit Persoonsgegevens on sick leave.
+  - Funnel plot: done on 30 December, the lesson is right. Sources and recalculation: `docs/superpowers/content/drafts/perf.variation/compare.README.md`, "Content check of the funnel plot".
 - The deploy branch is merged into the release branch, the final review is done, and the browser suites of `pages.yml` and `smoke.yml` are green on it.
 - The practice run went well.
 
@@ -92,5 +93,6 @@ Repair there what was wrong and have it reviewed. Leave the block of the wave in
 | Moment | Progress |
 |---|---|
 | Release | Moved lessons keep progress, review days and XP. Wave 1 starts two rewritten questions per language again. Test scores and the medal of the old module are kept, no longer shown. |
+| Release of wave 3 | One question of the moved lesson has a new form and keeps its review day. The lesson says that it has 4 new questions. |
 | Way back | The old lessons return with the progress they had. Lessons done in the new module are hidden, not lost; the XP stays. A moved lesson first done there looks undone in the old module and can give its XP once more. |
 | Second release | Everything returns, with what was done in between. |

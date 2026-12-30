@@ -1062,7 +1062,7 @@ export default {
      ],
      "example": {
       "kind": "worked",
-      "text": "Made-up example. A grid operator counts reports per month. North: jan 14, feb 16, mar 19, apr 21, may 24, jun 26. South: 22, 21, 23, 20, 22, 21. The table gives both numbers for each month.\n\nThree questions, three forms. Is North rising? The line. Who had more in April? The columns. Exactly how many did South have in May? The table: 22."
+      "text": "Made-up example. A grid operator counts reports per month. North: Jan 14, Feb 16, Mar 19, Apr 21, May 24, Jun 26. South: 22, 21, 23, 20, 22, 21. The table gives both numbers for each month.\n\nThree questions, three forms. Is North rising? The line. Who had more in April? The columns. Exactly how many did South have in May? The table: 22."
      },
      "pictures": [
       {
@@ -1697,7 +1697,7 @@ export default {
        "A table: rows and columns of figures"
       ]
      ],
-     "why": "Each form keeps just the piece the wish needs."
+     "why": "The bullet graph puts one number against target and limits, but shows no movement. In small charts on the same scale a sliding depot stands out at once. A sparkline fits in a sentence and shows only the direction. A chart gives a value only roughly; a table gives it exactly."
     },
     {
      "kind": "best",
@@ -2713,15 +2713,15 @@ export default {
      "why": "The study with students comes from a consultancy that designs such reports. In the one with twelve employees most were in fact faster, but not when looking something up. A standard is no proof that reading gets faster."
     },
     {
-     "q": "A client’s brand colour is red and he wants red bars for all actual numbers. What do you do?",
+     "q": "In a client’s reports everything that is worse than plan is coloured red. Red is also his brand colour. Now he wants the bars of all actual numbers in red. What do you do?",
      "options": [
       "Draw the red bars, because the brand style comes before the numbers",
       "Pick another brand colour yourself and use it in the reports",
-      "Keep red and write underneath that red does not mean bad here",
-      "Point out that red already means “bad”, and where the brand can go"
+      "Use red and write underneath that here it only stands for the brand",
+      "Explain that every number then looks bad, and where the brand can go"
      ],
-     "answer": "Point out that red already means “bad”, and where the brand can go",
-     "why": "Red reads as “bad”. A sentence underneath does not help at every glance. The brand colour can go in the header and logo. Whoever looks after the brand style decides; you and your project lead put it to them."
+     "answer": "Explain that every number then looks bad, and where the brand can go",
+     "why": "With red bars every number looks worse than plan, a good one too. A sentence underneath does not solve that, because the reader sees the colour first. The brand colour can go in the header and logo. Whoever looks after the brand style decides; you and your project lead put it to them."
     },
     {
      "q": "A shift lead checks on his phone every day whether he has to step in. The chart is too full. What do you drop first?",
