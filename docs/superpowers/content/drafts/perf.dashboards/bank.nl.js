@@ -42,7 +42,7 @@ export default {
       why: 'Een open dienst van vandaag is een plek waar vandaag iemand tekort is: andere woorden, hetzelfde antwoord. Wie kan invallen, is een andere vraag voor hetzelfde besluit. Morgen en vorige maand gaan over andere dagen.',
     }),
     q('b4', 'decisions', 2, 'sketch', 'Pas als hij een besluit kan noemen, gaat iemand bouwen.', {
-      q: 'Je legt een werkvoorbereider je tweede schets voor en vraagt wat hij nu zou doen. Hij zegt: “Dan stel ik de order van vrijdag uit.” Wat doe je?',
+      q: 'Je ontwerpt een scherm voor een werkvoorbereider. Je legt hem de tweede schets voor en vraagt wat hij nu zou doen. Hij zegt: “Dan stel ik de order van vrijdag uit.” Wat doe je?',
       options: [
         'Zo laten bouwen, want hij kan nu zelf een besluit noemen',
         'Eerst een derde schets maken, want twee rondes zijn te weinig',
@@ -54,7 +54,7 @@ export default {
     }),
     q('b5', 'decisions', 2, 'sketch', 'Pas nu kies je cijfers: bij elke vraag het cijfer dat haar beantwoordt, liefst met iets ernaast, zoals het plan.', {
       kind: 'best',
-      q: 'De vraag op je schets is: “Gaan de zendingen van vandaag op tijd weg?” Welk cijfer is het beste om erbij te zetten?',
+      q: 'Je ontwerpt een scherm dat deze vraag moet beantwoorden: “Gaan de zendingen van vandaag op tijd weg?” Welk cijfer kun je daar het beste op zetten?',
       options: [
         'Het deel dat vandaag op tijd wegging, met gisteren ernaast',
         'Het aantal zendingen dat sinds januari op tijd is weggegaan',
@@ -66,7 +66,7 @@ export default {
       why: 'Het cijfer moet de vraag over vandaag beantwoorden, met iets om mee te vergelijken. Gisteren ernaast laat zien of het beter gaat, maar niet of het genoeg is; dat laat het plan zien. Een telling sinds januari of de voorraad beantwoordt een andere vraag.',
     }),
     q('b6', 'decisions', 3, 'layers', 'Zet er altijd bij wanneer de gegevens voor het laatst zijn bijgewerkt.', {
-      q: 'Het scherm van een expeditie haalt elke nacht nieuwe gegevens op. De planner beslist er om tien uur op welke ritten hij verschuift. Wat hoort er zeker bij?',
+      q: 'Het scherm van een expeditie haalt elke nacht nieuwe gegevens op. De planner beslist er om tien uur op welke ritten hij verschuift. Wat heeft hij op dat scherm zeker nodig?',
       options: [
         'Een knop waarmee de planner de gegevens per minuut kan verversen',
         'Het tijdstip waarop de gegevens voor het laatst zijn bijgewerkt',
@@ -216,7 +216,7 @@ export default {
     }),
     q('b19', 'charts', 3, 'dense', 'Een bulletgrafiek is een smalle balk die één cijfer toont: de waarde, een streep bij het doel en op de achtergrond banden zoals slecht, matig en goed.', {
       kind: 'best',
-      q: 'Een chef wil een bulletgrafiek voor een nieuw cijfer: uren wachten op onderdelen. Er is nog geen doel of grens afgesproken. Wat is het beste antwoord?',
+      q: 'Een bulletgrafiek is een balk met een doelstreep en vakken voor slecht, matig en goed. Een chef wil er een voor een nieuw cijfer: uren wachten op onderdelen. Er is nog geen doel of grens afgesproken. Wat is het beste antwoord?',
       options: [
         '“Ik zet het cijfer groot in beeld, met de stand van vorige maand erbij.”',
         '“Ik teken de balk vast en de banden vullen we in als er ervaring mee is.”',
@@ -316,12 +316,12 @@ export default {
     }),
     q('b28', 'notation', 3, 'standard', 'Jij bereidt de keuze voor, met voor en tegen; de klant beslist, en je projectleider kijkt mee.', {
       kind: 'order',
-      q: 'Je helpt een klant kiezen tussen een gepubliceerde standaard, een huisregel en de instelling van het programma. Zet de stappen op volgorde.',
+      q: 'Een klant kiest hoe zijn grafieken eruit gaan zien: volgens een gepubliceerde standaard, een eigen huisregel of de instelling van het programma. Jij helpt. Zet de stappen op volgorde.',
       items: [
         'Vraag wie de rapporten leest, wie ze bijhoudt en wat het programma kan',
-        'Zet de opties met hun voor- en nadelen op papier',
-        'Neem het voorstel door met je projectleider',
-        'De klant neemt het besluit',
+        'Zet met die antwoorden de opties met voor- en nadelen op papier',
+        'Neem dat overzicht door met je projectleider',
+        'De klant kiest uit de nagekeken opties',
       ],
       why: 'Zonder antwoorden kun je geen voor- en nadelen wegen. Je projectleider kijkt mee voordat de klant kiest, en de keuze is van de klant.',
     }),
@@ -349,7 +349,7 @@ export default {
       why: 'Oud en nieuw horen dezelfde cijfers te tonen, maar team Oost heeft 39 en 44. Zolang je niet weet waardoor, weet je ook niet welk getal klopt. Overschrijven of zeggen dat het nieuwe beter telt, is dan gokken. Alleen team West is in beide gelijk.',
     }),
     q('b31', 'notation', 4, 'convert', 'Houd het bij één afdeling. Lukt het daar, dan is er iets om te laten zien.', {
-      q: 'Halverwege het omzetten bij inkoop vraagt het hoofd verkoop of jullie meteen ook zijn rapporten willen doen. Wat doe je?',
+      q: 'Als proef zet je bij de afdeling inkoop de rapporten om naar vaste vormen voor plan en werkelijk. Halverwege vraagt het hoofd verkoop of jullie meteen ook zijn rapporten willen doen. Wat doe je?',
       options: [
         'Ja zeggen en het na afloop aan je projectleider melden',
         'Zijn meest gebruikte rapport er vast tussendoor bij omzetten',

@@ -37,6 +37,10 @@ export default {
     {
      "id": "words",
      "title": "Noise and signal",
+     "model": {
+      "id": "perf.variation.normal.words",
+      "after": 0
+     },
      "teach": [
       "The ordinary ups and downs of a number are called noise. They come from many small things that are always there.\n\nA signal is a change bigger or different from that ordinary noise. Something happened, and it is worth going to look."
      ],
@@ -107,7 +111,7 @@ export default {
       "The team is picking orders less carefully and needs a word"
      ],
      "answer": "Such a gap can be ordinary noise; look at more weeks first",
-     "why": "Two figures do not tell you how much this number normally moves. An unchanged way of working does not rule out that something else happened, so look at the line."
+     "why": "Two figures do not tell you how much this number normally moves. An unchanged way of working does not rule out that something else happened, so look at the weeks in order."
     },
     {
      "kind": "all",
@@ -126,17 +130,17 @@ export default {
     },
     {
      "kind": "order",
-     "q": "A manager rings about a bad week. Put your steps in the right order.",
+     "q": "A manager rings to say that last week’s number was bad. You want to check whether that is unusual. Put your steps in the right order.",
      "items": [
       "Ask for the weekly values of the last few months",
-      "Put them in time order in a chart",
-      "Compare the last week with what you see in that line",
-      "Say whether you see anything unusual"
+      "Put those values in a chart, in time order",
+      "In that chart, compare the last week with the weeks before",
+      "Tell the manager whether you see anything unusual"
      ],
      "why": "Without the values there is no chart, and without a chart there is nothing to compare. Only after comparing do you have something to say."
     },
     {
-     "q": "Why do you not look only at this week and last week?",
+     "q": "A manager compares this week’s number with last week’s and gets a fright. Why does that comparison say too little by itself?",
      "options": [
       "Because the number can then no longer be compared with the target",
       "Because last week is usually measured worse than this week",
@@ -155,13 +159,13 @@ export default {
       "Lower than last week, so the team must explain it"
      ],
      "answer": "Ten points lower, but 42 still fits what this number does",
-     "why": "The line shows that values around 42 happen. A big gap with last week is then not yet a signal."
+     "why": "The earlier weeks show that values around 42 happen. A big gap with last week is then not yet a sign that something has changed."
     }
    ],
    "practice": [
     {
      "kind": "match",
-     "q": "Match each term with what it means.",
+     "q": "You are looking at a number that is measured every week. Match each word with what it means.",
      "pairs": [
       [
        "Noise",
@@ -169,14 +173,14 @@ export default {
       ],
       [
        "Signal",
-       "A change that does not fit those ordinary moves"
+       "A change that does not fit the ordinary ups and downs"
       ],
       [
        "The line",
        "The weekly values in time order"
       ]
      ],
-     "why": "Noise is always there, a signal calls for a look, and the line is what you need to tell them apart."
+     "why": "Noise is always there and asks for nothing. A signal means you go and see what happened. You need the line of weeks to tell which of the two you have."
     },
     {
      "kind": "best",
@@ -189,7 +193,7 @@ export default {
      ],
      "answer": "“Let me first put a few months in a line.”",
      "close": "“No, a few percent is just chance.”",
-     "why": "Without the line you do not know whether this is ordinary. A yes or no from two figures is a guess, and looking for a name skips the question."
+     "why": "Without the months before you do not know whether this is ordinary. A yes or no from two figures is a guess, and looking for a name skips the question."
     }
    ],
    "situation": {
@@ -276,6 +280,10 @@ export default {
     {
      "id": "rules",
      "title": "Two rules for a signal",
+     "model": {
+      "id": "perf.variation.readchart.rules",
+      "after": 1
+     },
      "teach": [
       "Rule one: a point outside the limits is a signal. Below, in the top chart, week 17 lies under the lower limit, with a ring and the words “outside the limits”. Something probably happened that week that is not part of normal work.",
       "Rule two: a long run, eight weeks on one side of the average, is a signal too, even within the limits. In the bottom chart weeks 13 to 20 sit above it: the bracket “eight above the average”. Some plants use seven or nine; follow the plant’s rule.\n\nA run chart is a different chart: it has no limits, and its middle line is the median, the middle value. There a run often counts from six. See “Seeing the data: check sheet, Pareto and run chart”."
@@ -341,7 +349,7 @@ export default {
    "said": "What you hear at a client: “Is that red bad, or is it just one of those weeks?”",
    "recall": [
     {
-     "q": "A chart of on-time delivery has limits at 77 and 93. This week is at 79. The weeks lie around the average. What do you read?",
+     "q": "A chart of a plant’s on-time delivery has calculated limits at 77 and 93 percent. This week is at 79. The weeks before were sometimes above and sometimes below the average. What do you read: is there a signal, a real change?",
      "options": [
       "Nothing, because limits need a full year before you can trust them",
       "A signal, because 79 is below this plant’s average",
@@ -349,10 +357,10 @@ export default {
       "No signal: 79 is within the limits and there is no long run"
      ],
      "answer": "No signal: 79 is within the limits and there is no long run",
-     "why": "The two rules are a point outside the limits and a run of eight. Being below average or low is neither."
+     "why": "There is a signal with a point outside the limits, or with eight weeks in a row on one side of the average. Being below average or low is neither."
     },
     {
-     "q": "The limits of a number are 77 and 93. Week 9 is at 74, the other weeks lie around 85. What is week 9?",
+     "q": "A chart of a weekly number has limits at 77 and 93. In week 9 it is at 74, the weeks before and after lie around 85. Is week 9 noise, the ordinary ups and downs, or a signal that something happened?",
      "options": [
       "Noise: one low week can happen to any process",
       "A signal: the point lies outside the limits",
@@ -360,10 +368,10 @@ export default {
       "Unclear: you wait for eight low weeks"
      ],
      "answer": "A signal: the point lies outside the limits",
-     "why": "A point outside the limits is a signal by itself, even if the weeks around it are ordinary. Eight in a row is a different rule."
+     "why": "A point outside the limits is a signal by itself, even if the weeks around it are ordinary. Eight weeks in a row on one side is a separate rule: you do not wait for that."
     },
     {
-     "q": "Lead time has been below the average for eight weeks in a row, always within the limits. The plant follows the rule of eight. What do you read?",
+     "q": "Lead time, the time from order to delivery, has been below the average for eight weeks in a row, but within the limits on the chart. The plant also watches for runs of eight weeks on one side. What do you read?",
      "options": [
       "A mistake: the limits must be made wider",
       "No signal: not one point is outside the limits",
@@ -371,43 +379,43 @@ export default {
       "A signal: something has probably shifted"
      ],
      "answer": "A signal: something has probably shifted",
-     "why": "A long run is a signal, in the good direction too. Good news or not, something is different from before."
+     "why": "Eight weeks in a row on one side of the average is a signal, even inside the limits and even in the good direction. Something is probably different from before."
     },
     {
      "kind": "all",
-     "q": "You ask an analyst for a chart with limits. What do you ask for with it? Choose all the correct answers.",
+     "q": "You want to know whether on-time delivery has changed and ask an analyst for a chart with limits: lines that the number usually stays between. What do you ask for with it? Choose all the correct answers.",
      "options": [
       "The weekly values in time order",
       "The weeks the limits were worked out from",
       "The best three weeks at the top",
-      "Limits from the change week to week",
+      "Limits worked out from the changes week to week",
       "The target for this number as the upper limit"
      ],
      "answers": [
       "The weekly values in time order",
       "The weeks the limits were worked out from",
-      "Limits from the change week to week"
+      "Limits worked out from the changes week to week"
      ],
-     "why": "Order, period and the right way of setting limits belong. Sorting by best week throws away time, and a target is not a limit of the process."
+     "why": "The weeks in time order, the period behind the limits and limits from the week-to-week changes belong. Sorting throws away time. A target says what you want, not how the number moves."
     },
     {
      "kind": "best",
-     "q": "A team leader asks what you see in the chart. All weeks are within the limits and there is no long run. What is the best sentence?",
+     "q": "A team leader asks what you see in the chart of their weekly number, with limits from their own weeks. No week is outside them, and there are never eight in a row on one side of the average. What is the best sentence?",
      "options": [
       "“The number is good, as nothing crosses the lines.”",
       "“The number looks fairly stable, but I would keep watching.”",
-      "“This is just ordinary noise, I see no signal.”",
+      "“This is the ordinary up and down, I see no change.”",
       "“You can say something after a year of weeks, not before.”"
      ],
-     "answer": "“This is just ordinary noise, I see no signal.”",
+     "answer": "“This is the ordinary up and down, I see no change.”",
      "close": "“The number looks fairly stable, but I would keep watching.”",
-     "why": "The sentence says what you saw and what it means. Stable does not yet say it is good enough, and watching without a rule says nothing."
+     "why": "The sentence says what you saw and what it means: no sign of change. “Stable” does not yet say it is good enough. Watching helps only if you say what you are watching for."
     }
    ],
    "practice": [
     {
      "kind": "match",
-     "q": "Match what you see in the chart with what it means.",
+     "q": "You look at a weekly number in a chart with limits. A signal is a sign that something has really changed. Match what you see with what it means.",
      "pairs": [
       [
        "Long dashed line",
@@ -430,13 +438,13 @@ export default {
     },
     {
      "kind": "order",
-     "q": "A client wants to know whether a number has changed, but has no chart. Put the steps in order.",
+     "q": "A client wants to know whether a number has really changed, but there is no chart yet. Put your steps in order.",
      "items": [
       "Ask the analyst for a chart with limits",
-      "Read the chart with the two rules",
-      "Say what you see in one sentence"
+      "Look in the chart for a point outside the limits or a long run",
+      "Tell the client in one sentence what you see there"
      ],
-     "why": "The chart has to exist first. Only then can you use the two rules, and only then do you say something."
+     "why": "The chart has to exist first. Only then can you look for a point outside the limits or eight weeks in a row on one side, and only then do you say something."
     }
    ],
    "situation": {
@@ -527,6 +535,10 @@ export default {
     {
      "id": "limits",
      "title": "Where the limits come from",
+     "model": {
+      "id": "perf.variation.signals.limits",
+      "after": 1
+     },
      "teach": [
       "The analyst makes the chart, as an XmR chart: X for the values, mR for the moving range (the difference between a value and the one before). The natural process limits are the average plus and minus 2.66 times the average moving range. That factor is fixed. See also “Where control limits come from”.",
       "The limits say what this process does by itself, not what the customer wants. Signals: a point outside them, or eight in a row on one side (some plants use seven or nine). A jump above the upper range limit (3.268 times the average moving range) counts too."
@@ -567,6 +579,10 @@ export default {
     {
      "id": "redweek",
      "title": "The rule for red: weekly numbers",
+     "model": {
+      "id": "perf.variation.signals.redweek",
+      "after": 1
+     },
      "teach": [
       "For any other weekly or monthly KPI, and when the line is not crossed: first ask whether there is a signal. Signal: check the count first, then look for the cause in the work. No signal: the note reads “within normal variation, no action this week” (or: this month). No chart with limits yet, or fewer than about ten points (weeks, or months for a monthly KPI): the note reads “too early to tell”, with the name of who arranges the chart and the date you look again.",
       "If the level is not good enough, with or without a signal, it goes to an improvement project. The level is the average over the weeks or months, not this one figure. So every red still has an action or a note. For checking the count, see the lesson “Two systems, two numbers”."
@@ -616,6 +632,10 @@ export default {
     {
      "id": "redraw",
      "title": "When to redraw the limits",
+     "model": {
+      "id": "perf.variation.signals.redraw",
+      "after": 0
+     },
      "teach": [
       "Have the limits worked out again only after a real, explainable change, such as a new way of working that lasts. Not every week, and not to make red disappear. What goes wrong: limits from too few points, limits mistaken for targets or for the customer’s specification."
      ],
@@ -633,7 +653,7 @@ export default {
    "said": "What you hear in projects: “Before anyone explains this week, is it a signal or just a normal week for this process?”",
    "recall": [
     {
-     "q": "Two plants deliver 85 percent on time on average. Plant A jumps about 2 points from week to week, plant B about 6. This week both are at 78. At which plant is that a signal?",
+     "q": "Two plants average 85 percent on time. Plant A goes up and down about 2 points a week, plant B about 6. For each plant, limits have been calculated from its own weeks. This week both are at 78. At which plant does that point to a real change?",
      "options": [
       "At B, because its number goes up and down the most",
       "At A, because its limits lie closer to the 85",
@@ -641,7 +661,7 @@ export default {
       "At neither, because one week does not make a run"
      ],
      "answer": "At A, because its limits lie closer to the 85",
-     "why": "The limits follow from the average moving range. Small jumps give narrow limits, so at A 78 falls outside them. At B such a week is ordinary noise."
+     "why": "Small jumps from week to week give narrow limits, so at A 78 falls outside them: a signal. At B the limits are wider and such a week is part of the ordinary up and down."
     },
     {
      "q": "A weekly figure has moved around 82% for half a year, without strange outliers. The target is 90%. The team faithfully discusses the bad weeks, but keeps finding a different cause. What brings the target closer?",
@@ -686,10 +706,10 @@ export default {
       "Red matters once it lasts two weeks in a row"
      ],
      "answer": "Red says the target was missed, not that the work is different",
-     "why": "Good enough and changed are two different questions. For change you look at the limits and at runs."
+     "why": "Good enough and changed are two different questions. For change you look at the limits, and at many weeks in a row on one side of the average."
     },
     {
-     "q": "At the daily board the line misses its hourly target today because a pallet was late. What do you do under the rule for red?",
+     "q": "Your crew notes on a daily board, hour by hour, whether the target was met. This hour is red: the line missed it, because a pallet came late. What do you do?",
      "options": [
       "Start an improvement project at once with an owner and end date",
       "Note the reason while people know it, without hunting for causes",
@@ -697,21 +717,21 @@ export default {
       "Wait for the weekly review and then ask for an analysis"
      ],
      "answer": "Note the reason while people know it, without hunting for causes",
-     "why": "Writing it down takes a minute and helps later. Only a reason that keeps coming back becomes an action with an owner."
+     "why": "Writing down the reason takes a minute, and now people still know it and someone can help. One missed hour starts no hunt for causes. A reason that keeps coming back becomes an action with an owner."
     },
     {
-     "q": "A monthly number is red. There is no chart with limits yet and there are six months of values. What do you note?",
+     "q": "A monthly number is red: the target was missed. There are only six months of values and no chart with limits yet, which would show how far the number usually goes up and down. What do you note?",
      "options": [
       "“Too early to tell”, with who makes the chart and when you look",
       "“Within normal variation”, since six months is enough",
-      "“Signal”, since the number is red and nobody can explain it",
+      "“Something changed”, as it is red and nobody knows why",
       "“Action: the team pays more attention until next month”"
      ],
      "answer": "“Too early to tell”, with who makes the chart and when you look",
-     "why": "Six months is only six points, and without limits you cannot say whether it is noise. The rule asks for a name and a date, so the question does not just sit."
+     "why": "Six months is only six points, and without limits you cannot say whether this is ordinary up and down or a change. With a name and a date the question does not just sit."
     },
     {
-     "q": "Halfway through the year a team changes its way of working for good and the weeks move up. What do you do with the limits?",
+     "q": "Halfway through the year a team changes its way of working for good, and since then the weekly numbers are higher. The limits on the chart, which show what is ordinary, still come from before. What do you do with them?",
      "options": [
       "Widen them so the new weeks fall inside",
       "Recompute them weekly to keep them current",
@@ -719,42 +739,42 @@ export default {
       "Rework them from the weeks since that change"
      ],
      "answer": "Rework them from the weeks since that change",
-     "why": "A real, explainable change gives a new normal. Recomputing every week or widening by hand hides changes."
+     "why": "A lasting, explained change gives a new normal, and that needs new limits. Recomputing every week or widening them hides that something is changing."
     }
    ],
    "practice": [
     {
      "kind": "order",
-     "q": "A weekly number with no action line is red. It turns out to be a signal. Put the steps of the rule for red in order.",
+     "q": "A weekly number is red: the target was missed. There is a chart with limits, and no fixed action has been agreed. Put the steps in order.",
      "items": [
-      "Look in the chart for a signal",
-      "Check that the count is right",
-      "Look for the cause in the work"
+      "See in the chart whether anything unusual is going on",
+      "If so, check that the number was counted right",
+      "If the count is right, look in the work for what went differently"
      ],
-     "why": "First find out whether there is something to look for, then whether the number is right, and only then the cause."
+     "why": "First find out whether there is something special (a signal), then whether the number is right, and only then the cause. That way you do not chase ordinary ups and downs or a counting mistake."
     },
     {
      "kind": "match",
-     "q": "Match each case with what you do under the rule for red.",
+     "q": "Not every case in the meeting asks for the same approach. Match each case with what you do.",
      "pairs": [
       [
        "A safety incident, number not red",
        "Always look into it"
       ],
       [
-       "Action line crossed",
+       "The number drops below the value at which an action was agreed",
        "Do what was agreed"
       ],
       [
-       "No signal, level fine",
+       "A red week that fits the ordinary ups and downs, average good enough",
        "Note it, no action"
       ],
       [
-       "Level not good enough",
+       "The average has not been good enough for months",
        "Send it to an improvement project"
       ]
      ],
-     "why": "Serious cases come first, an agreement is kept, noise is noted and left, and a level that is too low is a project."
+     "why": "A serious case gets looked into, an agreement is kept, ordinary ups and downs are just noted, and a level that has long been too low needs a project."
     }
    ],
    "situation": {
@@ -824,6 +844,10 @@ export default {
     {
      "id": "why",
      "title": "Why “why red?” stays",
+     "model": {
+      "id": "perf.variation.culture.why",
+      "after": 0
+     },
      "teach": [
       "Asking “why red?” feels like steering. The one who asks seems on top of things. The one who answers seems to understand. An explanation always turns up, even when the week was plain noise. So the habit lasts, although nothing changes in the work."
      ],
@@ -934,61 +958,61 @@ export default {
     },
     {
      "kind": "best",
-     "q": "A management team wants to stop explaining every red week. What is the best first step for you to suggest?",
+     "q": "A management team wants to stop having every red week explained and is thinking of charts with limits, which show what is ordinary up and down. What is the best first step for you to suggest?",
      "options": [
       "Turn the whole board into charts with limits at once",
-      "One often-red number with limits, next to the group report",
+      "One often-red number with limits, next to the current report",
       "Scrap the red-green report so nobody can fall back on it",
       "Offer the team leaders a day of training in statistics"
      ],
-     "answer": "One often-red number with limits, next to the group report",
+     "answer": "One often-red number with limits, next to the current report",
      "close": "Turn the whole board into charts with limits at once",
-     "why": "Starting small keeps the talk on the work. All at once, or scrapping the old, makes the chart itself the topic."
+     "why": "Starting small keeps the talk on the work, and nobody gives anything up. Changing everything can come later, once the first chart has earned trust. Now the chart itself would become the topic."
     },
     {
-     "q": "The director has had noise explained for months. How do you best put this without making him look a fool?",
+     "q": "For months a director has asked for an explanation every red week, even when the number was just going up and down. You want to show him with a chart without making him look a fool. How do you go about it?",
      "options": [
       "Alone, with the chart as a new tool and his question as the start",
       "In the review, so the group sees in the chart what went wrong",
-      "No need, since he will see for himself that the chart differs",
-      "With a list of the times an explanation was about noise"
+      "You do not, as he will work it out from the chart by himself",
+      "With a list of the times his question was about nothing"
      ],
      "answer": "Alone, with the chart as a new tool and his question as the start",
-     "why": "Alone first, and without blame, he keeps room to ask the new question himself."
+     "why": "Alone and without blame, he keeps room to start asking a different question himself. In the group, or faced with a list of his misses, he has to defend himself."
     },
     {
      "kind": "all",
-     "q": "A statistician asks what is still open about these charts. What do you name? Choose all the correct answers from the list.",
+     "q": "You propose charts with limits, which tell ordinary ups and downs from real change. A statistician asks what experts do not agree on about this method. What do you name? Choose all the correct answers.",
      "options": [
-      "How many weeks you need",
-      "Whether the limits suit figures that are not bell-shaped",
-      "Whether the weeks must be in time order",
-      "How many weeks in a row make a signal",
-      "Whether limits come from the process itself"
+      "How many weeks you need to work out the limits",
+      "Whether the limits hold when the figures are not bell-shaped",
+      "Whether the weeks have to be in time order",
+      "How many weeks in a row on one side mean a change",
+      "Whether the limits have to come from the figures themselves"
      ],
      "answers": [
-      "How many weeks you need",
-      "Whether the limits suit figures that are not bell-shaped",
-      "How many weeks in a row make a signal"
+      "How many weeks you need to work out the limits",
+      "Whether the limits hold when the figures are not bell-shaped",
+      "How many weeks in a row on one side mean a change"
      ],
-     "why": "Specialists differ on the number of weeks, the shape of the spread and the length of a run. Time order and limits from the process itself are the core of the method."
+     "why": "Experts differ on the number of weeks, figures that are not bell-shaped and the length of a run. Time order and limits from the figures themselves are the core of the method."
     },
     {
-     "q": "A manager asks whether the charts have been shown to lead to better decisions. What is the truthful answer?",
+     "q": "A manager is thinking of adding limits to his weekly numbers, lines worked out from earlier weeks. He asks whether it has been proven that you decide better with them. What is the truthful answer?",
      "options": [
       "That training in the charts surely improves decisions",
       "That hospital research shows decisions become better",
-      "They split noise from signal; better decisions are unproven",
+      "They show what is ordinary; better decisions are unproven",
       "That they work well in hospitals, so here as well"
      ],
-     "answer": "They split noise from signal; better decisions are unproven",
-     "why": "The hospital studies looked at use of the charts, not at decisions. Say what you know and no more."
+     "answer": "They show what is ordinary; better decisions are unproven",
+     "why": "Hospital research looked at whether the charts were used, not at whether people decided better. Say what you know and no more, or you lose trust when someone asks further."
     }
    ],
    "practice": [
     {
      "kind": "match",
-     "q": "Match each risk with what you do about it.",
+     "q": "You want a management team to look at red numbers using charts with limits. Match each hurdle with what you do about it.",
      "pairs": [
       [
        "A team gets too many charts at once",
@@ -999,20 +1023,20 @@ export default {
        "Talk it over with him alone first"
       ],
       [
-       "An expert probes the details",
-       "Say what is still open"
+       "A statistician presses on about the method",
+       "Say what experts still argue about"
       ]
      ],
-     "why": "Starting small, saving face and being honest about the debate keep the talk on the work."
+     "why": "Starting small, letting the boss save face and being honest about what is uncertain keep the talk on the work."
     },
     {
      "kind": "order",
-     "q": "You want a management team to look at red differently. Put the steps in order.",
+     "q": "You want a management team to stop asking for an explanation at every red number. Put the steps in order.",
      "items": [
       "Pick one number that is often red",
-      "Have the analyst put limits on it",
-      "Talk the chart over with the boss alone first",
-      "Then ask the new question in the review"
+      "Have an analyst work out what is ordinary up and down for that number",
+      "Talk that chart over with the boss alone first",
+      "Get the question asked in the review whether the number really changed"
      ],
      "why": "Without a number there is no chart, without a chart no talk with the boss, and only with his support does the question work in the group."
     }
@@ -1095,6 +1119,10 @@ export default {
     {
      "id": "same",
      "title": "Are you comparing like with like?",
+     "model": {
+      "id": "perf.variation.fair.same",
+      "after": 0
+     },
      "teach": [
       "Before you compare two teams or plants, ask three questions.\n\nDo they count in the same way? See Changing a definition, under Comparing plants.\n\nIs it the same period? A holiday week next to a normal week says little.\n\nDo they do the same kind of work? A team with many urgent jobs scores differently. Why a total can then mislead is in When the total tells a different story."
      ],
@@ -1148,7 +1176,7 @@ export default {
       "“Were they at the bottom in earlier weeks too? I will check that first.”"
      ],
      "answer": "“Were they at the bottom in earlier weeks too? I will check that first.”",
-     "why": "One last place can be noise. The weeks before show whether there is a lasting gap. Speaking to all six solves nothing, and if you ask for a cause you will get one, even when it was noise."
+     "why": "One last place can be chance. The weeks before show whether there is a lasting gap. Speaking to all six solves nothing, and if you ask for a cause you will get one, even when it was chance."
     },
     {
      "kind": "all",
@@ -1168,11 +1196,11 @@ export default {
      "why": "Counting, period and kind of work decide whether the figures can be compared. The number of people and the target do not tell you whether the figures measure the same thing."
     },
     {
-     "q": "Team East is below team West in eleven of the twelve weeks. They count the same way and do the same kind of work. What do you say?",
+     "q": "Team East has a lower on-time percentage than team West in eleven of the twelve weeks. They count the same way and do the same kind of work. The manager asks what you make of it. What do you say?",
      "options": [
       "“East does worse work, so East has to write a plan.”",
       "“This no longer looks like chance. I want to find out why.”",
-      "“With two teams one has to be below, so this is noise.”",
+      "“With two teams one has to be below, so this is chance.”",
       "“West was below for one week, so they just swap.”"
      ],
      "answer": "“This no longer looks like chance. I want to find out why.”",
@@ -1318,6 +1346,10 @@ export default {
     {
      "id": "action",
      "title": "Did the action help?",
+     "model": {
+      "id": "perf.variation.regress.action",
+      "after": 0
+     },
      "teach": [
       "After the worst month someone starts an action. The next month is better, and the action gets the credit. But compared with the worst month almost anything looks like an improvement.\n\nSo compare with the usual level of the months before. If the month after the action is about there, nothing has been shown yet."
      ],
@@ -1335,6 +1367,10 @@ export default {
     {
      "id": "checks",
      "title": "Three checks",
+     "model": {
+      "id": "perf.variation.regress.checks",
+      "after": 0
+     },
      "teach": [
       "You can run three checks yourself.\n\n1. Compare with the usual level over more weeks or months, not with the worst one.\n2. Look at a team where nothing was done, preferably after a bad month too. If it rises just as much, the rise is not necessarily due to the action.\n3. Wait and see whether it stays higher.\n\nResearchers use a comparison group for the same reason."
      ],
@@ -1368,7 +1404,7 @@ export default {
      "why": "After an extreme result upwards usually comes something more ordinary. Whether the compliment did anything cannot be seen from these two weeks."
     },
     {
-     "q": "A manager says: “Since my telling-off, team B is better again.” What do you say?",
+     "q": "Team B had a bad week and got a telling-off from the manager. The week after, it went better. The manager says: “See, that works.” What do you say?",
      "options": [
       "“Then we know a telling-off works, do it more often.”",
       "“Tellings-off do not work, that has been proven.”",
@@ -1410,35 +1446,35 @@ export default {
    "practice": [
     {
      "kind": "best",
-     "q": "The director wants to roll out the action taken after the worst month to all teams at once. What is the best advice?",
+     "q": "After the worst month of the year one team brought in a new checklist. The month after, it went better. The director wants to bring the list in for all teams at once. What is the best advice?",
      "options": [
       "“Good idea, the sooner the other teams join in, the better.”",
       "“Do not do it, the improvement was surely just chance.”",
-      "“First watch a few months, with a team without the action too.”",
-      "“First ask who likes the action, and then decide.”"
+      "“First watch a few months, with a team without the list too.”",
+      "“First ask who likes the list, and then decide.”"
      ],
-     "answer": "“First watch a few months, with a team without the action too.”",
+     "answer": "“First watch a few months, with a team without the list too.”",
      "close": "“Good idea, the sooner the other teams join in, the better.”",
-     "why": "You do not yet know whether the action works, nor that it does nothing. Watching with a team without it costs little and stops you rolling out something on the strength of one month."
+     "why": "After a very bad month usually comes a better one by itself. So you do not yet know whether the list helps, nor that it does nothing. Watching costs little. Roll it out if the difference stays."
     },
     {
      "kind": "match",
-     "q": "Match each remark with what is probably going on.",
+     "q": "Three managers tell what happened to their weekly number after they did something. Match each remark with what is probably going on.",
      "pairs": [
       [
-       "“After my talk it improved straight away.”",
+       "“I gave them a stern talk and the week after it improved.”",
        "A more ordinary week after a bad one"
       ],
       [
-       "“Since I praised them, they are slipping.”",
+       "“I paid them a compliment and the week after it slipped.”",
        "A more ordinary week after a good one"
       ],
       [
-       "“Since we measure it, it stays higher, months later too.”",
+       "“Since we measure daily, it has been higher for months.”",
        "Something seems to have really changed"
       ]
      ],
-     "why": "One week after an extreme result says little. A difference that stays for months needs another explanation than chance."
+     "why": "People usually give a stern talk or a compliment after an extreme week, and a more ordinary week follows. A difference that stays for months needs another explanation than chance."
     }
    ],
    "situation": {
@@ -1522,6 +1558,10 @@ export default {
     {
      "id": "count",
      "title": "Count next to percentage",
+     "model": {
+      "id": "perf.variation.smallcounts.count",
+      "after": 0
+     },
      "teach": [
       "Show the number next to the percentage, such as 3 of 5. Then the reader sees how much the figure can carry. Pooling periods helps with small numbers. Add up all orders of those months, add up all orders on time, and only then divide.\n\nAccident figures work the same way: see Safety indicators: LTIF, leading indicators and Campbell’s law."
      ],
@@ -1538,6 +1578,10 @@ export default {
     {
      "id": "group",
      "title": "Rank or group",
+     "model": {
+      "id": "perf.variation.smallcounts.group",
+      "after": 0
+     },
      "teach": [
       "A ranking gives places 1 to 6, even when the gap is chance. Grouping is fairer: clearly better, ordinary, clearly worse, with most sites in “ordinary”. Limits decide what “clearly” means; they are in the next step. If a site has too few orders, say so.\n\nWhat a ranking can do to people is in the lesson Measuring to learn or to judge in the module Behaviour and incentives. Limits for counts are in Choosing the right control chart."
      ],
@@ -1599,7 +1643,7 @@ export default {
      "why": "With few orders 100 percent is soon reached. Over a year you see whether it stays. Leaving it out or rewarding the largest does not change that you do not know yet."
     },
     {
-     "q": "You have late orders and all orders per site for three months. How do you pool the months?",
+     "q": "A site has few orders, so you pool three months into one percentage of late orders. For each month you know how many orders there were and how many came late. How do you work it out?",
      "options": [
       "Take the average of the three monthly percentages",
       "Use the month with the most orders as the figure",
@@ -1607,34 +1651,34 @@ export default {
       "Add up late orders and all orders and then divide"
      ],
      "answer": "Add up late orders and all orders and then divide",
-     "why": "A month with few orders should not weigh as much as a busy one. Adding and then dividing takes care of that."
+     "why": "That way a busy month counts for more than a quiet one. With the average of three percentages a month with few orders weighs just as much, and that distorts the picture."
     },
     {
      "kind": "all",
-     "q": "The manager asks for a ranking of eight depots. What can you better propose? Choose all correct answers.",
+     "q": "The manager wants eight depots ranked by the percentage of orders delivered on time. Some depots have only few orders. What can you better propose? Choose all correct answers.",
      "options": [
       "A ranking that shows one decimal place more",
-      "The depots with their percentage and number beside them",
+      "The depots with their percentage and number of orders beside them",
       "The average of the eight percentages as one figure",
       "Three groups: clearly better, ordinary, clearly worse",
       "A list of the depots with the lowest percentage"
      ],
      "answers": [
-      "The depots with their percentage and number beside them",
+      "The depots with their percentage and number of orders beside them",
       "Three groups: clearly better, ordinary, clearly worse"
      ],
-     "why": "The number and the groups show what you can know. A ranking or a list of the lowest pretends the order means something, and an average hides which depot stands out."
+     "why": "The number of orders and the groups show what you really know. A ranking pretends every difference means something, and one average hides which depot stands out."
     },
     {
-     "q": "All sites together reach 85 percent. A small one reaches 70; for its number of orders the limits are 55 and 100. What do you say?",
+     "q": "All sites together deliver 85 percent on time, one small site 70. An analyst works out that a site working just as well as the rest can land between 55 and 100 percent with so few orders. Those are its limits. What do you say?",
      "options": [
       "It is 15 points lower, so something is wrong",
       "It is doing fine, because it is inside the limits",
-      "With so few orders, 70 can simply be chance",
+      "That 70 can quite simply be down to chance",
       "The limits are too wide to be of any use here"
      ],
-     "answer": "With so few orders, 70 can simply be chance",
-     "why": "Inside the limits the difference fits chance. That does not prove the site is doing well: more months together tell you more. The limits are this wide because there are so few orders."
+     "answer": "That 70 can quite simply be down to chance",
+     "why": "70 is within what chance can give. That does not prove the site is doing well: more months together tell you more. With few orders each one weighs heavily, so the limits are that wide."
     }
    ],
    "practice": [
@@ -1827,15 +1871,15 @@ export default {
    "said": "What you hear in projects: “We have dropped eleven points against last year.”",
    "recall": [
     {
-     "q": "Senior management says: “Eleven points down on last year.” You know that month last year was an outlier. What do you say?",
+     "q": "Senior management says: “On-time delivery is eleven points down on the same month last year.” You know that month last year stood far above the months around it. What do you say?",
      "options": [
       "“The fall is there, but that month last year was unusually high.”",
-      "“That is just noise, a fall like this is part of the figure.”",
+      "“That is just chance, a fall like this is part of the figure.”",
       "“Better compare with last month, that gives a fairer picture.”",
       "“You are right, we must do something about delivery straight away.”"
      ],
      "answer": "“The fall is there, but that month last year was unusually high.”",
-     "why": "You start with what is right and add what is missing. Whether it is noise you cannot know without the other months. Last month is again only one month. And acting at once solves nothing if this month is ordinary."
+     "why": "You start with what is right and add what is missing. Whether it is just chance you cannot know without the other months. Last month is again only one month. And acting at once solves nothing if this month is ordinary."
     },
     {
      "q": "Costs are 8 percent above budget. Which question do you ask first?",
@@ -1849,7 +1893,7 @@ export default {
      "why": "A budget is an estimate. First find out whether the estimate or the work was off, then judge."
     },
     {
-     "q": "The year to date is green, the last three months were below target. What do you show with it?",
+     "q": "You are making an overview for senior management. All months of this year together meet the target, but each of the last three months was below it. What do you show?",
      "options": [
       "The year figure, because it sums the months up",
       "The three months apart, next to the year to date",
@@ -1860,19 +1904,19 @@ export default {
      "why": "Then the reader sees the good start and what happened after it. Lowering the target hides the problem."
     },
     {
-     "q": "You find a director’s comparison misleading. What do you bring when you speak to them?",
+     "q": "A director compares this month with an exceptionally good month and is alarmed by the fall. You find that comparison misleading and are going to talk to him. What do you bring?",
      "options": [
-      "An explanation of noise and signal, to judge the comparison",
+      "An explanation of statistics, so that he can judge the comparison",
       "A better comparison on one page, with source and period",
       "Colleagues’ opinion that the comparison is wrong",
       "A proposal to make the slides yourself from now on"
      ],
      "answer": "A better comparison on one page, with source and period",
-     "why": "With a picture they can check, they can choose for themselves. After a lesson in statistics they still have no better comparison, and other people’s opinion corners them."
+     "why": "With a picture he can check, he can choose for himself. After a lesson in statistics he still has no better comparison, and other people’s opinion corners him."
     },
     {
      "kind": "best",
-     "q": "In the meeting the director shows a comparison that misleads. Nothing is being decided today. What is the best thing to do?",
+     "q": "In the meeting the director compares this month with an exceptionally good month, so it looks bad. You know the other months were much like this one. Nothing is being decided today. What is the best thing to do?",
      "options": [
       "I say so in the meeting, calmly and politely, with the others there",
       "I mail the better chart to everyone who was at the meeting",
@@ -1887,33 +1931,33 @@ export default {
    "practice": [
     {
      "kind": "order",
-     "q": "You want to show a director that their comparison misleads. Put the steps in order.",
+     "q": "A director has a slide ready that compares this month with an exceptionally good month. You want to show him that this misleads. Put the steps in order.",
      "items": [
       "Ask for a short word in private before the meeting",
-      "Start with what is right about their figure",
-      "Set the better comparison beside it as a question",
-      "Let them tell the others themselves"
+      "Start with what is right about his figure",
+      "Set your own comparison beside it, with a question",
+      "Let him show your comparison to the others himself"
      ],
-     "why": "First alone and safe, then agreeing with what is right, then the better picture, and it stays theirs."
+     "why": "First in private, then agreeing with what is right, then the better picture. If he tells it himself, it stays his story."
     },
     {
      "kind": "match",
-     "q": "Match each comparison with what it can hide.",
+     "q": "An overview sets a number beside something else in three ways. Match each comparison with what it can hide.",
      "pairs": [
       [
        "Against the same month last year",
-       "That this one month was an outlier"
+       "That the month back then was unusually high or low"
       ],
       [
        "Against the budget",
-       "An estimate that was wrong"
+       "That the estimate made beforehand was wrong"
       ],
       [
        "Year to date",
-       "A bad quarter after a good start"
+       "That the last months were bad after a good start"
       ]
      ],
-     "why": "Each yardstick has its own blind spot. If you know it, you know which question goes with it."
+     "why": "Each yardstick has its own blind spot. If you know it, you know which question goes with it: was that month ordinary, how was the estimate made, and how did the last months go?"
     }
    ],
    "situation": {
@@ -1960,7 +2004,7 @@ export default {
    "title": "Act, look further or leave it",
    "pre": [
     {
-     "q": "A weekly number disappoints and everyone looks at the team leader. What can they choose?",
+     "q": "A weekly number disappoints and everyone in the meeting looks at the team leader. What choices does he have?",
      "options": [
       "To act, because a setback simply calls for action",
       "To act, or to let someone else raise the number",
@@ -1975,6 +2019,10 @@ export default {
     {
      "id": "three",
      "title": "Three reactions",
+     "model": {
+      "id": "perf.variation.react.three",
+      "after": 1
+     },
      "teach": [
       "When a number is on the table, you can do three things.\n\nAct: you change something in the work now. That fits when you know what is wrong and what helps.\n\nLook further: you first ask what is going on, with a name and a date. That fits when something seems to be there, but you do not know what.\n\nLeave it: you change nothing. That fits when you see nothing unusual and the level is good enough.",
       "This is about ordinary numbers. One serious case, such as a safety incident, is always looked into, red or not."
@@ -2070,42 +2118,42 @@ export default {
      "why": "This is not ordinary, but you do not know what is going on. Stepping in is guessing, and leaving it may miss something real."
     },
     {
-     "q": "Over the last fifteen weeks a team counted 5 to 14 mistakes a week. This week there are 12, and it changes its order of work at once. What happened?",
+     "q": "Over the last fifteen weeks a crew made between 5 and 14 mistakes a week. This week there are 12, and the crew changes its order of work at once. How do you judge that reaction?",
      "options": [
       "Missed something real, as 12 is almost the highest count",
       "No mistake, because a new order of work does no harm",
       "Rightly reacted, because 12 mistakes are too many",
-      "Reacted to noise, because 12 is between 5 and 14"
+      "Reacted to ordinary ups and downs, as 12 is between 5 and 14"
      ],
-     "answer": "Reacted to noise, because 12 is between 5 and 14",
+     "answer": "Reacted to ordinary ups and downs, as 12 is between 5 and 14",
      "why": "Twelve fits the weeks before. The change costs time and can unsettle the work. If the level is too high, that belongs in an improvement project, not in a reaction to one week."
     },
     {
      "kind": "match",
-     "q": "Match each case to what happened.",
+     "q": "Match each case from a warehouse with the judgement that fits.",
      "pairs": [
       [
        "A week like all the others, yet a new method is brought in",
-       "Reacted to noise"
+       "Reacted although there was nothing special"
       ],
       [
-       "A new supplier delivers later and later, nobody looks",
+       "A new supplier delivers later and later and nobody looks into it",
        "Missed something real"
       ],
       [
        "An ordinary week, noted and nothing more",
-       "Rightly left alone"
+       "Rightly did nothing"
       ],
       [
        "A broken printer on the packing table, replaced the same day",
        "Rightly reacted"
       ]
      ],
-     "why": "Each time look at two things: was there something special, and was there a reaction."
+     "why": "Look at two things each time: was there something special, and was there a reaction? Reacting to ordinary ups and downs costs time; leaving something real lets the problem run on."
     },
     {
      "kind": "all",
-     "q": "You decide to leave a disappointing number. What do you say with it? Choose all correct answers.",
+     "q": "A weekly number disappoints. You have looked at it and decide not to react to it now. What do you tell your team with that? Choose all correct answers.",
      "options": [
       "What you see in the weeks before",
       "Which cause you suspect behind the number",
@@ -2257,6 +2305,10 @@ export default {
     {
      "id": "wait",
      "title": "What waiting costs",
+     "model": {
+      "id": "perf.variation.nextdata.wait",
+      "after": 0
+     },
      "teach": [
       "Waiting for a number is not free. Count what happens meanwhile: late orders that keep piling up, an offer that lapses, people who do not know where they stand. Also count the work of making the number.\n\nPut the price of waiting next to what a wrong choice costs. If the choice is small and easy to undo, deciding now is often better. If waiting costs less, ask for the number. See “Acting under uncertainty”. How much proof a large choice needs is in “Defending the analysis at the tollgate”."
      ],
@@ -2273,6 +2325,10 @@ export default {
     {
      "id": "rule",
      "title": "The rule first, then the number",
+     "model": {
+      "id": "perf.variation.nextdata.rule",
+      "after": 0
+     },
      "teach": [
       "Before the number arrives, write down an if-then rule: if this comes out, we do that, otherwise this. Add who delivers the number, when, and what you do if it falls in between or is late.\n\nHow to collect it is in “By hand, from the system or a sample?”.\n\nWith a trial you agree a stop criterion beforehand. This is the same idea for a single number: the answer points to the choice."
      ],
@@ -2318,7 +2374,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "A breakdown takes two weeks. What is part of the price of waiting? Choose all correct answers.",
+     "q": "Your boss has to choose whether to hire extra people. He could first have the late orders broken down by customer, but that takes two weeks. Which costs come with waiting for that? Choose all correct answers.",
      "options": [
       "What a wrong choice would cost",
       "Late orders that keep piling up in the meantime",
@@ -2334,7 +2390,7 @@ export default {
      "why": "The late orders, the lapsing offer and the hours for the breakdown come with waiting. What a wrong choice costs is what you put next to them. Hours already spent are gone whether you wait or not."
     },
     {
-     "q": "You have breakdowns counted by time of day, to choose: an extra mechanic in the evening, yes or no. Which rule do you write down beforehand?",
+     "q": "Breakdowns come in during the evening too. To choose whether an extra mechanic is needed then, you have them counted by time of day. What rule do you write down beforehand?",
      "options": [
       "“If many fall in the evening, we will talk about an extra mechanic.”",
       "“Once the count is in, the manager chooses with the mechanics.”",
@@ -2348,19 +2404,19 @@ export default {
    "practice": [
     {
      "kind": "order",
-     "q": "There is a request for an extra number. Put the steps in order.",
+     "q": "Someone asks you for an extra number, for example the late orders by customer. It takes a day’s work. Put the steps in order.",
      "items": [
-      "Name the decision and who chooses",
-      "Check which answer would change the choice",
-      "Weigh what waiting costs",
-      "Write down the if-then rule",
+      "Ask which choice hangs on it and who makes it",
+      "Check whether some result of that number would change the choice",
+      "If so, set what waiting costs beside what choosing wrong costs",
+      "If waiting is worth it, write down what you do with each result",
       "Ask for the number"
      ],
-     "why": "After each of the first three steps it may turn out that you do not need the number. The rule comes before asking, so that nobody knows the answer yet."
+     "why": "After each of the first three steps it may turn out that you do not need the number. You agree what each result means before asking, while nobody knows the answer yet."
     },
     {
      "kind": "best",
-     "q": "The manager says: “I decide nothing about the fourth shift without another report.” What is the best answer?",
+     "q": "A manager has to decide whether there will be a fourth shift. He says: “I decide nothing without another report.” What is the best answer?",
      "options": [
       "“Fine, I will make you as complete a report as I can.”",
       "“Which answer in that report would change your choice?”",
@@ -2369,7 +2425,7 @@ export default {
      ],
      "answer": "“Which answer in that report would change your choice?”",
      "close": "“Fine, I will make you as complete a report as I can.”",
-     "why": "That makes clear what the report must show, or that none is needed. A large report costs time without it being settled what for."
+     "why": "That makes clear what the report must show, or that none is needed. A report that is as complete as possible takes much time, and nobody knows whether it helps the choice."
     }
    ],
    "situation": {
@@ -2412,7 +2468,7 @@ export default {
    "title": "Where do you set the action line?",
    "pre": [
     {
-     "q": "On this weekly number a missed problem costs a great deal, a quick check almost nothing. At which value do you have someone look?",
+     "q": "For a weekly number that should be high, you agree a value below which someone takes a look. A missed problem costs a great deal here, a quick check almost nothing. Where do you put that value?",
      "options": [
       "Close to the average, even if there is often little to find",
       "At the target, because a week below it is not good enough",
@@ -2420,7 +2476,7 @@ export default {
       "At the worst week of last year, as a worse one hardly occurs"
      ],
      "answer": "Close to the average, even if there is often little to find",
-     "why": "Looking for nothing costs little here, missing something costs a lot. A target says what you want, not when someone has to look."
+     "why": "Looking for nothing costs little here, missing something costs a lot, so you would rather look too early. A target says what you want, not when something is wrong."
     }
    ],
    "parts": [
@@ -2469,6 +2525,10 @@ export default {
     {
      "id": "who",
      "title": "Who does what at the line",
+     "model": {
+      "id": "perf.variation.threshold.who",
+      "after": 0
+     },
      "teach": [
       "A line without an agreement does nothing. Write beside it: who looks, what they do first, by when, and who they report to. With an early line the first step is small, such as checking the count, because many alarms are noise.\n\nIf the action line is crossed, do what was agreed. If it is not crossed, you still ask whether there is a signal. A late line only postpones the costly step, not the search for the cause.\n\nFor a project budget with tolerances, see “Management by exception”."
      ],
@@ -2509,30 +2569,30 @@ export default {
    "said": "What you hear at a client: “Just put an alarm on it as soon as we drop below target.”",
    "recall": [
     {
-     "q": "A number averages 90 and has a lower limit of 82. The team wants the action line at the target of 93. What happens then?",
+     "q": "A number that should be high averages 90 and does not usually drop below 82. The team wants an alarm as soon as a week falls below the target of 93. What happens then?",
      "options": [
       "The alarm goes off when things are going very badly",
-      "The alarm goes off in the weeks that give a signal",
+      "The alarm goes off in the weeks where something really changed",
       "The alarm goes off in most of the ordinary weeks",
       "The alarm stays silent, because 93 lies above the average"
      ],
      "answer": "The alarm goes off in most of the ordinary weeks",
-     "why": "The target lies above the average, so an ordinary week is mostly below it. Start at the variation and take the low level to an improvement project."
+     "why": "The target lies above the average, so an ordinary week is mostly below it: the alarm keeps going off for nothing. Set the line at the ordinary lower edge and take the low level to an improvement project."
     },
     {
-     "q": "A missed problem on this number costs little, but every alarm stops production for an hour. Where do you set the action line?",
+     "q": "A team agrees an action line: the value at which someone steps in. A missed problem costs little here, but every alarm stops production for an hour. Where do you set that line?",
      "options": [
       "Closer to the average, so that nothing slips through",
-      "Further from the average, and you keep reading the signals",
+      "Further from the average, and you keep reading the chart",
       "At the target, so that the team stays sharp on the number",
       "Nowhere, because a costly alarm brings in far too little"
      ],
-     "answer": "Further from the average, and you keep reading the signals",
-     "why": "With costly alarms and cheap misses you set the line later. A week just below the lower limit or a run of eight then sets off no alarm, so you keep reading the chart."
+     "answer": "Further from the average, and you keep reading the chart",
+     "why": "With costly alarms and cheap misses you set the line later. A week that then sets off no alarm can still differ from what is ordinary. So you keep reading the chart."
     },
     {
      "kind": "all",
-     "q": "You agree an action line with a team. What do you write beside the value? Choose all correct answers.",
+     "q": "You agree an action line with a team: the value at which someone has to do something. What do you write down beside that value? Choose all correct answers.",
      "options": [
       "Who looks when the line is crossed",
       "Which cause is probably behind it",
@@ -2562,10 +2622,10 @@ export default {
    "practice": [
     {
      "kind": "match",
-     "q": "Match each case to the place of the line that fits it.",
+     "q": "An action line is the value at which someone does something. Match each case with the place where you put that line.",
      "pairs": [
       [
-       "A missed problem is costly, checking is cheap",
+       "Missing a problem is costly, checking is cheap",
        "Earlier, closer to the average"
       ],
       [
@@ -2573,22 +2633,22 @@ export default {
        "Later, further from the average"
       ],
       [
-       "No reason to depart",
-       "At the edge of the ordinary variation"
+       "Missing and a false alarm differ little in cost",
+       "Where the ordinary ups and downs of the number end"
       ]
      ],
-     "why": "The ordinary variation is the starting point. Only a clear difference in costs is a reason to move."
+     "why": "Where the ordinary ups and downs end is the starting point. Only a clear difference between the cost of a miss and of a false alarm is a reason to move."
     },
     {
      "kind": "order",
-     "q": "A team wants an action line for a weekly number. Put the steps in order.",
+     "q": "A team wants to agree at which value of a weekly number someone will do something. Put the steps in order.",
      "items": [
-      "Ask for the chart with limits",
-      "Weigh what a miss and a false alarm cost",
-      "Choose where the line goes",
-      "Agree who does what at the line"
+      "Have it worked out how low the number usually drops",
+      "Check whether the costs are a reason to depart from that low point",
+      "Having weighed that, fix the value at which someone has to take a look",
+      "Agree who does what when the number passes that value"
      ],
-     "why": "Without the variation there is no starting point, and the agreement belongs to the place you choose."
+     "why": "What is ordinary is your starting point. The cost of a miss and of a false alarm decide whether you move, and the agreement belongs to the value you choose."
     }
    ],
    "situation": {
@@ -2709,6 +2769,10 @@ export default {
     {
      "id": "lookback",
      "title": "Look back fairly",
+     "model": {
+      "id": "perf.variation.pressure.lookback",
+      "after": 0
+     },
      "teach": [
       "Look back in this order. First: what was known then, what had been agreed and which choices were there? Only then the outcome. Finally: should the line or the agreement change for next time?\n\nFor this you need the note from then. From memory it seems afterwards as if you could have seen it coming. Agreeing beforehand and looking back this way come from practice; we found no study for them."
      ],
@@ -2739,29 +2803,29 @@ export default {
      "why": "Agreed and written down beforehand, you can fall back on it together. An explanation, a chart of their own or a phone call does not settle what they will do."
     },
     {
-     "q": "The sponsor wants an extra driver, while the chart shows no signal. To your question they answer: “I would change my mind if complaints are not going up.” What do you do?",
+     "q": "The sponsor wants an extra driver, but the chart of on-time delivery shows no change. You ask when he would think differently. He says: “If complaints are not going up.” What do you do?",
      "options": [
-      "Show the chart once more, because it does not show a signal",
+      "Show the chart once more, because it does not show a change",
       "Explain that complaints are not the same as on-time delivery",
       "Agree who checks the complaints and when they will hear",
-      "Let the driver come, because their view is fixed anyway"
+      "Let the driver come, because his view is fixed anyway"
      ],
      "answer": "Agree who checks the complaints and when they will hear",
-     "why": "They name what counts for them, and you can check it. The same chart again or an explanation passes that by. So their view is not fixed."
+     "why": "He names what counts for him, and you can check it. The same chart again or an explanation passes that by. So his view is not fixed."
     },
     {
      "kind": "all",
-     "q": "A planner hired no extra transport and by chance everything arrived on time. What belongs in a fair judgement of that choice? Choose all correct answers.",
+     "q": "A planner hired no extra lorry, and by chance everything still arrived on time. Now you look back. What belongs in a fair judgement of his choice? Choose all correct answers.",
      "options": [
       "What the planner knew about the orders at that moment",
       "That it arrived on time, so the choice was good",
-      "Which agreement applied about the action line",
+      "Which agreement applied about when he had to hire",
       "That a colleague would have done otherwise, looking back",
       "Which other choices were open then"
      ],
      "answers": [
       "What the planner knew about the orders at that moment",
-      "Which agreement applied about the action line",
+      "Which agreement applied about when he had to hire",
       "Which other choices were open then"
      ],
      "why": "You weigh a choice by the knowledge, agreement and options of that moment. The good outcome and hindsight do not belong there."
@@ -2781,15 +2845,15 @@ export default {
    "practice": [
     {
      "kind": "order",
-     "q": "With your project lead you help a sponsor with choices around a number. Put the moments in order.",
+     "q": "Now and then a sponsor has to choose what to do when a number turns bad. With your project lead you help him with that. Put the moments in order.",
      "items": [
-      "Write down beforehand what they do at the line",
-      "In the meeting, put the agreement beside the number",
-      "Note what they chose and why",
-      "Later, first reread what was known then",
-      "Then look at the outcome and adjust the agreement"
+      "Write down at which value he does something, and what",
+      "In the meeting, put that agreement beside the new number",
+      "Note what he chose and why",
+      "Weeks later, first reread what he knew then, without looking at the outcome yet",
+      "Only then look at the outcome and adjust the agreement if needed"
      ],
-     "why": "What was recorded beforehand and during is later the only thing not coloured by the outcome."
+     "why": "What was recorded beforehand and at the time is later the only thing not coloured by the outcome."
     },
     {
      "kind": "best",

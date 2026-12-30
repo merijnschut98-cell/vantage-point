@@ -29,3 +29,10 @@ test('every file the app loads at the start is in the SHELL list', () => {
   assert.ok(seen.size > 80, `${seen.size} files followed`);
   assert.deepEqual([...seen].map((x) => x.slice(root.length)).filter((x) => !list.has(x)), []);
 });
+
+// The cheat sheet loads on demand, so the walk above does not reach it; it has to work without a network.
+test('the cheat sheet is in the SHELL list, every sheet with it', async () => {
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  const { SHEETS } = await import('../src/content/courses/sheetlist.js');
+  for (const f of ['src/ui/sheetloader.js', 'src/ui/sheet.js', 'src/core/sheet.js', 'src/content/courses/sheetlist.js', ...SHEETS.map((id) => `src/content/courses/sheets/${id}.js`)]) assert.ok(sw.includes(`'${f}'`), f);
+});

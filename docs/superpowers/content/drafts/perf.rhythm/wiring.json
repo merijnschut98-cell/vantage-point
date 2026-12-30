@@ -248,24 +248,24 @@
  ],
  "sizes": {
   "src/content/courses/perf/rhythm.nl.js": {
-   "raw": 179341,
-   "gzip": 52030
+   "raw": 185154,
+   "gzip": 53394
   },
   "src/content/courses/perf/rhythm.en.js": {
-   "raw": 176219,
-   "gzip": 50032
+   "raw": 182014,
+   "gzip": 51436
   },
   "src/content/courses/pictures/perf.rhythm.js": {
    "raw": 14795,
-   "gzip": 2623
+   "gzip": 2631
   },
   "src/content/courses/banks/perf.rhythm.nl.js": {
-   "raw": 36277,
-   "gzip": 10359
+   "raw": 36918,
+   "gzip": 10526
   },
   "src/content/courses/banks/perf.rhythm.en.js": {
-   "raw": 35984,
-   "gzip": 10085
+   "raw": 36575,
+   "gzip": 10233
   },
   "src/content/courses/banks/perf.rhythm.blueprint.js": {
    "raw": 7453,
@@ -273,7 +273,7 @@
   }
  },
  "total": {
-  "raw": 450069,
-  "gzip": 128269
+  "raw": 462909,
+  "gzip": 131360
  }
 }

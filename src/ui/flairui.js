@@ -181,8 +181,8 @@ function itemText(t, lang, item) {
 
 // Ken's name medal: a one-off seal with his name (not a tier), and the meaning of the name in his
 // bubble, here and nowhere else. With the guide off the meaning is a plain line, so it is still told.
-export function kenMedalNode(t, state) {
-  const speech = guideSays(state, { mood: 'view', size: 72, line: t('kenMedal') });
+export function kenMedalNode(t, state, sober = false) {
+  const speech = guideSays(state, { mood: 'view', size: 72, line: t('kenMedal'), sober });
   return h('div', { class: 'celebrate-big celebrate-ken' },
     h('span', { class: 'medal medal-ken medal-56' },
       h('span', { class: 'seal-wrap', trustedSvg: '<svg class="seal" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="seal-ring draw" cx="12" cy="12" r="10" pathLength="100" /><circle class="seal-fill" cx="12" cy="12" r="3.5" /></svg>' }),
@@ -190,13 +190,13 @@ export function kenMedalNode(t, state) {
     speech || h('p', { class: 'ken-meaning' }, t('kenMedal')));
 }
 
-function bigNode(t, lang, big, subject, state = null) {
+function bigNode(t, lang, big, subject, state = null, sober = false) {
   if (big.kind === 'title') {
     return h('div', { class: 'celebrate-big celebrate-title' },
       h('p', { class: 'celebrate-kicker' }, t(`subject_${big.subject || subject}`)),
       h('h3', { class: 'celebrate-name' }, itemText(t, lang, big)));
   }
-  if (big.kind === 'ken') return kenMedalNode(t, state);
+  if (big.kind === 'ken') return kenMedalNode(t, state, sober);
   if (big.kind === 'medal') {
     return h('div', { class: 'celebrate-big celebrate-medal' },
       medalSeal(t, big.tier, 56, { draw: true }),
@@ -225,9 +225,10 @@ export function ledByResult(c, lead) {
 }
 
 // outcome 'miss' (a failed test): Ken shows the miss (he sits), nothing is celebrated,
-// no sound; XP and the goal are quiet lines. say: false drops the lesson's done line (a test is not a lesson). 'pass' (default): the guide lights all segments; only a
+// no sound; XP and the goal are quiet lines. sober: a sober lesson or test (core/micro.js), so no Ken, no done line
+// and no sound; what is told stays the same. say: false drops the lesson's done line (a test is not a lesson). 'pass' (default): the guide lights all segments; only a
 // title or a medal is a big moment, the goal is never one.
-export function celebration(app, result, { mark = null, play = playCue, subject = null, gained = null, outcome = 'pass', say = true } = {}) {
+export function celebration(app, result, { mark = null, play = playCue, subject = null, gained = null, outcome = 'pass', say = true, sober = false } = {}) {
   const t = app.t;
   const c = celebrationOf(result);
   const miss = outcome === 'miss';
@@ -249,7 +250,7 @@ export function celebration(app, result, { mark = null, play = playCue, subject 
   const quiet = (miss ? rest : rest.slice(1)).filter((x) => x.kind !== 'lesson').map((x) => h('p', { class: 'quiet-line small' }, itemText(t, app.lang, x)));
   const goalLine = goalQuiet(app, result, gained);
   // One guide line at most: on a plain lesson, a done line from the pool.
-  const doneLine = say && !miss && big.kind === 'lesson' && guideOn(app.state) ? guideLine(t, 'guideDone', today) : '';
+  const doneLine = say && !sober && !miss && big.kind === 'lesson' && guideOn(app.state) ? guideLine(t, 'guideDone', today) : '';
   const parts = miss
     ? [...(result.xp > 0 ? [`+${result.xp} XP`] : []), ...rest.map((x) => itemText(t, app.lang, x)), ...(result.goalReached ? [t('goalReached')] : [])]
     : [
@@ -261,12 +262,12 @@ export function celebration(app, result, { mark = null, play = playCue, subject 
   setTimeout(() => { live.textContent = summary; }, 60);
   if (!miss) {
     const cue = cueFor(c);
-    if (cue && cheerOn(app.state.settings)) play(cue, app.state.settings);
+    if (cue && cheerOn(app.state.settings, sober)) play(cue, app.state.settings);
   }
   // The done line is Ken's one bubble; without a line he is just there (or the mark, with the guide off).
   // The name medal brings his own Ken and bubble (one bubble per screen), so no second figure above it.
-  const figure = !miss && big.kind === 'ken' ? null : miss ? guide(app.state, { mood: 'wrong', size: 48 })
-    : (doneLine ? guideSays(app.state, { mood: 'celebrate', size: 72, line: doneLine }) : (guide(app.state, { mood: 'celebrate', size: 72 }) || mark));
+  const figure = !miss && big.kind === 'ken' ? null : miss ? guide(app.state, { mood: 'wrong', size: 48, sober })
+    : (doneLine ? guideSays(app.state, { mood: 'celebrate', size: 72, line: doneLine }) : (guide(app.state, { mood: 'celebrate', size: 72, sober }) || mark));
   return {
     big,
     summary,
@@ -274,7 +275,7 @@ export function celebration(app, result, { mark = null, play = playCue, subject 
     goal: goalLine,
     nodes: [
       figure ? h('div', { class: `celebrate-head${miss ? ' result-andon' : ''}${doneLine ? ' has-bubble' : ''}` }, figure) : null,
-      miss ? null : bigNode(t, app.lang, big, subject, app.state),
+      miss ? null : bigNode(t, app.lang, big, subject, app.state, sober),
       miss && result.xp > 0 ? h('p', { class: 'quiet-line small mono result-xp' }, `+${result.xp} XP`) : null,
       ...quiet,
       goalLine,

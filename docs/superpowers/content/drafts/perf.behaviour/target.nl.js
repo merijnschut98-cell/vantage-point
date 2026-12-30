@@ -47,6 +47,7 @@ export default {
         {
           id: 'less',
           title: 'Wat krijgt minder?',
+          model: { id: 'perf.behaviour.attention.less', after: 0 },
           teach: [
             'De werkdag wordt niet langer van een nieuw cijfer. Tijd voor het getelde werk komt ergens vandaan. Vaak van werk dat niemand telt: een collega helpen, opruimen, een klein mankement melden.\n\nDat is geen vals spelen. Mensen doen hun werk en volgen wat de leiding belangrijk lijkt te vinden.',
             'Stel daarom vóór de start één vraag: “Wat krijgt hierdoor minder tijd?” Kun je dat missen, prima. Kun je het niet missen, spreek dan af hoe je het in de gaten houdt. Soms is zelf op de vloer kijken genoeg.',
@@ -102,7 +103,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk nieuw cijfer aan het werk dat daardoor het snelst minder tijd krijgt.',
+          q: 'Een bedrijf gaat drie dingen tellen die tot nu toe niet geteld werden. Koppel elke telling aan het werk dat daardoor waarschijnlijk minder tijd krijgt.',
           kind: 'match',
           pairs: [
             ['Telefoongesprekken per uur', 'Een klant rustig uitvragen'],
@@ -169,6 +170,7 @@ export default {
         {
           id: 'goodhart',
           title: 'De wet van Goodhart',
+          model: { id: 'perf.behaviour.gaming.goodhart', after: 1 },
           teach: [
             'Gewone aandacht is wat anders dan druk. Komt er druk op een cijfer, dan gaan mensen zoeken naar de makkelijkste manier om het te laten bewegen, ook als het werk er niet beter van wordt. Dat heet gaming: spelen met het cijfer.\n\nBij de Amerikaanse bank Wells Fargo stonden medewerkers onder zware verkoopdoelen. Om die te halen en een bonus te krijgen openden ze rekeningen zonder toestemming van klanten. Een toezichthouder meldde in 2016 ongeveer twee miljoen rekeningen en creditcardaanvragen waarbij die toestemming mogelijk ontbrak.',
             'Econoom Charles Goodhart waarschuwde in 1975 dat een cijfer waarmee je gaat sturen, zich anders gaat gedragen. De bekende zin komt van antropoloog Marilyn Strathern (1997): “Zodra een maatstaf een doel wordt, is het geen goede maatstaf meer.” Een maatstaf is het cijfer waarmee je iets meet. Dit heet de wet van Goodhart.',
@@ -186,6 +188,7 @@ export default {
         {
           id: 'forms',
           title: 'Hoe het gaat, en waarom',
+          model: { id: 'perf.behaviour.gaming.forms', after: 1 },
           teach: [
             'Gaming ziet er vaak zo uit. Werk of fouten net buiten de gemeten periode schuiven. Of de krenten uit de pap halen (cherry-picking), de makkelijke klussen doen om een aantal te halen en de lastige laten liggen. Of stilletjes veranderen wat meetelt. Soms worden cijfers gewoon verzonnen.\n\nEen korte gesprekstijd haal je bijvoorbeeld door eerder op te hangen.',
             'Meestal zijn dit geen slechte mensen. Stel: je wordt op een getal afgerekend, je kunt het werk niet veranderen en vrijdag komt eraan. Dan is het getal laten kloppen een begrijpelijke uitweg.\n\nEen verkeerde prikkel (perverse incentive) is een beloning die het tegenovergestelde uitlokt van wat je wilde. Steve Kerr beschreef dat in 1975: A belonen terwijl je op B hoopt.',
@@ -291,14 +294,14 @@ export default {
           why: 'De piek is een aanwijzing, nog geen bewijs van knoeien. Eerst hoor je hoe de tijd tot stand komt.',
         },
         {
-          q: 'Koppel elk doel aan het tweede cijfer dat de bijwerking laat zien.',
+          q: 'Een tweede cijfer laat zien of mensen het eerste halen ten koste van iets anders. Welk tweede cijfer hoort bij welk doel?',
           kind: 'match',
           pairs: [
             ['Snel storingen herstellen', 'Hoe vaak de storing terugkomt'],
-            ['Lage inkoopprijs', 'Stilstand door die leverancier'],
+            ['Goedkoop inkopen', 'Stilstand door slecht geleverd materiaal'],
             ['Veel orders per uur', 'Aandeel verkeerd geleverde orders'],
           ],
-          why: 'Elk tweede cijfer kijkt naar de makkelijkste manier om het eerste te halen.',
+          why: 'Elk tweede cijfer kijkt naar de makkelijkste manier om het eerste te halen zonder dat het werk beter wordt.',
         },
       ],
       situation: {
@@ -365,6 +368,7 @@ export default {
         {
           id: 'safety',
           title: 'Veiligheid als voorbeeld',
+          model: { id: 'perf.behaviour.campbell.safety', after: 1 },
           teach: [
             'Veiligheid laat het scherp zien. Een bonus voor maanden zonder ongeval kan mensen ertoe brengen letsel te verzwijgen of als EHBO-geval te noteren, dus als klein letsel buiten de ongevallenregistratie. De Amerikaanse toezichthouder OSHA waarschuwde in een memo uit 2012 dat beloningen die mensen van melden weerhouden, onder de Amerikaanse wet onrechtmatig kunnen zijn. In 2018 schreef OSHA erbij dat een beloning voor weinig ongevallen mag, zolang die het melden niet ontmoedigt.',
             'Ook een bijna-ongeval, een voorval waarbij iemand gewond had kunnen raken, wordt dan minder vaak gemeld. In de verzonnen grafiek dalen de registreerbare ongevallen en de gemelde bijna-ongevallen samen. Dat kan veiliger werk zijn, maar ook stilte. Vraag dus wat er gebeurt als iemand iets meldt. Een werkplek waar mensen problemen en bijna-ongevallen vroeg melden, heet een goede meldcultuur. Meer hierover staat in Veilig werken op de vloer en in het station (Veiligheidsindicatoren: LTIF, voorlopende indicatoren en de wet van Campbell).',
@@ -383,6 +387,7 @@ export default {
         {
           id: 'use',
           title: 'Leren of oordelen',
+          model: { id: 'perf.behaviour.campbell.use', after: 0 },
           teach: [
             'Je kunt hetzelfde cijfer op twee manieren gebruiken; Robert Austin (1996) schreef daarover. Informatief meten is om het proces te leren kennen en te verbeteren. Motiverend meten is bedoeld om te sturen wat de gemeten mensen doen, bijvoorbeeld door ze te belonen of te straffen. Dekt een cijfer niet alles wat telt en stuur je er toch op, dan gaan mensen soms het cijfer dienen in plaats van het werk.',
             'Kies dus vóór de start welke toepassing een cijfer heeft, en zeg het hardop: “Dit is om te leren; niemand wordt hierop afgerekend.” Zeg het alleen als het klopt. Komt het cijfer later toch in een beoordeling, dan gelooft niemand je de volgende keer. Deskundigen zijn het er niet over eens of één cijfer beide toepassingen kan dienen. Twijfel je, houd het dan bij leren.',
@@ -424,10 +429,10 @@ export default {
       said: 'Wat je hoort in projecten: “Sinds de bonus waren onze veiligheidscijfers nog nooit zo goed. Gek genoeg voelt de vloer niet veiliger.”',
       recall: [
         {
-          q: 'Een politieteam wordt afgerekend op het aantal bekeuringen. Goodhart zei al: dan zegt dat aantal minder over hoe veilig de buurt is. Campbell voegde daar een tweede schade aan toe. Welke?',
+          q: 'Een politieteam wordt beoordeeld op het aantal bekeuringen. Dat aantal zegt dan al snel minder over hoe veilig de buurt is. Wat gaat er waarschijnlijk nog meer mis?',
           options: ['Het kost te veel tijd om de bekeuringen te tellen', 'De cijfers van twee teams zijn niet te vergelijken', 'De beste agenten stappen over naar een ander team', 'Ook het politiewerk zelf wordt er slechter van'],
           answer: 'Ook het politiewerk zelf wordt er slechter van',
-          why: 'Agenten gaan dan staan waar je makkelijk bonnen schrijft, en een inbraak moet wachten. Dan klopt niet alleen het cijfer minder: het politiewerk zelf wordt slechter. Dat is erger dan een cijfer dat niets zegt, want de buurt heeft er last van.',
+          why: 'Agenten gaan dan staan waar je makkelijk bonnen schrijft, en een inbraak moet wachten. Dan wordt het politiewerk zelf slechter, en daar heeft de buurt last van. De sociaal wetenschapper Campbell beschreef deze tweede schade.',
         },
         {
           q: 'Een fabriek meldde vorig jaar 120 bijna-ongevallen en dit jaar 40, met dezelfde mensen en uren. Met hoeveel procent daalde het aantal meldingen? Rond af op één cijfer achter de komma.',
@@ -473,9 +478,9 @@ export default {
           why: 'Eerlijk zijn is goed, maar een beoordeling maakt het invullen verdacht. Dan verlies je de minuten die je nodig had om te leren.',
         },
         {
-          q: 'Een bedrijf wil dat teams zelf gevonden fouten melden. Zet de stappen in een logische volgorde.',
+          q: 'Een bedrijf wil dat teams de fouten melden die ze zelf vinden, en gaat die meldingen tellen. Zet de stappen in een logische volgorde.',
           kind: 'order',
-          items: ['Spreek met de leiding af dat het niet in de beloning komt', 'Vertel de teams hardop waar het cijfer voor dient', 'Bedank voor de eerste meldingen en doe er iets mee', 'Kijk na een paar weken of de teams blijven melden'],
+          items: ['Spreek met de leiding af dat het aantal niet meetelt voor de beloning', 'Vertel de teams wat is afgesproken: het tellen is alleen om te leren', 'Bedank voor de meldingen die na die uitleg binnenkomen en doe er iets mee', 'Kijk na een paar weken of de teams, nu ze zien wat ermee gebeurt, blijven melden'],
           why: 'Eerst zorg je dat je belofte klopt, dan spreek je hem uit, dan maak je hem waar en pas dan kun je kijken of het werkt.',
         },
       ],
@@ -543,6 +548,7 @@ export default {
         {
           id: 'beside',
           title: 'Wat je ernaast zet',
+          model: { id: 'perf.behaviour.redesign.beside', after: 1 },
           teach: [
             'Kies uit de genoemde achterdeuren de een of twee die het meeste schade doen, en zet er iets tegenover. Een tweede cijfer laat de bijwerking zien, zoals het aantal orders waarvan de beloofde datum is verschoven.',
             'Niet alles past in een cijfer. Plan daarom ook een steekproef: elke week kijk je op de vloer bij een paar orders of het klopt met wat er staat. Spreek vooraf af wie dat doet en vertel het aan iedereen. Het is geen val.',
@@ -594,6 +600,7 @@ export default {
         {
           id: 'page',
           title: 'Het plan op één pagina',
+          model: { id: 'perf.behaviour.redesign.page', after: 0 },
           teach: [
             'Zet het plan op één pagina, zodat het team ziet wat er komt en kan tegenspreken. Vijf regels, met per regel wat erin staat:\n\nHet cijfer: wat je telt.\nHet tweede cijfer: welke bijwerking het laat zien.\nDe steekproef: wie wat nakijkt.\nDe einddatum: wanneer je beslist.\nDe stopregel: wanneer je eerder stopt.\n\nOp de einddatum leg je de pagina erbij en kies je: houden, aanpassen of stoppen. Is het tweede cijfer slechter geworden, dan weet je niet of het werk beter is.',
           ],
@@ -616,13 +623,13 @@ export default {
       said: 'Wat je hoort in projecten: “Voordat we dit ophangen: hoe zou jij het groen krijgen als het niet lukt?”',
       recall: [
         {
-          q: 'In je gesprek zegt een planner: “Dan zet ik de beloofde datum gewoon een week later.” De teamleider wil hem erop aanspreken. Wat doe je?',
-          options: ['Hem uitleggen dat dit niet mag en dat het systeem het straks vastlegt', 'Het cijfer laten vallen, omdat het blijkbaar te makkelijk te omzeilen is', 'Het antwoord opschrijven en de datumwijzigingen in de proef volgen', 'De teamleider vragen de antwoorden voortaan zelf met naam te verzamelen'],
+          q: 'Voor de start van een proef vraag je planners hoe ze het nieuwe cijfer, orders klaar op de beloofde dag, zouden kunnen omzeilen. Eén zegt: “Dan zet ik die datum gewoon een week later.” De teamleider wil hem erop aanspreken. Wat doe je?',
+          options: ['Hem uitleggen dat dit niet mag en dat het systeem het straks vastlegt', 'De proef afblazen, omdat het cijfer blijkbaar makkelijk te omzeilen is', 'Het antwoord opschrijven en de datumwijzigingen in de proef volgen', 'De teamleider vragen de antwoorden voortaan zelf met naam te verzamelen'],
           answer: 'Het antwoord opschrijven en de datumwijzigingen in de proef volgen',
-          why: 'Dit is het antwoord waar je om vroeg. Spreek je hem erop aan, dan noemt niemand de volgende achterdeur.',
+          why: 'Dit is het antwoord waar je om vroeg. Spreek je hem erop aan, dan vertelt niemand meer hoe het cijfer te omzeilen is.',
         },
         {
-          q: 'De monteurs noemen als achterdeur dat een klus half af gereed wordt gemeld. Welke controle laat dat het snelst zien?',
+          q: 'Monteurs krijgen straks een cijfer voor het aantal klussen dat ze gereedmelden. Ze vertellen je hoe je dat kunt omzeilen: een half afgemaakte klus toch als klaar melden. Welke controle laat dat het snelst zien?',
           options: ['Elke week een paar gereed gemelde orders op de vloer nakijken', 'Elke maand het totaal aantal gereed gemelde orders vergelijken met vorig jaar', 'De ploeg zelf laten melden wanneer een order nog niet af is', 'Het doel voor gereed gemelde orders een stuk lager zetten'],
           answer: 'Elke week een paar gereed gemelde orders op de vloer nakijken',
           why: 'Half werk dat klaar heet, is in het systeem niet te zien. Kijken op de vloer laat het zien; totalen en eigen meldingen niet.',
@@ -643,7 +650,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Op de einddatum is het cijfer gestegen, maar het aantal verschoven datums is verdubbeld. Wat is het beste voorstel?',
+          q: 'Een ploeg testte zes weken een nieuw cijfer, orders klaar op de beloofde dag. Het cijfer steeg, maar die datum is twee keer zo vaak verschoven als eerst. De proef is nu afgelopen. Wat is het beste voorstel?',
           options: ['Invoeren bij de andere ploegen, want het cijfer is omhoog zoals bedoeld', 'Invoeren bij de andere ploegen en het schuiven van datums later apart aanpakken', 'Aanpassen en nog een proef draaien, en eerst het verschuiven regelen', 'De cijfers bij de planning schrappen, want men omzeilt ze toch'],
           answer: 'Aanpassen en nog een proef draaien, en eerst het verschuiven regelen',
           close: 'Invoeren bij de andere ploegen en het schuiven van datums later apart aanpakken',
@@ -652,27 +659,27 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke achterdeur aan wat je ernaast zet.',
+          q: 'Voor drie nieuwe cijfers weet je al hoe mensen ze kunnen omzeilen. Koppel elke truc aan de controle die hem laat zien.',
           kind: 'match',
           pairs: [
             ['Datum later zetten', 'Aantal verschoven datums'],
             ['Half werk gereedmelden', 'Steekproef op de vloer'],
             ['Een grote order opsplitsen', 'Aantal orderregels tellen'],
           ],
-          why: 'Elke controle kijkt precies naar de uitweg die je verwacht.',
+          why: 'Elke controle kijkt precies naar de truc die je verwacht.',
         },
         {
-          q: 'Wat moet er bij een stopregel geregeld zijn om hem te kunnen gebruiken? Kies alle juiste antwoorden.',
+          q: 'Je test een nieuw cijfer en spreekt een stopregel af, om eerder te stoppen als het misgaat. Wat moet er geregeld zijn om die regel te kunnen gebruiken? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Wie het besluit neemt', 'Bij welke waarneming je stopt', 'Een oproep om het cijfer eerlijk in te vullen', 'Een hoger doel voor de weken daarna', 'Dat iedereen het vooraf weet'],
           answers: ['Wie het besluit neemt', 'Bij welke waarneming je stopt', 'Dat iedereen het vooraf weet'],
           why: 'Zonder waarneming, beslisser en bekendheid vooraf wordt stoppen een discussie achteraf. Een oproep of een hoger doel beslist niets.',
         },
         {
-          q: 'Je vindt cijfers die niet kloppen, en er is geen teken van fraude of gevaar. Zet de stappen in volgorde.',
+          q: 'Je vindt cijfers die niet kloppen. Niets wijst op fraude of gevaar. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Nagaan of het een vergissing is', 'De persoon die invulde vragen wat er gebeurde', 'De eigenaar van het cijfer inlichten', 'Afspreken wat er aan de maatstaf verandert'],
-          why: 'Eerst uitsluiten dat het onschuldig is, dan horen, dan melden bij wie het cijfer van is, en pas dan de oorzaak herstellen.',
+          items: ['Kijk of een andere definitie of dubbele telling het verklaart', 'Blijkt het geen telfout, vraag de invuller dan wat er gebeurde', 'Vertel de eigenaar van het cijfer wat de invuller zei', 'Spreek met die eigenaar af wat er aan het cijfer verandert'],
+          why: 'Eerst uitsluiten dat het onschuldig is, dan de invuller horen, dan naar wie het cijfer van is, en pas dan veranderen.',
         },
       ],
       situation: {

@@ -8,10 +8,10 @@ import { dueFor } from './flairui.js';
 const levelName = (t, level) => t(`level_${level}`);
 
 // What stands on the card: the heading and the text, with Ken when the guide is on.
-export function openerCard(app, { subject, level, text }) {
+export function openerCard(app, { subject, level, text, sober = false }) {
   const t = app.t;
   const status = statusModel({ due: dueFor(app, subject) });
-  const figure = guide(app.state, { mood: 'idle', size: 72 });
+  const figure = guide(app.state, { mood: 'idle', size: 72, sober });
   const title = h('h2', { class: 'opener-title', id: 'opener-title', tabindex: '-1' }, t('openerChanges', levelName(t, level)));
   return figure
     // Ken beside the title; his bubble holds the text.

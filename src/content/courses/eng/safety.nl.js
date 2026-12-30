@@ -501,6 +501,7 @@ export default {
     },
     {
       id: 'eng.safety.change',
+      sober: true,
       gist: 'Elke verbetering verandert de risico’s, dus beoordeel een wijziging vóór de livegang; tijdelijke wijzigingen zijn de gevaarlijkste.',
       title: 'Lean-veranderingen en veiligheid: wijzigingsbeheer',
       pre: [
@@ -992,6 +993,7 @@ export default {
     },
     {
       id: 'eng.safety.permit',
+      sober: true,
       gist: 'Een werkvergunning legt het plan voor risicovol, niet-routinematig werk vast; fouten ontstaan bij overdracht en afsluiten, en hij vervangt de LMRA niet.',
       title: 'De werkvergunning',
       pre: [
@@ -1998,6 +2000,7 @@ export default {
     },
     {
       id: 'eng.safety.incidents',
+      sober: true,
       gist: 'Meld bijna-ongevallen en reageer zonder schuldvraag, want straf stopt de meldingen; kijk apart naar ernstig letsel, want cijfers over licht letsel zeggen daar weinig over.',
       title: 'Bijna-ongevallen en leren zonder schuld',
       pre: [

@@ -54,6 +54,10 @@ export default {
     {
      "id": "less",
      "title": "What gets less?",
+     "model": {
+      "id": "perf.behaviour.attention.less",
+      "after": 0
+     },
      "teach": [
       "A new number does not make the working day longer. Time for the counted work comes from somewhere. Often from work nobody counts: helping a colleague, tidying up, reporting a small fault.\n\nThat is not cheating. People do their jobs and follow what management seems to care about.",
       "So ask one question before the start: “What will get less time because of this?” If you can do without it, no problem. If you cannot, agree how you will keep an eye on it. Sometimes looking on the floor yourself is enough."
@@ -100,7 +104,7 @@ export default {
     {
      "q": "A team leader put up the number of late orders. Now he is alarmed: in the daily stand-up the crew talks of little else. What do you say?",
      "options": [
-      "Take the number down before the crew starts steering on nothing else",
+      "Take the number down before the crew starts steering by nothing else",
       "That is why you put it up; now see what has to give way for it",
       "Just wait, it will fade once the novelty of the number wears off",
       "Good, so the work is better now and there is nothing left to check"
@@ -135,7 +139,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Match each new number to the work that will most quickly get less time because of it.",
+     "q": "A company is going to count three things that were not counted before. Match each count to the work that will probably get less time because of it.",
      "kind": "match",
      "pairs": [
       [
@@ -236,6 +240,10 @@ export default {
     {
      "id": "goodhart",
      "title": "Goodhart’s law",
+     "model": {
+      "id": "perf.behaviour.gaming.goodhart",
+      "after": 1
+     },
      "teach": [
       "Ordinary attention is different from pressure. Put pressure on a number and people look for the easiest way to move it, even if the work gets no better. That is gaming: playing the number.\n\nAt the American bank Wells Fargo, staff were under heavy sales targets. To hit them and earn a bonus, they opened accounts without customers’ consent. In 2016 a regulator reported about two million accounts and credit card applications where that consent may have been missing.",
       "The economist Charles Goodhart warned in 1975 that a number you start steering by begins to behave differently. The familiar sentence comes from the anthropologist Marilyn Strathern (1997): “When a measure becomes a target, it ceases to be a good measure.” A measure is the number you use to measure something. This is called Goodhart’s law."
@@ -256,6 +264,10 @@ export default {
     {
      "id": "forms",
      "title": "How it goes, and why",
+     "model": {
+      "id": "perf.behaviour.gaming.forms",
+      "after": 1
+     },
      "teach": [
       "Gaming often looks like this. Shifting work or faults just outside the measured period. Or cherry-picking, doing the easy jobs to hit a count and leaving the hard ones. Or quietly changing what counts. Sometimes figures are simply made up.\n\nYou can hit a short call time, for instance, by hanging up sooner.",
       "Usually these are not bad people. Say you are judged on a number, you cannot change the work, and Friday is coming. Making the number come out is then an understandable way out.\n\nA perverse incentive is a reward that encourages the opposite of what you wanted. Steve Kerr described this in 1975: rewarding A while hoping for B."
@@ -286,7 +298,7 @@ export default {
       "Then ask on the floor, without blame: “What do you have to do to get this green?” And ask yourself: “If I wanted to hit this number without improving anything, how would I do it?”"
      ],
      "why": [
-      "Ordinary results are spread out, around a line too. A gap below and a peak above points to steering on the line itself.",
+      "Ordinary results are spread out, around a line too. A gap below and a peak above points to steering by the line itself.",
       "The people who do the work know how the number comes about. Without blame they tell you sooner."
      ],
      "simpler": [
@@ -410,7 +422,7 @@ export default {
      "why": "The peak is a clue, not yet proof of fiddling. First you hear how the time comes about."
     },
     {
-     "q": "Match each goal to the second number that shows its side effect.",
+     "q": "A second number shows whether people reach the first one at the cost of something else. Which second number goes with which goal?",
      "kind": "match",
      "pairs": [
       [
@@ -418,15 +430,15 @@ export default {
        "How often the fault returns"
       ],
       [
-       "Low purchase price",
-       "Stoppages due to that supplier"
+       "Buying cheaply",
+       "Stoppages due to poorly delivered material"
       ],
       [
        "Many orders per hour",
        "Share of orders delivered wrongly"
       ]
      ],
-     "why": "Each second number looks at the easiest way to hit the first one."
+     "why": "Each second number looks at the easiest way to hit the first one without the work getting better."
     }
    ],
    "situation": {
@@ -455,7 +467,7 @@ export default {
    "terms": [
     {
      "term": "Goodhart’s law",
-     "def": "Once you judge people by a number, that number says less and less about how things really are, because everyone starts to steer on the number."
+     "def": "Once you judge people by a number, that number says less and less about how things really are, because everyone starts to steer by the number."
     },
     {
      "term": "Gaming",
@@ -516,6 +528,10 @@ export default {
     {
      "id": "safety",
      "title": "Safety as the example",
+     "model": {
+      "id": "perf.behaviour.campbell.safety",
+      "after": 1
+     },
      "teach": [
       "Safety shows it sharply. A bonus for months without injury can lead people to hide injuries or record them as first aid, that is, as minor injuries outside the accident register. The American regulator OSHA warned in a 2012 memo that incentives which stop people from reporting can be unlawful under American law. In 2018 OSHA added that rewarding a low injury count is allowed, as long as it does not discourage reporting.",
       "Near misses, events in which someone could have been hurt, then get reported less too. In the made-up chart, recordable injuries and reported near misses fall together. That may be safer work, but it may also be silence. So ask what happens when someone reports something. A workplace where people report problems and near misses early has a good reporting culture. More is in Safety on the floor and in the substation (Safety indicators: LTIF, leading indicators and Campbell’s law)."
@@ -542,8 +558,12 @@ export default {
     {
      "id": "use",
      "title": "Learn or judge",
+     "model": {
+      "id": "perf.behaviour.campbell.use",
+      "after": 0
+     },
      "teach": [
-      "You can use the same number in two ways; Robert Austin (1996) wrote about this. Informational measurement is for getting to know the process and improving it. Motivational measurement is meant to steer what the measured people do, for instance by rewarding or punishing them. If a number does not cover everything that matters and you steer on it anyway, people may start serving the number instead of the work.",
+      "You can use the same number in two ways; Robert Austin (1996) wrote about this. Informational measurement is for getting to know the process and improving it. Motivational measurement is meant to steer what the measured people do, for instance by rewarding or punishing them. If a number does not cover everything that matters and you steer by it anyway, people may start serving the number instead of the work.",
       "So choose before the start which use a number has, and say it out loud: “This is for learning; nobody is judged on it.” Say it only if it is true. If the number turns up in an appraisal later, nobody will believe you next time. Experts disagree on whether one number can serve both uses. If in doubt, keep it for learning."
      ],
      "why": [
@@ -589,7 +609,7 @@ export default {
    "said": "What you hear in projects: “Since the bonus came in, our safety numbers have never been better. Strange, the floor doesn’t feel any safer.”",
    "recall": [
     {
-     "q": "A police team is judged on its number of fines. Goodhart already said: then that number says less about how safe the area is. Campbell added a second kind of damage. Which one?",
+     "q": "A police team is judged on its number of fines. That number then soon says less about how safe the area is. What else is likely to go wrong?",
      "options": [
       "It takes too much time to count the fines",
       "The numbers of two teams cannot be compared",
@@ -597,7 +617,7 @@ export default {
       "The police work itself gets worse because of it"
      ],
      "answer": "The police work itself gets worse because of it",
-     "why": "Officers then stand where fines are easy to write, and a burglary has to wait. Then it is not just the number that is less true: the police work itself gets worse. That is worse than a number that says nothing, because the area suffers."
+     "why": "Officers then stand where fines are easy to write, and a burglary has to wait. Then the police work itself gets worse, and the area suffers for it. The social scientist Campbell described this second kind of damage."
     },
     {
      "q": "A plant reported 120 near misses last year and 40 this year, with the same people and hours. By what percentage did the number of reports fall? Round to one decimal place.",
@@ -673,13 +693,13 @@ export default {
      "why": "Being honest is good, but an appraisal makes the logging suspect. You then lose the minutes you needed for learning."
     },
     {
-     "q": "A company wants teams to report faults they find themselves. Put the steps in a logical order.",
+     "q": "A company wants teams to report the faults they find themselves, and is going to count those reports. Put the steps in a logical order.",
      "kind": "order",
      "items": [
-      "Agree with management that it stays out of rewards",
-      "Tell the teams out loud what the number is for",
-      "Thank them for the first reports and act on them",
-      "Check after a few weeks whether teams keep reporting"
+      "Agree with management that the count stays out of rewards",
+      "Tell the teams what has been agreed: the counting is only for learning",
+      "Thank them for the reports that come in after that explanation and act on them",
+      "Check after a few weeks whether the teams keep reporting, now they see what happens"
      ],
      "why": "First make sure your promise holds, then say it, then keep it, and only then can you see whether it works."
     }
@@ -770,6 +790,10 @@ export default {
     {
      "id": "beside",
      "title": "What you put beside it",
+     "model": {
+      "id": "perf.behaviour.redesign.beside",
+      "after": 1
+     },
      "teach": [
       "From the back doors people name, pick the one or two that do the most harm and set something against them. A second number shows the side effect, such as the number of orders whose promised date was moved.",
       "Not everything fits in a number. So plan a spot check too: every week you look on the floor at a few orders to see whether they match what is recorded. Agree beforehand who does it and tell everyone. It is not a trap."
@@ -830,6 +854,10 @@ export default {
     {
      "id": "page",
      "title": "The plan on one page",
+     "model": {
+      "id": "perf.behaviour.redesign.page",
+      "after": 0
+     },
      "teach": [
       "Put the plan on one page, so the team sees what is coming and can argue back. Five lines, and for each line what goes in it:\n\nThe number: what you count.\nThe second number: which side effect it shows.\nThe spot check: who checks what.\nThe end date: when you decide.\nThe stop rule: when you stop early.\n\nOn the end date you take out the page and choose: keep, change or stop. If the second number got worse, you do not know whether the work is better."
      ],
@@ -859,18 +887,18 @@ export default {
    "said": "What you hear in projects: “Before we put this up: how would you get it green if it wasn’t working out?”",
    "recall": [
     {
-     "q": "In your talk a planner says: “Then I just move the promised date a week later.” The team leader wants to tell him off. What do you do?",
+     "q": "Before a trial starts, you ask planners how they could get round the new number, orders ready on the promised day. One says: “Then I just move that date a week later.” The team leader wants to tell him off. What do you do?",
      "options": [
       "Explain to him that this is not allowed and that the system will record it",
-      "Drop the number, since it is clearly far too easy to get round it",
+      "Call off the trial, since the number is clearly easy to get round",
       "Write the answer down and keep track of date changes in the trial",
       "Ask the team leader to collect the answers himself from now on, with names"
      ],
      "answer": "Write the answer down and keep track of date changes in the trial",
-     "why": "This is the answer you asked for. Tell him off and nobody names the next back door."
+     "why": "This is the answer you asked for. Tell him off and nobody will say again how the number can be got round."
     },
     {
-     "q": "The technicians name as a back door that a job is reported ready when half done. Which check shows that soonest?",
+     "q": "Technicians are about to get a number for how many jobs they report ready. They tell you how to get round it: report a half finished job as ready anyway. Which check shows that soonest?",
      "options": [
       "Checking a few orders reported ready on the floor every week",
       "Comparing the monthly total of orders reported ready with last year",
@@ -906,7 +934,7 @@ export default {
     },
     {
      "kind": "best",
-     "q": "On the end date the number has risen, but the count of moved dates has doubled. What is the best proposal?",
+     "q": "A crew tried a new number for six weeks, orders ready on the promised day. The number rose, but that date was moved twice as often as before. The trial has now ended. What is the best proposal?",
      "options": [
       "Roll it out to the other crews, as the number is up as intended",
       "Roll it out to the other crews and deal with the moved dates separately later",
@@ -920,7 +948,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Match each back door to what you put beside it.",
+     "q": "For three new numbers you already know how people can get round them. Match each trick to the check that shows it.",
      "kind": "match",
      "pairs": [
       [
@@ -936,10 +964,10 @@ export default {
        "Counting the order lines"
       ]
      ],
-     "why": "Each check looks at exactly the way out you expect."
+     "why": "Each check looks at exactly the trick you expect."
     },
     {
-     "q": "What has to be settled about a stop rule for you to be able to use it? Choose all that apply.",
+     "q": "You are trying out a new number and agree a stop rule, to stop early if it goes wrong. What has to be settled for you to be able to use that rule? Select all that apply.",
      "kind": "all",
      "options": [
       "Who takes the decision",
@@ -956,15 +984,15 @@ export default {
      "why": "Without an observation, a decider and prior knowledge, stopping becomes an argument afterwards. An appeal or a higher number decides nothing."
     },
     {
-     "q": "You find figures that do not add up, and there is no sign of fraud or danger. Put the steps in order.",
+     "q": "You find figures that do not add up. Nothing points to fraud or danger. Put the steps in the right order.",
      "kind": "order",
      "items": [
-      "Check whether it is a mistake",
-      "Ask the person who recorded it what happened",
-      "Inform the owner of the number",
-      "Agree what changes in the measure"
+      "Check whether another definition or a double count explains it",
+      "If it is not a counting error, ask the person who filled it in what happened",
+      "Tell the owner of the number what the person who filled it in said",
+      "Agree with that owner what changes about the number"
      ],
-     "why": "First rule out that it is harmless, then listen, then tell whoever owns the number, and only then repair the cause."
+     "why": "First rule out that it is harmless, then hear whoever filled it in, then go to the owner of the number, and only then change it."
     }
    ],
    "situation": {
@@ -1030,8 +1058,12 @@ export default {
     {
      "id": "daycare",
      "title": "The day-care centre",
+     "model": {
+      "id": "perf.behaviour.fine.daycare",
+      "after": 0
+     },
      "teach": [
-      "In Haifa, parents sometimes picked up their child late from day care. Then a teacher had to stay. Researchers had six of ten centres bring in a fine: a small sum for ten minutes late or more.\n\nThen more parents came late, in the end almost twice as many. The fine was scrapped again, but in the four weeks after it stayed that way.",
+      "In Haifa, parents sometimes picked up their child late from day care. Then a teacher had to stay. Researchers had six of ten centres bring in a fine: a small sum for ten minutes late or more.\n\nThen more parents came late, in the end about twice as many. The fine was scrapped again, but in the four weeks after it stayed that way.",
       "This is one study in one city. Later researchers put the situation to people in a questionnaire. There people said a fine would make them late less often. A questionnaire is not a real-life trial, but do not turn the day care into a law."
      ],
      "why": [
@@ -1101,7 +1133,7 @@ export default {
    "said": "What you hear at the client: “Put a fine on it, then it is solved.”",
    "recall": [
     {
-     "q": "A colleague says: “Fines backfire, just look at the day care.” What do you say?",
+     "q": "A colleague says: “Fines backfire. At a day care centre, more parents came late after a fine.” What do you say?",
      "options": [
       "“No, for adults at work it is in fact the reverse that was proven.”",
       "“True, so at our client we should certainly not bring in the fine.”",
@@ -1109,10 +1141,10 @@ export default {
       "“That was one study in one city; it can happen, but it need not.”"
      ],
      "answer": "“That was one study in one city; it can happen, but it need not.”",
-     "why": "The study is real but narrow. A questionnaire did not find the effect; that does not disprove it, nor does it prove the reverse."
+     "why": "The study is real but narrow. In a later questionnaire about that situation, people said a fine would in fact get them there on time more often. That does not disprove the study, nor does it prove the reverse."
     },
     {
-     "q": "More parents came late after the fine. Which explanation do the researchers give for that?",
+     "q": "For a study, a day care centre started charging a small fine to parents who picked up their child late. After that, more parents came late. What was a possible reason, according to the researchers?",
      "options": [
       "Coming late now looked like something you could simply buy",
       "The parents were angry and wanted to get back at the centre",
@@ -1123,7 +1155,7 @@ export default {
      "why": "The fine turned an unkind habit into a service with a price. This is one of their two explanations; neither was proven separately."
     },
     {
-     "q": "A client wants to pay fitters for each windscreen placed. What may you take from the research?",
+     "q": "A client wants to pay his fitters for each windscreen placed instead of by the hour. What may he expect from that, according to research at a windscreen company?",
      "options": [
       "In the end it brings nothing, because people get used to it",
       "Quality goes up because people earn more money from it",
@@ -1131,7 +1163,7 @@ export default {
       "It works mainly in teams that already work well together"
      ],
      "answer": "More work can come out of it if the work is easy to count",
-     "why": "The study was about how much work got done, on work that is easy to count. It does not follow that earning more raises quality, that people get used to it, or that teamwork is what matters."
+     "why": "At an American windscreen company output rose by 44 percent, partly because other people came in. Windscreens are easy to count, and a fitter redid a mistake in his own time. It does not follow that earning more raises quality."
     },
     {
      "kind": "all",
@@ -1169,7 +1201,7 @@ export default {
        "Does the behaviour then go back?"
       ]
      ],
-     "why": "With timesheets something may already work that a fine removes. Pay per piece needs countable work. And at the day care the behaviour did not go back."
+     "why": "With a fine on timesheets, the sense of guilt that still works now may vanish. Pay per piece needs work that is easy to count. And at a day care centre parents kept coming late after the fine was dropped again."
     },
     {
      "kind": "best",
@@ -1182,7 +1214,7 @@ export default {
      ],
      "answer": "“Hold on: first ask why they are late, then choose.”",
      "close": "“Bring it in for a month, then we will see whether it helps.”",
-     "why": "A month’s trial sounds careful, but at the day care the behaviour stayed high after the fine. Asking for the cause first costs little."
+     "why": "Trying it for a month sounds careful, but at a day care centre parents kept coming late even after the fine was gone. Asking for the cause first costs little."
     }
    ],
    "situation": {
@@ -1259,6 +1291,10 @@ export default {
     {
      "id": "threshold",
      "title": "From which limit?",
+     "model": {
+      "id": "perf.behaviour.bonusread.threshold",
+      "after": 0
+     },
      "teach": [
       "The payout threshold is the point above which money comes. Often it is all or nothing, for example at 95 percent. Then every extra order counts for a crew just below it. For a crew well above it, it does not.",
       "A crew far below the limit may give up. This follows from the rule itself. What people really do, you have to check on the floor."
@@ -1346,7 +1382,7 @@ export default {
    "recall": [
     {
      "kind": "all",
-     "q": "A manager puts a bonus scheme on the table. Which questions belong to the five? Choose all the right answers.",
+     "q": "A manager shows you his bonus scheme for fitters. You want to read from the scheme itself what behaviour it may bring out. Which questions help with that? Select all that apply.",
      "options": [
       "What does the scheme pay for?",
       "Over which period is it measured?",
@@ -1359,7 +1395,7 @@ export default {
       "Over which period is it measured?",
       "What is not in the scheme?"
      ],
-     "why": "The questions are about what the scheme does to behaviour. The current wage and the author say nothing about that."
+     "why": "Look at what it pays for, from which limit, over which period, whether people can influence it and what is left out. The current wage and the author say nothing about which behaviour the scheme rewards."
     },
     {
      "q": "A crew gets the whole sum at 95 percent and nothing below it. Halfway it stands at 78. What is likely?",
@@ -1384,7 +1420,7 @@ export default {
      "why": "If the result comes from outside, the bonus steers no behaviour. A higher sum or more frequent measuring does not change that."
     },
     {
-     "q": "It is the last week of the quarter and the crew is just under the limit. Which question do you ask?",
+     "q": "A crew gets a bonus if enough orders leave on time this quarter. It is the last week and they are just under that limit. You want to know what the bonus does to their work. What do you ask?",
      "options": [
       "“How many orders still have to leave on time this week?”",
       "“Who can lend a hand this week, so that the crew still reaches the limit?”",
@@ -1396,32 +1432,32 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Match each piece of a scheme to the question it answers.",
+     "q": "A warehouse crew gets a bonus for orders that leave on time. Match each fact to the question about the scheme that it answers.",
      "pairs": [
       [
-       "Money only from 96 percent",
+       "Money only from 96 percent on time",
        "From which limit?"
       ],
       [
-       "Measured over three months",
+       "The result is measured over three months",
        "Over which period?"
       ],
       [
-       "Wrong orders are not counted",
+       "Mistakes in the order are not counted",
        "What is not in it?"
       ],
       [
-       "Supply comes from a supplier",
-       "Can they do anything about it?"
+       "The parts come from a supplier who is sometimes late",
+       "Can the people do anything about it themselves?"
       ]
      ],
-     "why": "Limit, period, what is missing and influence. The first question, what is paid for, is not among these."
+     "why": "Limit, period, what is missing and influence. Add the question what is paid for, and you see what the scheme probably does to behaviour."
     }
    ],
    "practice": [
     {
      "kind": "best",
-     "q": "Your page is done. The manager asks: “Should the scheme go ahead or not?” What is the best answer?",
+     "q": "As a consultant you have looked at a bonus scheme for a manager, on one page. Now he asks: “Should the scheme go ahead or not?” What is the best answer?",
      "options": [
       "“I would do it, and look after a quarter at whether it worked.”",
       "“You decide that with HR. This is what I expect people to do.”",
@@ -1435,7 +1471,7 @@ export default {
     {
      "q": "The manager asks whether it is better to pay the bonus in December, for tax. What do you do?",
      "options": [
-      "Ask HR yourself and then say whether December or January is better",
+      "Look up online which month is better for tax and recommend that one",
       "Explain how tax on bonus money usually works",
       "Say that HR knows that, and put the question to them",
       "Keep the question until the scheme is completely ready"
@@ -1503,9 +1539,13 @@ export default {
     {
      "id": "work",
      "title": "What kind of work is it?",
+     "model": {
+      "id": "perf.behaviour.recognise.work",
+      "after": 1
+     },
      "teach": [
       "Look at the work first. Is it easy to count, like orders typed in? Or does the value lie in how good it is, like really fixing a fault?",
-      "An overview of 183 studies from school, work and sport found a pattern. A reward mostly predicts how much someone does. Enjoying the work mostly predicts how well they do it. The two need not clash."
+      "An overview of just over 150 studies from school, work and sport found a pattern. A reward mostly predicts how much someone does. Enjoying the work mostly predicts how well they do it. The two need not clash."
      ],
      "why": [
       "Money goes mostly with how much. So a sum per piece does not mean the work gets better too.",
@@ -1581,6 +1621,10 @@ export default {
     {
      "id": "choose",
      "title": "Choosing in four situations",
+     "model": {
+      "id": "perf.behaviour.recognise.choose",
+      "after": 0
+     },
      "teach": [
       "You have four choices: money, a compliment, fixing something, or nothing. Nothing is sometimes right: ordinary work that goes well asks for no extra. The manager chooses; you advise."
      ],
@@ -1604,14 +1648,14 @@ export default {
    "said": "What you hear at the client: “Give them a voucher, then they feel seen.”",
    "recall": [
     {
-     "q": "A client wants to put money on something: typing in data or solving faults. Where does that make more sense?",
+     "q": "A client wants a bonus for one of two kinds of work: typing in data or tracking down faults. Where does a bonus fit better?",
      "options": [
       "On neither, because money spoils the enjoyment of the work",
       "On the faults, because money makes people a lot more careful there",
       "On both equally, because money works on any kind of work alike",
-      "On typing in data, because there the amount is easy to count"
+      "On the typing, because there the amount is easy to count"
      ],
-     "answer": "On typing in data, because there the amount is easy to count",
+     "answer": "On the typing, because there the amount is easy to count",
      "why": "A reward goes more strongly with amount. In solving faults quality counts. That money spoils all enjoyment has not been shown."
     },
     {
@@ -1632,7 +1676,7 @@ export default {
      "why": "That researchers disagree, that output fell in one factory and that reward and enjoyment need not clash are in the research, with its limits. That money destroys motivation, or that a compliment works better, nobody knows that firmly."
     },
     {
-     "q": "A manager has heard about that trial with cards: “So a card for my best fitters every month.” What do you say?",
+     "q": "In a trial, people typed in data for three hours. Groups that were unexpectedly given thank-you cards did better afterwards. A manager says: “So a card for my best fitters every month.” What do you say?",
      "options": [
       "“Good plan, the trial showed that this keeps working in a permanent team.”",
       "“Rather give everyone a card, that worked best in the trial.”",
@@ -1655,7 +1699,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Match each situation to the advice that fits best.",
+     "q": "You are advising a manager. He can give money, pay a compliment, fix a nuisance or do nothing. What fits which situation?",
      "pairs": [
       [
        "Packing boxes, with a backlog to clear",
@@ -1689,7 +1733,7 @@ export default {
      ],
      "answer": "“Bear in mind that output may drop when the money stops.”",
      "close": "“Keep the bonus short, then the crew will hardly notice anything when it stops.”",
-     "why": "Keeping it short sounds safe, but the drop was seen after rewards that lasted one day. Say it beforehand, so the manager chooses with open eyes."
+     "why": "Keeping it short sounds safe, but in one factory output fell below the old level after a money bonus of just one day. Say so beforehand, and the manager chooses with open eyes."
     },
     {
      "q": "A team leader says: “I give everyone the same compliment, then nobody is jealous.” What do you answer?",
@@ -1782,6 +1826,10 @@ export default {
     {
      "id": "yours",
      "title": "What you do know",
+     "model": {
+      "id": "perf.behaviour.payround.yours",
+      "after": 0
+     },
      "teach": [
       "You know how the number comes about. Tell them three things:\n• How sound the number is: who fills it in, what is missing and who can affect it.\n• What you expect people to do.\n• What you do not know.\n\nSay it as an expectation, not as a certainty."
      ],
@@ -1872,7 +1920,7 @@ export default {
      "why": "He hears that you help and where your limit lies. Name a sum and he will hold you to it. Refuse the talk and he decides without what you know. Arrange it yourself and you are doing HR’s job."
     },
     {
-     "q": "He presses on. “First time right” is the share of jobs finished without rework. The fitters fill it in themselves, and rework after handover does not count. “Can we put a bonus on it?” What do you say?",
+     "q": "A director wants a bonus on “first time right”, the share of jobs finished without rework. The fitters fill it in themselves, and rework after handover does not count. He asks: “Can we put a bonus on it?” What do you say?",
      "options": [
       "“Nobody can know that beforehand, so I would not dare to say anything.”",
       "“Yes, you can, as long as the bonus stays small and you look back after a year.”",
@@ -1894,7 +1942,7 @@ export default {
      "why": "He hears the risk and a way forward. Scrapping in one go stays one go, even after a month of measuring. Going along or blocking closes the talk."
     },
     {
-     "q": "He reacts to your proposal for steps with: “Steps? That will cost me a year.” What do you answer?",
+     "q": "A company has paid a bonus on a weak number for years. You propose changing it in steps. The manager says: “Steps? That will cost me a year.” What do you answer?",
      "options": [
       "“The first step can happen now: we check whether the number is really right.”",
       "“A year is quite normal with pay, you can count on that.”",
@@ -1905,7 +1953,7 @@ export default {
      "why": "A small first step shows it need not drag. Moving the whole bonus at once or not looking back makes a mistake costly, and “a year is normal” confirms his worry."
     },
     {
-     "q": "The manager says of your proposal: “A trial without money proves nothing at all.” What do you answer?",
+     "q": "You propose putting a new number on the board for a few months first, without a bonus. The manager says: “A trial without money proves nothing at all.” What do you answer?",
      "options": [
       "“It does: what goes well without money will go well with money too.”",
       "“Not what money does. But whether the number is right, and you need that first.”",
@@ -1917,7 +1965,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "You write the half page about the bonus. Which points belong on it? Choose all the right answers from the list.",
+     "q": "A client is considering a bonus and you write half a page of advice on it. Which points belong on it? Select all that apply.",
      "options": [
       "What you expect people to do with the bonus",
       "What you do not know and who can find out",
@@ -2000,21 +2048,25 @@ export default {
    "title": "Why red stays hidden",
    "pre": [
     {
-     "q": "A planner has known for a week that an order will be late and says nothing. What could well be behind this?",
+     "q": "A planner has known for a week that an order will be late, but does not report it. He does phone suppliers himself and reshuffles the sequence. What is probably behind his silence?",
      "options": [
       "He does not mind if the customer has to wait longer",
-      "He does not know the order is in his plan",
+      "He does not want to get a colleague into trouble",
       "He hopes to catch up before anyone notices it",
-      "He is waiting for someone to ask in the meeting"
+      "He thinks the daily meeting is not meant for that"
      ],
      "answer": "He hopes to catch up before anyone notices it",
-     "why": "Silence often has an ordinary reason. Bad will is usually not the first place to look."
+     "why": "He is phoning and reshuffling, so he is still trying to solve it. Silence often has an ordinary reason like that; do not look for bad will first."
     }
    ],
    "parts": [
     {
      "id": "reasons",
      "title": "Four ordinary reasons",
+     "model": {
+      "id": "perf.behaviour.hidden.reasons",
+      "after": 0
+     },
      "teach": [
       "Red is a number or status that falls outside what was agreed. When someone does not tell you about it, you quickly think: he is hiding something. Often it is simpler.\n\nFour reasons come up a lot: fear of the reaction, the feeling that reporting changes nothing, loyalty to a colleague, and hoping to fix it first.",
       "These four are a handy way to sort what you meet in practice, not a law. Someone can have two at once. In a small interview study (Milliken and colleagues, 2003, 40 employees), the reason named most often was fear of being seen in a bad light."
@@ -2051,6 +2103,10 @@ export default {
     {
      "id": "fix",
      "title": "Fix it myself first",
+     "model": {
+      "id": "perf.behaviour.hidden.fix",
+      "after": 0
+     },
      "teach": [
       "Someone who wants to fix it first means well. The price is time: the later the news, the less can still be done. Above all he needs to be allowed to report while he works on it: “Report it and carry on.”\n\nLoyalty to a colleague is different: someone does not want to get another person into trouble. He wants to know what will happen to his colleague.",
       "What can you do yourself? Ask the person privately what makes it hard, and look together at what the team leader needs to know. Go along if he wants. Deciding is not yours. If in doubt, talk to your own project lead."
@@ -2132,30 +2188,30 @@ export default {
    ],
    "practice": [
     {
-     "q": "Match what someone says to what he probably needs from you.",
+     "q": "Four people on the floor tell you why they have not reported something yet. What does each of them probably need from you?",
      "kind": "match",
      "pairs": [
       [
        "“I will end up with the blame.”",
-       "Knowing what happens with the news"
+       "Knowing beforehand who will hear it and what they do with it"
       ],
       [
        "“They never do anything with it.”",
-       "Seeing that something is done with it"
+       "Seeing that reporting really changes something"
       ],
       [
        "“I will get it right myself.”",
-       "Room to report and keep working"
+       "Being allowed to report and keep working on it"
       ],
       [
        "“I do not want to grass on Sanne.”",
-       "Knowing what this means for Sanne"
+       "Hearing what happens to that colleague"
       ]
      ],
-     "why": "Each sentence fits a different reason: fear, giving up, fixing it alone or loyalty."
+     "why": "Behind each sentence is a different reason: fear of the reaction, giving up, wanting to fix it alone or loyalty to a colleague."
     },
     {
-     "q": "Which things can point to giving up rather than to fear? Choose all that apply.",
+     "q": "You ask a fitter about a fault he has not reported. Which behaviour points to giving up rather than to fear of the reaction? Select all that apply.",
      "kind": "all",
      "options": [
       "He says it has often been reported and nothing came of it",
@@ -2252,6 +2308,10 @@ export default {
     {
      "id": "worry",
      "title": "A question that gets something",
+     "model": {
+      "id": "perf.behaviour.askred.worry",
+      "after": 1
+     },
      "teach": [
       "Ask an open question, a concrete one, and assume there is something: “What worries you most?” or “What could stop this?” Then wait. Silence is part of it.",
       "In experiments (Minson and colleagues, 2018), people admitted a problem more often when the question assumed there was one. These were negotiations and job interviews, not shop floors. When someone asked about something rare, the asker was liked less."
@@ -2333,7 +2393,7 @@ export default {
      "why": "The planner starts thinking and names an order. Assume the plan holds and he says yes. Ask whether he checked well enough or left something out, and he defends himself."
     },
     {
-     "q": "A team leader says: “Phone me once you are sure the order will not make it.” What do you suggest to him?",
+     "q": "A team leader says about his people: “They can phone me once they are sure an order will not make it.” What do you advise him?",
      "options": [
       "“Ask them to phone once the order officially shows as late in the system.”",
       "“Ask them to phone when it concerns a big customer.”",
@@ -2357,23 +2417,23 @@ export default {
    ],
    "practice": [
     {
-     "q": "Match each question to the answer you are likely to get.",
+     "q": "You drop by a colleague and want to know whether his work for Friday is going well. Which answer are you likely to get to each question?",
      "kind": "match",
      "pairs": [
       [
        "“All well here?”",
-       "A short yes and nothing more"
+       "A quick “yes, fine”, with nothing about Friday"
       ],
       [
        "“That will work on Friday, won’t it?”",
-       "A yes, even if he doubts"
+       "A yes about Friday, even if he doubts it"
       ],
       [
        "“What worries you about Friday?”",
        "A concrete point, after some thought"
       ]
      ],
-     "why": "The shape of the question helps decide which answer is easy."
+     "why": "The shape of the question helps decide which answer is easy. An open question that assumes a worry makes thinking it over normal."
     },
     {
      "q": "You ask operator Bram: “Where is the risk for you this week?” He says: “Oh, it’s all right. Only that one pump is acting up.” What do you say?",
@@ -2387,7 +2447,7 @@ export default {
      "why": "You now hear what he knows. Put it off for a week and he drops the subject. Blame him and he says nothing next time. Take it over and you miss what he knows."
     },
     {
-     "q": "Bram then says: “Since Monday. I didn’t want to make a fuss, it may be nothing.” What do you answer?",
+     "q": "Operator Bram tells you a pump has sounded odd since Monday. He says: “I didn’t want to make a fuss, it may be nothing.” What do you answer?",
      "options": [
       "“Since Monday? You really should have said so much earlier.”",
       "“Better once for nothing. Who needs to hear this from you today?”",
@@ -2398,15 +2458,15 @@ export default {
      "why": "He learns that phoning in doubt is right, and it stays his report. After blame he goes quiet, after waiting it may be too late."
     },
     {
-     "q": "Someone reports a problem on the line. Put the steps in the right order.",
+     "q": "An operator on the production line comes to report something going wrong. Put the steps in the right order.",
      "kind": "order",
      "items": [
       "Let him finish and thank him briefly",
-      "Say what happens now and who will hear it",
-      "Do what you have just said",
-      "Come back at the agreed time, also without news"
+      "Say who will hear it and when he will hear back",
+      "Take his report to the person you have just named",
+      "Come back to him at the time you named, even without news"
      ],
-     "why": "First listen, then say what you will do, then do it, and then report back what came of it."
+     "why": "First listen, then say what you will do, then do it, and then come back. If he hears nothing, he may not report next time."
     }
    ],
    "situation": {
@@ -2635,7 +2695,7 @@ export default {
      "why": "He sees that you take him seriously, knows where to find help and chooses for himself. Confronting the colleague or reporting at once takes that choice away. Call it a joke and he tells you nothing more."
     },
     {
-     "q": "He then says: “Just say nothing, I don’t want any fuss.” Nobody is at risk at this moment. What do you say now?",
+     "q": "A fitter tells you a colleague keeps making remarks about how he looks. Then he says: “Just say nothing, I don’t want any fuss.” Nobody is at risk right now. What do you say?",
      "options": [
       "“Fine, then we forget this talk. Nobody will hear about it from me.”",
       "“It’s up to you. If I ever have to report it, I’ll tell you first.”",
@@ -2646,36 +2706,36 @@ export default {
      "why": "He keeps control and knows there is a limit: immediate danger, or a rule that obliges you to report. You cannot promise silence for ever. Reporting or confronting takes away his choice."
     },
     {
-     "q": "Match each piece of news to the right route.",
+     "q": "You work as a consultant at a client and hear four things. What do you do with each?",
      "kind": "match",
      "pairs": [
       [
        "A forklift is driving around with bad brakes",
-       "Straight to the supervisor on the floor"
+       "Alert the supervisor on the floor at once"
       ],
       [
-       "Invoices for goods that never arrived",
-       "Your own project lead, no digging"
+       "A suspicion of invoices for goods that never arrived",
+       "Tell your own project lead, without digging yourself"
       ],
       [
-       "Hurtful remarks about someone",
-       "Confidential adviser or HR, the person chooses"
+       "A colleague keeps getting hurtful remarks",
+       "Point him to the confidential adviser or HR; he chooses"
       ],
       [
-       "An awkward new form",
-       "Pass on with consent, as little name as possible"
+       "Complaints about an awkward new form",
+       "Pass it on if the teller agrees, preferably without a name"
       ]
      ],
-     "why": "The kind of news decides who hears it and who decides about the name."
+     "why": "Danger and fraud have their own route. With hurtful behaviour the person chooses, and with other news the teller decides about their name."
     },
     {
-     "q": "Someone wants to tell you something. Put the steps in a logical order.",
+     "q": "A colleague at the client wants to tell you something and asks whether it stays between you. Put the steps in a logical order.",
      "kind": "order",
      "items": [
       "Say beforehand what you cannot keep to yourself",
-      "Listen to what he tells you",
-      "Check whether it is danger, fraud or harassment",
-      "Agree who may hear it and with which name"
+      "Listen to what he chooses to tell, now he knows that limit",
+      "Check whether what you heard is danger, fraud or harassment",
+      "Agree who hears it, in line with the kind of news it is"
      ],
      "why": "The limit comes before the story, and only once you know what kind of news it is do you know what you can agree."
     }
@@ -2799,6 +2859,10 @@ export default {
     {
      "id": "middle",
      "title": "The leader in the middle",
+     "model": {
+      "id": "perf.behaviour.blame.middle",
+      "after": 0
+     },
      "teach": [
       "A team leader can only give the safety he gets himself. If he is told off from above at red, he can promise his team nothing. Ask him: “What happens to you if your team reports red?”\n\nSupport from above is not yours to arrange. First ask him whether you may pass this on, and say honestly that his boss may guess who said it. If you may, ask your project lead to raise it with the client, without the name. If not, pass on only what you saw yourself."
      ],
@@ -2868,15 +2932,15 @@ export default {
      "why": "That way you can measure without anyone being put on show. You do not need to stop measuring."
     },
     {
-     "q": "A team leader wants to start. Which agreement belongs to the daily board when a day is red?",
+     "q": "A team leader puts up a board on which his crew marks every day whether the goal was met. A missed day is red. What had he best agree for such a day?",
      "options": [
-      "Investigate a red day thoroughly for its cause at once",
+      "Find out thoroughly at once why the goal was missed",
       "Have the shift explain the red day to the whole department",
       "Discuss the red days that the plant manager notices himself",
       "Note the reason, arrange help, and act if it comes back"
      ],
      "answer": "Note the reason, arrange help, and act if it comes back",
-     "why": "That makes a red day ordinary news. One missed day starts no search; repetition does lead to an action."
+     "why": "That makes a red day ordinary news. One missed day starts no search; if the same reason comes back, there is an action with an owner."
     },
     {
      "q": "A team leader says: “I’m happy to be open about red, but then my boss tears into me.” What do you do?",
@@ -2890,7 +2954,7 @@ export default {
      "why": "He told you, so you ask him first. After that your project lead can talk to the client about it. A promise to the team that his boss breaks makes things worse."
     },
     {
-     "q": "After a week you see that people keep quiet about red figures. What do you write in your advice to your project lead?",
+     "q": "Your client wants a performance board. After a week you see that people keep quiet about red figures. What advice do you give your own project lead?",
      "options": [
       "Go smaller or not yet, with two things you saw yourself",
       "Go ahead, as measuring will move the culture by itself",
@@ -2920,7 +2984,7 @@ export default {
      "why": "Reporting a reason and asking for help are signs that reporting feels safe."
     },
     {
-     "q": "Match each case on the daily board or for a weekly figure to what you do.",
+     "q": "A crew keeps track per day and per week of whether the goals were met. Match each case to what you do.",
      "kind": "match",
      "pairs": [
       [
@@ -2928,26 +2992,26 @@ export default {
        "Propose an improvement project"
       ],
       [
-       "A reason keeps coming back",
-       "Action with an owner"
+       "Missed days have the same reason again and again",
+       "Turn it into an action with an owner"
       ],
       [
        "A serious safety incident",
-       "Always look into it"
+       "Look into this one case at once"
       ],
       [
-       "A red weekly figure, no action line crossed, no signal",
-       "Note: within normal variation"
+       "One week is red, with no agreed limit crossed and nothing unusual to see",
+       "Note it and seek no cause yet"
       ]
      ],
-     "why": "Every red figure gets an answer that fits, and never blame."
+     "why": "A low level asks for a project, repetition for an action, a serious case for investigation, and ordinary variation only for a note. Never blame."
     },
     {
      "kind": "best",
-     "q": "You ask the team leader whether your project lead may talk about his boss. He says: “Rather not, then he’ll know it came from me.” What is the best next step?",
+     "q": "You sit in the weekly meeting at the client. A team leader tells you his boss tells him off for red figures. You ask whether your project lead may discuss that with the client. He says: “Rather not, then my boss will know it came from me.” What is the best next step?",
      "options": [
       "Pass it on anyway, as it won’t work without support from above",
-      "Say nothing more about it and just let the trial run on",
+      "Let it rest and simply carry on with your work",
       "Ask him to go and discuss it with his boss himself then",
       "Pass on only what you saw yourself in the weekly meeting"
      ],
@@ -2956,12 +3020,12 @@ export default {
      "why": "What you saw yourself your project lead may know; his story stays with you. Passing it on anyway breaks his trust. Talking to his boss himself is possible, but then he runs the risk."
     },
     {
-     "q": "Put the steps of your advice in the right order.",
+     "q": "A client wants a board with red and green figures. You have to advise whether that can happen now. Put the steps in the right order.",
      "kind": "order",
      "items": [
-      "Watch in the first week what happens at red",
-      "Choose go, go smaller or not yet",
-      "Put the advice to your project lead"
+      "Watch for a week what happens when something is missed",
+      "Based on that, choose: go, go smaller or not yet",
+      "Put that choice to your project lead"
      ],
      "why": "Observe first, then choose, then put it to whoever decides with you."
     }

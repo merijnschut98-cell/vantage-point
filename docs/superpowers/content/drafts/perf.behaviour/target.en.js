@@ -47,6 +47,7 @@ export default {
         {
           id: 'less',
           title: 'What gets less?',
+          model: { id: 'perf.behaviour.attention.less', after: 0 },
           teach: [
             'A new number does not make the working day longer. Time for the counted work comes from somewhere. Often from work nobody counts: helping a colleague, tidying up, reporting a small fault.\n\nThat is not cheating. People do their jobs and follow what management seems to care about.',
             'So ask one question before the start: “What will get less time because of this?” If you can do without it, no problem. If you cannot, agree how you will keep an eye on it. Sometimes looking on the floor yourself is enough.',
@@ -81,7 +82,7 @@ export default {
         },
         {
           q: 'A team leader put up the number of late orders. Now he is alarmed: in the daily stand-up the crew talks of little else. What do you say?',
-          options: ['Take the number down before the crew starts steering on nothing else', 'That is why you put it up; now see what has to give way for it', 'Just wait, it will fade once the novelty of the number wears off', 'Good, so the work is better now and there is nothing left to check'],
+          options: ['Take the number down before the crew starts steering by nothing else', 'That is why you put it up; now see what has to give way for it', 'Just wait, it will fade once the novelty of the number wears off', 'Good, so the work is better now and there is nothing left to check'],
           answer: 'That is why you put it up; now see what has to give way for it',
           why: 'Attention to late orders was the goal. All you still need to know is what gets less time because of it.',
         },
@@ -102,7 +103,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each new number to the work that will most quickly get less time because of it.',
+          q: 'A company is going to count three things that were not counted before. Match each count to the work that will probably get less time because of it.',
           kind: 'match',
           pairs: [
             ['Phone calls per hour', 'Patiently drawing a customer out'],
@@ -169,6 +170,7 @@ export default {
         {
           id: 'goodhart',
           title: 'Goodhart’s law',
+          model: { id: 'perf.behaviour.gaming.goodhart', after: 1 },
           teach: [
             'Ordinary attention is different from pressure. Put pressure on a number and people look for the easiest way to move it, even if the work gets no better. That is gaming: playing the number.\n\nAt the American bank Wells Fargo, staff were under heavy sales targets. To hit them and earn a bonus, they opened accounts without customers’ consent. In 2016 a regulator reported about two million accounts and credit card applications where that consent may have been missing.',
             'The economist Charles Goodhart warned in 1975 that a number you start steering by begins to behave differently. The familiar sentence comes from the anthropologist Marilyn Strathern (1997): “When a measure becomes a target, it ceases to be a good measure.” A measure is the number you use to measure something. This is called Goodhart’s law.',
@@ -186,6 +188,7 @@ export default {
         {
           id: 'forms',
           title: 'How it goes, and why',
+          model: { id: 'perf.behaviour.gaming.forms', after: 1 },
           teach: [
             'Gaming often looks like this. Shifting work or faults just outside the measured period. Or cherry-picking, doing the easy jobs to hit a count and leaving the hard ones. Or quietly changing what counts. Sometimes figures are simply made up.\n\nYou can hit a short call time, for instance, by hanging up sooner.',
             'Usually these are not bad people. Say you are judged on a number, you cannot change the work, and Friday is coming. Making the number come out is then an understandable way out.\n\nA perverse incentive is a reward that encourages the opposite of what you wanted. Steve Kerr described this in 1975: rewarding A while hoping for B.',
@@ -213,7 +216,7 @@ export default {
             'Then ask on the floor, without blame: “What do you have to do to get this green?” And ask yourself: “If I wanted to hit this number without improving anything, how would I do it?”',
           ],
           why: [
-            'Ordinary results are spread out, around a line too. A gap below and a peak above points to steering on the line itself.',
+            'Ordinary results are spread out, around a line too. A gap below and a peak above points to steering by the line itself.',
             'The people who do the work know how the number comes about. Without blame they tell you sooner.',
           ],
           simpler: [
@@ -291,14 +294,14 @@ export default {
           why: 'The peak is a clue, not yet proof of fiddling. First you hear how the time comes about.',
         },
         {
-          q: 'Match each goal to the second number that shows its side effect.',
+          q: 'A second number shows whether people reach the first one at the cost of something else. Which second number goes with which goal?',
           kind: 'match',
           pairs: [
             ['Repair faults fast', 'How often the fault returns'],
-            ['Low purchase price', 'Stoppages due to that supplier'],
+            ['Buying cheaply', 'Stoppages due to poorly delivered material'],
             ['Many orders per hour', 'Share of orders delivered wrongly'],
           ],
-          why: 'Each second number looks at the easiest way to hit the first one.',
+          why: 'Each second number looks at the easiest way to hit the first one without the work getting better.',
         },
       ],
       situation: {
@@ -325,7 +328,7 @@ export default {
       },
       sayIt: 'Explain Goodhart’s law to a plant manager in 60 seconds, with one example of how a KPI can be gamed.',
       terms: [
-        { term: 'Goodhart’s law', def: 'Once you judge people by a number, that number says less and less about how things really are, because everyone starts to steer on the number.' },
+        { term: 'Goodhart’s law', def: 'Once you judge people by a number, that number says less and less about how things really are, because everyone starts to steer by the number.' },
         { term: 'Gaming', def: 'Moving a number in a way that doesn’t improve what it was meant to show.' },
         { term: 'Cherry-picking', def: 'Doing the easy cases to hit a count, and leaving the hard ones.' },
         { term: 'Perverse incentive', def: 'A reward that encourages behaviour opposite to what was intended.' },
@@ -365,6 +368,7 @@ export default {
         {
           id: 'safety',
           title: 'Safety as the example',
+          model: { id: 'perf.behaviour.campbell.safety', after: 1 },
           teach: [
             'Safety shows it sharply. A bonus for months without injury can lead people to hide injuries or record them as first aid, that is, as minor injuries outside the accident register. The American regulator OSHA warned in a 2012 memo that incentives which stop people from reporting can be unlawful under American law. In 2018 OSHA added that rewarding a low injury count is allowed, as long as it does not discourage reporting.',
             'Near misses, events in which someone could have been hurt, then get reported less too. In the made-up chart, recordable injuries and reported near misses fall together. That may be safer work, but it may also be silence. So ask what happens when someone reports something. A workplace where people report problems and near misses early has a good reporting culture. More is in Safety on the floor and in the substation (Safety indicators: LTIF, leading indicators and Campbell’s law).',
@@ -383,8 +387,9 @@ export default {
         {
           id: 'use',
           title: 'Learn or judge',
+          model: { id: 'perf.behaviour.campbell.use', after: 0 },
           teach: [
-            'You can use the same number in two ways; Robert Austin (1996) wrote about this. Informational measurement is for getting to know the process and improving it. Motivational measurement is meant to steer what the measured people do, for instance by rewarding or punishing them. If a number does not cover everything that matters and you steer on it anyway, people may start serving the number instead of the work.',
+            'You can use the same number in two ways; Robert Austin (1996) wrote about this. Informational measurement is for getting to know the process and improving it. Motivational measurement is meant to steer what the measured people do, for instance by rewarding or punishing them. If a number does not cover everything that matters and you steer by it anyway, people may start serving the number instead of the work.',
             'So choose before the start which use a number has, and say it out loud: “This is for learning; nobody is judged on it.” Say it only if it is true. If the number turns up in an appraisal later, nobody will believe you next time. Experts disagree on whether one number can serve both uses. If in doubt, keep it for learning.',
           ],
           why: [
@@ -424,10 +429,10 @@ export default {
       said: 'What you hear in projects: “Since the bonus came in, our safety numbers have never been better. Strange, the floor doesn’t feel any safer.”',
       recall: [
         {
-          q: 'A police team is judged on its number of fines. Goodhart already said: then that number says less about how safe the area is. Campbell added a second kind of damage. Which one?',
+          q: 'A police team is judged on its number of fines. That number then soon says less about how safe the area is. What else is likely to go wrong?',
           options: ['It takes too much time to count the fines', 'The numbers of two teams cannot be compared', 'The best officers move on to another team', 'The police work itself gets worse because of it'],
           answer: 'The police work itself gets worse because of it',
-          why: 'Officers then stand where fines are easy to write, and a burglary has to wait. Then it is not just the number that is less true: the police work itself gets worse. That is worse than a number that says nothing, because the area suffers.',
+          why: 'Officers then stand where fines are easy to write, and a burglary has to wait. Then the police work itself gets worse, and the area suffers for it. The social scientist Campbell described this second kind of damage.',
         },
         {
           q: 'A plant reported 120 near misses last year and 40 this year, with the same people and hours. By what percentage did the number of reports fall? Round to one decimal place.',
@@ -473,9 +478,9 @@ export default {
           why: 'Being honest is good, but an appraisal makes the logging suspect. You then lose the minutes you needed for learning.',
         },
         {
-          q: 'A company wants teams to report faults they find themselves. Put the steps in a logical order.',
+          q: 'A company wants teams to report the faults they find themselves, and is going to count those reports. Put the steps in a logical order.',
           kind: 'order',
-          items: ['Agree with management that it stays out of rewards', 'Tell the teams out loud what the number is for', 'Thank them for the first reports and act on them', 'Check after a few weeks whether teams keep reporting'],
+          items: ['Agree with management that the count stays out of rewards', 'Tell the teams what has been agreed: the counting is only for learning', 'Thank them for the reports that come in after that explanation and act on them', 'Check after a few weeks whether the teams keep reporting, now they see what happens'],
           why: 'First make sure your promise holds, then say it, then keep it, and only then can you see whether it works.',
         },
       ],
@@ -543,6 +548,7 @@ export default {
         {
           id: 'beside',
           title: 'What you put beside it',
+          model: { id: 'perf.behaviour.redesign.beside', after: 1 },
           teach: [
             'From the back doors people name, pick the one or two that do the most harm and set something against them. A second number shows the side effect, such as the number of orders whose promised date was moved.',
             'Not everything fits in a number. So plan a spot check too: every week you look on the floor at a few orders to see whether they match what is recorded. Agree beforehand who does it and tell everyone. It is not a trap.',
@@ -594,6 +600,7 @@ export default {
         {
           id: 'page',
           title: 'The plan on one page',
+          model: { id: 'perf.behaviour.redesign.page', after: 0 },
           teach: [
             'Put the plan on one page, so the team sees what is coming and can argue back. Five lines, and for each line what goes in it:\n\nThe number: what you count.\nThe second number: which side effect it shows.\nThe spot check: who checks what.\nThe end date: when you decide.\nThe stop rule: when you stop early.\n\nOn the end date you take out the page and choose: keep, change or stop. If the second number got worse, you do not know whether the work is better.',
           ],
@@ -616,13 +623,13 @@ export default {
       said: 'What you hear in projects: “Before we put this up: how would you get it green if it wasn’t working out?”',
       recall: [
         {
-          q: 'In your talk a planner says: “Then I just move the promised date a week later.” The team leader wants to tell him off. What do you do?',
-          options: ['Explain to him that this is not allowed and that the system will record it', 'Drop the number, since it is clearly far too easy to get round it', 'Write the answer down and keep track of date changes in the trial', 'Ask the team leader to collect the answers himself from now on, with names'],
+          q: 'Before a trial starts, you ask planners how they could get round the new number, orders ready on the promised day. One says: “Then I just move that date a week later.” The team leader wants to tell him off. What do you do?',
+          options: ['Explain to him that this is not allowed and that the system will record it', 'Call off the trial, since the number is clearly easy to get round', 'Write the answer down and keep track of date changes in the trial', 'Ask the team leader to collect the answers himself from now on, with names'],
           answer: 'Write the answer down and keep track of date changes in the trial',
-          why: 'This is the answer you asked for. Tell him off and nobody names the next back door.',
+          why: 'This is the answer you asked for. Tell him off and nobody will say again how the number can be got round.',
         },
         {
-          q: 'The technicians name as a back door that a job is reported ready when half done. Which check shows that soonest?',
+          q: 'Technicians are about to get a number for how many jobs they report ready. They tell you how to get round it: report a half finished job as ready anyway. Which check shows that soonest?',
           options: ['Checking a few orders reported ready on the floor every week', 'Comparing the monthly total of orders reported ready with last year', 'Having the crew itself report when an order is not finished yet', 'Setting the target for orders reported ready a good deal lower'],
           answer: 'Checking a few orders reported ready on the floor every week',
           why: 'Half work called ready cannot be seen in the system. Looking on the floor shows it; totals and self-reports do not.',
@@ -643,7 +650,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'On the end date the number has risen, but the count of moved dates has doubled. What is the best proposal?',
+          q: 'A crew tried a new number for six weeks, orders ready on the promised day. The number rose, but that date was moved twice as often as before. The trial has now ended. What is the best proposal?',
           options: ['Roll it out to the other crews, as the number is up as intended', 'Roll it out to the other crews and deal with the moved dates separately later', 'Adjust and run one more trial, with the moving sorted out first', 'Drop the numbers in planning, since people get round them anyway'],
           answer: 'Adjust and run one more trial, with the moving sorted out first',
           close: 'Roll it out to the other crews and deal with the moved dates separately later',
@@ -652,27 +659,27 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each back door to what you put beside it.',
+          q: 'For three new numbers you already know how people can get round them. Match each trick to the check that shows it.',
           kind: 'match',
           pairs: [
             ['Moving a date later', 'Number of moved dates'],
             ['Reporting half work ready', 'Spot check on the floor'],
             ['Splitting one large order', 'Counting the order lines'],
           ],
-          why: 'Each check looks at exactly the way out you expect.',
+          why: 'Each check looks at exactly the trick you expect.',
         },
         {
-          q: 'What has to be settled about a stop rule for you to be able to use it? Choose all that apply.',
+          q: 'You are trying out a new number and agree a stop rule, to stop early if it goes wrong. What has to be settled for you to be able to use that rule? Select all that apply.',
           kind: 'all',
           options: ['Who takes the decision', 'At which observation you stop', 'An appeal to record the number honestly', 'A higher number for the weeks after', 'That everyone knows it beforehand'],
           answers: ['Who takes the decision', 'At which observation you stop', 'That everyone knows it beforehand'],
           why: 'Without an observation, a decider and prior knowledge, stopping becomes an argument afterwards. An appeal or a higher number decides nothing.',
         },
         {
-          q: 'You find figures that do not add up, and there is no sign of fraud or danger. Put the steps in order.',
+          q: 'You find figures that do not add up. Nothing points to fraud or danger. Put the steps in the right order.',
           kind: 'order',
-          items: ['Check whether it is a mistake', 'Ask the person who recorded it what happened', 'Inform the owner of the number', 'Agree what changes in the measure'],
-          why: 'First rule out that it is harmless, then listen, then tell whoever owns the number, and only then repair the cause.',
+          items: ['Check whether another definition or a double count explains it', 'If it is not a counting error, ask the person who filled it in what happened', 'Tell the owner of the number what the person who filled it in said', 'Agree with that owner what changes about the number'],
+          why: 'First rule out that it is harmless, then hear whoever filled it in, then go to the owner of the number, and only then change it.',
         },
       ],
       situation: {

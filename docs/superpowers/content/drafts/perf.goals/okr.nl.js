@@ -33,6 +33,7 @@ export default {
         },
         {
           id: 'outcome',
+          model: { id: 'perf.goals.okrbasics.outcome', after: 0 },
           title: 'Uitkomst, geen taak',
           teach: [
             'Een kernresultaat beschrijft wat er anders is, niet wat je hebt gedaan. “Alle monteurs trainen” is een taak: je kunt hem afronden zonder dat er iets verandert. “Reparaties in één bezoek klaar van 70% naar 85%” is een uitkomst.\n\nDe taken tellen wel. Ze staan in het actieplan onder het kernresultaat, en je mag ze vervangen als ze niet werken.',
@@ -91,7 +92,7 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Een kernresultaat luidt “5S invoeren in het magazijn”. Wat is de beste verbetering?',
+          q: 'Onder een doel staat als meetbaar resultaat: “5S invoeren in het magazijn”, een methode voor een opgeruimde werkplek. Wat is de beste verbetering?',
           kind: 'best',
           options: ['Een datum toevoegen waarop de 5S-training klaar moet zijn', '“Zoektijd per onderdeel van gemiddeld 6 naar 3 minuten”', '“5S invoeren in het magazijn en in de werkplaats”', '“Minstens 80% scoren op de maandelijkse 5S-audit”'],
           answer: '“Zoektijd per onderdeel van gemiddeld 6 naar 3 minuten”',
@@ -99,7 +100,7 @@ export default {
           why: 'Dit zegt wat er in het werk anders moet zijn. Een auditscore laat zien dat 5S gevolgd wordt, niet dat het helpt.',
         },
         {
-          q: 'Waarom stellen veel organisaties OKR’s per kwartaal en niet alleen per jaar?',
+          q: 'Een OKR is een doel in woorden met een paar meetbare resultaten. Waarom stellen veel organisaties die per kwartaal en niet alleen per jaar?',
           options: ['Zodat de kernresultaten klein genoeg zijn om in een keer af te ronden', 'Omdat een verbetering na drie maanden klaar hoort te zijn', 'Zodat een verkeerde keuze al vroeg blijkt en te herstellen is', 'Zodat managers hun mensen vier keer per jaar kunnen beoordelen'],
           answer: 'Zodat een verkeerde keuze al vroeg blijkt en te herstellen is',
           why: 'Een kortere cyclus geeft meer momenten om te leren en bij te sturen. Het belooft niet dat het werk dan af is.',
@@ -133,7 +134,7 @@ export default {
           why: 'Een richting in woorden, een gemeten uitkomst en iets wat je doet om er te komen.',
         },
         {
-          q: 'Zet deze in de volgorde waarin ze kwamen.',
+          q: 'Doelen met meetbare resultaten (OKR’s) zijn niet in één keer bedacht. Zet deze gebeurtenissen in de volgorde waarin ze gebeurden.',
           kind: 'order',
           items: ['Drucker schrijft over management by objectives', 'Grove beschrijft doelen met kernresultaten', 'Doerr brengt de aanpak naar Google', 'Measure What Matters verschijnt'],
           why: 'Van 1954, via Intel en het boek uit 1983, naar 1999 en 2018.',
@@ -227,6 +228,7 @@ export default {
         },
         {
           id: 'score',
+          model: { id: 'perf.goals.okrwrite.score', after: 0 },
           title: 'Scoren aan het eind',
           teach: [
             'Aan het eind van het kwartaal geef je elk kernresultaat een score. Google scoort van 0,0 tot 1,0, waarbij 1,0 volledig gehaald is, en de gids zegt dat OKR’s niet hetzelfde zijn als de beoordeling van mensen.\n\nEen eenvoudige manier, van ons: welk deel van de afstand van baseline naar niveau hebben we afgelegd? Praat dan over waarom, en wat naar de volgende set gaat. Het gesprek is meer waard dan de score.',
@@ -264,13 +266,13 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Waarvoor is de wekelijkse check-in op OKR’s vooral bedoeld?', hint: 'Denk aan het verschil met een verslag aan de baas.',
-          options: ['De manager melden welke taken zijn afgevinkt', 'De kernresultaten een eindscore geven nu het nog vers is', 'Sturen: cijfers bekijken en bijdraaien nu het nog kan', 'Nieuwe doelen toevoegen als het team uren over heeft'],
+          q: 'Een team heeft kwartaaldoelen met meetbare resultaten en houdt elke week een korte check-in. Waarvoor is die check-in vooral bedoeld?', hint: 'Denk aan het verschil met een verslag aan de baas.',
+          options: ['De manager melden welke taken zijn afgevinkt', 'De resultaten een eindscore geven nu het nog vers is', 'Sturen: cijfers bekijken en bijdraaien nu het nog kan', 'Nieuwe doelen toevoegen als het team uren over heeft'],
           answer: 'Sturen: cijfers bekijken en bijdraaien nu het nog kan',
           why: 'Het is het moment om te sturen. Een lijst met vinkjes zegt niets over de cijfers.',
         },
         {
-          q: 'Een team scoort 0,4 op een kernresultaat. Wat is het beste om met die score te doen?',
+          q: 'Aan het eind van het kwartaal geeft een team elk meetbaar resultaat een score van 0 tot 1. Eén resultaat krijgt 0,4. Wat is het beste om met die score te doen?',
           kind: 'best',
           options: ['Als deelresultaat in de beoordeling van de teamleden zetten', 'De score verhogen, want het team heeft zichtbaar hard gewerkt', 'Vragen wat het tegenhield en dat meenemen in de volgende set', 'Hetzelfde kernresultaat ongewijzigd in het volgende kwartaal zetten'],
           answer: 'Vragen wat het tegenhield en dat meenemen in de volgende set',
@@ -292,16 +294,16 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Wat hoort in een wekelijkse check-in? Kies alle goede antwoorden.',
+          q: 'Een team met kwartaaldoelen en meetbare resultaten houdt elke week een korte check-in. Wat hoort daarin? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Wat het team vorige week probeerde', 'Een eindcijfer per persoon', 'Waar de cijfers nu staan', 'Wekelijks een nieuwe objective', 'Wie hulp nodig heeft, en van wie'],
           answers: ['Wat het team vorige week probeerde', 'Waar de cijfers nu staan', 'Wie hulp nodig heeft, en van wie'],
           why: 'De check-in stuurt het werk. Mensen beoordelen en elke week de objective wisselen doen dat niet.',
         },
         {
-          q: 'Zet het leven van één OKR-set in volgorde.',
+          q: 'Een team maakt voor een kwartaal een doel met meetbare resultaten (een OKR). Zet de stappen van begin tot eind in volgorde.',
           kind: 'order',
-          items: ['Het niveau nu vinden', 'Het niveau om te halen en een datum afspreken', 'Inchecken en acties aanpassen', 'Scoren en bespreken waarom'],
+          items: ['Meten waar het cijfer nu staat', 'Het niveau om te halen en een datum afspreken', 'Inchecken en acties aanpassen', 'Scoren en bespreken waarom'],
           why: 'Zonder begin kun je geen niveau kiezen, en je scoort pas nadat je het hebt gevolgd.',
         },
       ],
@@ -341,7 +343,7 @@ export default {
       pre: [
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Een kernresultaat is bedoeld als gewaagd reikdoel. Wat moet het team vooraf afspreken?',
+          q: 'Een team stelt met opzet een doel dat veel hoger ligt dan wat nu lukt, om nieuwe wegen te zoeken. Wat moet het team vooraf afspreken?',
           options: ['Dat de teamleden het helemaal moeten halen', 'Dat een deel ervan halen al goed kan zijn', 'Dat het getal in de laatste maand omlaag gaat', 'Dat hetzelfde getal ook aan de klant wordt beloofd'],
           answer: 'Dat een deel ervan halen al goed kan zijn',
           why: 'Zonder die afspraak wordt zo’n reikdoel als belofte gelezen, en haken mensen af of spelen ze op veilig.',
@@ -350,6 +352,7 @@ export default {
       parts: [
         {
           id: 'kinds',
+          model: { id: 'perf.goals.okrstretch.kinds', after: 1 },
           title: 'Twee soorten kernresultaten',
           teach: [
             'Het draaiboek van Google scheidt twee soorten. Bij een toegezegde OKR (committed) is iedereen het eens dat hij gehaald wordt: verwachte score 1,0, planning en middelen schuiven mee, en een misser vraagt uitleg. Een reikdoel (aspirational) beschrijft een gewenste toestand zonder duidelijke route: het draaiboek verwacht gemiddeld 0,7, met grote spreiding.\n\nGeef elke regel een etiket. Het draaiboek noemt verwarring een valkuil.',
@@ -367,6 +370,7 @@ export default {
         },
         {
           id: 'kpi',
+          model: { id: 'perf.goals.okrstretch.kpi', after: 0 },
           title: 'OKR’s naast KPI’s',
           teach: [
             'Een praktische verdeling, en ons advies: KPI’s bewaken het werk dat moet blijven lopen; een OKR is voor wat je wilt veranderen. Cijfers over leveren, veiligheid en kwaliteit blijven op het bord, of ze nu in een OKR staan of niet.\n\nZakt een KPI weg en is een nieuwe werkwijze nodig, dan kan hij tijdelijk een kernresultaat worden. Houdt de nieuwe werkwijze stand, dan is hij weer KPI. Google waarschuwt voor OKR’s die alleen gewoon werk beschrijven.',
@@ -418,7 +422,7 @@ export default {
       recall: [
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Een kernresultaat moet lukken omdat er een klantcontract van afhangt. Wat is de beste manier om het te behandelen?',
+          q: 'Een team werkt met twee soorten kwartaaldoelen: toegezegd (moet lukken) en reikdoel (ver reiken, deels halen is goed). Van één resultaat hangt een klantcontract af. Hoe behandel je dat het beste?',
           kind: 'best',
           options: ['Als reikdoel, zodat het team vrij nieuwe dingen kan proberen', 'Als toegezegd, met mensen en tijd ingepland om het te halen', 'Als toegezegd, maar 0,7 telt ook als gehaald', 'Als gewone KPI, zodat het dit kwartaal buiten de bespreking blijft'],
           answer: 'Als toegezegd, met mensen en tijd ingepland om het te halen',
@@ -426,7 +430,7 @@ export default {
           why: 'Een toegezegde regel hoort volledig gehaald te worden. Met 0,7 genoegen nemen maakt er weer een reikdoel van.',
         },
         {
-          q: 'Een fabriek houdt veiligheidscijfers op het bord en schrijft ook OKR’s. Wat is de beste verdeling?',
+          q: 'Een fabriek volgt veiligheidscijfers op het bord (KPI’s). Ze schrijft ook OKR’s: doelen in woorden met meetbare resultaten. Wat is de beste verdeling tussen die twee?',
           kind: 'best',
           options: ['De cijfers gaan in de OKR’s, zodat er één lijst is', 'Met KPI’s het werk bewaken; met OKR’s een gekozen verandering doorvoeren', 'KPI’s zijn voor de managers; OKR’s zijn voor de teams op de vloer', 'OKR’s vervangen de KPI’s die vorig kwartaal op doel waren'],
           answer: 'Met KPI’s het werk bewaken; met OKR’s een gekozen verandering doorvoeren',
@@ -449,19 +453,19 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke situatie aan de manier waarop je het doel zou schrijven.',
+          q: 'Een team zet kwartaaldoelen. Sommige moeten lukken (toegezegd), sommige mogen ver reiken (reikdoel), en gewoon werk volg je met een vast cijfer. Hoe schrijf je elk geval?',
           kind: 'match',
           pairs: [
             ['Een auditor eist dat al het hijsgereedschap voor juni gekeurd is', 'Toegezegd'],
             ['Een sterk team met vrije tijd wil de doorlooptijd halveren', 'Reikdoel'],
-            ['Dagelijkse leveringen die goed lopen', 'Als KPI blijven volgen'],
+            ['Dagelijkse leveringen die goed lopen', 'Volgen met een vast cijfer (KPI)'],
           ],
           why: 'Wat moet, is toegezegd; een reikdoel vraagt ruimte en stabiel werk vraagt volgen.',
         },
         {
-          q: 'Welke signalen zeggen dat een toegezegd kernresultaat als reikdoel wordt behandeld? Kies alle goede antwoorden.',
+          q: 'Een resultaat is “toegezegd”: het moet dit kwartaal lukken. Welke signalen zeggen dat het toch als vrijblijvend reikdoel wordt behandeld? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het etiket is voor het kwartaal gegeven', 'Er zijn geen mensen of tijd voor ingepland', 'Het team meldt wekelijks de stand', 'Er is geen ander werk voor opzijgezet', 'De datum verstreek zonder nieuw plan', 'Middelen zijn verschoven om het te halen'],
+          options: ['Het is vóór het kwartaal “toegezegd” genoemd', 'Er zijn geen mensen of tijd voor ingepland', 'Het team meldt wekelijks de stand', 'Er is geen ander werk voor opzijgezet', 'De datum verstreek zonder nieuw plan', 'Middelen zijn verschoven om het te halen'],
           answers: ['Er zijn geen mensen of tijd voor ingepland', 'Er is geen ander werk voor opzijgezet', 'De datum verstreek zonder nieuw plan'],
           why: 'Een toegezegde regel krijgt mensen, tijd en een nieuw plan als hij uitloopt. Zonder dat is het alleen hoop.',
         },
@@ -508,7 +512,7 @@ export default {
       title: 'OKR’s aan beloning koppelen',
       pre: [
         {
-          q: 'Een bedrijf betaalt een bonus op de OKR-score. Wat is het waarschijnlijkste effect op de kernresultaten van volgend kwartaal?',
+          q: 'Een bedrijf geeft teams elk kwartaal meetbare resultaten om te halen en betaalt een bonus op de score. Wat is het waarschijnlijkste effect op wat de teams volgend kwartaal opschrijven?',
           options: ['Mensen schrijven gewaagdere, voor een hogere bonus', 'Mensen schrijven veiligere die ze zeker kunnen halen', 'Mensen schrijven er meer, om hun kansen te spreiden', 'Mensen schrijven dezelfde, want geld speelt geen rol'],
           answer: 'Mensen schrijven veiligere die ze zeker kunnen halen',
           why: 'Hangt er geld aan de score, dan heeft wie het doel stelt een reden om het laag te stellen.',
@@ -517,6 +521,7 @@ export default {
       parts: [
         {
           id: 'sandbag',
+          model: { id: 'perf.goals.okrpay.sandbag', after: 1 },
           title: 'Expres laag inzetten',
           teach: [
             'Sandbagging is minder beloven dan je kunt, zodat je het zeker haalt. Volgt de beloning de score, dan loont laag inzetten, en aan het getal duwen als het vaststaat.\n\nHoe mensen een cijfer gaan bespelen, staat in de les Als het cijfer het doel wordt van de module Gedrag en prikkels. Goodhart: een cijfer waarop je stuurt, gaat zich anders gedragen. Campbell: hoe meer een cijfer meetelt in besluiten, hoe meer het uitnodigt tot vervorming. Kerr (1975): organisaties belonen vaak het ene en hopen op het andere.',
@@ -601,13 +606,13 @@ export default {
       said: 'Wat je in projecten hoort: “Wat zou jij opschrijven als je bonus ervan afhing?”',
       recall: [
         {
-          q: 'Waarom stopt het afschaffen van de bonus niet al het spelen met kernresultaten?',
-          options: ['Omdat teams hun scores dan verborgen houden voor het management', 'Omdat een gemist doel ook zonder geld op het spel pijn doet', 'Omdat scores niet te controleren zijn als loon erbuiten blijft', 'Omdat het spelen vooral bij de toegezegde kernresultaten zit'],
+          q: 'Een team zet kwartaaldoelen met meetbare resultaten. Na klachten over gesjoemel met de scores schaft de directie de bonus erop af. Waarom stopt dat niet al het sjoemelen?',
+          options: ['Omdat teams hun scores dan verborgen houden voor het management', 'Omdat een gemist doel ook zonder geld op het spel pijn doet', 'Omdat scores niet te controleren zijn als loon erbuiten blijft', 'Omdat vooral bij de doelen die móeten lukken wordt gesjoemeld'],
           answer: 'Omdat een gemist doel ook zonder geld op het spel pijn doet',
-          why: 'Labonderzoek vond opschroeven bij een gemist doel met en zonder beloning. Geld is een van meerdere soorten druk.',
+          why: 'Labonderzoek vond dat mensen die net onder hun doel zitten vaker een te hoge score melden, met en zonder beloning. Geld is een van meerdere soorten druk.',
         },
         {
-          q: 'Een manager zegt: “Dan mogen OKR’s nooit in een beoordelingsgesprek ter sprake komen.” Wat is het beste antwoord?',
+          q: 'Een manager zegt: “Kwartaaldoelen met een score mogen nooit in een beoordelingsgesprek ter sprake komen.” Wat is het beste antwoord?',
           kind: 'best',
           options: ['“Klopt, doelen horen niet thuis in dat gesprek.”', '“Bespreek wat gedaan en geleerd is; geen geld aan de score.”', '“Ze mogen het loon bepalen, als het om de gewaagde regels gaat.”', '“Ze mogen het loon bepalen, mits het team ze zelf schrijft.”'],
           answer: '“Bespreek wat gedaan en geleerd is; geen geld aan de score.”',
@@ -615,7 +620,7 @@ export default {
           why: 'Wat iemand deed en leerde doet ertoe. Het risico zit in de automatische koppeling tussen score en geld.',
         },
         {
-          q: 'Je bekijkt na het kwartaal de OKR’s van een team. Wat is het beste bewijs voor OKR-toneel?',
+          q: 'Een team zette per kwartaal doelen met meetbare resultaten (OKR’s). Je kijkt terug. Wat is het beste bewijs dat het alleen voor de vorm gebeurde?',
           kind: 'best',
           options: ['Een kernresultaat eindigde op 0,5 en het team besprak toen waarom', 'Kernresultaten zijn ingevuld toen de cijfers al bekend waren', 'Een team veranderde halverwege het lopende kwartaal zijn acties', 'Een objective is openlijk geschrapt toen het hele plan veranderde'],
           answer: 'Kernresultaten zijn ingevuld toen de cijfers al bekend waren',
@@ -623,7 +628,7 @@ export default {
           why: 'Een doel dat na de uitkomst is geschreven, stuurt niets. De andere drie laten een set zien die gebruikt wordt.',
         },
         {
-          q: 'Een locatie werkt met OKR’s op vier lagen en teams noemen het papierwerk. Wat is de beste eerste zet?',
+          q: 'Een locatie werkt met doelen en meetbare resultaten (OKR’s) op vier lagen, van fabriek tot medewerker. De teams noemen het papierwerk. Wat is de beste eerste zet?',
           kind: 'best',
           options: ['Per laag een OKR-coach zetten om de formuleringen te verbeteren', 'Verkleinen tot waar verandering nodig is, en dan weer oordelen', 'De check-ins verplicht maken en melden wie er niet bij was', 'De doelen afschaffen zodat de teams weer aan het werk kunnen'],
           answer: 'Verkleinen tot waar verandering nodig is, en dan weer oordelen',
@@ -632,7 +637,7 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Wat kun je redelijkerwijs zeggen over het onderzoek van Microsoft-onderzoekers naar OKR’s in softwareteams?',
+          q: 'Onderzoekers van Microsoft interviewden en ondervroegen softwareteams over hun gebruik van doelen met meetbare resultaten (OKR’s). Wat kun je daar eerlijk uit opmaken?',
           options: ['Het laat zien dat teams met OKR’s meer leveren', 'Het beschrijft de praktijk en bewijst geen effect van OKR', 'Het bewijst dat middenmanagers OKR’s laten mislukken', 'Het laat zien dat OKR in software werkt, maar elders niet'],
           answer: 'Het beschrijft de praktijk en bewijst geen effect van OKR',
           why: 'Interviews en een enquête geven een beeld van de praktijk. Verbanden uit eigen antwoorden tonen geen oorzaak.',
@@ -641,24 +646,24 @@ export default {
       practice: [
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Wat verwacht je zodra OKR-scores de bonus bepalen? Kies alle goede antwoorden.',
+          q: 'Een team krijgt een bonus die afhangt van de scores op zijn kwartaaldoelen. Wat verwacht je? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Lagere niveaus in de eerste voorstellen', 'Opener praten over missers', 'Discussie over wat meetelt', 'Minder gewaagde kernresultaten', 'Teams die elkaar meer helpen'],
           answers: ['Lagere niveaus in de eerste voorstellen', 'Discussie over wat meetelt', 'Minder gewaagde kernresultaten'],
           why: 'Geld op de score beloont een veilig doel en ruim tellen. Het geeft geen reden om een misser te delen.',
         },
         {
-          q: 'Koppel elke uitspraak aan wat ze je vertelt.',
+          q: 'Een team werkt met kwartaaldoelen. Je hoort drie opmerkingen. Wat vertelt elke opmerking over hoe het met die doelen gaat?',
           kind: 'match',
           pairs: [
             ['“Zet maar 80, vorige maand haalden we toch al 85.”', 'Expres laag inzetten'],
             ['“Weer alles groen, volgende dia.”', 'Een ritueel zonder sturing'],
-            ['“We zijn met het tweede rapport gestopt voor een vrije middag.”', 'De set verandert het werk'],
+            ['“We zijn met het tweede rapport gestopt, dat gaf een middag tijd.”', 'De doelen veranderen het werk'],
           ],
           why: 'Luister hoe het getal gekozen is en of er iets anders wordt gedaan.',
         },
         {
-          q: 'Een klant vraagt je te bevestigen dat OKR “wetenschappelijk bewezen” is. Wat zeg je?',
+          q: 'Een klant wil met doelen en meetbare resultaten (OKR’s) gaan werken en vraagt je te bevestigen dat de methode “wetenschappelijk bewezen” is. Wat zeg je?',
           options: ['“Ja, want het doelenonderzoek dekt de methode.”', '“Delen rusten op doelenonderzoek; het geheel is niet getest.”', '“Nee, al het onderzoek laat zien dat OKR meer kwaad dan goed doet.”', '“Ja, de grote bedrijven die het gebruiken hebben het aangetoond.”'],
           answer: '“Delen rusten op doelenonderzoek; het geheel is niet getest.”',
           why: 'Dit scheidt wat onderbouwd is van wat niet. Zeggen dat het schaadt, gaat ook verder dan het bewijs.',

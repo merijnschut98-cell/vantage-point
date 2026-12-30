@@ -9,16 +9,17 @@ export default {
       title: 'Waarom rood verborgen blijft',
       pre: [
         {
-          q: 'Een planner weet al een week dat een order te laat komt en zegt niets. Wat kan daar goed achter zitten?',
-          options: ['Hij vindt het niet erg als de klant langer moet wachten', 'Hij weet niet dat deze order bij zijn planning hoort', 'Hij hoopt het nog in te halen voordat iemand het ziet', 'Hij wacht tot iemand er in het overleg naar vraagt'],
+          q: 'Een planner weet al een week dat een order te laat komt, maar meldt het niet. Wel belt hij zelf leveranciers en schuift hij met de volgorde. Wat zit er waarschijnlijk achter zijn zwijgen?',
+          options: ['Hij vindt het niet erg als de klant langer moet wachten', 'Hij wil een collega niet in de problemen brengen', 'Hij hoopt het nog in te halen voordat iemand het ziet', 'Hij denkt dat het dagoverleg daar niet voor is'],
           answer: 'Hij hoopt het nog in te halen voordat iemand het ziet',
-          why: 'Zwijgen heeft vaak een gewone reden. Kwade wil is meestal niet de eerste plek om te zoeken.',
+          why: 'Hij belt en schuift: hij doet dus zijn best om het nog op te lossen. Zwijgen heeft vaak zo’n gewone reden; zoek niet als eerste naar kwade wil.',
         },
       ],
       parts: [
         {
           id: 'reasons',
           title: 'Vier gewone redenen',
+          model: { id: 'perf.behaviour.hidden.reasons', after: 0 },
           teach: [
             'Rood is een cijfer of status die buiten de afspraak valt. Vertelt iemand dat niet, dan denk je snel: die verbergt iets. Vaak is het gewoner.\n\nVier redenen kom je veel tegen: bang voor de reactie, het gevoel dat melden niets verandert, trouw aan een collega, en hopen het eerst zelf op te lossen.',
             'Deze vier zijn een handige indeling uit de praktijk, geen wet. Iemand kan er twee tegelijk hebben. In een kleine interviewstudie (Milliken en collega’s, 2003, 40 medewerkers) werd het vaakst genoemd: bang om in een slecht daglicht te komen.',
@@ -50,6 +51,7 @@ export default {
         {
           id: 'fix',
           title: 'Eerst zelf oplossen',
+          model: { id: 'perf.behaviour.hidden.fix', after: 0 },
           teach: [
             'Wie het eerst zelf wil oplossen, bedoelt het goed. De prijs is tijd: hoe later het nieuws komt, hoe minder er nog kan. Hij heeft vooral nodig dat hij mag melden terwijl hij eraan werkt: “Meld het en ga door.”\n\nTrouw aan een collega is anders: iemand wil een ander niet in de problemen brengen. Die wil weten wat er met zijn collega gebeurt.',
             'Wat kun jij zelf? Vraag iemand onder vier ogen wat het lastig maakt, en kijk samen wat de teamleider moet weten. Ga mee als hij dat wil. Besluiten is niet aan jou. Twijfel je, overleg dan met je eigen projectleider.',
@@ -105,18 +107,18 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel wat iemand zegt aan wat hij waarschijnlijk van jou nodig heeft.',
+          q: 'Vier mensen op de werkvloer vertellen je waarom ze iets nog niet hebben gemeld. Wat heeft ieder waarschijnlijk van je nodig?',
           kind: 'match',
           pairs: [
-            ['“Straks krijg ik de schuld.”', 'Weten wat er met het nieuws gebeurt'],
-            ['“Ze doen er toch nooit iets mee.”', 'Zien dat er iets mee gebeurt'],
-            ['“Ik krijg het zelf wel recht.”', 'Ruimte om te melden en door te werken'],
-            ['“Ik wil Sanne er niet bij lappen.”', 'Weten wat dit voor Sanne betekent'],
+            ['“Straks krijg ik de schuld.”', 'Vooraf weten wie het hoort en wat die ermee doet'],
+            ['“Ze doen er toch nooit iets mee.”', 'Zien dat melden echt iets verandert'],
+            ['“Ik krijg het zelf wel recht.”', 'Mogen melden en er zelf aan doorwerken'],
+            ['“Ik wil Sanne er niet bij lappen.”', 'Horen wat er met die collega gebeurt'],
           ],
-          why: 'Elke zin past bij een andere reden: angst, moedeloosheid, zelf oplossen of trouw.',
+          why: 'Achter elke zin zit een andere reden: angst voor de reactie, moedeloosheid, het zelf willen oplossen of trouw aan een collega.',
         },
         {
-          q: 'Welke dingen kunnen wijzen op moedeloosheid in plaats van angst? Kies alle juiste antwoorden.',
+          q: 'Je vraagt een monteur naar een storing die hij niet heeft gemeld. Welk gedrag wijst eerder op moedeloosheid dan op angst voor de reactie? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Hij zegt dat het al vaak is gemeld en niets opleverde', 'Hij kijkt onder het praten vaak om zich heen', 'Hij haalt zijn schouders op en begint over iets anders', 'Hij vraagt of jij zijn naam weg kunt laten'],
           answers: ['Hij zegt dat het al vaak is gemeld en niets opleverde', 'Hij haalt zijn schouders op en begint over iets anders'],
@@ -187,6 +189,7 @@ export default {
         {
           id: 'worry',
           title: 'Een vraag die iets oplevert',
+          model: { id: 'perf.behaviour.askred.worry', after: 1 },
           teach: [
             'Stel een open vraag, heel concreet, en ga ervan uit dat er iets is: “Waar maak je je het meest zorgen over?” of “Wat zou dit kunnen tegenhouden?” Wacht daarna. Stilte hoort erbij.',
             'In experimenten (Minson en collega’s, 2018) gaven mensen vaker een probleem toe als de vraag ervan uitging dat er een was. Dat ging om onderhandelingen en sollicitaties, niet om werkvloeren. Vroeg iemand naar iets zeldzaams, dan vond men de vrager minder prettig.',
@@ -249,7 +252,7 @@ export default {
           why: 'De planner gaat nadenken en noemt een order. Neem je aan dat het klopt, dan zegt hij ja. Vraag je of hij wel goed controleerde of iets niet meldde, dan gaat hij zich verdedigen.',
         },
         {
-          q: 'Een teamleider zegt: “Bel me als je zeker weet dat de order niet gaat lukken.” Wat stel je hem voor?',
+          q: 'Een teamleider zegt over zijn mensen: “Ze mogen me bellen als ze zeker weten dat een order niet gaat lukken.” Wat raad je hem aan?',
           options: ['“Vraag ze te bellen als de order officieel te laat in het systeem staat.”', '“Vraag ze te bellen als het om een grote klant gaat.”', '“Vraag ze te bellen zodra ze gaan twijfelen, ook als het later meevalt.”', '“Vraag ze om het aan het eind van de dienst in het logboek te zetten.”'],
           answer: '“Vraag ze te bellen zodra ze gaan twijfelen, ook als het later meevalt.”',
           why: 'Dan bellen ze terwijl er nog tijd is. Wachten op een systeemmelding of het einde van de dienst komt te laat, en bij alleen grote klanten blijven de kleine stil.',
@@ -263,14 +266,14 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke vraag aan het antwoord dat je er waarschijnlijk op krijgt.',
+          q: 'Je loopt langs bij een collega en wilt weten of zijn werk voor vrijdag goed gaat. Welk antwoord krijg je waarschijnlijk op elke vraag?',
           kind: 'match',
           pairs: [
-            ['“Alles goed hier?”', 'Een kort ja en verder niets'],
-            ['“Dat lukt vrijdag toch wel?”', 'Een ja, ook als hij twijfelt'],
+            ['“Alles goed hier?”', 'Een vlot “ja hoor”, zonder iets over vrijdag'],
+            ['“Dat lukt vrijdag toch wel?”', 'Een “ja” over vrijdag, ook als hij twijfelt'],
             ['“Waar maak je je zorgen over voor vrijdag?”', 'Een concreet punt, na even nadenken'],
           ],
-          why: 'De vorm van de vraag bepaalt mee welk antwoord makkelijk is.',
+          why: 'De vorm van de vraag bepaalt mee welk antwoord makkelijk is. Een open vraag die van een zorg uitgaat, maakt nadenken normaal.',
         },
         {
           q: 'Je vraagt operator Bram: “Waar zit voor jou het risico deze week?” Hij zegt: “Ach, het gaat wel. Alleen die ene pomp doet raar.” Wat zeg je?',
@@ -279,16 +282,16 @@ export default {
           why: 'Je hoort nu wat hij weet. Stel je het een week uit, dan begint hij er niet meer over. Na een verwijt zegt hij de volgende keer niets. Neem je het over, dan mis je zijn kennis.',
         },
         {
-          q: 'Bram zegt daarna: “Sinds maandag. Ik wilde niet zeuren, straks is het niets.” Wat antwoord je hem?',
+          q: 'Operator Bram vertelt je dat een pomp sinds maandag raar klinkt. Hij zegt: “Ik wilde niet zeuren, straks is het niets.” Wat antwoord je?',
           options: ['“Sinds maandag? Dat had je echt veel eerder moeten zeggen.”', '“Liever een keer voor niets. Wie moet dit vandaag van je horen?”', '“Geen punt, dan wachten we even tot je het zeker weet.”', '“Dat is geen zeuren, ik zet het wel namens jou in het overleg.”'],
           answer: '“Liever een keer voor niets. Wie moet dit vandaag van je horen?”',
           why: 'Zo leert hij dat bellen bij twijfel goed is en blijft het zijn melding. Na een verwijt zwijgt hij, na wachten is het misschien te laat.',
         },
         {
-          q: 'Iemand meldt een probleem aan de lijn. Zet de stappen in de goede volgorde.',
+          q: 'Een operator aan de productielijn komt je iets melden dat misgaat. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Laat hem uitpraten en bedank hem kort', 'Zeg wat er nu gebeurt en wie het hoort', 'Doe wat je net hebt gezegd', 'Kom op de afgesproken tijd terug, ook zonder nieuws'],
-          why: 'Eerst horen, dan vertellen wat je doet, dan doen, en dan terugkoppelen wat er uitkwam.',
+          items: ['Laat hem uitpraten en bedank hem kort', 'Zeg wie het hoort en wanneer hij iets terughoort', 'Breng zijn melding bij degene die je net noemde', 'Kom op de genoemde tijd bij hem terug, ook zonder nieuws'],
+          why: 'Eerst horen, dan vertellen wat je doet, dan doen, en dan terugkomen. Hoort hij niets, dan meldt hij de volgende keer misschien niet.',
         },
       ],
       situation: {
@@ -457,26 +460,26 @@ export default {
           why: 'Hij merkt dat je hem serieus neemt, weet waar hulp is en kiest zelf. Zelf aanspreken of meteen melden neemt hem die keuze af. Noem je het een grapje, dan vertelt hij je niets meer.',
         },
         {
-          q: 'Hij zegt daarna: “Zeg er maar niets over, ik wil geen gedoe.” Niemand loopt op dit moment risico. Wat zeg je nu?',
+          q: 'Een monteur vertelt dat een collega steeds opmerkingen maakt over hoe hij eruitziet. Daarna zegt hij: “Zeg er maar niets over, ik wil geen gedoe.” Niemand loopt nu gevaar. Wat zeg je?',
           options: ['“Oké, dan vergeten we dit gesprek. Van mij hoort niemand er ooit iets over.”', '“Jij beslist. Moet ik het ooit toch melden, dan hoor je dat van mij.”', '“Dat kan niet, ik breng dit nu naar je teamleider.”', '“Dan praat ik zelf met die collega, zonder jouw naam te noemen.”'],
           answer: '“Jij beslist. Moet ik het ooit toch melden, dan hoor je dat van mij.”',
           why: 'Hij houdt de regie en weet dat er een grens is: direct gevaar, of een regel die je verplicht te melden. Altijd zwijgen kun je niet beloven. Melden of zelf aanspreken neemt hem de keuze af.',
         },
         {
-          q: 'Koppel elk nieuws aan de juiste route.',
+          q: 'Je werkt als consultant bij een klant en hoort vier dingen. Wat doe je met elk?',
           kind: 'match',
           pairs: [
-            ['Een heftruck rijdt rond met slechte remmen', 'Meteen naar de leidinggevende op de vloer'],
-            ['Rekeningen voor spullen die nooit kwamen', 'Eigen projectleider, niet zelf uitzoeken'],
-            ['Kwetsende opmerkingen over iemand', 'Vertrouwenspersoon of HR, de persoon kiest'],
-            ['Een onhandig nieuw formulier', 'Met toestemming doorgeven, zo min mogelijk naam'],
+            ['Een heftruck rijdt rond met slechte remmen', 'Meteen de leidinggevende op de vloer waarschuwen'],
+            ['Een vermoeden van rekeningen voor spullen die nooit kwamen', 'Aan je eigen projectleider vertellen, niet zelf uitzoeken'],
+            ['Een collega krijgt steeds kwetsende opmerkingen', 'Hem op de vertrouwenspersoon of HR wijzen; hij kiest zelf'],
+            ['Klachten over een onhandig nieuw formulier', 'Doorgeven als de verteller het goed vindt, liefst zonder naam'],
           ],
-          why: 'De soort nieuws bepaalt wie het hoort en wie over de naam beslist.',
+          why: 'Gevaar en fraude hebben een eigen weg. Bij kwetsend gedrag kiest de persoon zelf, en bij ander nieuws beslist de verteller over zijn naam.',
         },
         {
-          q: 'Iemand wil je iets vertellen. Zet de stappen in een logische volgorde.',
+          q: 'Een collega bij de klant wil je iets vertellen en vraagt of het tussen jullie blijft. Zet de stappen in een logische volgorde.',
           kind: 'order',
-          items: ['Zeg vooraf wat je niet voor je kunt houden', 'Luister naar wat hij vertelt', 'Ga na of het gevaar, fraude of ongewenst gedrag is', 'Spreek af wie het mag horen en met welke naam'],
+          items: ['Zeg vooraf wat je niet voor je kunt houden', 'Luister naar wat hij, nu hij die grens kent, wil vertellen', 'Ga na of wat je hoorde gevaar, fraude of ongewenst gedrag is', 'Spreek af wie het hoort, passend bij het soort nieuws'],
           why: 'De grens komt vóór het verhaal, en pas als je weet wat voor nieuws het is, weet je wat je kunt afspreken.',
         },
       ],
@@ -574,6 +577,7 @@ export default {
         {
           id: 'middle',
           title: 'De leidinggevende in het midden',
+          model: { id: 'perf.behaviour.blame.middle', after: 0 },
           teach: [
             'Een teamleider kan alleen veiligheid geven die hij zelf krijgt. Krijgt hij van boven een uitbrander bij rood, dan kan hij zijn team niets beloven. Vraag hem: “Wat gebeurt er met jou als je team rood meldt?”\n\nSteun van boven regel jij niet. Vraag hem eerst of je dit mag doorgeven, en zeg eerlijk dat zijn baas kan raden wie het zei. Mag het, vraag dan je eigen projectleider het met de opdrachtgever te bespreken, zonder naam. Mag het niet, geef dan alleen door wat je zelf zag.',
           ],
@@ -622,10 +626,10 @@ export default {
           why: 'Zo kun je meten zonder dat iemand wordt tentoongesteld. Stoppen met meten hoeft niet.',
         },
         {
-          q: 'Een teamleider wil beginnen. Welke afspraak hoort er bij het dagbord als een dag rood is?',
-          options: ['Een rode dag meteen met een grondig oorzaakonderzoek', 'De ploeg de rode dag zelf laten uitleggen aan de hele afdeling', 'De rode dagen bespreken die de plantmanager zelf opvallen', 'De reden noteren, hulp regelen en bij herhaling een actie'],
-          answer: 'De reden noteren, hulp regelen en bij herhaling een actie',
-          why: 'Zo wordt een rode dag gewoon nieuws. Eén gemiste dag start geen zoektocht; herhaling wel een actie.',
+          q: 'Een teamleider hangt een bord waarop zijn ploeg elke dag zet of het doel is gehaald. Een gemiste dag is rood. Wat spreekt hij het beste af voor zo’n dag?',
+          options: ['Meteen grondig uitzoeken waarom het doel niet is gehaald', 'De ploeg de rode dag zelf laten uitleggen aan de hele afdeling', 'De rode dagen bespreken die de plantmanager zelf opvallen', 'De reden noteren, hulp regelen, en actie als die terugkomt'],
+          answer: 'De reden noteren, hulp regelen, en actie als die terugkomt',
+          why: 'Zo wordt een rode dag gewoon nieuws. Eén gemiste dag start geen zoektocht; komt dezelfde reden terug, dan wel een actie met een eigenaar.',
         },
         {
           q: 'Een teamleider zegt: “Ik wil best open zijn over rood, maar dan krijg ik op mijn kop van mijn baas.” Wat doe je?',
@@ -634,7 +638,7 @@ export default {
           why: 'Hij vertelde het aan jou, dus vraag je het hem eerst. Daarna kan je projectleider er met de opdrachtgever over praten. Een belofte aan het team die zijn baas breekt, maakt het erger.',
         },
         {
-          q: 'Na een week zie je dat mensen over rode cijfers zwijgen. Wat schrijf je in je advies aan je projectleider?',
+          q: 'Je klant wil een prestatiebord. Na een week zie je dat mensen zwijgen over rode cijfers. Welk advies geef je je eigen projectleider?',
           options: ['Kleiner of nog niet, met twee dingen die je zelf hebt gezien', 'Doorgaan, want meten brengt de cultuur vanzelf in beweging', 'Nog niet, omdat de plantmanager te streng is voor iedereen', 'Doorgaan, als de teamleiders maar beloven niet te schreeuwen'],
           answer: 'Kleiner of nog niet, met twee dingen die je zelf hebt gezien',
           why: 'Een waarneming kan je projectleider bespreken. Een oordeel over een persoon sluit het gesprek.',
@@ -649,28 +653,28 @@ export default {
           why: 'Een reden melden en hulp vragen zijn juist tekenen dat melden veilig voelt.',
         },
         {
-          q: 'Koppel elke situatie op het dagbord of bij een weekcijfer aan wat je doet.',
+          q: 'Een ploeg houdt per dag en per week bij of de doelen zijn gehaald. Koppel elke situatie aan wat je doet.',
           kind: 'match',
           pairs: [
             ['Een weekcijfer dat al maanden te laag ligt', 'Een verbeterproject voorstellen'],
-            ['Een reden komt steeds terug', 'Actie met een eigenaar'],
-            ['Een ernstig veiligheidsincident', 'Altijd onderzoeken'],
-            ['Een rood weekcijfer, geen actiegrens geraakt, geen signaal', 'Noteren: binnen de gewone schommeling'],
+            ['Gemiste dagen hebben steeds dezelfde reden', 'Er een actie met een eigenaar van maken'],
+            ['Een ernstig veiligheidsincident', 'Dit ene geval meteen onderzoeken'],
+            ['Eén week is rood, zonder dat een afgesproken grens is geraakt of iets ongewoons te zien is', 'Noteren en nog geen oorzaak zoeken'],
           ],
-          why: 'Elk rood cijfer krijgt een antwoord dat erbij past, en nooit een verwijt.',
+          why: 'Een laag niveau vraagt een project, herhaling een actie, een ernstig geval onderzoek, en gewone schommeling alleen een notitie. Nooit een verwijt.',
         },
         {
           kind: 'best',
-          q: 'Je vraagt de teamleider of je projectleider over zijn baas mag praten. Hij zegt: “Liever niet, dan weet hij dat het van mij komt.” Wat is het beste vervolg?',
-          options: ['Het toch doorgeven, want zonder steun van boven lukt het niet', 'Er niets meer over zeggen en de proef gewoon door laten lopen', 'Hem vragen om het dan zelf met zijn baas te gaan bespreken', 'Alleen doorgeven wat je zelf in het weekoverleg zag gebeuren'],
+          q: 'Je zit bij de klant in het weekoverleg. Een teamleider vertelt je dat zijn baas hem bij rode cijfers op zijn kop geeft. Je vraagt of je projectleider dat met de klant mag bespreken. Hij zegt: “Liever niet, dan weet mijn baas dat het van mij komt.” Wat is het beste vervolg?',
+          options: ['Het toch doorgeven, want zonder steun van boven lukt het niet', 'Het laten rusten en gewoon doorgaan met je werk', 'Hem vragen om het dan zelf met zijn baas te gaan bespreken', 'Alleen doorgeven wat je zelf in het weekoverleg zag gebeuren'],
           answer: 'Alleen doorgeven wat je zelf in het weekoverleg zag gebeuren',
           close: 'Hem vragen om het dan zelf met zijn baas te gaan bespreken',
           why: 'Wat je zelf zag, mag je projectleider weten; zijn verhaal blijft bij jou. Het toch doorgeven breekt zijn vertrouwen. Zelf met zijn baas praten kan, maar dan loopt hij het risico.',
         },
         {
-          q: 'Zet de stappen van je advies in de goede volgorde.',
+          q: 'Een klant wil een bord met rode en groene cijfers. Jij moet adviseren of dat nu kan. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Kijk de eerste week wat er bij rood gebeurt', 'Kies doorgaan, kleiner of nog niet', 'Leg het advies aan je projectleider voor'],
+          items: ['Kijk een week wat er gebeurt als iets niet gehaald is', 'Kies op grond daarvan: doorgaan, kleiner of nog niet', 'Leg die keuze aan je projectleider voor'],
           why: 'Eerst waarnemen, dan kiezen, dan voorleggen aan wie mee beslist.',
         },
       ],

@@ -1588,7 +1588,7 @@ export default {
           hint: 'Stel dat je de notulen een maand later leest. Welk deel zoek je dan op?',
           options: ['Wie wat zei, zodat later te herleiden is hoe het besluit viel', 'De slides en de cijfers die in het overleg zijn getoond', 'De besluiten en de acties, met een eigenaar en een datum erbij', 'De agenda van het volgende overleg met de voorbereiding per persoon'],
           answer: 'De besluiten en de acties, met een eigenaar en een datum erbij',
-          why: 'Morgen wil iedereen maar één ding weten: wat is er besloten en wat moet ik doen? Staat dat in vijf regels, dan leest men het. In een verslag van wie wat zei, zoekt niemand dat terug.',
+          why: 'Morgen wil iedereen maar één ding weten: wat is er besloten en wat moet ik doen? Staat dat in vijf regels, dan leest men het. In een verslag van wie wat zei, zoekt niemand dat terug. Zes kantjes notulen worden vooral heel zorgvuldig bewaard.',
         },
         {
           q: 'Je hebt voor de stuurgroep drie informatiepunten en één besluit. Waar horen de informatiepunten thuis?',

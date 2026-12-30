@@ -1,5 +1,5 @@
 // Makes cheat-sheet.html: the two example sheets as phone screens, one file with the fonts inside.
-// Run: node docs/superpowers/specs/cheat-sheet/build.mjs   (after a change to eng.flow.js, pm.intake.js or this file)
+// Run: node docs/superpowers/specs/cheat-sheet/build.mjs   (after a change to src/content/courses/sheets/eng.flow.js, pm.intake.js or this file)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -8,7 +8,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../../../..');
 const { metaOf } = await import(pathToFileURL(resolve(root, 'src/content/courses/index.js')).href);
 const sheets = {};
-for (const id of ['eng.flow', 'pm.intake']) sheets[id] = (await import(pathToFileURL(resolve(here, `${id}.js`)).href)).default;
+for (const id of ['eng.flow', 'pm.intake']) sheets[id] = (await import(pathToFileURL(resolve(root, `src/content/courses/sheets/${id}.js`)).href)).default;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const font = (f) => `url(data:font/woff2;base64,${readFileSync(resolve(root, 'fonts', f)).toString('base64')})`;

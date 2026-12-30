@@ -2384,12 +2384,12 @@ export default {
           why: 'A vote against by a permanent member blocks, however large the majority. A vote against by another member does not block. Without nine votes in favour nothing passes.',
         },
         {
-          q: 'A friend asks what NATO’s Article 5 does and does not do. Which sentences are right according to NATO itself? Choose all the right answers.',
+          q: 'NATO’s Article 5 is about help when a member is attacked. Which sentences are right, according to NATO itself? Choose all the right answers.',
           kind: 'all',
-          hint: 'Go through who must, what it may be and how often it has happened.',
-          options: ['A permanent member can stop the help with a veto', 'Each member chooses what action is needed', 'Each member must help the one attacked', 'Each member then has to join the fighting', 'An attack on one member counts as an attack on all', 'The help can also be without weapons'],
-          answers: ['Each member must help the one attacked', 'Each member chooses what action is needed', 'The help can also be without weapons', 'An attack on one member counts as an attack on all'],
-          why: 'The duty is to help, and each country chooses the form. NATO has no veto by that name, and joining the fighting is not required: help may also be something else.',
+          hint: 'Go through who must help, what the help may be, and who decides on that.',
+          options: ['One member can forbid the help with a veto', 'Each member chooses what action is needed', 'Each member must help the one attacked', 'Each member then has to fight too', 'An attack on one is an attack on all', 'The help can also be without weapons'],
+          answers: ['Each member must help the one attacked', 'Each member chooses what action is needed', 'The help can also be without weapons', 'An attack on one is an attack on all'],
+          why: 'Each country must help and chooses how, so it does not have to fight. A joint NATO decision needs everyone to agree, but no member can forbid another to help.',
         },
         {
           q: 'At the table you hear four sentences about NATO (as of December 2026). Which one is a fixed rule and not a forecast?',
@@ -2417,6 +2417,7 @@ export default {
     },
     {
       id: 'world.power.war',
+      sober: true,
       gist: 'War costs both sides dearly, so ask what each does not know, does not trust or does out of fear.',
       title: 'Why wars start and end',
       pre: [
@@ -2797,6 +2798,7 @@ export default {
     },
     {
       id: 'world.power.wartypes',
+      sober: true,
       gist: 'Conflict, war, ceasefire and peace are four different things, and it matters who picks the word.',
       title: 'What we call a war',
       pre: [
@@ -2962,6 +2964,7 @@ export default {
     },
     {
       id: 'world.power.closed',
+      sober: true,
       gist: 'A war stops through victory, a ceasefire or an agreement, or the fighting just fades out, and the question behind it usually stays open.',
       title: 'Three wars that are over',
       pre: [
@@ -3136,6 +3139,7 @@ export default {
     },
     {
       id: 'world.power.today',
+      sober: true,
       gist: 'With a war of today, look at what differs from before and what stayed the same, before saying everything is new.',
       title: 'The wars of today',
       pre: [
@@ -3328,6 +3332,7 @@ export default {
     },
     {
       id: 'world.power.warnews',
+      sober: true,
       gist: 'With every figure and every cause in war news, you can ask who says it, how they know, and which word they use.',
       title: 'Reading war news',
       pre: [

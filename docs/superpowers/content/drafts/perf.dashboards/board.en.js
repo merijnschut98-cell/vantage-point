@@ -71,7 +71,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Made-up example. The press section of a parts manufacturer. On Tuesday morning the team lead reads Monday’s board aloud, row by row: the status (number, plan, trend) and the action.\n\nSafety, accidents: 0, plan 0, steady. Action: none.\nQuality, rejected parts: 5, plan 2, red, rising. Action: “die shifted, Ali resets it at 10:00”.\nDelivery, crates: 46, plan 50, red, steady. Action: “steel late, Noor calls at 9:00”.\nCost, hours of overtime: 4, plan 6, falling. Action: none.\n\nWith rejects and overtime, lower is better. That is why 5 against a plan of 2 is red, and 4 against a plan of 6 is not. More on this is in “Showing variances”.',
+            text: 'Made-up example. The press section of a parts manufacturer. On Tuesday morning the team leader reads Monday’s board aloud, row by row: the status (number, plan, trend) and the action.\n\nSafety, accidents: 0, plan 0, steady. Action: none.\nQuality, rejected parts: 5, plan 2, red, rising. Action: “die shifted, Ali resets it at 10:00”.\nDelivery, crates: 46, plan 50, red, steady. Action: “steel late, Noor calls at 9:00”.\nCost, hours of overtime: 4, plan 6, falling. Action: none.\n\nWith rejects and overtime, lower is better. That is why 5 against a plan of 2 is red, and 4 against a plan of 6 is not. More on this is in “Showing variances”.',
           },
           ask: ['r2', 'c1'],
         },
@@ -107,7 +107,7 @@ export default {
           why: 'What came out is the number, what was agreed is the plan, the direction over weeks is the trend, and who does what is the action.',
         },
         {
-          q: 'A team has orders on time, rejects and overtime on its board. Which of the four areas is missing?',
+          q: 'A team tracks on its board: orders on time, rejected items and overtime. Which subject that belongs on a team board is missing?',
           options: [
             'Safety: nothing is about injury or danger',
             'Cost: there is no amount in euros anywhere',
@@ -119,18 +119,18 @@ export default {
         },
         {
           kind: 'order',
-          q: 'At a grid operator you read the delivery row aloud. Put the sentences in the reading order of the lesson.',
+          q: 'At a grid operator you read the delivery row on the team board aloud, about installing meters. Put your sentences in an order that someone without the board can follow.',
           items: [
             '“31 meters were installed yesterday.”',
-            '“35 had been agreed.”',
-            '“That has been slipping for three weeks.”',
-            '“Daan picks up the missing meters at 10:00.”',
+            '“That is four fewer than the 35 that had been agreed.”',
+            '“That shortfall has been growing a little for three weeks.”',
+            '“Because the shortfall is growing, Daan finds out why at 10:00.”',
           ],
-          why: 'First the number, then the plan, then the trend and last the action.',
+          why: 'First the number, then the plan beside it, then the trend of the gap and last the action that follows from it.',
         },
         {
           kind: 'all',
-          q: 'Which things at a packing table are abnormal? Choose all that are right.',
+          q: 'You walk past a packing table and look for anything that is not as it should be. Which things are abnormal? Choose all that are right.',
           options: [
             '30 boxes were packed and the plan was 40',
             '40 boxes were packed and the plan was 40',
@@ -148,7 +148,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A forklift nearly hit someone, so a load left late. Under delivery the team lead writes: “load late, near collision”. What do you suggest?',
+          q: 'A team board has fixed rows, such as safety, delivery and cost. A forklift nearly hit someone, so a load left late. In the delivery row the team leader writes: “load late, near collision”. What do you suggest?',
           options: [
             '“Leave it like that, the late load came from that event.”',
             '“Put it under cost, because late delivery costs money.”',
@@ -159,7 +159,7 @@ export default {
           why: 'A near miss belongs under safety and stands on its own. As an aside to a late load it gets too little attention. Do not wait for the board: report it to the supervisor on the floor at once.',
         },
         {
-          q: 'At the board the team lead starts with: “Noor calls the supplier.” A new colleague asks: “What for?” What should she have said first?',
+          q: 'At the board the team leader starts with: “Noor calls the supplier.” A new colleague asks: “What for?” What should she have said first?',
           options: [
             'Who in the team had missed the delivery',
             'What came out and what had been agreed',
@@ -182,24 +182,24 @@ export default {
         },
       ],
       situation: {
-        scene: 'Made-up situation. At a depot of a grid operator a new mechanic stands in front of the team board. “All those boxes,” he says, “what am I supposed to do with them?” The team lead is away for a moment.',
+        scene: 'Made-up situation. At a depot of a grid operator a new mechanic stands in front of the team board. “All those boxes,” he says, “what am I supposed to do with them?” The team leader is away for a moment.',
         ask: 'What do you explain?',
-        model: 'The board belongs to your team, for the work you are doing now. We start at the top with safety. In each row you see what came out, what was meant to, how the last weeks went and who is doing something about it. Look, under delivery: 18 jobs, 20 planned, and Kim is sorting out the material. What you put on the board is best checked with your team lead.',
+        model: 'The board belongs to your team, for the work you are doing now. We start at the top with safety. In each row you see what came out, what was meant to, how the last weeks went and who is doing something about it. Look, under delivery: 18 jobs, 20 planned, and Kim is sorting out the material. What you put on the board is best checked with your team leader.',
         rubric: [
           'Explains the rows and the reading order in plain words',
           'Shows it on one row of the board',
-          'Points to the team lead for what this team has agreed',
+          'Points to the team leader for what this team has agreed',
         ],
         pushback: {
           lines: [
             'That board is for the boss, surely, not for me.',
             'And if something goes red because of me, do I get a telling-off?',
           ],
-          model: 'You are the first to know what got in the way, so it is yours too. Red means the plan was not met, not that someone did something wrong. How your team deals with red is for your team lead to say. Shall we ask him together later?',
+          model: 'You are the first to know what got in the way, so it is yours too. Red means the plan was not met, not that someone did something wrong. How your team deals with red is for your team leader to say. Shall we ask him together later?',
           rubric: [
             'Explains why the board is the mechanic’s too',
             'Says what red does and does not mean',
-            'Promises nothing for the team lead and suggests asking him',
+            'Promises nothing for the team leader and suggests asking him',
           ],
         },
       },
@@ -251,6 +251,7 @@ export default {
             'Each day is marked red or green against the target. The rule that makes it work: every red has an action or a note next to it.\n\nAnything serious, such as a safety incident, is always looked into, red or not.\n\nMissed hour or day: write the reason next to it; if it keeps coming back, it becomes an action with an owner. Limits and signals are in “Where do you set the action line?” and “Signals and noise in the review”.',
             'Weekly or monthly KPI:\n• Action line crossed, do what was agreed.\n• Otherwise: is there a signal? Yes: check the count, then find the cause. No: note “within normal variation, no action this week” (or: this month).\n• No chart with limits yet, or fewer than about ten points: “too early to tell”, with who arranges the chart and when you look again.\n• Level not good enough, signal or not: improvement project.',
           ],
+          model: { id: 'perf.dashboards.board.red', after: 1 },
           why: [
             'You still know a reason when it has just happened, and someone can still help. A week later it is guesswork.',
             'One red week can be chance. Whoever still looks for a cause in it changes something that was not broken.',
@@ -284,7 +285,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Made-up example. An assembly cell works to a takt of 1.5 minutes per unit. Every hour the team lead fills in plan, actual and reason.\n\nHour 7–8, no break: plan 60 / 1.5 = 40, actual 38. Reason: “jig changed”.\nHour 8–9: plan 40, actual 29. Reason: “waiting for housings”, the third time this week. At 8:45 the cell stands still and the team lead calls logistics; at 9:04 the housings arrive.\nHour 9–10, 15-minute break: plan 45 / 1.5 = 30, actual 27. Reason: “started at 9:04”.\n\nThe assembly cell per hour, plan and actual: 40 and 38, 40 and 29, 30 and 27. Together 94 of 110, so 16 behind. At the 10:00 meeting the action list gets: “Housings at the cell by 6:45, check for a week. Owner: logistics lead.”',
+            text: 'Made-up example. An assembly cell works to a takt of 1.5 minutes per unit. Every hour the team leader fills in plan, actual and reason.\n\nHour 7–8, no break: plan 60 / 1.5 = 40, actual 38. Reason: “jig changed”.\nHour 8–9: plan 40, actual 29. Reason: “waiting for housings”, the third time this week. At 8:45 the cell stands still and the team leader calls logistics; at 9:04 the housings arrive.\nHour 9–10, 15-minute break: plan 45 / 1.5 = 30, actual 27. Reason: “started at 9:04”.\n\nThe assembly cell per hour, plan and actual: 40 and 38, 40 and 29, 30 and 27. Together 94 of 110, so 16 behind. At the 10:00 meeting the action list gets: “Housings at the cell by 6:45, check for a week. Owner: logistics lead.”',
             split: 'The assembly cell per hour, plan',
           },
           ask: ['r0', 'r3'],
@@ -296,6 +297,7 @@ export default {
             'Mann names four elements of lean management: leader standard work, visual controls, daily accountability and leadership discipline. The board is a visual control: it shows normal against abnormal at a glance. On its own it is wallpaper; it works only if leaders look at it at fixed times and follow up the actions.\n\nThe other elements are in Land (Leader standard work and the gemba walk).',
             'In practice it looks like this.\n• Leader standard work: the manager has a fixed round.\n• Daily accountability: whoever has an action says where it stands.\n• Discipline: the round happens when it is busy too.\n\nAt the board the manager asks about the work and the actions, not about who got it wrong.',
           ],
+          model: { id: 'perf.dashboards.board.leaders', after: 1 },
           why: [
             'A team stops writing things down if nothing happens with the reasons. Following up shows that filling in is worth it.',
             'A manager who looks for a culprit at the board gets vague reasons next time.',
@@ -327,7 +329,7 @@ export default {
       said: 'What you hear in projects: “If you have to explain the board, it isn’t working yet.”',
       recall: [
         {
-          q: 'A cell runs to a takt of 2 minutes per part. The hour from 9:00 to 10:00 includes a 10-minute break. How many parts should the hour-by-hour chart plan for that hour?',
+          q: 'In a work cell one part has to be ready every 2 minutes to keep up with the customer, the takt. The board shows the planned parts for each hour. From 9:00 to 10:00 there is a 10-minute break. How many parts do you plan for that hour?',
           number: 25,
           tolerance: 0.5,
           unit: 'parts',
@@ -354,7 +356,7 @@ export default {
           why: 'If you write down 34 yourself where 40 was planned, you wonder what caused it. You can still do something about it that hour, or ask for help. A screen fills itself in, and then sometimes nobody looks for a whole shift. The machine does usually count more accurately.',
         },
         {
-          q: 'On a board, a missed hour has the note “within normal variation”. The red weekly complaints figure has the note “it was a busy week”. That figure shows no signal, the action line was not crossed and the level is good enough. What do you tell the team?',
+          q: 'On a team board, an hour you missed this morning has the note “normal variation”. The red weekly complaints figure has the note “busy week”. That figure is not unusual, stays under the action line and the level is good enough. What do you tell the team?',
           options: [
             '“Well done, because both misses have a note next to them.”',
             '“Put an action with an owner next to the weekly figure too.”',
@@ -362,7 +364,7 @@ export default {
             '“Turn it round: a reason for the hour, not for the week.”',
           ],
           answer: '“Turn it round: a reason for the hour, not for the week.”',
-          why: 'The team still knows why it missed an hour, so you write that down. For a weekly figure without a signal, “busy week” is a guess. The note there is: “within normal variation, no action this week”.',
+          why: 'The team still knows why it missed an hour, so you write that down. When a weekly figure is not unusual, “busy week” is a guess. The note there is: “within normal variation, no action this week”.',
         },
         {
           q: 'A manager comes to the board at a fixed time every morning, reads the reasons, nods and walks on. At first the team wrote down exactly what went wrong. Now it only says “breakdown”. What do you suggest to the manager?',
@@ -377,7 +379,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'A customer service board shows “errors per employee”, with names. The team lead wants to steer more sharply that way. Your project lead asks what you both propose. What is best?',
+          q: 'A customer service board shows “errors per employee”, with names. The team leader wants to steer more sharply that way. Your project lead asks what you both propose. What is best?',
           options: [
             'Swap the names for numbers, so that nobody reads them by name',
             'Keep the list and mark the three best ones in green',
@@ -386,12 +388,12 @@ export default {
           ],
           answer: 'Track errors by type and discuss someone’s work in private',
           close: 'Swap the names for numbers, so that nobody reads them by name',
-          why: 'By type of error the team can steer without putting anyone on show, and the team lead discusses someone’s work with that person alone. With numbers, in a small team it often stays clear who is who.',
+          why: 'By type of error the team can steer without putting anyone on show, and the team leader discusses someone’s work with that person alone. With numbers, in a small team it often stays clear who is who.',
         },
       ],
       practice: [
         {
-          q: 'A team lead asks whether their board can be read in about a minute. How do you test that?',
+          q: 'A team leader asks whether their board can be read in about a minute. How do you test that?',
           options: [
             'Have someone from another team tell you where it is behind now',
             'Ask the team itself whether the board is clear enough to them',
@@ -403,7 +405,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A packing team has red boxes. No action line was crossed. Which of these have a note that will do? Choose all that are right.',
+          q: 'A packing team writes a note next to every red box, where a target was missed. No number is over the action line. A signal is an outlier or pattern that chance does not explain. Which notes will do? Choose all that are right.',
           options: [
             'Hour 9–10 red: “out of tape, Sam gets new rolls at 10:00”',
             'Tuesday: “we should pay more attention next time”',
@@ -420,7 +422,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match what you see in a factory to the element of lean management.',
+          q: 'Lean also asks something of the way managers lead. This is called lean management and it has four elements. Match what you see in a factory to the element it shows.',
           pairs: [
             ['The manager’s card says: 8:30 line 2, 8:45 warehouse', 'Leader standard work'],
             ['On the tool board an empty spot stands out at once', 'Visual control'],
@@ -452,7 +454,7 @@ export default {
         model: 'I’d keep the screens, but cut what the team sees to four or five numbers, with plan against actual for today and a trend. I’d ask the team leaders what they use the paper list for and build that in. Then add what the screens lack: a place for the reason and the action next to every red, filled in by the team. Test it on one line for four weeks and ask the team leaders whether it helps.',
         rubric: [
           'Builds on the investment instead of dismissing it',
-          'Cuts the content to what the team steers on and adds reasons and actions',
+          'Cuts the content to what the team steers by and adds reasons and actions',
           'Involves the team leaders and tests on one line',
         ],
         pushback: {
@@ -495,7 +497,7 @@ export default {
       title: 'Wall, screen or phone?',
       pre: [
         {
-          q: 'Six mechanics work at customers all day and rarely come to the depot. The team lead wants a board on the wall there. What is your first concern?',
+          q: 'Six mechanics work at customers all day and rarely come to the depot. The team leader wants a board on the wall there. What is your first concern?',
           options: [
             'A whiteboard looks old-fashioned next to a screen',
             'The mechanics rarely see it, so who will use it?',
@@ -514,6 +516,7 @@ export default {
             'Wall, screen or phone? Ask three questions first:\n1. Who has to see it, and where are they then?\n2. Who writes on it?\n3. How fast does it have to change?\n\nA team in one place that writes for itself is well served by a wall board. If a number changes every minute from a system, a screen is the obvious choice. If the team is out on the road, the phone becomes an option.',
             'Experts disagree about screens and whiteboards. A screen is current and saves writing. A board the team fills in itself gives ownership. Both come from experience, not from hard evidence. The difference from a management report is in “Shop-floor screen or management report”.',
           ],
+          model: { id: 'perf.dashboards.alive.three', after: 1 },
           why: [
             'The form follows from the use. Start with the device and you find out later that the people cannot get to it.',
             'Make the evidence bigger than it is and you cannot live up to it later with the client.',
@@ -570,8 +573,9 @@ export default {
           id: 'repair',
           title: 'Repair or stop',
           teach: [
-            'There are three ways out.\n• Repair: the decision still exists, but a fixed moment or an owner is missing.\n• Shrink: a few numbers are needed, the rest are not.\n• Stop: nobody decides anything with it any more.\n\nYou do not choose that alone. The team and its team lead decide. You bring what you saw, together with your project lead. For a dashboard that can go, see “Whose dashboard is it?”.',
+            'There are three ways out.\n• Repair: the decision still exists, but a fixed moment or an owner is missing.\n• Shrink: a few numbers are needed, the rest are not.\n• Stop: nobody decides anything with it any more.\n\nYou do not choose that alone. The team and its team leader decide. You bring what you saw, together with your project lead. For a dashboard that can go, see “Whose dashboard is it?”.',
           ],
+          model: { id: 'perf.dashboards.alive.repair', after: 0 },
           why: [
             'They do the work and have to carry on with it. A board removed or done up from outside is once again not theirs.',
           ],
@@ -588,7 +592,7 @@ export default {
             kind: 'faded',
             text: 'Made-up example. A maintenance team of a grid operator, today 24 March. The wall board shows for each row the date and the note or action:\nSafety: 2 March, empty.\nQuality: 2 March, red, no note.\nDelivery: 2 March, “check generator”, no owner.\nStill, every morning the team does share out the work, at the coffee table and without the board.',
             ask: 'Repair, shrink or stop? What do you propose, and to whom?',
-            reveal: 'The decision still exists: who goes where today. So propose shrinking and repairing: only what they need to share out the work, plus safety, at the coffee table, with a name at each action. You put this forward with your project lead. Team lead and team choose. Agree to look at it together after four weeks.',
+            reveal: 'The decision still exists: who goes where today. So propose shrinking and repairing: only what they need to share out the work, plus safety, at the coffee table, with a name at each action. You put this forward with your project lead. Team leader and team choose. Agree to look at it together after four weeks.',
           },
           ask: ['r4', 'c3'],
         },
@@ -646,13 +650,13 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Three boards have stalled. Match each board to the proposal that you and your project lead put to the team and its team lead.',
+          q: 'Three team boards no longer work as intended. Match each board to what you and your project lead propose to the team and its team leader.',
           pairs: [
             ['The team still shares out work at the board, but nobody has filled it in since Ria left', 'Repair'],
             ['The delivery row is discussed every day, the six charts below it never', 'Shrink'],
             ['The line has closed and the people now work with the board in hall 2', 'Stop'],
           ],
-          why: 'Where work is still shared out at the board, the decision still exists and an owner is missing. Where only one row is discussed, only part of it is needed. With the closed line nobody decides anything with it any more. The team and its team lead choose.',
+          why: 'Where work is still shared out at the board, the decision still exists and an owner is missing. Where only one row is discussed, only part of it is needed. With the closed line nobody decides anything with it any more. The team and its team leader choose.',
         },
       ],
       practice: [
@@ -679,7 +683,7 @@ export default {
           why: 'If it was not agreed, everyone thinks someone else is doing it. A machine often does not know the reason, a larger screen fills no sheet, and asking who left lines empty looks for a culprit.',
         },
         {
-          q: 'A board has not been updated for three weeks. The manager says: “That team lead is simply sloppy.” What do you tell him?',
+          q: 'A board has not been updated for three weeks. The manager says: “That team leader is simply sloppy.” What do you tell him?',
           options: [
             '“I think so too, I will take it up with him today.”',
             '“No, it is the board, which is badly designed.”',
@@ -691,7 +695,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'In an office the team discusses two of the eight numbers every Monday. The other six have been blank for weeks. What is the best proposal to team and team lead?',
+          q: 'In an office the team discusses two of the eight numbers every Monday. The other six have been blank for weeks. What is the best proposal to team and team leader?',
           options: [
             'Cut back to what they discuss, and check whether anything is missed',
             'Give the blank rows owners who will start filling them in again',
@@ -706,10 +710,10 @@ export default {
       situation: {
         scene: 'Made-up situation. At a parts manufacturer a team board has not been updated for four weeks. The plant manager says to you: “Get rid of that thing, or make sure they fill it in.”',
         ask: 'What do you say?',
-        model: 'I can see it has stalled too. Before we do anything, I want to know whether the team still takes a decision with it. I will ask the team lead and his people, together with my project lead. Then they choose what it becomes: repaired, smaller or stopped. Could you be there when they choose?',
+        model: 'I can see it has stalled too. Before we do anything, I want to know whether the team still takes a decision with it. I will ask the team leader and his people, together with my project lead. Then they choose what it becomes: repaired, smaller or stopped. Could you be there when they choose?',
         rubric: [
           'Takes the plant manager’s concern seriously',
-          'First asks team and team lead what the board still does',
+          'First asks team and team leader what the board still does',
           'Leaves the choice with them and names the project lead',
         ],
         pushback: {
@@ -784,7 +788,7 @@ export default {
           id: 'omit',
           title: 'What you leave out, yet mention',
           teach: [
-            'You leave a lot out, and that is fine. What would change the picture, you do mention. A total that rises while one team drops is such a thing.\n\nName the team, not people, and do not say it works badly if you do not know that. Discuss it with the team lead beforehand, so he does not hear it first in the room. What a number can hide is in “Who owns the definition?”.',
+            'You leave a lot out, and that is fine. What would change the picture, you do mention. A total that rises while one team drops is such a thing.\n\nName the team, not people, and do not say it works badly if you do not know that. Discuss it with the team leader beforehand, so he does not hear it first in the room. What a number can hide is in “Who owns the definition?”.',
           ],
           why: ['If senior management finds out later for themselves, they will stop trusting your other numbers too.'],
           simpler: [
@@ -804,9 +808,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Made-up example. A grid operator with three teams. From January to June connections on time went up from 82 to 89 percent for all of them together; the target is 90. Team South, which does about a sixth of the work, dropped from 85 to 74. The team lead of South says a mechanic has been missing since April. North has one to spare for a while.',
+            text: 'Made-up example. A grid operator with three teams. From January to June connections on time went up from 82 to 89 percent for all of them together; the target is 90. Team South, which does about a sixth of the work, dropped from 85 to 74. The team leader of South says a mechanic has been missing since April. North has one to spare for a while.',
             ask: 'What title do you put above it, what do you mention with it and what do you ask?',
-            reveal: 'Title: “On time up from 82 to 89 percent, target 90”. Mention: “South dropped from 85 to 74; its team lead has been a mechanic short since April.” Question, if the team leads and your project lead agree: “May a mechanic from North work in South until September? We will then come back with the figures.” Also say that six months is too few to call the rise, or South’s drop, lasting. The request rests on the mechanic who is missing, not on that one figure.',
+            reveal: 'Title: “On time up from 82 to 89 percent, target 90”. Mention: “South dropped from 85 to 74; its team leader has been a mechanic short since April.” Question, if the team leaders and your project lead agree: “May a mechanic from North work in South until September? We will then come back with the figures.” Also say that six months is too few to call the rise, or South’s drop, lasting. The request rests on the mechanic who is missing, not on that one figure.',
           },
           ask: ['r3'],
         },
@@ -816,6 +820,7 @@ export default {
           teach: [
             'Say yourself what your chart cannot carry, before a director reads too much into it. Six monthly points are too few to say whether something is lasting (“Signals and noise in the review”). A line that rises does not say why either.\n\nIf you want to correct someone else’s figure, see “The comparison senior management makes”.',
           ],
+          model: { id: 'perf.dashboards.story.cannot', after: 0 },
           why: ['A director decides on what he thinks he sees. If nobody names the limit, policy gets built on chance.'],
           simpler: [
             'Think of a photo of a laughing child. You see that it is laughing, not why, and not whether it was cheerful the rest of the day.',
@@ -852,11 +857,11 @@ export default {
           options: [
             'Leave it out, as the title and the chart are about the numbers',
             'Put it at the back, in case one of the directors asks about it',
-            'Discuss it with the team lead, and otherwise keep it out of the story',
+            'Discuss it with the team leader, and otherwise keep it out of the story',
             'Mention it in one sentence, as it changes how people read the rise',
           ],
           answer: 'Mention it in one sentence, as it changes how people read the rise',
-          why: 'More requests handled sounds good, until you hear that customers wait longer. One sentence is enough. The team lead hears it first, but then senior management hears it too.',
+          why: 'More requests handled sounds good, until you hear that customers wait longer. One sentence is enough. The team leader hears it first, but then senior management hears it too.',
         },
         {
           q: 'A planner from another team is helping with maintenance planning until October. You and your project lead want him to stay longer. Which closing line of your presentation fits that?',
@@ -883,7 +888,7 @@ export default {
       ],
       practice: [
         {
-          q: 'While rehearsing, your project lead asks whether the other three charts should go in after all, “so they see how hard we worked”. What do you suggest?',
+          q: 'You are presenting to senior management with one chart that carries your message, and you have made three more. While you rehearse, your project lead asks whether those should go in too, “so they see how hard we worked”. What do you suggest?',
           options: [
             'The four on one slide, small and side by side, to be complete',
             'Four slides in a row, with the most important one first',
@@ -925,11 +930,11 @@ export default {
       situation: {
         scene: 'Made-up situation. In three days you present with your project lead to senior management of a grid operator. The total looks good, team South dropped. The regional manager says: “Leave South out, it only distracts.”',
         ask: 'What do you say?',
-        model: 'I understand you want the good news to come across clearly, and the rise stays the title. But South changes the picture: if a team drops from 85 to 74 and they hear it later, they will doubt everything. I suggest one sentence, about the team, with what is going on and what we ask. May I draft it beforehand with South’s team lead and my project lead?',
+        model: 'I understand you want the good news to come across clearly, and the rise stays the title. But South changes the picture: if a team drops from 85 to 74 and they hear it later, they will doubt everything. I suggest one sentence, about the team, with what is going on and what we ask. May I draft it beforehand with South’s team leader and my project lead?',
         rubric: [
           'Keeps the good message standing',
           'Explains why South is mentioned all the same, without names',
-          'Involves the team lead and the project lead beforehand',
+          'Involves the team leader and the project lead beforehand',
         ],
         pushback: {
           lines: [

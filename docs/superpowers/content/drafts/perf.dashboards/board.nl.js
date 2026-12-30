@@ -107,7 +107,7 @@ export default {
           why: 'Wat eruit kwam is het cijfer, wat was afgesproken het plan, de richting over weken de trend, en wie wat doet de actie.',
         },
         {
-          q: 'Een team heeft op zijn bord orders op tijd, afkeur en overuren. Welk van de vier gebieden ontbreekt?',
+          q: 'Een team houdt op zijn bord bij: orders op tijd, afgekeurde stuks en overuren. Welk onderwerp dat op een teambord hoort, ontbreekt?',
           options: [
             'Veiligheid: er staat niets over letsel of gevaar',
             'Kosten: er staat nergens een bedrag in euro’s',
@@ -119,18 +119,18 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Bij een netbeheerder lees je de rij Levering hardop voor. Zet de zinnen in de leesvolgorde van de les.',
+          q: 'Bij een netbeheerder lees je op het teambord de rij Levering hardop voor, over het plaatsen van meters. Zet je zinnen in een volgorde die iemand zonder het bord kan volgen.',
           items: [
             '“Gisteren zijn er 31 meters geplaatst.”',
-            '“Afgesproken waren er 35.”',
-            '“Dat loopt al drie weken iets terug.”',
-            '“Daan haalt om 10:00 de ontbrekende meters op.”',
+            '“Dat zijn er vier minder dan de 35 die waren afgesproken.”',
+            '“Dat tekort wordt al drie weken iets groter.”',
+            '“Omdat het tekort groeit, zoekt Daan om 10:00 uit waarom.”',
           ],
-          why: 'Eerst het cijfer, dan het plan, dan de trend en als laatste de actie.',
+          why: 'Eerst het cijfer, dan het plan ernaast, dan de trend van het verschil en als laatste de actie die daaruit volgt.',
         },
         {
           kind: 'all',
-          q: 'Welke dingen bij een inpaktafel zijn afwijkend? Kies alle juiste antwoorden.',
+          q: 'Je loopt langs een inpaktafel en let op wat anders is dan het hoort te zijn. Welke dingen wijken af? Kies alle juiste antwoorden.',
           options: [
             'Er zijn 30 dozen ingepakt en het plan was 40',
             'Er zijn 40 dozen ingepakt en het plan was 40',
@@ -148,7 +148,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een heftruck reed bijna iemand aan, waardoor een vracht te laat vertrok. De teamleider schrijft bij Levering: “vracht laat, bijna-aanrijding”. Wat stel je voor?',
+          q: 'Een teambord heeft vaste rijen, zoals Veiligheid, Levering en Kosten. Een heftruck reed bijna iemand aan, waardoor een vracht te laat vertrok. De teamleider schrijft in de rij Levering: “vracht laat, bijna-aanrijding”. Wat stel je voor?',
           options: [
             '“Laat het zo staan, de late vracht kwam door dat voorval.”',
             '“Zet het bij Kosten, want te laat leveren kost geld.”',
@@ -257,6 +257,7 @@ export default {
             'Elke dag wordt rood of groen gekleurd tegenover het doel. De regel die het laat werken: bij elk rood staat een actie of een notitie.\n\nIets ernstigs, zoals een veiligheidsincident, wordt altijd uitgezocht, rood of niet.\n\nGemist uur of gemiste dag: schrijf de reden erbij; komt die steeds terug, dan wordt het een actie met een eigenaar. Grenzen en signalen leer je in “Waar leg je de actiegrens?” en “Signaal en ruis in het overleg”.',
             'Week- of maandcijfer:\n• Is de actiegrens overschreden, doe dan wat is afgesproken.\n• Anders: is er een signaal? Ja: controleer de telling, zoek dan de oorzaak. Nee: noteer “binnen de gewone schommeling, deze week geen actie” (of: deze maand).\n• Nog geen grafiek met grenzen of minder dan ongeveer tien punten: “nog te vroeg om te zeggen”, met wie de grafiek regelt en wanneer je weer kijkt.\n• Niveau niet goed genoeg, signaal of niet: verbeterproject.',
           ],
+          model: { id: 'perf.dashboards.board.red', after: 1 },
           why: [
             'Een reden weet je nog als het net gebeurd is, en dan kan iemand nog helpen. Een week later is het gokken.',
             'Eén rode week kan toeval zijn. Wie er toch een oorzaak bij zoekt, verandert iets wat niet kapot was.',
@@ -302,6 +303,7 @@ export default {
             'Mann noemt vier elementen van lean management: leiderstandaardwerk, visuele sturing, dagelijkse verantwoording en discipline van leidinggevenden. Het bord is visuele sturing (visual control): het laat in één oogopslag normaal tegenover afwijkend zien. Op zichzelf is het behang; het werkt alleen als leidinggevenden er op vaste tijden naar kijken en de acties opvolgen.\n\nDe andere elementen staan in Landen (Leiderstandaardwerk en de gembawalk).',
             'In de praktijk ziet dat er zo uit.\n• Leiderstandaardwerk: de chef heeft een vaste ronde.\n• Dagelijkse verantwoording: wie een actie heeft, zegt hoe het staat.\n• Discipline: de ronde gaat ook door als het druk is.\n\nBij het bord vraagt de chef naar het werk en de acties, niet naar wie het fout deed.',
           ],
+          model: { id: 'perf.dashboards.board.leaders', after: 1 },
           why: [
             'Het team stopt met opschrijven als er niets met de redenen gebeurt. Opvolgen laat zien dat invullen zin heeft.',
             'Wie bij het bord een schuldige zoekt, krijgt de volgende keer vage redenen.',
@@ -333,7 +335,7 @@ export default {
       said: 'Wat je hoort in projecten: “Als je het bord moet uitleggen, werkt het nog niet.”',
       recall: [
         {
-          q: 'Een cel werkt met een takt van 2 minuten per stuk. In het uur van 9:00 tot 10:00 zit een pauze van 10 minuten. Hoeveel stuks moet het uur-per-uurbord voor dat uur plannen?',
+          q: 'In een werkcel moet er elke 2 minuten een stuk klaar zijn om de klant bij te houden, de takt. Op het bord staat per uur hoeveel stuks gepland zijn. Van 9:00 tot 10:00 is er 10 minuten pauze. Hoeveel stuks plan je voor dat uur?',
           number: 25,
           tolerance: 0.5,
           unit: 'stuks',
@@ -360,7 +362,7 @@ export default {
           why: 'Schrijf je zelf 34 op waar 40 gepland was, dan vraag je je af waar het aan lag. Je kunt er dat uur nog iets aan doen of hulp vragen. Een scherm vult zichzelf in, en dan kijkt soms de hele dienst niemand. De machine telt meestal wel nauwkeuriger.',
         },
         {
-          q: 'Op een bord staat naast een gemist uur: “binnen de gewone schommeling”. Naast het rode weekcijfer klachten staat: “het was een drukke week”. Dat weekcijfer heeft geen signaal, de actiegrens is niet overschreden en het niveau is goed genoeg. Wat zeg je tegen het team?',
+          q: 'Op een teambord staat bij een uur dat jullie vanochtend misten: “gewone schommeling”. Bij het rode weekcijfer klachten staat: “drukke week”. Dat weekcijfer is niet ongewoon, blijft onder de actiegrens en het niveau is goed genoeg. Wat zeg je tegen het team?',
           options: [
             '“Goed zo, want bij beide missers staat een notitie.”',
             '“Zet bij het weekcijfer ook een actie met een eigenaar.”',
@@ -368,7 +370,7 @@ export default {
             '“Draai het om: een reden bij het uur, niet bij de week.”',
           ],
           answer: '“Draai het om: een reden bij het uur, niet bij de week.”',
-          why: 'Van een gemist uur weet het team de reden nog, dus die schrijf je op. Bij een weekcijfer zonder signaal is “drukke week” een gok. Daar hoort: “binnen de gewone schommeling, deze week geen actie”.',
+          why: 'Van een gemist uur weet het team de reden nog, dus die schrijf je op. Wijkt een weekcijfer niet vreemd af, dan is “drukke week” een gok. Daar hoort: “binnen de gewone schommeling, deze week geen actie”.',
         },
         {
           q: 'Een chef komt elke ochtend op vaste tijd bij het bord, leest de redenen, knikt en loopt door. Eerst schreef het team precies op wat er misging. Nu staat er alleen nog “storing”. Wat stel je de chef voor?',
@@ -409,7 +411,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een inpakteam heeft rode vakken. Er is geen actiegrens overschreden. Bij welke staat een notitie die volstaat? Kies alle juiste antwoorden.',
+          q: 'Een inpakteam schrijft een notitie bij elk rood vak: daar is het doel niet gehaald. Geen cijfer is over de actiegrens. Een signaal is een uitschieter of patroon dat niet bij toeval past. Welke notities volstaan? Kies alle juiste antwoorden.',
           options: [
             'Uur 9–10 rood: “tape op, Sam haalt om 10:00 nieuwe rollen”',
             'Dinsdag: “volgende keer beter opletten met z’n allen”',
@@ -426,7 +428,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel wat je in een fabriek ziet aan het onderdeel van lean management.',
+          q: 'Lean vraagt ook iets van hoe chefs leidinggeven. Dat heet lean management en het heeft vier onderdelen. Koppel wat je in een fabriek ziet aan het onderdeel dat het laat zien.',
           pairs: [
             ['Op de kaart van de chef staat: 8:30 lijn 2, 8:45 magazijn', 'Leiderstandaardwerk'],
             ['Op het gereedschapsbord valt een lege plek meteen op', 'Visuele sturing'],
@@ -517,6 +519,7 @@ export default {
             'Muur, scherm of telefoon? Stel eerst drie vragen:\n1. Wie moet het zien, en waar is hij dan?\n2. Wie schrijft erop?\n3. Hoe snel moet het veranderen?\n\nEen team op één plek dat zelf schrijft, is goed geholpen met een muurbord. Verandert een cijfer elke minuut uit een systeem, dan ligt een scherm voor de hand. Is het team onderweg, dan komt de telefoon in beeld.',
             'Deskundigen zijn het niet eens over schermen en whiteboards. Een scherm is actueel en bespaart schrijven. Een bord dat het team zelf invult, geeft eigenaarschap. Beide komen uit ervaring, niet uit hard bewijs. Het verschil met een managementrapport staat in “Scherm op de vloer of managementrapport”.',
           ],
+          model: { id: 'perf.dashboards.alive.three', after: 1 },
           why: [
             'De vorm volgt uit het gebruik. Wie met het apparaat begint, ontdekt pas later dat de mensen er niet bij kunnen.',
             'Wie het bewijs groter maakt dan het is, kan het later niet waarmaken bij de klant.',
@@ -573,6 +576,7 @@ export default {
           teach: [
             'Er zijn drie uitwegen.\n• Repareren: het besluit bestaat nog, maar er mist een vast moment of een eigenaar.\n• Kleiner maken: een paar cijfers zijn nodig, de rest niet.\n• Stoppen: niemand beslist er nog iets mee.\n\nDat kies je niet alleen. Het team en zijn teamleider beslissen. Jij brengt wat je zag, samen met je projectleider. Voor een dashboard dat weg kan, zie “Van wie is dit dashboard?”.',
           ],
+          model: { id: 'perf.dashboards.alive.repair', after: 0 },
           why: [
             'Zij doen het werk en moeten ermee verder. Een bord dat van buiten is weggehaald of opgeknapt, is weer niet van hen.',
           ],
@@ -647,7 +651,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Drie borden staan stil. Koppel elk bord aan het voorstel dat jij en je projectleider aan het team en zijn teamleider voorleggen.',
+          q: 'Drie teamborden werken niet meer zoals bedoeld. Koppel elk bord aan wat jij en je projectleider aan het team en de teamleider voorstellen.',
           pairs: [
             ['Het team verdeelt bij het bord nog het werk, maar sinds Ria weg is vult niemand het in', 'Repareren'],
             ['De rij Levering wordt elke dag besproken, de zes grafieken eronder nooit', 'Kleiner maken'],
@@ -819,6 +823,7 @@ export default {
           teach: [
             'Zeg zelf wat je grafiek niet kan dragen, voordat een directeur er te veel in leest. Zes maandpunten zijn te weinig om te zeggen of iets blijvend is (“Signaal en ruis in het overleg”). Een lijn die stijgt, zegt ook niet waardoor.\n\nWil je een cijfer van iemand anders rechtzetten, zie dan “De vergelijking die de directie maakt”.',
           ],
+          model: { id: 'perf.dashboards.story.cannot', after: 0 },
           why: ['Een directeur besluit op wat hij denkt te zien. Noemt niemand die grens, dan wordt er beleid gemaakt op toeval.'],
           simpler: [
             'Denk aan een foto van een lachend kind. Je ziet dat het lacht, niet waarom, en ook niet of het de rest van de dag vrolijk was.',
@@ -886,7 +891,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je projectleider vraagt bij het oefenen of de andere drie grafieken er toch bij moeten, “dan zien ze hoe hard er gewerkt is”. Wat stel je voor?',
+          q: 'Je presenteert aan de directie met één grafiek die je boodschap draagt, en je hebt er nog drie gemaakt. Bij het oefenen vraagt je projectleider of die er ook bij moeten, “dan zien ze hoe hard er gewerkt is”. Wat stel je voor?',
           options: [
             'De vier grafieken klein op één dia, voor de volledigheid',
             'Vier dia’s achter elkaar, met de belangrijkste als eerste',

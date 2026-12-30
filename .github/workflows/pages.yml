@@ -48,6 +48,7 @@ jobs:
       - run: node e2e/csp.mjs
       - run: node e2e/swupdate.mjs
       - run: node e2e/chart.mjs
+      - run: node e2e/sheet.mjs
   build:
     needs: [unit, e2e]
     runs-on: ubuntu-latest

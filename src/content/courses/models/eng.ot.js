@@ -220,8 +220,10 @@ export default {
     shape: 'steps',
     name: L('Wijzigingsbeheer (MOC)', 'Management of change (MOC)'),
     // https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119 : paragraph (l), management of change
+    // Emergency changes (opened 29 Dec): CCPS Key Principles for MOC, updated January 2024, principle 4: a detailed review as
+    // soon as possible after implementation. https://www.aiche.org/sites/default/files/html/ccps/3028311/V1/files/downloads/MOC%20final%20Jan%202024.pdf
     source: 'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119',
-    by: L('Procesveiligheid, o.a. OSHA 1910.119 (VS)', 'Process safety, e.g. OSHA 1910.119 (US)'),
+    by: L('Procesveiligheid, o.a. OSHA 1910.119 en CCPS (VS)', 'Process safety, e.g. OSHA 1910.119 and CCPS (US)'),
     alt: L('Vijf pijlen onder elkaar: aanvraag, beoordeling, test, uitvoering en documentatie, elk met wat er dan gebeurt.', 'Five arrows below each other: request, assessment, test, carry out and documentation, each with what happens then.'),
     draw: {
       steps: [
@@ -233,11 +235,12 @@ export default {
       ],
     },
     parts: [
-      P('Aanvraag en beoordeling', 'Request and assessment', 'Je schrijft op wat je wilt en waarom. Een bevoegd persoon moet de risico’s wegen, dan akkoord geven.', 'You write down what you want and why. An authorised person must weigh the risks, then approve.'),
-      P('Test en uitvoering', 'Test and carry out', 'De programmeur moet de wijziging eerst uitproberen. Ze gaat daarna pas in de machine.', 'The programmer has to try it out first. If it works, the change goes into the machine.'),
-      P('Documentatie', 'Documentation', 'Je noteert wie wat wanneer veranderde. Dit is de nieuwe referentieversie, om later mee te vergelijken.', 'You note who changed what and when. This is the new baseline, to compare with later.'),
+      P('Aanvraag en beoordeling', 'Request and assessment', 'Schrijf op wat je wilt en waarom. Een bevoegd persoon moet de risico’s wegen, dan akkoord.', 'Write down what you want and why. An authorised person must weigh the risks, then approve.'),
+      P('Test en uitvoering', 'Test and carry out', 'Eerst uitproberen, daarna pas in de machine.', 'Try it out first, then put it into the machine.'),
+      P('Documentatie', 'Documentation', 'Wie wat wanneer veranderde: de nieuwe referentieversie.', 'Who changed what and when: the new baseline.'),
+      P('Spoed', 'Urgent', 'Eerst akkoord, dan uitvoeren. Beoordelen en documenteren zo snel mogelijk erna.', 'Approval first, then the change. Assess and document as soon as possible after.'),
     ],
-    work: L('Een operator wil de band sneller laten lopen. Jij schrijft de aanvraag op en zoekt wie de risico’s beoordeelt. Pas na akkoord en een test past de monteur het programma aan.', 'An operator wants the belt to run faster. You write the request down and find who assesses the risks. Only after approval and a test does the technician change the program.'),
+    work: L('Een operator wil de band sneller. Jij schrijft de aanvraag. Pas na akkoord en test past de monteur het programma aan.', 'An operator wants a faster belt. You write the request. Only after approval and a test does the technician change the program.'),
   },
 
   'eng.ot.governance.models': {

@@ -120,6 +120,26 @@ export default {
     work: L('Het rapport zegt 70 minuten, het stoplog 35, en niemand kreeg een foutmelding. Dat is twee keer zoveel, en er waren twee operators. Vraag de analist dan welke tabellen hij heeft gekoppeld.', 'The report says 70 minutes, the stop log 35, and nobody got an error message. That is twice as much, and there were two operators. Then ask the analyst which tables were joined.'),
   },
 
+  // The usual form (opened 29 Dec): https://en.wikipedia.org/wiki/Star_schema : a fact table with events and numbers,
+  // dimension tables with descriptions around it. No maker confirmed there, so none is named.
+  'eng.itbasics.datamodel.star': {
+    shape: 'star',
+    name: L('Het sterschema', 'The star schema'),
+    own: true,
+    alt: L('Een feitentabel met stilstanden in het midden, met vier dimensietabellen eromheen: machine, artikel, datum en dienst.', 'A fact table with stops in the middle, with four dimension tables around it: machine, item, date and shift.'),
+    draw: {
+      fact: L('feitentabel', 'fact table'), events: L('stilstanden', 'stops'),
+      dims: [L('machine', 'machine'), L('artikel', 'item'), L('datum', 'date'), L('dienst', 'shift')],
+      dim: L('dimensietabellen', 'dimension tables'),
+    },
+    parts: [
+      P('Feitentabel', 'Fact table', 'In het midden staat wat er gebeurde, met de getallen: elke stilstand met de minuten.', 'In the middle is what happened, with the numbers: every stop with its minutes.'),
+      P('Dimensietabel', 'Dimension table', 'Eromheen staan de beschrijvingen, voor elke soort een eigen tabel: machine, artikel, datum, dienst.', 'Around it are the descriptions, one table for each kind: machine, item, date, shift.'),
+      P('Een rij per sleutel', 'One row per key', 'Heeft elke dimensie per sleutel maar één rij, dan telt een koppeling geen stilstand dubbel.', 'If each dimension has one row per key, a join counts no stop twice.'),
+    ],
+    work: L('Je wilt de minuten stilstand per dienst. Je telt de rijen van de feitentabel op en haalt de naam van de dienst uit de dimensietabel.', 'You want the stop minutes per shift. You add up the rows of the fact table and take the shift name from the dimension table.'),
+  },
+
   'eng.itbasics.clientserver.practice': {
     shape: 'steps',
     name: L('Drie lagen van een applicatie', 'Three layers of an application'),

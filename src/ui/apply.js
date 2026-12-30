@@ -6,6 +6,7 @@ import { h } from './dom.js';
 import { ico } from './icons.js';
 import { cardRun } from './cardrun.js';
 import { backFace, flipTo, autoGrow } from './flashcard.js';
+import { isSober } from '../core/micro.js';
 import { livePlansOf, answerPlan, skipPlan, applyRecall, applyQuestionId, questionById, PLAN_USED } from '../core/course.js';
 import { hasChart, withCharts } from '../core/chart.js';
 import { moduleOf, metaOf, loadPictures } from '../content/courses/index.js';
@@ -32,6 +33,9 @@ export function renderApply(app, { subject, planId }, root) {
   let note = null; // the field on the back of the plan card
   let written = ''; // what of it this screen stored
   let asked = false; // a question was put to him
+  // No Ken on the back of the plan of a sober lesson. Until the module is in, he is left out.
+  let sober = true;
+  Promise.resolve().then(() => app.openModule(subject, moduleOf(plan.lessonId))).then((mod) => { sober = isSober(mod.lessons, plan.lessonId); }).catch(() => {});
 
   // The line is stored when he is done with the field, moves on or leaves, and only when he changed it: an answer that
   // came in from his other device meanwhile is left alone. He may swipe back and correct it.
@@ -69,7 +73,7 @@ export function renderApply(app, { subject, planId }, root) {
     note.addEventListener('change', write); // the field loses the focus: also when he came back to correct it
     note.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); note.blur(); } });
     const heading = t('applyChose', t(`applyUsed_${used}`));
-    const back = backFace(app, { result: 'noted', heading, question: plan.text });
+    const back = backFace(app, { result: 'noted', heading, question: plan.text, ken: !sober });
     back.append(h('label', { class: 'apply-note-label' }, t('applyNote'), note));
     // The way on opens when the card has turned: a quick swipe would take it away before he saw the back.
     const turned = new Promise((done) => { flipTo(host, back, { onShown: ({ focused }) => { if (!focused) live.textContent = heading; done(); } }); });
@@ -99,6 +103,7 @@ export function renderApply(app, { subject, planId }, root) {
         questions,
         termsOf: () => ((mod.lessons || []).find((l) => l.id === plan.lessonId) || {}).terms || [],
         stakeOf: () => 'none',
+        sober: () => sober,
         onStart: write,
         onDone: ({ firstTry, sure }) => app.setState(applyRecall(app.state, { subject, results: firstTry, sure, lang }, app.today()).state),
       });

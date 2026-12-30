@@ -7,7 +7,7 @@ export default {
       title: 'Choosing and retiring numbers',
       pre: [
         {
-          q: 'A press team has twelve numbers on its board and the team lead wants to keep five. Which question helps most in choosing?',
+          q: 'A team that runs a press in a plant has twelve numbers on its board and the team lead wants to keep five. Which question helps most in choosing?',
           options: ['Which number does management mention most often in meetings?', 'Which number is the easiest to pull from the systems and show?', 'For which number does the team act differently when it moves?', 'Which number has been on the team board the longest?'],
           answer: 'For which number does the team act differently when it moves?',
           why: 'A number steers only when someone acts differently because of it. How often management mentions it, how easy it is to measure and how long it has been there say nothing about that.',
@@ -19,7 +19,7 @@ export default {
           title: 'Three tests for each number',
           teach: [
             'At Basis level you learned that a number nobody acts on is a reporting number. Now you choose. A press team at a parts manufacturer has a long list and you pick the few that steer. Use three tests per number. One: can this team move it this week? Two: does a decision change when it rises or falls? Three: does someone with a name answer for it?',
-            'If a number passes all three, it is a steering number for this team. If it fails the first test, someone else steers by it and it goes to the report. If it fails the second, nobody would miss it and it can go. If it has no owner, find one first. The second test fits Hubbard’s (2014) idea: a measurement matters because it can change a decision.',
+            'If a number passes all three, it is a steering number for this team. If it fails the first test, someone else steers on it and it goes to the report. If it fails the second, nobody would miss it and it can go. If it has no owner, find one first. The second test fits Hubbard’s (2014) idea: a measurement matters because it can change a decision.',
           ],
           why: [
             'Each test covers a different gap. What the team cannot move leaves it helpless, what changes no decision is noise, and what has no owner gets left lying.',
@@ -35,7 +35,7 @@ export default {
           id: 'twelve',
           title: 'From twelve to five',
           teach: [
-            'Sort a long list into three bins: steer, report and drop. Run each number through the three tests and put it in the bin that fits. Then look at the steer bin. If it holds ten numbers, you were too lenient: a rule of thumb from practice says a team steers by about three to seven numbers. Test those ten again with the question of which really gives a different decision.',
+            'Sort a long list into three bins: steer, report and drop. Run each number through the three tests and put it in the bin that fits. Then look at the steer bin. If it holds ten numbers, you were too lenient: a rule of thumb from practice says a team steers on about three to seven numbers. Test those ten again with the question of which really gives a different decision.',
           ],
           why: [
             'A rough sort into three bins is faster than discussing every number separately and forces a choice. A large steer bin shows that the tests were applied too leniently.',
@@ -45,7 +45,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'The press team of a parts manufacturer has twelve numbers on its board. Each week a quarter of an hour of the meeting goes on reading them out.\n\nSteer, five numbers: unplanned downtime in minutes per day, first-time-right in percent, the share of jobs that start with material and tooling ready, adherence to the press schedule and changeover time per tool change. The team can move them this week, they change a decision and a shift lead owns each one.\n\nReport, four of the twelve numbers: delivery reliability to the customer, energy use, complaints per quarter and revenue. Planning, facilities and sales steer by these. The team sees them in the report.\n\nDrop, three numbers: total run hours, number of meetings and average hall temperature. Nobody does anything differently when they move.\n\nFive steering numbers sit within the rule of thumb, and the weekly meeting now covers what there is to do.',
+            text: 'The press team of a parts manufacturer has twelve numbers on its board. Each week a quarter of an hour of the meeting goes on reading them out.\n\nSteer, five numbers: unplanned downtime in minutes per day, first-time-right in percent, the share of jobs that start with material and tooling ready, adherence to the press schedule and changeover time per tool change. The team can move them this week, they change a decision and a shift lead owns each one.\n\nReport, four of the twelve numbers: delivery reliability to the customer, energy use, complaints per quarter and revenue. Planning, facilities and sales steer on these. The team sees them in the report.\n\nDrop, three numbers: total run hours, number of meetings and average hall temperature. Nobody does anything differently when they move.\n\nFive steering numbers sit within the rule of thumb, and the weekly meeting now covers what there is to do.',
             split: 'Report, four of',
           },
           ask: ['r1', 'r4', 'c1'],
@@ -88,33 +88,33 @@ export default {
       said: 'What you hear in the plant: “Somebody once asked for every number on that board. So which one do you want to remove?”',
       recall: [
         {
-          q: 'The press team is given the number “delivery reliability to the customer, % per month”. Planning and transport determine most of it. What do you do with this number for the team board?',
+          q: 'A team that runs a press in a plant is given the number “delivery reliability to the customer, % per month”. The planning and transport departments determine most of it. What do you do with this number for the team board?',
           options: ['Keep it on the board, because it directly affects the customer', 'Move it to the report, because the team cannot move it', 'Drop it, because the team does not own it', 'Keep it on the board and name planning as owner'],
           answer: 'Move it to the report, because the team cannot move it',
-          why: 'The number fails the first test: planning and transport steer by it. In the report the team still sees it. Leaving it on the board makes the team responsible for something it does not move.',
+          why: 'The team cannot move this number: planning and transport steer on it. In the report the team still sees it. Leaving it on the board makes the team responsible for something it has no grip on.',
         },
         {
-          q: 'You sort twelve numbers with the three tests and ten remain as steering numbers. What is the wisest next step?',
-          options: ['Keep the ten, because they passed the three tests', 'Look for two more numbers that the team can move', 'Split the board in two, with five numbers per board', 'Test again: which gives a different decision?'],
-          answer: 'Test again: which gives a different decision?',
-          why: 'Ten steering numbers is a lot for one team: the tests were probably too lenient. Testing again on decisions sharpens the choice. Splitting hides the problem, and adding more makes it worse.',
+          q: 'From twelve numbers on a team board you picked ten as numbers to steer on. That is too many to really follow in a weekly meeting. What is the wisest next step?',
+          options: ['Keep the ten, because they came through your first selection', 'Look for two more numbers that the team can move', 'Split the board in two, with five numbers per board', 'Choose more strictly: which number really gives a different decision?'],
+          answer: 'Choose more strictly: which number really gives a different decision?',
+          why: 'Ten numbers to steer on is a lot for one team: you probably chose too leniently. Looking more strictly at which number really changes someone’s decision sharpens the choice. Splitting hides the problem, and adding more makes it worse.',
         },
         {
-          q: 'The number “energy use per month” sits on the press board. Facilities already reports it to management and the team cannot move it. What do you do with it?',
+          q: 'The number “energy use per month” sits on the board of the team that runs the press. The facilities department already reports it to management and the team cannot move it. What do you do with it?',
           options: ['Move it from the board to the report, where management reads it', 'Remove it from the board and the report, because the team does not miss it', 'Leave it on the board and name facilities as owner of the number', 'Leave it on the board, with a target and an owner next to it'],
           answer: 'Move it from the board to the report, where management reads it',
           why: 'Someone else needs this number, so it goes to the report and not away. A target or another owner does not change the fact that the team cannot move it.',
         },
         {
           kind: 'best',
-          q: 'The shift lead wants to keep the number “meetings per month”: “It belongs there.” What is the best reaction?',
-          options: ['Explain that the number fails the three tests', 'Ask what they do differently when the number rises or falls', 'Take it off the board for six weeks and see whether anyone misses it', 'Leave the number and drop a different one'],
+          q: 'The shift lead wants to keep the number “meetings per month” on the team board: “It belongs there.” What is the best reaction?',
+          options: ['Explain that the number does not meet the demands for the board', 'Ask what they do differently when the number rises or falls', 'Take it off the board for six weeks and see whether anyone misses it', 'Leave the number and drop a different one'],
           answer: 'Ask what they do differently when the number rises or falls',
           close: 'Take it off the board for six weeks and see whether anyone misses it',
-          why: 'The question lets them see for themselves whether a decision hangs on it, without a fight about the tests. The six-week trial is almost as good and wins if they hold their ground.',
+          why: 'The question lets them see for themselves whether a decision hangs on this number, without a fight about rules. The six-week trial is almost as good and wins if they hold their ground.',
         },
         {
-          q: 'Which of these numbers passes the three tests for the press team, with the shift lead as owner?',
+          q: 'A good number for a team: the team can move it this week, a decision hangs on it and someone owns it. The shift lead of the press team is the owner. Which number qualifies?',
           options: ['Unplanned downtime of the press per day', 'Customer complaints about the plant per quarter', 'Revenue of the plant in euros per month', 'Total run hours of the press per month'],
           answer: 'Unplanned downtime of the press per day',
           why: 'The team can move downtime this week, a decision hangs on it and the shift lead owns it. Complaints and revenue are driven by others, and run hours change nothing about what anyone does.',
@@ -123,19 +123,19 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'A number fails a test. Match each situation to what you do with the number.',
+          q: 'You check for each number whether it belongs on the team board. Some numbers lack something. What do you do with the number in each situation?',
           pairs: [
-            ['The team cannot move it this week', 'To the report'],
-            ['No decision changes when it moves', 'Drop it'],
+            ['The team cannot move it, but another department steers on it', 'To the report'],
+            ['Nobody, in or outside the team, decides anything differently because of it', 'Drop it'],
             ['There is no name next to it', 'Find an owner first'],
-            ['It passes all three', 'Keep it as a steering number'],
+            ['None of those three things is lacking', 'Keep it as a steering number'],
           ],
-          why: 'Each test has its own outcome: first test to the report, second test gone, third test find an owner first, and a number that passes all three steers.',
+          why: 'If the team cannot move it, someone else steers on it and it goes to the report. If no decision changes, it can go. Without a name nobody looks at it, so find an owner first. When all is in order, the team can steer on it.',
         },
         {
           kind: 'all',
           lintOk: 'select-all: each option is judged on its own, the wording differs on purpose',
-          q: 'The press team is given six more numbers. Choose all the numbers that can be steering numbers.',
+          q: 'The team that runs a press in a plant is given six more numbers. Which of them can the team steer on itself? Choose all the correct answers.',
           options: [
             'Share of jobs that start with material ready',
             'Revenue per quarter',
@@ -181,10 +181,10 @@ export default {
           ],
         },
       },
-      sayIt: 'Explain to a shift lead in 60 seconds how you pick, from twelve numbers, the few the team steers by.',
+      sayIt: 'Explain to a shift lead in 60 seconds how you pick, from twelve numbers, the few the team steers on.',
       terms: [
         { term: 'Steering number', def: 'A number that passes the three tests: the team can move it, it changes a decision and it has an owner.' },
-        { term: 'Reporting number', def: 'A number someone else needs or drives; the team sees it in the report but does not steer by it.' },
+        { term: 'Reporting number', def: 'A number someone else needs or drives; the team sees it in the report but does not steer on it.' },
         { term: 'Three tests', def: 'Can the team move it this week, does a decision change, and is there a name next to it?' },
       ],
     },
@@ -194,9 +194,9 @@ export default {
       title: 'A set that guards itself',
       pre: [
         {
-          q: 'A plant director wants their ten teams to get the same set of five numbers. What is the biggest risk of that choice?',
-          options: ['The teams become harder to compare side by side', 'The sets soon grow back into a long board', 'Teams start to count a number with the same name differently', 'Teams steer by numbers they cannot move'],
-          answer: 'Teams steer by numbers they cannot move',
+          q: 'A plant director has ten teams that each do very different work. They want all of them to get the same set of five numbers. What is the biggest risk of that choice?',
+          options: ['The teams become harder to compare side by side', 'The sets soon grow back into a long board', 'Teams start to count a number with the same name differently', 'Teams steer on numbers they cannot move'],
+          answer: 'Teams steer on numbers they cannot move',
           why: 'A standard set does not fit every team, so some of the numbers lie outside what the team can move. Comparing actually gets easier, and growing back and own counting rules are the risks of local sets.',
         },
       ],
@@ -205,7 +205,7 @@ export default {
           id: 'guard',
           title: 'Every push number a guard',
           teach: [
-            'A number a team is steered by is a push number: it pulls the work one way. For each push number ask: how can I improve this number without improving the work? With parts per hour that is working faster with more scrap. The number that shows it is the guard. Standard pairs are output with quality, speed with safety and cost with service. So you choose the guard for the push number, not the other way round.',
+            'A number a team is steered on is a push number: it pulls the work one way. For each push number ask: how can I improve this number without improving the work? With parts per hour that is working faster with more scrap. The number that shows it is the guard. Standard pairs are output with quality, speed with safety and cost with service. So you choose the guard for the push number, not the other way round.',
             'A guard is more reliable if someone other than the person judged on the push number measures it: let the next step or the quality department count the scrap. Also agree beforehand what red means for the guard: a green push number with a red guard does not count as green. In a project this is called a balancing measure (Projects, Measure). On a team board it stays and has an owner.',
           ],
           why: [
@@ -223,7 +223,7 @@ export default {
           title: 'A set per level',
           teach: [
             'A director, a regional manager and a team each have their own set. The director of a grid operator watches customer minutes lost. The regional manager watches the share of outages restored within the agreed repair time. The team watches what it can move this week. Each set holds different numbers, not the same numbers in a smaller size.',
-            'The sets still connect. Each team number explains part of the number above it. The outage crew watches the time to the first technician on site, with repeat outages within thirty days as the guard. Planning watches jobs done on the planned day and the maintenance crew watches preventive maintenance on time. That draws a line from team to director. How goals run along that line is taught in the lesson From plant goal to team goal in the module Goals and targets.',
+            'The sets still connect. Each team number explains part of the number above it. The outage crew watches the time to the first technician on site, with repeat outages within thirty days as the guard. Planning watches jobs done on the planned day and the maintenance crew watches preventive maintenance on time. That draws a line from team to director. How goals run along that line belongs to Goals and targets.',
           ],
           why: [
             'A director decides about the whole region and a team about the coming week. Each level therefore needs numbers that fit its own decisions.',
@@ -245,7 +245,7 @@ export default {
           id: 'standard',
           title: 'Standard or local',
           teach: [
-            'A standard set for all teams makes comparing and adding up easy, and you build it only once. The drawback: a team may steer by numbers it cannot move and does not feel them as its own. A local set is owned and movable, but you cannot lay the teams side by side and the sets grow back into a long board. So you choose between comparable and the team’s own.',
+            'A standard set for all teams makes comparing and adding up easy, and you build it only once. The drawback: a team may steer on numbers it cannot move and does not feel them as its own. A local set is owned and movable, but you cannot lay the teams side by side and the sets grow back into a long board. So you choose between comparable and the team’s own.',
             'A common middle way: a small common core of two or three numbers for comparison, plus a few local numbers with their guards. First ask what the board above needs in order to add up and what the team can move itself. What must add up becomes the core. The rest may be local.',
           ],
           why: [
@@ -269,7 +269,7 @@ export default {
           title: 'How to test a set',
           teach: [
             'Neely, Gregory and Platts (1995) look at a measurement system on three levels: the single measure, the set as a whole and how that set fits the environment it works in. A list of good single numbers is therefore not yet a good set. Test the set itself. One: can the team turn everything green while the goal above does not move? Then a number is missing. Two: can a push number improve without a guard noticing? Then a guard is missing.',
-            'Three: does a decision get worse if you remove a number? If not, it can go. Repeat these tests after a quarter, because teams learn to play a set. How that works is in the lesson When the number becomes the goal in the module Behaviour and incentives. A test you do only once does not last long.',
+            'Three: does a decision get worse if you remove a number? If not, it can go. Repeat these tests after a quarter, because teams learn to play a set. How that works belongs to Behaviour and incentives. A test you do only once does not last long.',
           ],
           why: [
             'A set can consist of good numbers and still show the wrong thing. Only the set as a whole answers the question of whether the team is doing the right thing.',
@@ -285,50 +285,50 @@ export default {
       said: 'What you hear in the meeting: “One set for all teams, then I can lay them side by side.”',
       recall: [
         {
-          q: 'The planning team of a grid operator steers by “jobs done per week” and the team lead wants to push that number even harder. Which number do you choose as the guard?',
+          q: 'The planning team of a grid operator steers on “jobs done per week” and the team lead wants that number even higher. You want to see whether that comes at a cost. Which second number do you put beside it?',
           options: ['The number of jobs scheduled for next week', 'The average travel time of the technicians per job', 'The number of repeat visits for unfinished work', 'The number of technicians employed'],
           answer: 'The number of repeat visits for unfinished work',
-          why: 'Doing more jobs can come at the cost of finished work, and repeat visits show that. Travel time and headcount say nothing about it.',
+          why: 'Doing more jobs can come at the cost of finished work, and repeat visits show that. Travel time and headcount say nothing about it. Such a second number is called a guard.',
         },
         {
-          q: 'A press team pushes on parts per hour, with scrap in percent as the guard. The operators count the scrap themselves and are judged on parts per hour. What is the problem here?', hint: 'Look at who counts what, and who gains from the result.',
-          options: ['The guard is measured by those who are judged on the push number', 'Scrap is a number that comes too late to steer with in the same week', 'A guard must be an average over a shift and not a percentage', 'Two numbers for one team are too many to follow in a meeting'],
-          answer: 'The guard is measured by those who are judged on the push number',
-          why: 'As long as the operators count their own guard, it can look better than the work is. Another counter, for example the quality department, solves that. Two numbers are exactly what is needed.',
+          q: 'A press team is judged on parts per hour. As a check number against careless work, scrap stands beside it, the rejected parts in percent. The operators count that scrap themselves. What is the problem here?', hint: 'Look at who counts what, and who gains from the result.',
+          options: ['Those judged on parts per hour count the check number themselves', 'Scrap is a number that comes too late to steer with in the same week', 'A check number must be an average over a shift and not a percentage', 'Two numbers for one team are too many to follow in a meeting'],
+          answer: 'Those judged on parts per hour count the check number themselves',
+          why: 'As long as the operators count the scrap themselves, it can look better than the work is. Another counter, such as the quality department, solves that. Such a check number is called a guard, and it is needed.',
         },
         {
           kind: 'best',
-          q: 'The regional director steers by customer minutes lost. The outage team wants customer minutes lost as its only number too, so that everyone speaks the same language. Which answer is best?',
-          options: ['Take the same number, so team and director speak the same language', 'Choose a team number that explains customer minutes, with a guard', 'Let the team freely pick whatever number happens to suit it', 'Split customer minutes per crew and judge the crew leads on it'],
-          answer: 'Choose a team number that explains customer minutes, with a guard',
+          q: 'The regional director steers on customer minutes lost: the minutes customers are without power. The outage team wants to take over exactly that one number, so that everyone speaks the same language. Which answer is best?',
+          options: ['Take the same number, so team and director speak the same language', 'Choose an own team number that explains customer minutes, with a check', 'Let the team choose a free number that it finds convenient', 'Split customer minutes per crew and judge the crew leads on it'],
+          answer: 'Choose an own team number that explains customer minutes, with a check',
           close: 'Take the same number, so team and director speak the same language',
           why: 'Customer minutes depend on weather, grid layout and other crews. A team number such as the time to the first technician on site does move with the team and explains part of it. The shared number wins if the team is small and largely determines customer minutes itself.',
         },
         {
           q: 'Four regions of a grid operator each want their own set. The director wants to compare, but the regions differ strongly in grid type and customer mix. Which approach fits best?',
-          options: ['One standard set for the regions, because comparing comes first', 'A set per region; the director compares them afterwards by hand', 'The same set for the regions for a year and then local numbers', 'A small core for comparison and a few local numbers per region'],
-          answer: 'A small core for comparison and a few local numbers per region',
-          why: 'The core gives the director the comparison and the local numbers keep the regions owners of what they can move. A standard set ignores the differences, a fully separate set makes comparing impossible.',
+          options: ['One standard set for the regions, because comparing comes first', 'A set per region; the director compares them afterwards by hand', 'The same set for the regions for a year and then their own numbers', 'A small core for comparison and a few own numbers per region'],
+          answer: 'A small core for comparison and a few own numbers per region',
+          why: 'The core gives the director the comparison and the own numbers keep the regions owners of what they can move. A standard set ignores the differences, a fully separate set makes comparing impossible.',
         },
         {
-          q: 'A team gets green on all its numbers for four weeks in a row, but the number of the region above does not improve. What is the first conclusion about the set?',
-          options: ['The team is probably not working hard enough to reach it', 'The region should get a lower goal for this year', 'The set lacks a number that really moves the goal above', 'The guards were chosen too strictly for this team'],
-          answer: 'The set lacks a number that really moves the goal above',
-          why: 'Everything green while the goal stands still means the set measures the wrong thing. More effort, a lower goal or milder guards do not fill that gap.',
+          q: 'A team gets green on all its numbers for four weeks in a row, but the region’s goal gets no closer. What is your first conclusion about the team’s numbers?',
+          options: ['The team is probably not working hard enough to reach it', 'The region should get a lower goal for this year', 'They lack a number that really moves the region’s goal', 'The limits for green were chosen too strictly for this team'],
+          answer: 'They lack a number that really moves the region’s goal',
+          why: 'Everything green while the region’s goal stands still means the team measures the wrong things. More effort, a lower goal or other limits do not close that gap.',
         },
       ],
       practice: [
         {
           kind: 'order',
-          q: 'Put the steps for choosing a guard in the right order.',
+          q: 'A team pushes hard on one number. You choose a second number beside it that shows whether this goes wrong. Put the steps in the right order.',
           items: [
-            'Choose the push number the team steers by',
+            'Choose the number the team is going to push',
             'Ask how that number can improve without better work',
-            'Choose the number that makes that difference visible',
-            'Let someone outside the team measure it',
-            'Agree what red means for the guard',
+            'Choose a second number that would show that',
+            'Let someone outside the team measure that second number',
+            'Agree with that person when the outcome counts as red',
           ],
-          why: 'First the push number, then the question of how it can improve the wrong way, then the guard that shows it. After that the independent counter and finally the rule for red.',
+          why: 'First the number you push, then the question of how it can improve the wrong way, then the second number that shows it, the guard. After that the independent counter and finally the rule for red.',
         },
         {
           kind: 'match',
@@ -338,16 +338,16 @@ export default {
             ['Regional manager', 'Share of outages within the agreed repair time'],
             ['Outage crew', 'Time to the first technician on site'],
           ],
-          why: 'Each level steers by the number that fits its decisions, and each number explains part of the number above it.',
+          why: 'Each level steers on the number that fits its decisions, and each number explains part of the number above it.',
         },
         {
           kind: 'all',
-          q: 'You are considering a common core for all teams. Which reasons speak for it? Choose all the correct answers.',
+          q: 'You are considering a common core: a few numbers that each team measures the same way. Which reasons speak for it? Choose all the correct answers.',
           options: [
             'Management wants to lay teams side by side',
             'A standard number feels more like the team’s own',
             'The number must be able to add up to the level above',
-            'With a core, guards are no longer needed',
+            'With a core, a team needs no check number of its own',
             'One fixed definition reduces argument about what counts',
           ],
           answers: [
@@ -355,13 +355,13 @@ export default {
             'The number must be able to add up to the level above',
             'One fixed definition reduces argument about what counts',
           ],
-          why: 'Comparing, adding up and a shared definition are reasons for a core. Ownership is actually an advantage of local numbers, and guards stay needed with every push number.',
+          why: 'Comparing, adding up and a shared definition are reasons for a core. Ownership is actually an advantage of local numbers, and a check number stays needed as soon as a team pushes a number.',
         },
       ],
       situation: {
         scene: 'You are an adviser at a parts manufacturer. The presses and the paint line each have their own board. The plant director wants both boards to show the same six numbers so they can compare them. The shift leads say that three of the six are not moved by them.',
         ask: 'What do you propose?',
-        model: 'I propose a core of two numbers that both teams can move and the director can add up, such as first-time-right and adherence to the production schedule. On top of that each team gets two or three numbers of its own, each with a guard that someone outside the team measures. The three numbers the teams do not move go to the report. After a quarter we test whether the set still holds.',
+        model: 'I propose a core of two numbers that both teams can move and the director can add up, such as first-time-right and adherence to the production schedule. On top of that each team gets two or three of its own numbers, each with a guard that someone outside the team measures. The three numbers the teams do not move go to the report. After a quarter we test whether the set still holds.',
         rubric: [
           'Chooses a small common core for comparison',
           'Gives each push number an independently measured guard',
@@ -382,7 +382,7 @@ export default {
       },
       sayIt: 'Explain to a plant director in 60 seconds why a team needs two numbers instead of one, and who measures the second.',
       terms: [
-        { term: 'Push number', def: 'A number a team is steered by and that pulls the work one way.' },
+        { term: 'Push number', def: 'A number a team is steered on and that pulls the work one way.' },
         { term: 'Guard', def: 'The number that shows whether a push number was improved at the cost of something else, measured by someone other than whoever is judged on the push number.' },
         { term: 'Common core', def: 'A few numbers that all teams share so they are comparable and can be added up; on top of that teams may choose local numbers.' },
       ],
@@ -405,7 +405,7 @@ export default {
           title: 'Why boards grow',
           teach: [
             'Boards grow because adding is cheap and removing feels risky. After an incident a number is added, after a new manager another, a new system supplies dozens for free and a regulator demands a few. Each number had a good reason at the moment it arrived. Nobody is given the job of making the whole smaller.',
-            'So a senior’s first question about an inherited board is not “what can go?” but “who is in charge of the board as a whole?” Usually the answer is: nobody. First agree who is board manager: one name, who also watches the limit on how many numbers there are. Without that agreement the board grows back after your cleanup.',
+            'So a senior’s first question about an inherited board is not “what can go?” but “who is in charge of the board as a whole?” Usually the answer is: nobody. First agree who is board manager: one name, who also watches the limit on the number of numbers. Without that agreement the board grows back after your cleanup.',
           ],
           why: [
             'Adding costs nothing and gives a feeling of control, removing can turn into a missed warning. That difference in risk keeps pushing a board in one direction.',
@@ -478,7 +478,7 @@ export default {
           id: 'back',
           title: 'When management wants them back',
           teach: [
-            'After the cleanup the director says: “I want to be able to see everything again.” Do not defend the decision and do not argue the numbers. Ask which decision they want to take with which number. Often they want to see it, not steer by it, and then it is already in the report, one click away. Show that.',
+            'After the cleanup the director says: “I want to be able to see everything again.” Do not defend the decision and do not argue the numbers. Ask which decision they want to take with which number. Often they want to see it, not steer on it, and then it is already in the report, one click away. Show that.',
             'Sometimes they are right and a number comes back. Propose a rule for that: a number comes onto the board with an owner and an action, and only if another number leaves for it, so the count stays within the limit. That keeps the board small and the director taken seriously. The questions that make you credible stay the same: which decision, who is the owner, what does someone do when it is red?',
           ],
           why: [
@@ -508,14 +508,14 @@ export default {
         },
         {
           kind: 'best',
-          q: 'The quality manager owns five of the 46 numbers and says that dropping them takes quality out of view. What is the best first step?',
-          options: ['Leave the five alone and start with the other owners', 'Ask her which of the five she would drop herself', 'Put the proposal in the meeting first so the team can think along', 'Talk to her separately and show where each of the five stays'],
-          answer: 'Talk to her separately and show where each of the five stays',
+          q: 'You propose to shorten a board of 46 numbers a lot. The quality manager owns five of them and says this takes quality out of view. What is the best first step?',
+          options: ['Leave the five alone and start with the other owners', 'Ask her which of the five she would drop herself', 'Put the proposal in the meeting first so the team can think along', 'Talk to her separately and show where each of the five stays visible'],
+          answer: 'Talk to her separately and show where each of the five stays visible',
           close: 'Ask her which of the five she would drop herself',
           why: 'Talking separately and showing that quality stays visible addresses her fear directly. Letting her choose herself is almost as good and wins if she is already open to dropping some.',
         },
         {
-          q: 'You want to take fifteen information numbers off the board without anyone losing anything. Which agreement helps most?',
+          q: 'You want to take fifteen numbers that are on a board for information only off it, without anyone losing anything. Which agreement helps most?',
           options: ['Stop measuring them at once so the board is really empty and stays empty', 'Keep them in the report for a set period and see who asks for them', 'Leave them until the next change of management and then look again', 'Move them to a second board that the owners keep up themselves'],
           answer: 'Keep them in the report for a set period and see who asks for them',
           why: 'In the report nobody loses anything and the period, for example a quarter, shows whether anyone uses them. Stopping at once or hiding them on a second board invites resistance or a new dumping ground.',
@@ -532,31 +532,31 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'You ask what happened the last time a number went red. Match each answer to what you do with the number.',
+          q: 'You are clearing a team board. For each number you ask: what happened the last time it was bad? What do you do with the number for each answer?',
           pairs: [
             ['“I called the shift lead and we fixed it the same day”', 'Keep it on the board'],
-            ['“We discussed it in the meeting”', 'A quarter in the report, then look again'],
+            ['“We discussed it, so that everyone was informed”', 'A quarter in the report, then look again'],
             ['“A regulator demands this number”', 'Stays in the report, with definition and source'],
             ['“Nobody remembers”', 'Candidate to drop'],
           ],
-          why: 'An action with a name means the number steers. Only discussing points to a reporting number that you test for a quarter. A number demanded from outside stays in the report, and if nobody knows, it goes.',
+          why: 'An action with a name means the number steers. Only discussing points to a number that mostly informs, and you test that for a quarter in the report. A demand from outside stays in the report, and if nobody knows, it can go.',
         },
         {
           kind: 'order',
-          q: 'Put the steps for cleaning up an inherited board in the right order.',
+          q: 'You inherit an overfull team board from your predecessor and clean it up. Put the steps in the right order.',
           items: [
-            'Sort each number with the question and the three tests',
-            'Talk separately to each owner',
-            'Put the proposal to whoever decides about the board',
-            'Move relocated numbers to the report for a quarter',
-            'Drop what nobody asked for',
+            'Judge each number: does someone steer on it, does it belong in a report or can it go?',
+            'Talk through your judgement separately with each owner',
+            'Put your proposal, with what the owners said, to whoever decides about the board',
+            'Move what may leave the board to the report for a quarter',
+            'Drop what nobody asked for there',
           ],
           why: 'First you know what each number does, then each owner hears it separately, then whoever is in charge of the board decides. After that comes the quarter trial and only then the dropping.',
         },
         {
           kind: 'all',
           lintOk: 'select-all: each option is judged on its own, the wording differs on purpose',
-          q: 'The director wants a dropped number back on the board. Which reasons are good enough? Choose all the correct answers.',
+          q: 'You took a number off the board and the director wants it back. What makes it all right to return it? Choose all the correct answers.',
           options: [
             'They remember it was once important',
             'There is now a decision that needs it, with an owner',
@@ -597,7 +597,7 @@ export default {
       terms: [
         { term: 'Pruning question', def: 'The question “when this number went red last time, what did someone do?”' },
         { term: 'Quarter trial', def: 'A relocated number stays in the report for a while, for example a quarter; if nobody asks for it, the measuring stops.' },
-        { term: 'Board manager', def: 'One person in charge of the board as a whole, who guards the limit on how many numbers there are.' },
+        { term: 'Board manager', def: 'One person in charge of the board as a whole, who guards the limit on the number of numbers.' },
       ],
     },
   ],
