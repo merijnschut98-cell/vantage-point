@@ -259,7 +259,7 @@ export default {
       [L('Escaleer', 'Escalate'), L('Je gaat naar iemand die kan beslissen, en dat hoort de ander eerst van jou.', 'You go to someone who can decide, and you tell the other person first.')],
       [L('Een vuistregel', 'A rule of thumb'), L('Dit tellen komt uit de praktijk, niet uit onderzoek. Bij gevaar tel je niet.', 'This counting comes from practice, not research. In danger you do not count.')],
     ],
-    work: L('Een fotograaf zou je de foto’s van de open dag sturen. Eerst vraag je wat er tussenkwam. Blijven ze weer uit, dan zeg je dat het nu twee keer is misgegaan.', 'A photographer was to send you the open day photos. First you ask what came up. If they fail to come again, you say that it has now gone wrong twice.'),
+    work: L('Een fotograaf zou foto’s sturen. Eerst vraag je wat er tussenkwam. Blijven ze weer uit, dan zeg je dat het nu twee keer is misgegaan.', 'A photographer was to send photos. First you ask what came up. If they fail to come again, you say that it has now gone wrong twice.'),
   },
 
   'perf.conversation.peers.back': {
