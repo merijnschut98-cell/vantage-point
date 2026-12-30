@@ -939,7 +939,7 @@ export default {
           id: 'chaos',
           title: 'Kleine fout, groot gevolg',
           teach: [
-            'De lucht is een chaotisch systeem: een heel klein verschil bij het begin kan later een heel ander weer geven. We kennen de toestand van nu nooit helemaal, want metingen zijn beperkt en ongelijk verdeeld. Meteoroloog Edward Lorenz gaf in 1972 een lezing met de titel “Zet de vleugelslag van een vlinder in Brazilië een tornado in Texas in gang?”\n\nIn de praktijk houdt een gedetailleerde verwachting daarom na ongeveer een week op. Het KNMI noemt gemiddeld ongeveer zes dagen. Daarna blijft er hooguit een trend over.',
+            'De lucht is een chaotisch systeem: een heel klein verschil bij het begin kan later een heel ander weer geven. We kennen de toestand van nu nooit helemaal, want metingen zijn beperkt en ongelijk verdeeld. Meteoroloog Edward Lorenz gaf in 1972 een lezing met de titel “Veroorzaakt de vleugelslag van een vlinder in Brazilië een tornado in Texas?”\n\nIn de praktijk houdt een gedetailleerde verwachting daarom na ongeveer een week op. Het KNMI noemt gemiddeld ongeveer zes dagen. Daarna blijft er hooguit een trend over.',
           ],
           why: ['Elke rekenstap bouwt voort op de vorige. Een kleine meetfout wordt zo stap voor stap groter.'],
           simpler: ['Denk aan een flipperkast: schiet de bal een millimeter anders af en hij komt heel ergens anders uit. Daarom lukt die ene perfecte bal nooit twee keer.'],

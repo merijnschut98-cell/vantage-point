@@ -1060,7 +1060,7 @@ export default {
             "A share of the fixed salary of the plant manager",
           ],
           answer: "The material, the power and the packaging for the order",
-          why: "Without the order you do not buy that material. The rent, the salary and the depreciation of the machines are paid or booked anyway, with or without the order. Costs that move with what you make are called variable costs. Like a spare seat in a van that is driving anyway: an extra passenger costs only what they use up.",
+          why: "Without the order you do not buy that material. The rent, the salary and the depreciation of the machines are paid or booked anyway, with or without the order. Costs that move with what you make are called variable costs. Compare a van that is driving anyway: an extra passenger costs only their sandwich.",
         },
         {
           q: "A factory accepts an extra order at a low price. It covers the material and power for the order, but not a full share of rent and salaries. Which risks does the factory run? Select all that apply.",

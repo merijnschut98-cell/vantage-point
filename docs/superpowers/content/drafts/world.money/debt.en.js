@@ -97,7 +97,7 @@ export default {
           why: 'You repay more from the start, so your debt falls faster. On a smaller debt you pay less interest: your monthly payment falls and you pay less interest overall. You do need to be able to pay more per month at the start.',
         },
         {
-          q: 'A friend picks a ten-year fixed-rate period. After three years market rates fall sharply, and her neighbour tells every birthday party how little he pays now. What applies to her?',
+          q: 'A friend picks a ten-year fixed-rate period. After three years market rates fall sharply, and her neighbour boasts at every birthday party about how little he pays now. What applies to her?',
           hint: 'Look at what the agreement fixes, and for how long.',
           options: ['The bank lowers her rate along with them', 'Her rate stays what was agreed', 'She pays no interest from now on', 'Her debt is made smaller'],
           answer: 'Her rate stays what was agreed',
