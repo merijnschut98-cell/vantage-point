@@ -127,7 +127,7 @@ test('three ways: each with its own sign and name', () => {
   for (const v of ['geleiding', 'convectie', 'straling', 'stoom']) assert.ok(t.includes(v), v);
   // conduction runs through the wall: it starts at the steam and ends at the outside, not in the middle of the steam
   const list = nodes('threeways');
-  const [steam] = ofClass(list, 'mc-rich-fill', 'circle');
+  const [steam] = ofClass(list, 'mc-halt', 'circle');
   const [heat] = ofClass(list, 'mc-rich', 'line');
   const from = Math.hypot(heat.attrs.x1 - steam.attrs.cx, heat.attrs.y1 - steam.attrs.cy);
   assert.ok(from >= steam.attrs.r && from < steam.attrs.r + 8, String(from));

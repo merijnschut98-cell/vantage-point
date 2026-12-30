@@ -1589,7 +1589,7 @@ export default {
           hint: 'Imagine reading the minutes a month later. Which part would you go looking for?',
           options: ['Who said what, so it can be traced later how the decision came about', 'The slides and the figures that were shown in the meeting', 'The decisions and the actions, with an owner and a date', 'The agenda of the next meeting with the preparation per person'],
           answer: 'The decisions and the actions, with an owner and a date',
-          why: 'Tomorrow everyone wants to know just one thing: what was decided and what do I have to do? If that takes five lines, people read it. In a report of who said what, nobody will look for it.',
+          why: 'Tomorrow everyone wants to know just one thing: what was decided and what do I have to do? If that takes five lines, people read it. In a report of who said what, nobody will look for it. Six pages of minutes mostly get filed very carefully.',
         },
         {
           q: 'For the steering group you have three information items and one decision. Where do the information items belong?',

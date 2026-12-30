@@ -63,7 +63,7 @@ Subject id `world`. Three fields, five lasting modules, plus "Wereld nu":
 Changes from the first proposal, with reasons:
 
 - **"Macht en politiek" instead of "Macht en bestuur".** Merijn named politics; "bestuur" sounds like only the Dutch system.
-- **"Hoe we hier kwamen" (turning points of history) is not in v1.** It is the hardest to keep neutral and the furthest from his daily conversations. Each module already teaches the history its topics need (why the EU exists, why the euro came). It can come later as a sixth module (`world.history`, a `coming` place on the map). D2.
+- **"Hoe we hier kwamen" (turning points of history) is not in v1.** It is the hardest to keep neutral and the furthest from his daily conversations. Each module already teaches the history its topics need (why the EU exists, why the euro came). It can come later as a sixth module (`world.history`, a `coming` place on the map). D2. (29 December: written and wired as `world.history`, four topics, after Power and politics; plan `docs/superpowers/content/briefs/world-history.md`.)
 - **Overlap with Engineering is avoided on purpose.** "Hoe dingen werken" teaches everyday phenomena (fire, weather, the body, chips), not plant technology. Energy markets, grid and cost engineering stay in Engineering and are cross-linked, not repeated.
 
 Each module has four topics, so 16 lessons each, 80 in total, plus a bank per module. (29 December: `world.power` got a fifth topic, war then and now, so 20 lessons and 60 test items.)
@@ -112,6 +112,15 @@ Calculations: at most two simple one-step items per bank (a percentage, a compar
 | Oorlog toen en nu (added 29 December) | What we call a war: conflict, war, ceasefire, peace, and the two rules | Three wars that are over, and three ways the fighting stopped | The wars of today (Ukraine, Sudan) and how they differ from the past | Reading war news: death counts, legal terms, disputed causes and ends, each with its holders |
 
 Lasting lessons name institutions and rules, never current office holders or current poll numbers (section 4).
+
+#### `world.history`: Hoe we hier kwamen (added 29 December)
+
+| Topic | Basis | Werkkennis | Gevorderd | Expert |
+|---|---|---|---|---|
+| De grote versnelling | The bend in the line of income | When a machine pays, and what it did to work | Four answers to "why there" | How old figures are known; who gets the climate bill |
+| Rijken en hun einde | What a colonial empire was, and the Dutch one | How it paid and how it ended | What the Netherlands has said since 2020, and who disagrees | What empires left, and who wrote the record |
+| Twee wereldoorlogen | Two wars in outline | From one war to the next | What historians argue about | The past as an argument |
+| Koude Oorlog en daarna | Two blocs | Why it stayed cold, and where it did not | The 1990s from several capitals | Who won, and is there a new one |
 
 #### `world.business`: Bedrijven en markten
 

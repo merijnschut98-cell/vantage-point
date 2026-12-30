@@ -803,3 +803,51 @@ test('axis x: a swipe may start at the very side of the screen; one the phone ta
   drag(pager, 2, 200);
   assert.equal(pager.index(), 0);
 });
+
+// A text box he is not writing in is card like any other for a finger that swipes it sideways. One with his cursor in
+// it and words to select, one that scrolls sideways, a held finger and a mouse keep the box: there a drag selects.
+function boxDrag(box, { ms = 200, focus = false, mouseToo = false, onHold = null } = {}) {
+  const { pager, cards } = makeX();
+  pager.go(1);
+  cards[1].append(box);
+  const real = Date.now;
+  const was = document.activeElement;
+  let t = real();
+  Date.now = () => t;
+  if (focus) document.activeElement = box;
+  try {
+    if (mouseToo) {
+      mouse(pager, 'pointerdown', 100, { target: box });
+      mouse(pager, 'pointermove', 200, { target: box });
+      mouse(pager, 'pointerup', 260, { target: box, buttons: 0 });
+    } else {
+      pager.el.dispatch('touchstart', { target: box, touches: [{ clientX: 100, clientY: 300 }] });
+      t += ms;
+      if (onHold) onHold();
+      pager.el.dispatch('touchmove', { target: box, touches: [{ clientX: 200, clientY: 300 }] });
+      pager.el.dispatch('touchend', { target: box, changedTouches: [{ clientX: 260, clientY: 300 }] });
+    }
+    return pager.index();
+  } finally { Date.now = real; document.activeElement = was; pager.destroy(); }
+}
+const textBox = (tag, value = '') => { const b = h(tag, tag === 'input' ? { type: 'text' } : {}); b.value = value; return b; };
+
+test('axis x: a touch swipe that starts on a text box he is not writing in pages back', () => {
+  assert.equal(boxDrag(textBox('textarea')), 0);
+  assert.equal(boxDrag(textBox('textarea', 'mijn antwoord')), 0);
+  assert.equal(boxDrag(textBox('input')), 0);
+  assert.equal(boxDrag(textBox('textarea'), { focus: true }), 0, 'an empty box has nothing to select');
+});
+
+test('axis x: a box he writes in, a held finger, a mouse and other controls keep the drag', () => {
+  assert.equal(boxDrag(textBox('textarea', 'mijn antwoord'), { focus: true }), 1);
+  assert.equal(boxDrag(textBox('textarea'), { ms: 700 }), 1, 'a long press is a selection or a paste');
+  assert.equal(boxDrag(textBox('textarea', 'mijn antwoord'), { ms: 420 }), 1, 'Android selects a word after 400 ms');
+  const picked = textBox('textarea', 'mijn antwoord');
+  assert.equal(boxDrag(picked, { ms: 280, onHold: () => { document.activeElement = picked; } }), 1, 'a phone set to a shorter press: the box took the cursor in this same touch');
+  assert.equal(boxDrag(textBox('textarea'), { mouseToo: true }), 1);
+  assert.equal(boxDrag(h('input', { type: 'range' })), 1);
+  const long = textBox('input', 'a very long line');
+  long.scrollWidth = 400; long.clientWidth = 200;
+  assert.equal(boxDrag(long), 1, 'the swipe scrolls the line in the box');
+});

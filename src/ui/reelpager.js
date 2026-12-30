@@ -27,6 +27,11 @@ export const EAT_MS = 400; // how long after a sideways mouse drag its own click
 // marked data-no-swipe (a running take). A picture, a chart and an order question are only tapped, so a swipe there
 // turns the card like anywhere else. A swipe on the header and the edges (surface) turns the card too.
 export const NO_SWIPE = ['video', 'audio', 'input', 'select', 'textarea', '[data-no-swipe]', '.film-stage', '.figure-wrap'];
+// Except for a finger on a text box he is not writing in: nothing to select there yet, so a sideways swipe pages. Held
+// this long first, it is a long press (select, paste) and the box's again. Android's own long press begins at 400 ms, or
+// sooner on a phone set so: then the box has taken the cursor by the first move.
+export const HOLD_MS = 350;
+const TEXT_TYPES = ['', 'text', 'search'];
 export const FOLLOW_PX = 8; // a drag decides between sideways (the card follows) and up-down (the card scrolls)
 
 const reducedMotion = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && !!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -234,16 +239,29 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, beforePrev, axis 
   // mouse: a mouse or pen drag (only it ends in a click that has to be eaten; a touch swipe makes none)
   // A touch or press inside a native control (a film's seek bar, a field) or a [data-no-swipe] box is that control's:
   // it starts no drag and no capture. Each selector alone, so the test DOM's closest() can follow it.
-  const ownGesture = (e) => {
+  const ownGesture = (e, free = null) => {
     const t = e && e.target;
-    return !!(t && typeof t.closest === 'function' && NO_SWIPE.some((sel) => t.closest(sel)));
+    return !!(t && typeof t.closest === 'function' && NO_SWIPE.some((sel) => { const own = t.closest(sel); return own && own !== free; }));
   };
+  // The text box under a finger that a swipe may start on: null when the drag is the box's own (his cursor is in it and
+  // there is text to select, or a long line in it scrolls sideways).
+  const freeBox = (e) => {
+    const t = e && e.target;
+    if (!t || typeof t.closest !== 'function') return null;
+    const area = t.closest('textarea');
+    const box = area || t.closest('input');
+    if (!box || (!area && !TEXT_TYPES.includes(box.getAttribute('type') || ''))) return null;
+    if (writing(box)) return null;
+    return !area && box.scrollWidth > box.clientWidth + 1 ? null : box;
+  };
+  // His cursor is in the box and there is text to select.
+  const writing = (box) => document.activeElement === box && !!box.value;
   const selection = () => { const sel = typeof window !== 'undefined' && typeof window.getSelection === 'function' ? window.getSelection() : null; return sel && !sel.isCollapsed ? sel : null; };
-  const begin = (x, y, mouse = false) => {
+  const begin = (x, y, mouse = false, box = null) => {
     eatUntil = 0;
     const card = topCard();
     if (card) card.classList.remove('deck-nudge'); // a running animation would hide the card following the finger
-    start = card ? { x, y, time: now(), edgeUp: atEdge(card, -1), edgeDown: atEdge(card, 1), lock: null, mouse, selected: !!selection() } : null;
+    start = card ? { x, y, time: now(), edgeUp: atEdge(card, -1), edgeDown: atEdge(card, 1), lock: null, mouse, box, selected: !!selection() } : null;
   };
   // A drag that ends without its up (released outside, cancelled, capture lost): the card goes back, nothing pages.
   const cancel = () => { start = null; settle(); };
@@ -254,6 +272,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, beforePrev, axis 
     const dx = x - s.x;
     const dy = y - s.y;
     const decided = !!s.lock;
+    if (s.box && !decided && (now() - s.time >= HOLD_MS || writing(s.box))) { cancel(); return; }
     if (!s.lock && Math.max(Math.abs(dx), Math.abs(dy)) >= FOLLOW_PX) s.lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
     if (s.lock !== 'x') return;
     const sel = selection();
@@ -279,6 +298,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, beforePrev, axis 
     start = null;
     if (!s || dead) return;
     const dt = Math.max(1, now() - s.time);
+    if (s.box && !s.lock && dt >= HOLD_MS) return;
     const swipe = (d) => Math.abs(d) >= SWIPE_PX || (Math.abs(d) >= FLICK_PX && Math.abs(d) / dt >= FLICK_SPEED);
     if (sideways) {
       const dx = x - s.x;
@@ -300,7 +320,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, beforePrev, axis 
   // A swipe may start at the very side. Where the phone's back gesture owns the side it takes the touch over and the
   // page gets a touchcancel, so one swipe never does both.
   // One finger swipes. A second finger (a pinch) ends the drag, and what is left of it starts none.
-  const onTouchStart = (e) => { if (e.touches && e.touches.length > 1) { cancel(); return; } if (ownGesture(e)) { start = null; return; } const p = e.touches && e.touches[0]; if (p) begin(...pt(p)); };
+  const onTouchStart = (e) => { if (e.touches && e.touches.length > 1) { cancel(); return; } const box = sideways ? freeBox(e) : null; if (ownGesture(e, box)) { start = null; return; } const p = e.touches && e.touches[0]; if (p) begin(...pt(p), false, box); };
   const onTouchMove = (e) => { const p = e.touches && e.touches[0]; if (p) follow(...pt(p)); };
   const onTouchEnd = (e) => { const p = e.changedTouches && e.changedTouches[0]; if (p) finish(...pt(p)); };
   const onTouchCancel = () => cancel();

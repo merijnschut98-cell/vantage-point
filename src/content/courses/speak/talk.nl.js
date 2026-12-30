@@ -3886,7 +3886,7 @@ export default {
       "“Dinsdag vraag ik het na, en woensdag hoor je het.”"
      ],
      "answer": "“Dinsdag vraag ik het na, en woensdag hoor je het.”",
-     "why": "Er staat een dag, een actie van jou en wanneer hij antwoord krijgt. Een snelle scanner beloof je niet, daar ga je niet over. “Ooit” is weggooien."
+     "why": "Er staat een dag, een actie van jou en wanneer hij antwoord krijgt. Een snelle scanner beloof je niet, daar ga je niet over. “Ooit” is weggooien. Een parkeerlijst waar nooit iets van wegrijdt, is een sloperij."
     },
     {
      "q": "Je overleg gaat over welke kisten het eerst weg moeten. Iemand begon over iets anders, en je zei wanneer dat aan de beurt komt. Nu is het stil. Je wilt dat het weer over de kisten gaat. Wat zeg je?",
