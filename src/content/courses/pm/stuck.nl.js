@@ -1873,7 +1873,7 @@ export default {
             "De bekende werkwijze te strak volgen"
           ],
           "answer": "Blijven analyseren waar je moet uitproberen",
-          "why": "Een rapport helpt als het antwoord te berekenen is. Na weken zonder antwoord is dat hier waarschijnlijk niet zo. Probeer dan iets kleins: je ziet in een paar dagen wat er gebeurt, en dat zegt meer dan het volgende rapport."
+          "why": "Een rapport helpt als het antwoord te berekenen is. Na weken zonder antwoord is dat hier waarschijnlijk niet zo. Probeer dan iets kleins: je ziet in een paar dagen wat er gebeurt, en dat zegt meer dan het volgende rapport. Rapport nummer zeven weet dan vaak niet meer dan nummer zes."
         },
         {
           "q": "Nieuwe planningssoftware loopt op twee punten vast. De koppeling met het magazijn geeft een foutcode die in de handleiding staat. En de planners gebruiken de software niet; ze reageren telkens anders dan je dacht. Hoe pak je het aan?",

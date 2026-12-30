@@ -1268,7 +1268,7 @@ export default {
           why: "If 5% are defective, you usually come across one after a few dozen parts. At 0.5%, a hundred good parts in a row can still be chance. Showing a rate ten times as small takes about ten times as many good parts. The rule of thumb for this is called the rule of three.",
         },
         {
-          q: "A team sees weekly scrap fall from 5% to 4% the week after a change. Normal weekly scrap ranges from 3.5% to 6%. What is the honest summary?",
+          q: "A team sees weekly scrap fall from 5% to 4% the week after a change, and is thinking about cake. Normal weekly scrap ranges from 3.5% to 6%. What is the honest summary?",
           options: [
             "Scrap fell by 20%, so the change clearly works and can be rolled out",
             "The result is inside normal variation; keep measuring",

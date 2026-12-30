@@ -1874,7 +1874,7 @@ export default {
             "Following the known way of working too strictly"
           ],
           "answer": "Keep analysing where you should be trying",
-          "why": "A report helps if the answer can be calculated. After weeks without an answer that is probably not so here. Then try something small: in a few days you see what happens, and that says more than the next report."
+          "why": "A report helps if the answer can be calculated. After weeks without an answer that is probably not so here. Then try something small: in a few days you see what happens, and that says more than the next report. By then report number seven often knows no more than number six."
         },
         {
           "q": "New planning software is stuck on two points. The warehouse interface gives an error code that is in the manual. And the planners do not use the software; they keep reacting differently than expected. How do you tackle it?",

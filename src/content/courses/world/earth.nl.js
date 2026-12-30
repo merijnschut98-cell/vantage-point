@@ -361,7 +361,7 @@ export default {
           id: 'canals',
           title: 'Suez en Panama',
           teach: [
-            'Het Suezkanaal (1869, ongeveer 193 kilometer, zonder sluizen) verbindt de Middellandse Zee met de Rode Zee. Dicht? Dan varen schepen van Azië naar Europa om Afrika heen. Voor een olietanker uit het Midden-Oosten zijn dat ongeveer 15 dagen extra.\n\nHet is echt gebeurd. Door oorlog was het kanaal acht jaar dicht, van 1967 tot 1975. In maart 2021 liep een containerschip vast en lag het verkeer bijna een week stil.',
+            'Het Suezkanaal (1869, ongeveer 193 kilometer, zonder sluizen) verbindt de Middellandse Zee met de Rode Zee. Dicht? Dan varen schepen van Azië naar Europa om Afrika heen. Voor een olietanker uit het Midden-Oosten zijn dat ongeveer 15 dagen extra.\n\nHet is echt gebeurd. Door oorlog was het kanaal acht jaar dicht, van 1967 tot 1975. In maart 2021 liep een containerschip vast en lag het verkeer bijna een week stil. Bij de boeg stond een graafmachine te scheppen, die naast 400 meter schip op speelgoed leek.',
             'Het Panamakanaal (1914) verbindt de Atlantische en de Stille Oceaan. Sluizen tillen de schepen omhoog met zoet water uit een meer. Normaal zijn er in het regenseizoen 36 doorvaarten per dag. Door droogte waren dat er in december 2023 nog 22. Het kanaal was niet stuk, het regende te weinig.',
           ],
           why: [

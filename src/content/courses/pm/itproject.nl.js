@@ -2217,7 +2217,7 @@ export default {
           id: 'cleanse',
           title: 'Eerst opschonen, door de business',
           teach: [
-            'Voordat je data verhuist, ruim je op. Data opschonen betekent dubbelingen weghalen, artikelen die al jaren niemand gebruikt, verkeerde eenheden en lege velden. Rommel in het oude systeem wordt rommel in het nieuwe.\n\nOpschonen is werk voor de business, de mensen die eigenaar zijn van de data, zoals inkoop voor leveranciers en engineering voor stuklijsten. IT kan laten zien wat er mis is, maar kan niet weten welke van twee bijna gelijke artikelen het echte is.',
+            'Voordat je data verhuist, ruim je op. Data opschonen betekent dubbelingen weghalen, artikelen die al jaren niemand gebruikt, verkeerde eenheden en lege velden. Rommel in het oude systeem wordt rommel in het nieuwe. Een migratie is een verhuisbus, geen wasmachine.\n\nOpschonen is werk voor de business, de mensen die eigenaar zijn van de data, zoals inkoop voor leveranciers en engineering voor stuklijsten. IT kan laten zien wat er mis is, maar kan niet weten welke van twee bijna gelijke artikelen het echte is.',
           ],
           why: [
             'Wat in het oude systeem rommelig is, wordt in het nieuwe rommelig. Alleen wie het werk kent, ziet welke van twee bijna gelijke artikelen het echte is, dus de business moet opschonen.',

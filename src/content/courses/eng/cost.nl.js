@@ -1060,7 +1060,7 @@ export default {
             "Een deel van het vaste salaris van de fabrieksmanager",
           ],
           answer: "Het materiaal, de stroom en de verpakking voor de order",
-          why: "Zonder de order koop je dat materiaal niet. De huur, het salaris en de afschrijving van de machines betaal of boek je toch, met of zonder order. Kosten die meebewegen met wat je maakt, heten variabele kosten.",
+          why: "Zonder de order koop je dat materiaal niet. De huur, het salaris en de afschrijving van de machines betaal of boek je toch, met of zonder order. Kosten die meebewegen met wat je maakt, heten variabele kosten. Zie een lege stoel in een busje dat toch rijdt: de extra passagier kost alleen wat hij zelf verbruikt.",
         },
         {
           q: "Een fabriek neemt een extra order aan voor een lage prijs. Die dekt het materiaal en de stroom voor de order, maar geen volledig deel van huur en salarissen. Welke risico’s loopt ze daarmee? Kies alle juiste antwoorden.",

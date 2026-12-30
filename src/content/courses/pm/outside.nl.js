@@ -1899,7 +1899,7 @@ export default {
         },
         {
           "lintOk": "Andere bekende drietallen (eigenaar en blokkade, vijf keer waarom, scope en aftekenen): nuttige vragen die niet tot datum, kosten en risico leiden.",
-          "q": "Een expert gebruikt vaktaal die je niet volgt. Welke drie vragen stel je, zodat je hoort wat het project ervan merkt?",
+          "q": "Een expert praat al tien minuten over latency en failover, en jij knikt maar. Welke drie vragen stel je, zodat je hoort wat het project ervan merkt?",
           "options": [
             "Wie is eigenaar, wat is er nodig, waar zit het vast?",
             "Waarom, waarom en nog eens waarom, tot aan de grondoorzaak?",

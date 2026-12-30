@@ -2679,7 +2679,7 @@ export default {
           title: 'A date with a confidence',
           model: { id: 'pm.plan.spread.confidence', after: 0 },
           teach: [
-            'With an average and a spread you can state a confidence level. If you assume the project duration is roughly normally distributed, you have about a 50% chance at the average, and about 84% at the average plus one standard deviation.\n\nMany organisations plan at P80: the date you meet in about 80% of cases. A P50 date you miss as often as you meet it.',
+            'With an average and a spread you can state a confidence level. If you assume the project duration is roughly normally distributed, you have about a 50% chance at the average, and about 84% at the average plus one standard deviation.\n\nMany organisations plan at P80: the date you meet in about 80% of cases. A P50 date you miss as often as you meet it. Leave that way for a job interview and half the time you arrive late.',
           ],
           why: [
             'A date without a probability does not say how much room is in it. By choosing the probability level you plan at, you decide consciously how much risk of overrun you take.',

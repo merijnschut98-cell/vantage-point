@@ -936,7 +936,7 @@ export default {
           id: 'chaos',
           title: 'Small error, big effect',
           teach: [
-            'The atmosphere is a chaotic system: a very small difference at the start can give very different weather later. We never fully know the state of the air now, as measurements are limited and unevenly spread.\n\nIn practice a detailed forecast therefore ends after about a week. The KNMI puts it at about six days on average. After that at most a trend is left.',
+            'The atmosphere is a chaotic system: a very small difference at the start can give very different weather later. We never fully know the state of the air now, as measurements are limited and unevenly spread. Edward Lorenz gave a 1972 talk called “Does the flap of a butterfly’s wings in Brazil set off a tornado in Texas?”\n\nIn practice a detailed forecast therefore ends after about a week. The KNMI puts it at about six days on average. After that at most a trend is left.',
           ],
           why: ['Each step of the calculation builds on the one before. So a small measuring error grows step by step.'],
           simpler: ['Think of a pinball machine: launch the ball a millimetre differently and it ends up somewhere else entirely. That is why that one perfect shot never works twice.'],
@@ -2665,7 +2665,7 @@ export default {
           id: 'invent',
           title: 'Sure and still wrong',
           teach: [
-            'A model can invent something and state it firmly: a figure, a source, a quote. This is called hallucinating. The American institute NIST calls it a natural result of how these models work. Researchers at OpenAI wrote in 2025 that training and testing reward guessing more than “I do not know”.\n\nLook up what you are going to use in the source.',
+            'A model can invent something and state it firmly: a figure, a source, a quote. This is called hallucinating. The American institute NIST calls it a natural result of how these models work. Researchers at OpenAI wrote in 2025 that training and testing reward guessing more than “I do not know”. It is like a multiple-choice test: a guess can score, a blank never does.\n\nLook up what you are going to use in the source.',
           ],
           why: ['The tone tells you nothing. An invented figure stands there just as firmly as a real one.'],
           simpler: ['A pupil who guesses on a multiple-choice test instead of leaving a question blank scores higher on average. That is how you learn to guess.'],

@@ -107,7 +107,7 @@ export default {
           q: 'A project was reported green for five months and jumps to red two weeks before the deadline. What makes this so expensive?',
           options: ['By then most of the options for correcting course are gone', 'The team loses motivation because the project looked fine for so long', 'The colours can no longer be compared with those of other projects', 'Reporting the bad news takes more time than earlier updates did'],
           answer: 'By then most of the options for correcting course are gone',
-          why: 'Early on you can still move things, ask for help or do less. Two weeks before the deadline that is hardly possible, and what is still possible costs a lot. A disappointed team is a pity, but that is not where the bill comes from.',
+          why: 'Early on you can still move things, ask for help or do less. Two weeks before the deadline that is hardly possible, and what is still possible costs a lot. A disappointed team is a pity, but that is not where the bill comes from. So cut your watermelon early.',
         },
         {
           q: 'You have to tell the steering group bad news about a late delivery. In what order do you bring it?',

@@ -2244,7 +2244,7 @@ export default {
           q: 'Een lijn bouwt om de beurt verschillende productversies. Vanaf nu maakt hij van elke versie meer stuks achter elkaar. Wat gebeurt er?',
           options: ['De lijn moet vaker per week omstellen', 'Er ligt minder voorraad, want er wordt minder vaak omgesteld', 'De klant krijgt de verschillende versies sneller', 'Er gaat minder tijd naar omstellen, maar er ligt meer voorraad'],
           answer: 'Er gaat minder tijd naar omstellen, maar er ligt meer voorraad',
-          why: 'Je wisselt minder vaak, dus dat scheelt tijd. Maar van elke versie maak je nu genoeg tot de volgende beurt, en dat ligt zolang te wachten. Een klant die net een andere versie wil, wacht langer.',
+          why: 'Je wisselt minder vaak, dus dat scheelt tijd. Maar van elke versie maak je nu genoeg tot de volgende beurt, en dat ligt zolang te wachten. Een klant die net een andere versie wil, wacht langer. Net als met een grote pan soep: je kookt minder vaak, maar donderdag wil iemand pasta.',
         },
         {
           q: 'Een lijn maakt vier versies van een product en stelt per dienst vier keer om, telkens een kwartier. Dat kost samen een uur. Welk plan maakt dat verlies kleiner?',

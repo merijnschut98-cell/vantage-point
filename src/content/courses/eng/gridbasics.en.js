@@ -157,7 +157,7 @@ export default {
           why: 'Voltage is the pressure, and it is there even when nothing flows. Current only runs when the loop is closed, so when the appliance is on. Power is voltage times current: how fast an appliance uses energy. For large appliances you count it in kilowatts, 1,000 watts.',
         },
         {
-          q: 'A family has a modest yearly total, but the main fuse switches off at 18:00. Which statements fit? Select all that apply.',
+          q: 'A family has a modest yearly total, but at 18:00, halfway through the pancakes, the main fuse switches off. Which statements fit? Select all that apply.',
           kind: 'all',
           options: ['The yearly kWh decides what the main fuse can carry', 'Appliances ran together, so the power at that moment was high', 'The connection allows at most about 17 kVA at one moment', 'A modest yearly total rules out a high peak'],
           answers: ['Appliances ran together, so the power at that moment was high', 'The connection allows at most about 17 kVA at one moment'],

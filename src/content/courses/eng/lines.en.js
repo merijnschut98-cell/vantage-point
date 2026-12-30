@@ -2244,7 +2244,7 @@ export default {
           q: 'A line builds different product versions in turn. From now on it makes more pieces of each version in a row. What happens?',
           options: ['The line has to change over more often per week', 'There is less stock, because there are fewer changeovers', 'The customer gets the different versions sooner', 'Less time goes to changeovers, but there is more stock'],
           answer: 'Less time goes to changeovers, but there is more stock',
-          why: 'You switch less often, so that saves time. But of each version you now make enough to last until its next turn, and that lies waiting. A customer who wants a different version just then waits longer.',
+          why: 'You switch less often, so that saves time. But of each version you now make enough to last until its next turn, and that lies waiting. A customer who wants a different version just then waits longer. Same with a big pot of soup: you cook less often, but on Thursday someone wants pasta.',
         },
         {
           q: 'A line makes four versions of a product and changes over four times a shift, fifteen minutes each time. Together that costs an hour. Which plan makes that loss smaller?',

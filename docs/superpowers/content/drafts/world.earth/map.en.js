@@ -358,7 +358,7 @@ export default {
           id: 'canals',
           title: 'Suez and Panama',
           teach: [
-            'The Suez Canal (1869, about 193 kilometres, without locks) links the Mediterranean with the Red Sea. Closed? Then ships from Asia to Europe go round Africa. For an oil tanker from the Middle East that is about 15 days extra.\n\nIt has really happened. Because of war the canal was closed for eight years, from 1967 to 1975. In March 2021 a container ship got stuck and traffic stood still for almost a week.',
+            'The Suez Canal (1869, about 193 kilometres, without locks) links the Mediterranean with the Red Sea. Closed? Then ships from Asia to Europe go round Africa. For an oil tanker from the Middle East that is about 15 days extra.\n\nIt has really happened. Because of war the canal was closed for eight years, from 1967 to 1975. In March 2021 a container ship got stuck and traffic stood still for almost a week. A digger scooped away at the bow, looking like a toy beside 400 metres of ship.',
             'The Panama Canal (1914) links the Atlantic and the Pacific. Locks lift the ships with fresh water from a lake. Normally there are 36 transits a day in the rainy season. Because of drought just 22 were left in December 2023. The canal was not broken, it rained too little.',
           ],
           why: [

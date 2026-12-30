@@ -157,7 +157,7 @@ export default {
           why: 'Spanning is de druk, en die staat er ook als er niets stroomt. Stroom loopt pas als de kring gesloten is, dus als het apparaat aan staat. Vermogen is spanning maal stroom: hoe snel een apparaat energie gebruikt. Dat tel je bij grote apparaten in kilowatt, 1.000 watt.',
         },
         {
-          q: 'Een gezin heeft een bescheiden jaarverbruik, maar de hoofdzekering schakelt om 18:00 uur uit. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Een gezin heeft een bescheiden jaarverbruik, maar om 18:00 uur, midden in het pannenkoeken bakken, schakelt de hoofdzekering uit. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Het jaarverbruik bepaalt wat de hoofdzekering kan dragen', 'Er stonden apparaten tegelijk aan, dus het vermogen op dat moment was hoog', 'De aansluiting laat op één moment maximaal zo’n 17 kVA toe', 'Een bescheiden jaarverbruik sluit een hoge piek uit'],
           answers: ['Er stonden apparaten tegelijk aan, dus het vermogen op dat moment was hoog', 'De aansluiting laat op één moment maximaal zo’n 17 kVA toe'],
