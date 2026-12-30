@@ -14,6 +14,10 @@ Merijn asked to round up on 30 December. Nothing new is started until he says so
   - `ea41a6fee71c42d573e9d90e0d34cf77ebe3351ead249af5d19eabebd04b8078  films-out/eng.mechanics.strength/en.mp4`
   - `a5457ca0a47a9a9444a8d9ff31628872f05c768d213740b180c297a4fd4e2c82  films-out/eng.mechanics.strength/nl.mp4`
 - `film-robotbasics.patch`: page, subtitles and lesson text that belong to the 3D robot film; in a release only after the upload of both languages. The film's source is in `films-3d/robotbasics`.
+- Both films went to Merijn in one zip on 30 December (`films-out.zip`). Checksums of the robot film:
+  - `9866f969c8e120b5dd63ec8f0accd180cba7b81d064b52f966ca3185b5cbfeab  films-out/eng.lines.robotbasics/en.mp4`
+  - `3eefe024596cfa974e8fb68dcf8c7e4b0eccad868838fe124618f95d48a08bed  films-out/eng.lines.robotbasics/nl.mp4`
+- After the upload of the robot film the subtitles beside this file (`eng.lines.robotbasics.nl.vtt` and `eng.lines.robotbasics.en.vtt`) replace those in `src/content/courses/films/`: they have the times of the new voice.
 - Apply with `git apply docs/superpowers/plans/waiting/<name>.patch`, run the tests, then remove the patch here.
 
 ## Waiting for his answer
