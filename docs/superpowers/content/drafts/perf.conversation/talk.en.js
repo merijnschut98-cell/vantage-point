@@ -10,9 +10,9 @@ export default {
       title: 'A conversation about a number',
       pre: [
         {
-          q: 'A team lead says to a technician: “You’re behind again.” What is the first problem with that sentence?',
-          options: ['It is too short and too blunt for a talk about orders', 'It mixes what happened with what the team lead thinks of it', 'It should have been an e-mail, so the technician could think it over', 'It comes too late, since you see someone falling behind halfway through'],
-          answer: 'It mixes what happened with what the team lead thinks of it',
+          q: 'A team leader says to a technician: “You’re behind again.” What is the first problem with that sentence?',
+          options: ['It is too short and too blunt for a talk about orders', 'It mixes what happened with what the team leader thinks of it', 'It should have been an e-mail, so the technician could think it over', 'It comes too late, since you see someone falling behind halfway through'],
+          answer: 'It mixes what happened with what the team leader thinks of it',
           why: 'The technician hears a judgement and does not even know which number it is about. Length, e-mail or timing would not fix that.',
         },
       ],
@@ -288,7 +288,7 @@ export default {
           why: 'You know who does something, what he does and when, and next week you see whether it helped. “Everyone pays more attention” sounds good, but nobody feels responsible. And “we will discuss it again next month” is not an action.',
         },
         {
-          q: 'A team lead blames a missed target entirely on something outside the team’s control. What is the best response?',
+          q: 'A team leader blames a missed target entirely on something outside the team’s control. What is the best response?',
           options: ['Accept it, because he cannot do anything about it himself', 'Ask whether the team can work harder next time', 'Accept the outside part, and ask which part the team could influence', 'Agree on a lower target together for the coming weeks'],
           answer: 'Accept the outside part, and ask which part the team could influence',
           why: 'If the material really came late, it is unfair to wave that away. But perhaps the team could have reported it sooner. That is what you talk about, because they can do that differently themselves. If you accept it all or lower the target, it happens again next week.',
@@ -309,9 +309,9 @@ export default {
         },
         {
           q: '81% of jobs started on time, under the 85% target. The average is 84%, normal weeks fall between about 76 and 92% and there is no long decline. The plant manager wants an explanation. What do you say?',
-          options: ['“The team lead will find out what went differently this week than in other weeks.”', '“Let’s simply wait until next week, the number will surely be green again by then.”', '“This is a normal week. On average we’re just under the 85%: who’ll take that on?”', '“We’ll put an extra check on the jobs, then it will surely sort itself out again.”'],
+          options: ['“The team leader will find out what went differently this week than in other weeks.”', '“Let’s simply wait until next week, the number will surely be green again by then.”', '“This is a normal week. On average we’re just under the 85%: who’ll take that on?”', '“We’ll put an extra check on the jobs, then it will surely sort itself out again.”'],
           answer: '“This is a normal week. On average we’re just under the 85%: who’ll take that on?”',
-          why: 'Ask him to find what was different and the team lead will make something up. Wait for green and the manager thinks you are waving it away. An extra check costs the team work for something that is chance.',
+          why: 'Ask him to find what was different and the team leader will make something up. Wait for green and the manager thinks you are waving it away. An extra check costs the team work for something that is chance.',
         },
       ],
       practice: [
@@ -328,7 +328,7 @@ export default {
           why: 'Blame the warehouse and call them yourself, and Mark does nothing more. Stop now, and the cable fails to arrive again next week. With “couldn’t you have checked” he starts to defend himself instead of telling.',
         },
         {
-          q: 'A team lead says: “I’m red this week, under target. Do I have to explain now what went wrong?” On the chart the number is within the limits of normal variation. What do you say?',
+          q: 'A team leader says: “I’m red this week, under target. Do I have to explain now what went wrong?” On the chart the number is within the limits of normal variation. What do you say?',
           options: ['“No, this fits what you normally do. We are not looking for a cause this week.”', '“Yes, briefly name what was going on this week, then at least it is written down by the number.”', '“No, a red box says nothing, so we can just as well take that colour off the board.”', '“Just make it an action, so they see you are working on it.”'],
           answer: '“No, this fits what you normally do. We are not looking for a cause this week.”',
           why: 'Ask for a cause anyway and he learns to make one up. Take red off the board and he thinks the target no longer matters. An action for show costs time and teaches him that acting pays.',
@@ -390,7 +390,7 @@ export default {
       title: 'When the conversation gets stuck',
       pre: [
         {
-          q: 'You are discussing with a team lead why his weekly number fell. For the third time he says: “I really don’t know.” What is sensible now?',
+          q: 'You are discussing with a team leader why his weekly number fell. For the third time he says: “I really don’t know.” What is sensible now?',
           options: ['Keep asking until he names a cause, or the talk was a waste of time', 'Name the likeliest cause yourself and ask him to put an action on it', 'Suggest going to the workplace together to see where the work gets stuck', 'Close the talk and simply put the number on the agenda of the meeting again next week'],
           answer: 'Suggest going to the workplace together to see where the work gets stuck',
           why: 'Someone who does not know can only guess at the table. Pushing or filling it in yourself gives a guess, and closing without an agreement changes nothing.',
@@ -401,7 +401,7 @@ export default {
           id: 'ways',
           title: 'Four ways to get stuck',
           teach: [
-            'In this lesson you are a junior Lean consultant at a client. The talk belongs to a team lead; you help him through it.\n\nA stuck conversation often comes down to one of four things: nobody knows the cause, it is another department’s fault, he defends every point, or his boss attacks.',
+            'In this lesson you are a junior Lean consultant at a client. The talk belongs to a team leader; you help him through it.\n\nA stuck conversation often comes down to one of four things: nobody knows the cause, it is another department’s fault, he defends every point, or his boss attacks.',
             'You then have four choices: go on, go and look together, stop and set a time, or carry on with just the two of you. Say out loud what you choose and why: “We won’t get there like this. I suggest we go and look together.”\n\nThis is craft, not a proven method.',
           ],
           why: [
@@ -469,11 +469,11 @@ export default {
           id: 'boss',
           title: 'When the boss attacks',
           teach: [
-            'If his boss attacks, for instance with “This really won’t do, what are you going to do?”, the team lead clams up. Protect the talk: “Can we first look at what happened?” If the boss keeps attacking, suggest stopping and setting a time, or carrying on later with just the two of you.',
+            'If his boss attacks, for instance with “This really won’t do, what are you going to do?”, the team leader clams up. Protect the talk: “Can we first look at what happened?” If the boss keeps attacking, suggest stopping and setting a time, or carrying on later with just the two of you.',
             'You are not there to correct the boss in front of the team. If you want to say something about his reaction, do it later in private. How, you learn in the lesson “Coaching the leader in the review”.',
           ],
           why: [
-            'As long as his boss attacks, the team lead mainly looks for cover. Then no more information about the work comes out.',
+            'As long as his boss attacks, the team leader mainly looks for cover. Then no more information about the work comes out.',
             'Someone told off in front of his people braces himself. In private he can listen without having to fend you off.',
           ],
           simpler: [
@@ -482,7 +482,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'This example is made up. A pump factory. Team lead Kees and you talk about delivery time. First Kees says “That’s down to purchasing”, and you ask for an example. Then plant manager Ingrid walks in: “Late again? Kees, this is the umpteenth time.” Kees says nothing more.',
+            text: 'This example is made up. A pump factory. Team leader Kees and you talk about delivery time. First Kees says “That’s down to purchasing”, and you ask for an example. Then plant manager Ingrid walks in: “Late again? Kees, this is the umpteenth time.” Kees says nothing more.',
             ask: 'What do you choose: go on, go and look together, stop and set a time, or carry on with just the two of you? And what do you say to Ingrid and Kees?',
             reveal: 'First one short attempt: “Ingrid, we were just at an example. Give us ten minutes and we will know more.” If she does not allow that, you stop: “Then we stop here. Kees, tomorrow at half past eight, just the two of us?” You say why: that way we get back to the work. About Ingrid’s reaction you talk with her later, not now.',
           },
@@ -494,12 +494,12 @@ export default {
       recall: [
         {
           q: 'You notice the talk is going round in circles and decide to stop. What goes with that?',
-          options: ['Say why you are stopping and agree a moment when you will carry on', 'Move quickly to the next number, so that nobody feels awkward', 'Ask the team lead to think it over again on his own and e-mail it to you', 'Write down an action yourself, so that the talk still brings something'],
+          options: ['Say why you are stopping and agree a moment when you will carry on', 'Move quickly to the next number, so that nobody feels awkward', 'Ask the team leader to think it over again on his own and e-mail it to you', 'Write down an action yourself, so that the talk still brings something'],
           answer: 'Say why you are stopping and agree a moment when you will carry on',
           why: 'Just move on and he thinks the subject is gone. Having him mail it later puts it on him alone, and an action of your own is a guess he did not choose.',
         },
         {
-          q: 'Team lead Kees says: “Honestly, I wouldn’t know. It has just been a rotten month.” What do you say?',
+          q: 'Team leader Kees says: “Honestly, I wouldn’t know. It has just been a rotten month.” What do you say?',
           options: ['“Think again carefully, something else must have gone differently than usual.”', '“I get that. Shall we let it rest for now and look again next month?”', '“I think it is the rush orders. Shall we put an action on those?”', '“Then we won’t guess. Walk through a late order with me tomorrow at ten?”'],
           answer: '“Then we won’t guess. Walk through a late order with me tomorrow at ten?”',
           why: 'With “think again” he makes something up to be rid of it. With “let it rest” he learns that nothing is needed. Name the rush orders and he nods, and it is your cause, not his.',
@@ -517,7 +517,7 @@ export default {
           why: 'With counter-evidence he defends harder. Leave it and he knows that holding out long enough works. Chase the orders yourself and he hears that you do not trust him.',
         },
         {
-          q: 'Ingrid is team lead Kees’s boss. In the meeting she shouts: “Kees, this is unacceptable!” Kees is silent. What do you say first?',
+          q: 'Ingrid is team leader Kees’s boss. In the meeting she shouts: “Kees, this is unacceptable!” Kees is silent. What do you say first?',
           options: ['“Ingrid, that is no way to talk to your people. It gets nobody anywhere.”', '“Kees, can you explain what went wrong this week?”', '“We’ll come back to this some other time, let’s go to the next point on the list now.”', '“Can we first look at what happened? Then we get to what we’ll do.”'],
           answer: '“Can we first look at what happened? Then we get to what we’ll do.”',
           why: 'Tell Ingrid off in front of the team and she braces herself. Ask Kees to explain and you are on her side. Push it on without a time and Kees thinks the attack had the last word.',
@@ -532,7 +532,7 @@ export default {
           why: 'The right sentences say what you will do and why. “Next point” and “we’ll see” do not say whether the subject is dropped, and nobody comes back to it.',
         },
         {
-          q: 'You and team lead Kees discuss late parts. His example: a part arrived two weeks after the agreed day. Only the purchasing department can change that. What do you do?',
+          q: 'You and team leader Kees discuss late parts. His example: a part arrived two weeks after the agreed day. Only the purchasing department can change that. What do you do?',
           options: ['Put an action for purchasing on the board now', 'Keep asking until Kees has thought of a fix for the delivery time himself', 'Stop and plan a talk with purchasing present, which Kees arranges', 'Send the point to the management team, which can force purchasing to act'],
           answer: 'Stop and plan a talk with purchasing present, which Kees arranges',
           why: 'An action for purchasing without purchasing feels like an order from outside. Making Kees fix a delivery time that is not his frustrates him. Going straight to management turns a question into an accusation.',
@@ -544,7 +544,7 @@ export default {
           why: 'Say he is imagining it and you confirm that you are against him. Changing the subject shows that it was too dangerous. Tell him it will sort itself out and his worry does not go away.',
         },
         {
-          q: 'A talk with a team lead about his number gets stuck. Match what happens to what you then do.',
+          q: 'A talk with a team leader about his number gets stuck. Match what happens to what you then do.',
           kind: 'match',
           pairs: [
             ['Nobody knows the cause', 'Go and look at the workplace together'],
@@ -556,7 +556,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'You are a junior Lean consultant at a pump maker. You are talking with team lead Kees about orders leaving late. Kees says: “That’s down to purchasing, and apart from that I don’t know either.” He looks at his phone.',
+        scene: 'You are a junior Lean consultant at a pump maker. You are talking with team leader Kees about orders leaving late. Kees says: “That’s down to purchasing, and apart from that I don’t know either.” He looks at his phone.',
         ask: 'How do you get the talk going again?',
         model: 'I would say: “It may well be down to purchasing. Tell me the last order you were waiting on: which part, and when did you know?” If nothing comes, I choose out loud: “We won’t solve it at this table. Will you walk through a late order with me at ten tomorrow?” If purchasing has to change something, we plan a talk with them present.',
         rubric: [

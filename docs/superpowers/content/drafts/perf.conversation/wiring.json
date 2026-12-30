@@ -254,8 +254,8 @@
    "gzip": 54441
   },
   "src/content/courses/perf/conversation.en.js": {
-   "raw": 187528,
-   "gzip": 51835
+   "raw": 187720,
+   "gzip": 51849
   },
   "src/content/courses/pictures/perf.conversation.js": {
    "raw": 3706,
@@ -266,8 +266,8 @@
    "gzip": 12122
   },
   "src/content/courses/banks/perf.conversation.en.js": {
-   "raw": 41051,
-   "gzip": 11717
+   "raw": 41109,
+   "gzip": 11721
   },
   "src/content/courses/banks/perf.conversation.blueprint.js": {
    "raw": 7346,
@@ -275,7 +275,7 @@
   }
  },
  "total": {
-  "raw": 473111,
-  "gzip": 134468
+  "raw": 473361,
+  "gzip": 134486
  }
 }

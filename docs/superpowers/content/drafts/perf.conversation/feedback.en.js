@@ -125,14 +125,14 @@ export default {
           why: 'With a verdict on his talent, good or bad, he does not know what to do. A comparison with the last planner does not say that either.',
         },
         {
-          q: 'A team lead says about a colleague: “He just isn’t precise.” He asks whether you agree. What do you say?',
+          q: 'A team leader says about a colleague: “He just isn’t precise.” He asks whether you agree. What do you say?',
           options: ['“What went wrong, and how often? Then we can look at that work.”', '“A bit, yes, though I don’t want to be too hard about his work.”', '“No, to my mind he is a good man who works very hard out there.”', '“I’ll stay out of it, because his work is between the two of you.”'],
           answer: '“What went wrong, and how often? Then we can look at that work.”',
-          why: 'Agreeing or objecting keeps the talk on the man. The question brings the team lead back to the work, where something can change.',
+          why: 'Agreeing or objecting keeps the talk on the man. The question brings the team leader back to the work, where something can change.',
         },
       ],
       situation: {
-        scene: 'You are a junior consultant walking through a workshop. Team lead Sara has seen that her crew’s bins are full of wrong parts again. She asks: “Will you tell them to stop being so sloppy?”',
+        scene: 'You are a junior consultant walking through a workshop. Team leader Sara has seen that her crew’s bins are full of wrong parts again. She asks: “Will you tell them to stop being so sloppy?”',
         ask: 'What do you say to Sara, and what could the crew hear?',
         model: '“Shall we not call it sloppy? They will push back on that. This morning three of the eight bins held wrong parts. Would you tell them that yourself and ask how it happens? I’ll stand with you.” That keeps it about the bins, and it stays hers.',
         rubric: [
@@ -177,7 +177,7 @@ export default {
           title: 'One chart, ten minutes',
           teach: [
             'In this lesson you are a junior Lean consultant at a client. You show a crew how their own work is going; none of them works for you.\n\nTake ten minutes and one chart, for example: jobs started on the planned day, per week. More numbers can come later.',
-            'Ask the team lead beforehand whether the moment suits, who will be there and whether he will join: it is his crew, and what they want to try needs his yes. Print the chart large or put it on the screen, and say in one sentence what it shows.\n\nIn research with healthcare staff, giving people their own figures back usually helped a little to moderately. Do not expect a miracle.',
+            'Ask the team leader beforehand whether the moment suits, who will be there and whether he will join: it is his crew, and what they want to try needs his yes. Print the chart large or put it on the screen, and say in one sentence what it shows.\n\nIn research with healthcare staff, giving people their own figures back usually helped a little to moderately. Do not expect a miracle.',
           ],
           why: [
             'A crew that gets five charts picks one for itself or drops out. With one chart and a short time, everyone knows what this is about.',
@@ -448,7 +448,7 @@ export default {
       said: 'What you hear in projects: “They see it every week and do nothing with it.”',
       recall: [
         {
-          q: 'A team lead says: “They see the number every week, they just don’t want to.” What do you say?',
+          q: 'A team leader says: “They see the number every week, they just don’t want to.” What do you say?',
           options: ['“Then add pressure, or nothing will change next month either.”', '“Then we had better show the chart more often, in the mornings.”', '“You are right there, motivation is the issue with that crew.”', '“Maybe. Can they do anything about it, and do they know what?”'],
           answer: '“Maybe. Can they do anything about it, and do they know what?”',
           why: 'Agreeing or adding pressure makes the crew the problem before anyone has looked. Showing it more often is more of what did not work.',
@@ -467,7 +467,7 @@ export default {
         },
         {
           q: 'Management wants a league table of the three crews on the board. Their work differs a lot. What do you propose?',
-          options: ['A league table with medals, so that the crews want to overtake each other', 'Each crew’s own trend, and a joint look at what another does differently', 'Send the league table to the team leads, without the crews seeing it', 'Make the league table with a correction that you work into the numbers'],
+          options: ['A league table with medals, so that the crews want to overtake each other', 'Each crew’s own trend, and a joint look at what another does differently', 'Send the league table to the team leaders, without the crews seeing it', 'Make the league table with a correction that you work into the numbers'],
           answer: 'Each crew’s own trend, and a joint look at what another does differently',
           why: 'With unequal work, a place in the table says little. A quiet table leaks out, and your own correction makes you the referee.',
         },
@@ -486,7 +486,7 @@ export default {
           why: 'Say it is a matter of wanting and he drops out. Talking on or sending him away teaches him that his point does not matter.',
         },
         {
-          q: 'A team lead says: “Just put up a league table with names, that will get things moving.” What do you say?',
+          q: 'A team leader says: “Just put up a league table with names, that will get things moving.” What do you say?',
           options: ['“With names on it, HR needs a look first. What do you want to change?”', '“That could work, I will make one for you later this week.”', '“Better not, I think people will get upset about that.”', '“Then make it a league table without a last place, that is a bit kinder.”'],
           answer: '“With names on it, HR needs a look first. What do you want to change?”',
           why: 'Going along or softening it keeps the names on the list. He can wave off “people will get upset”. Naming HR and asking about the aim keeps the talk open.',
@@ -559,7 +559,7 @@ export default {
             'Don’t coach at once. First watch a whole review, observation sheet in hand: who talks most, what he says first at a red number, and whether anyone brings a problem that is not on the board yet.',
           ],
           why: [
-            'People daring to report is what the review needs: without reports the manager steers on a rosier picture than the real one.',
+            'People daring to report is what the review needs: without reports the manager steers by a rosier picture than the real one.',
             'Advise at once and you are guessing. With what you saw you can show him what his words did.',
           ],
           simpler: [
@@ -632,7 +632,7 @@ export default {
           why: 'Naming your own mistake takes courage, and you only do it if it is not held against you. A good mood or quick agreement may mean that nobody dares to say anything difficult. Forgiving a mistake is kind, but if you move on at once, you learn nothing from it. Safe is not the same as easy.',
         },
         {
-          q: 'Three times a plant manager did not let team lead Jan finish his sentence. After that nobody said anything, although he wants people to report problems. An hour later you speak to him privately. How do you begin?',
+          q: 'Three times a plant manager did not let team leader Jan finish his sentence. After that nobody said anything, although he wants people to report problems. An hour later you speak to him privately. How do you begin?',
           options: ['“You cut Jan off three times. After that it went quiet.”', '“Your meeting did not feel safe for people today.”', '“A few team leaders think you are a poor listener.”', '“Next time, let your people finish what they are saying.”'],
           answer: '“You cut Jan off three times. After that it went quiet.”',
           why: 'This is what you saw and what happened next, and there is no arguing about that. Then ask what he wanted to achieve with the meeting. A tip can come after that: if it comes first, he does not know why. With a judgement, or what others think, he starts to defend himself.',
@@ -676,7 +676,7 @@ export default {
             ['He asks a department head to say more', '“You asked Peter for more, and then more came.”'],
             ['His first question is who was on shift', '“After your question about the shift, it went quiet.”'],
             ['He does most of the talking himself', '“I counted far more statements than questions.”'],
-            ['He tells a team lead: “We need to talk about your position.”', '“After that sentence, the team lead said no more.”'],
+            ['He tells a team leader: “We need to talk about your position.”', '“After that sentence, the team leader said no more.”'],
           ],
           why: 'Each sentence names something he did and what happened next. He can work with that, with the good moment too.',
         },
