@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spreken: scherper oefenen en feedback (ontwerp, 29 dec 2026)</title>
+<!-- Drawn screens for docs/superpowers/specs/2026-12-29-speaking-sharper-design.md. Not app code.
+     Colours and faces are the app's own (styles.css, brand/tokens.css); the fonts are read from /fonts in the repo.
+     Picture: node <scratch>/shot.mjs makes speak-sharper.png from this file (light on top, dark below). -->
+<style>
+@font-face { font-family: 'Figtree'; src: url('../../../../fonts/Figtree-Variable.woff2') format('woff2-variations'); font-weight: 300 900; }
+@font-face { font-family: 'Fraunces'; src: url('../../../../fonts/Fraunces-Variable.woff2') format('woff2-variations'); font-weight: 100 900; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../../../../fonts/JetBrainsMono-Variable.woff2') format('woff2-variations'); font-weight: 100 800; }
+.light { --bg:#F4F1EA; --card:#FBF9F4; --ink:#17231C; --muted:#626C65; --hair:rgba(20,32,26,.10); --line:#DDD3BB; --primary:#17231C; --on:#FFFFFF;
+  --accent:#276F81; --accent-dark:#1C5563; --good:#265C40; --tint:rgba(39,111,129,.10); --mark:rgba(168,116,51,.24); --shadow:none; }
+.dark { --bg:#0B291B; --card:#0D252B; --ink:#F0E9DA; --muted:#9FB3A6; --hair:rgba(240,233,218,.16); --line:#071C13; --primary:#276F81; --on:#F0E9DA;
+  --accent:#5C9FAE; --accent-dark:#5C9FAE; --good:#6BA383; --tint:rgba(92,159,174,.12); --mark:rgba(168,116,51,.4); --shadow:0 4px 16px rgba(0,0,0,.35); }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; font: 400 16px/1.5 'Figtree', system-ui, sans-serif; }
+.sheet { padding: 20px 20px 8px; background: var(--bg); color: var(--ink); }
+.sheet > h1 { font: 500 18px 'Fraunces', serif; margin: 0 0 12px; }
+.row { display: flex; gap: 20px; align-items: flex-start; }
+.col { width: 360px; flex: none; }
+.cap { font-size: 12px; color: var(--muted); margin: 0 0 6px; height: 34px; line-height: 1.35; }
+.phone { width: 360px; height: 700px; background: var(--bg); border: 1px solid var(--hair); display: flex; flex-direction: column; overflow: hidden; }
+.top { display: flex; align-items: center; gap: 8px; padding: 10px 12px 6px; }
+.top .x { width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); }
+.top .t { font: 600 18px 'Fraunces', serif; flex: 1; }
+.top .r { font-size: 14px; color: var(--muted); }
+.ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -4px; }
+.deck { position: relative; flex: 1; margin: 6px 16px 18px; }
+.under { position: absolute; inset: 0; background: var(--card); border: 1px solid var(--hair); border-radius: 14px; }
+.under { transform-origin: 50% 100%; }
+.under.a { transform: translateY(7px) scaleX(.955); opacity: .75; }
+.under.b { transform: translateY(14px) scaleX(.91); opacity: .45; }
+.card { position: absolute; inset: 0; background: var(--card); border: 1px solid var(--hair); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.count { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+h2 { font: 600 22px/1.25 'Fraunces', serif; margin: 0; letter-spacing: -.01em; }
+h3 { font: 500 18px/1.3 'Fraunces', serif; margin: 0 0 10px; }
+p { margin: 0; }
+.muted { color: var(--muted); } .small { font-size: 14px; } .xs { font-size: 12px; }
+.mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+.filled { margin-top: auto; background: var(--primary); color: var(--on); border-radius: 10px; min-height: 52px; display: grid; place-items: center; font-weight: 600; }
+.quiet { display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-size: 14px; color: var(--accent-dark); font-weight: 500; }
+.arrows { display: flex; justify-content: space-between; margin: auto -8px -8px; color: var(--muted); height: 40px; align-items: flex-end; }
+.arrows span { width: 44px; height: 44px; display: grid; place-items: center; }
+.arrows .ico { width: 18px; height: 18px; }
+.arrows .off { visibility: hidden; }
+/* the card face down */
+.facedown { flex: 1; border-radius: 10px; border: 1px solid var(--hair); display: grid; place-items: center; text-align: center;
+  background: repeating-linear-gradient(45deg, var(--tint) 0 10px, transparent 10px 20px); }
+.facedown b { font: 600 22px 'Fraunces', serif; display: block; }
+.banner { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--good); color: var(--good); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600; margin-top: 12px; align-self: flex-start; }
+.facts { margin: 14px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+.facts li { padding: 3px 0; }
+.seg { display: flex; border: 1px solid var(--hair); border-radius: 8px; overflow: hidden; font-size: 13px; margin-top: 6px; }
+.seg span { flex: 1; text-align: center; padding: 9px 2px; color: var(--muted); }
+.seg .on { background: var(--tint); color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+.lab { font-size: 12px; color: var(--muted); margin-top: 14px; }
+/* running take */
+.ringrow { display: flex; align-items: center; gap: 14px; margin: 14px 0 10px; }
+.ring { width: 84px; height: 84px; position: relative; flex: none; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 6; }
+.ring .bg { stroke: var(--line); } .ring .fg { stroke: var(--accent); stroke-linecap: round; }
+.ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 500 22px 'JetBrains Mono', monospace; }
+.go { font-weight: 600; color: var(--accent-dark); }
+.live { flex: 1; border: 1px dashed var(--hair); border-radius: 10px; padding: 10px 12px; font-size: 15px; overflow: hidden; }
+.live i { color: var(--muted); font-style: normal; }
+.bubble { background: var(--tint); border-radius: 12px; padding: 12px 14px; font-size: 16px; margin-top: 8px; }
+.src { font-size: 12px; color: var(--muted); margin-top: 6px; }
+/* bars */
+.bar { margin-top: 6px; }
+.bar .head { display: flex; justify-content: space-between; align-items: baseline; }
+.bar .head b { font-weight: 600; }
+.bar .head .v { font: 500 18px 'JetBrains Mono', monospace; }
+.track { position: relative; height: 12px; border-radius: 6px; background: var(--line); box-shadow: inset 0 0 0 1px var(--hair); margin: 30px 0 24px; }
+.band { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.ln { position: absolute; top: -7px; bottom: -7px; width: 2px; background: var(--ink); }
+.ln u { position: absolute; top: 29px; left: 50%; transform: translateX(-50%); font: 500 11px 'JetBrains Mono', monospace; text-decoration: none; color: var(--ink); }
+.pin { position: absolute; top: -27px; transform: translateX(-50%); text-align: center; font: 600 12px 'JetBrains Mono', monospace; line-height: 1; }
+.pin::after { content: ''; display: block; margin: 3px auto 0; width: 0; height: 0; border: 6px solid transparent; border-top: 9px solid var(--ink); border-bottom: 0; }
+.own { position: absolute; top: 0; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); background: var(--card); transform: translateX(-50%); }
+.ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: -4px; }
+.says { font-size: 14px; margin-top: 8px; }
+.says b { font-weight: 600; }
+.key { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+.key .k1 { display: inline-block; width: 2px; height: 11px; background: var(--ink); margin: 0 2px -1px 0; }
+.key .k2 { display: inline-block; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--ink); margin-right: 3px; }
+.key .k3 { display: inline-block; width: 0; height: 0; border: 4px solid transparent; border-top: 7px solid var(--ink); border-bottom: 0; margin-right: 3px; }
+hr { border: 0; border-top: 1px solid var(--hair); margin: 14px 0 12px; }
+.chips { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.chip { background: var(--mark); border-radius: 999px; padding: 2px 10px; font-size: 13px; }
+.rowline { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; border-top: 1px solid var(--hair); }
+.rowline:first-of-type { border-top: 0; }
+.rowline span:last-child { font-family: 'JetBrains Mono', monospace; }
+/* coach scores */
+.sc { margin-top: 11px; }
+.sc .head { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 600; }
+.sc .head span:last-child { font-weight: 500; font-size: 14px; font-variant-numeric: tabular-nums; }
+.blocks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 5px 0 4px; position: relative; }
+.blocks i { height: 8px; border-radius: 2px; background: var(--line); box-shadow: inset 0 0 0 1px var(--hair); }
+.blocks i.on { background: var(--accent); box-shadow: none; }
+.sc p { font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+.cl { padding: 8px 12px; border-radius: 6px; border: 1px solid var(--hair); font-size: 14px; margin-top: 8px; line-height: 1.4; }
+.cl.work { background: var(--tint); }
+.tone { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="sheet light" id="one">
+<h1>Spreken: scherper oefenen en feedback · 360 px · <span class="mode">licht</span></h1>
+<div class="row">
+
+<div class="col"><p class="cap">1. Trek een stelling. De kaart ligt dicht; een tik draait hem om, een veeg geeft een andere (drie per keer).</p>
+<div class="phone"><div class="top"><span class="x"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="t">Debat</span><span class="r">kaart 1 van 3</span></div>
+<div class="deck"><div class="under b"></div><div class="under a"></div>
+<div class="card">
+  <div class="facedown"><div><b>Trek een stelling</b><p class="small muted" style="margin-top:6px">Tik om de kaart om te draaien</p></div></div>
+  <div class="arrows"><span class="off"></span><span><svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></div>
+</div></div></div></div>
+
+<div class="col"><p class="cap">2. Omgedraaid: de stelling, wat er komt, en de ene gevulde knop (de microfoon gaat open).</p>
+<div class="phone"><div class="top"><span class="x"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="t">Debat</span><span class="r">kaart 1 van 3</span></div>
+<div class="deck"><div class="under b"></div><div class="under a"></div>
+<div class="card">
+  <p class="count"><span>Stelling · werk</span><span>Standhouden</span></p>
+  <h2>Een vergadering zonder agenda moet je mogen weigeren.</h2>
+  <span class="banner"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M7 11v9H4v-9zM7 11l4-8c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>Jij verdedigt de stelling</span>
+  <ul class="facts"><li>10 s bedenken · 1 minuut spreken, één kant</li><li>Dan het sterkste tegenargument · 20 s om te antwoorden</li></ul>
+  <p class="lab">Toon van de coach</p>
+  <div class="seg"><span>Vriendelijk</span><span class="on">Direct</span><span>Genadeloos</span></div>
+  <div class="quiet" style="margin-top:6px"><span>Spreken · typen</span><span>Liever voor én tegen</span></div>
+  <div class="filled">Start</div>
+  <div class="arrows" style="margin-top:4px"><span class="off"></span><span><svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></div>
+</div></div></div></div>
+
+<div class="col"><p class="cap">3. De minuut. Dezelfde kaart, op slot. Geen wissel halverwege.</p>
+<div class="phone"><div class="top"><span class="x"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="t">Debat</span><span class="r"></span></div>
+<div class="deck">
+<div class="card">
+  <h2>Een vergadering zonder agenda moet je mogen weigeren.</h2>
+  <span class="banner">Jij verdedigt de stelling</span>
+  <div class="ringrow"><div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="103"/></svg><b>0:41</b></div><span class="go">Spreek nu</span></div>
+  <div class="live">Zonder agenda weet niemand waarom hij er zit. Je kunt je niet voorbereiden, dus het eerste kwartier gaat op aan uitvinden waar het over gaat. Vorige week zat ik <i>in een overleg van een uur dat</i></div>
+  <div class="filled" style="margin-top:12px">Klaar</div>
+</div></div></div></div>
+
+<div class="col"><p class="cap">4. De coach slaat terug. De kaart is omgedraaid; 20 seconden om te antwoorden.</p>
+<div class="phone"><div class="top"><span class="x"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="t">Debat</span><span class="r"></span></div>
+<div class="deck">
+<div class="card">
+  <p class="count"><span>De coach slaat terug</span><span>op wat jij zei</span></p>
+  <div class="bubble">“Je zegt dat je je zonder agenda niet kunt voorbereiden. Maar de gesprekken die er echt toe doen, beginnen met iemand die binnenloopt met een probleem. Weiger je die ook?”</div>
+  <div class="ringrow"><div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="98"/></svg><b>0:14</b></div><span class="go">Jouw antwoord</span></div>
+  <div class="live">Nee, want dat is geen vergadering. Als iemand <i>met een probleem binnenloopt</i></div>
+  <div class="filled" style="margin-top:12px">Klaar</div>
+  <div class="quiet" style="justify-content:center"><span>Sla het antwoord over</span></div>
+</div></div></div></div>
+
+<div class="col"><p class="cap">5. Feedback, kaart “Tempo en stopwoorden”: twee lijnen, jouw waarde, jouw gewone tempo.</p>
+<div class="phone"><div class="top"><span class="x"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="t">Debat</span><span class="r"></span></div>
+<div class="deck"><div class="under a"></div>
+<div class="card">
+  <div class="bar"><div class="head"><b>Tempo</b><span class="v">142</span></div>
+    <p class="xs muted">woorden per minuut, pauzes meegeteld</p>
+    <div class="track"><div class="band" style="left:32.2%;right:50%"></div><div class="ln" style="left:32.2%"><u>118</u></div><div class="ln" style="left:50%"><u>150</u></div><div class="pin" style="left:45.6%">142</div><div class="own" style="left:37.8%"></div></div>
+    <div class="ends"><span>langzamer</span><span>sneller</span></div>
+    <p class="says"><b>Binnen je twee lijnen.</b> Iets sneller dan je gewone tempo (128).</p>
+    <p class="key"><span class="k3"></span>deze ronde &nbsp; <span class="k1"></span><span class="k1"></span> het tempo van je duidelijkste rondes &nbsp; <span class="k2"></span>je gewone tempo</p>
+  </div>
+  <hr>
+  <div class="bar"><div class="head"><b>Stopwoorden</b><span class="v">5,2</span></div>
+    <p class="xs muted">per minuut</p>
+    <div class="track"><div class="ln" style="left:25%"><u>3</u></div><div class="pin" style="left:43.3%">5,2</div><div class="own" style="left:31.7%"></div></div>
+    <div class="ends"><span>0</span><span>12</span></div>
+    <p class="says"><b>Boven de lijn.</b> Blijf onder 3 per minuut.</p>
+    <div class="chips"><span class="chip">eigenlijk ×4</span><span class="chip">dus ×2</span><span class="chip">gewoon ×1</span></div>
+  </div>
+  <div class="arrows"><span><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span><svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></div>
+</div></div></div></div>
+
+<div class="col"><p class="cap">6. Feedback, kaart “Coach”: per score een balk van vijf en één zin waarom. De toon staat erbij.</p>
+<div class="phone"><div class="top"><span class="x"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="t">Debat</span><span class="r"></span></div>
+<div class="deck"><div class="under a"></div>
+<div class="card" style="padding-top:12px">
+  <p class="count" style="margin-bottom:0"><span style="font:500 18px 'Fraunces',serif;color:var(--ink)">Coach</span><span class="tone">toon: direct</span></p>
+  <div class="sc" style="margin-top:4px"><div class="head"><span>Helderheid</span><span>4 van 5</span></div><div class="blocks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><p>Je punt stond in je eerste zin en bleef staan.</p></div>
+  <div class="sc"><div class="head"><span>Structuur</span><span>3 van 5</span></div><div class="blocks"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><p>Begin en eind waren er, je voorbeeld kwam na je slot.</p></div>
+  <div class="sc"><div class="head"><span>Vloeiendheid</span><span>3 van 5</span></div><div class="blocks"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><p>Het liep, maar “eigenlijk” viel vier keer.</p></div>
+  <div class="sc"><div class="head"><span>Woordkeus</span><span>4 van 5</span></div><div class="blocks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><p>“Uitvinden waar het over gaat” is precies.</p></div>
+  <div class="cl"><b>Sterk:</b> je antwoordde op het tegenargument zelf en herhaalde je minuut niet.</div>
+  <div class="cl work"><b>Beter:</b> zet je voorbeeld vóór je slotzin. Nu eindigde je twee keer.</div>
+  <div class="arrows"><span><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span><svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></div>
+</div></div></div></div>
+
+</div>
+</div>
+<script>
+// The dark sheet is the same drawing with the dark values.
+const one = document.getElementById('one');
+const two = one.cloneNode(true);
+two.id = 'two'; two.className = 'sheet dark'; two.querySelector('.mode').textContent = 'donker';
+document.body.append(two);
+</script>
+</body>
+</html>

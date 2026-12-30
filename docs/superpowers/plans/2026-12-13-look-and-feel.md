@@ -1,0 +1,195 @@
+# Look and feel: mountain, wolf and a quieter interface. Implementation plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Status:** written 13 December 2026 in a planning session. Nothing is built. Building starts only when Merijn says so.
+
+**Goal:** Give the app the look Merijn approved on the concept canvas: a painted mountain, Ken as a painted wolf who guides you and speaks in a bubble, calmer reading type, a thin progress line, a lesson end with one button, the look back at each level test and the medal that explains Ken's name.
+
+**Architecture:** The look changes in three layers that can ship one after the other. First the app's own tokens and type in `styles.css` (the brand file `brand/tokens.css` is not edited). Then Ken: `src/ui/guide.js` keeps its exports and its pure status model, and swaps the drawn stack light for a picture plus a bubble. Last the two new compositions, the lesson end and the home panel, each in its own file with a pure model that the screen only renders.
+
+**Tech stack:** Plain ES modules, no build step, `h()` from `src/ui/dom.js`, `node --test` for unit tests, Playwright scripts in `e2e/`, a service worker with a `SHELL` list.
+
+**Spec:** `docs/superpowers/specs/2026-12-13-look-and-feel-design.md`. Pictures: `docs/superpowers/specs/look-and-feel/`. Concept canvas: https://claude.ai/artifact/VvwSoAZ9yfvs9PvkmBTN7T
+
+## Global constraints
+
+- The spec overrides the Vantage brand skill where they differ (Merijn, 13 Dec).
+- Light values, copied from the spec: background `#F4F1EA`, raised `#FBF9F4`, hairline `rgba(20,32,26,.10)`, text `#17231C`, secondary `#4F5B53`, muted `#626C65`, petrol ink `#1C5563`, petrol fill `#276F81`, primary button `#17231C` with `#FFFFFF` text.
+- The dark theme keeps today's values and keeps working. It is not redesigned.
+- Text contrast at least 4.5 to 1 on its surface. Touch targets at least 44 px.
+- Buttons radius 10 px, cards and bubbles 14 px, spacing on a 4 px grid.
+- No uppercase tracked labels, no emoji, no gradients, no glow.
+- At most one Ken bubble on a screen. The wolf never stands on the mountain.
+- Every number and every dot shown comes from state. Nothing is invented for effect.
+- With the guide turned off in Settings, every screen still works and shows no wolf and no bubble.
+- nl and en strings in parity. New strings go through `src/i18n.js`.
+- Every new file the app loads is in the `SHELL` list in `sw.js` (`tests/swshell.test.js`). Bump `CACHE` once per push.
+- Before every push: `npm test`, `node src/content/courses/validate.js`, `node e2e/micro.mjs`, commit, `bash scripts/shellcheck.sh`.
+- More paintings: when a task needs a picture that does not exist, write the prompt and ask Merijn as the spec's "Paintings on request" says, singly or a few at once, and build on with a placeholder meanwhile.
+- Model routing (CLAUDE.md): Tasks 1 to 6 touch shared code, so each gets an opus review. Builders are sonnet.
+
+## Review focus
+
+Conditions the spec implies and that are most likely to bite a learner, each pinned by a test in the task that owns the code.
+
+1. Guide turned off: the lesson end and home must not leave an empty gap or a bubble without a speaker. Tests in Tasks 3, 5 and 6.
+2. A lesson with 3 parts and one with 8: the route must show exactly that many dots, evenly spread, never on top of each other. Test in Task 5.
+3. Dark theme: the mountain has an off-white sky. The panel must have rounded corners and a hairline so it reads as a picture, and text over it must not rely on the dark canvas. e2e check in Task 7.
+4. Offline: the pictures must come from the cache on first offline open. Test in Task 1 (`SHELL`).
+5. A narrow phone (320 px): the bubble next to the wolf must wrap, never push the wolf off screen. e2e check in Task 7.
+
+---
+
+### Task 1: Picture assets
+
+**Files:**
+- Create: `brand/ken/sit.webp`, `brand/ken/walk.webp`, `brand/ken/back.webp`, `brand/mountain.webp`
+- Modify: `sw.js` (`SHELL`), `LICENSES.md`
+- Test: `tests/lookassets.test.js`
+
+**Interfaces:**
+- Produces: the four paths above. Wolves have a transparent background and are 480 px on their longest side. The mountain is 1248 by 832.
+
+- [ ] **Step 1: Write the failing test** `tests/lookassets.test.js`: each of the four files exists; each wolf is under 120 kB and the mountain under 200 kB; each path is in the `SHELL` array read from `sw.js`.
+- [ ] **Step 2: Run** `node --test tests/lookassets.test.js`. Expected: fails, files missing.
+- [ ] **Step 3: Convert** the sources in `docs/superpowers/specs/look-and-feel/` (`wolf-sit.png`, `wolf-walk.png`, `wolf-back.png`, `mountain-steep.jpg`) to WebP with Python PIL (`quality=82`, wolves resized to 480 px longest side, alpha kept). Add the paths to `SHELL`. Add one line to `LICENSES.md`: the pictures were generated by Merijn with Gemini on 13 December 2026 for Vantage Point.
+- [ ] **Step 4: Run** the test again. Expected: pass. Open each WebP once and look at it: no halo around the wolf on `#F4F1EA` and on `#123320`.
+- [ ] **Step 5: Commit** "Look: wolf and mountain pictures".
+
+### Task 2: Tokens, type and the thin line
+
+**Files:**
+- Create: `fonts/Figtree-Variable.woff2`
+- Modify: `styles.css`, `sw.js` (`SHELL`), `LICENSES.md`
+- Test: `tests/looktokens.test.js`
+
+**Interfaces:**
+- Produces: in `styles.css`, light block only: `--bg: #F4F1EA`, `--card: #FBF9F4`, `--ink: #17231C`, `--heading: #17231C`, `--muted: #626C65`, `--primary: #17231C`, `--on-primary: #FFFFFF`, `--accent: #276F81`, `--accent-dark: #1C5563`, and new `--ink-2: #4F5B53`, `--hairline: rgba(20,32,26,.10)`, `--font-read: 'Figtree', var(--font-body)`. Dark blocks get `--ink-2` and `--hairline` set to today's muted and border values, so both exist in every theme.
+
+- [ ] **Step 1: Write the failing test** `tests/looktokens.test.js`: parse the first `:root {` block of `styles.css` and assert each value above; assert `body` uses `var(--font-read)`; assert `.bar` has `height: 2px`; assert no rule in `styles.css` has `text-transform: uppercase`; assert `fonts/Figtree-Variable.woff2` is in `SHELL`.
+- [ ] **Step 2: Run it.** Expected: fails on the first value.
+- [ ] **Step 3: Change `styles.css`.** Set the light values. Add the `@font-face` for Figtree here, not in `brand/tokens.css`. Body text uses `--font-read`; lesson reading text is 18 px on 28 px. Headings h1 to h3 keep Fraunces at weight 500. Every label that was mono uppercase becomes `--font-read`, sentence case, 14 px, `--muted`; numbers keep `tabular-nums`. `.bar` and `.pbar` become 2 px with no radius. Buttons get radius 10 px, `.card` 14 px with a `--hairline` border and no shadow in light.
+- [ ] **Step 4: Fix strings.** Labels that were written in capitals in `src/i18n.js` become sentence case, nl and en.
+- [ ] **Step 5: Run** `npm test`. Expected: `# fail 0`. Tests that pinned old colours or the uppercase rule are updated to the new values in this same commit, each with one line in the commit body saying why.
+- [ ] **Step 6: Look.** Run `node e2e/smoke.mjs` and view its screenshots of home, a lesson and a quiz in light and dark. Dark must look as it did.
+- [ ] **Step 7: Commit** "Look: paper surfaces, Figtree for reading, thin progress line".
+
+### Task 3: Ken the wolf with a bubble
+
+**Files:**
+- Modify: `src/ui/guide.js`, `styles.css`, `src/i18n.js`, and the callers: `src/ui/flairui.js`, `src/ui/quiz.js`, `src/ui/opener.js`, `src/ui/settings.js`, `src/ui/subjectmap.js`, `src/ui/practicetest.js`, `src/ui/modulescreen.js`, `src/ui/home.js`, `src/ui/coursehome.js`
+- Test: `tests/guide.test.js`
+
+**Interfaces:**
+- Consumes: Task 1's pictures.
+- Produces, all in `src/ui/guide.js`:
+  - `poseFor(mood: 'idle'|'right'|'wrong'|'celebrate'|'go'|'view') -> 'sit'|'walk'|'back'`. `go` gives `walk`, `view` and `celebrate` give `back`, the rest `sit`.
+  - `guide(state, { mood = 'idle', size = 48, flip = false }) -> HTMLElement|null`: an `img.guide.guide-{size}` with `src="brand/ken/{pose}.webp"`, `alt=""`, and class `flip` when `flip` is true. Sizes: 48, 72, 124. Null with the guide off.
+  - `guideSays(state, { mood, size, line }) -> HTMLElement|null`: a `div.guide-says` holding the picture and a `p.bubble` with `line`. Null with the guide off or an empty line.
+  - `statusLine(t, model) -> string`: the sentence for a `statusModel()` result, replacing what the three lights said. Keys `andonDue` (with the count) and `andonClear`, plus `andonGoal` when the goal is reached.
+  - `statusModel`, `guideOn`, `guideLine`, `andonIntroSeen`, `markAndonIntroSeen`, `leaveAndonIntro` keep their signatures. `statusModel` gains `due` in its result so `statusLine` can name the count.
+  - `guideSvg` and `guideFigure` are removed.
+
+- [ ] **Step 1: Rewrite `tests/guide.test.js`** to the interface above: `poseFor` for all six moods; `guide()` returns null with `settings.guide === false`; the `img` has the right `src`, empty `alt` and size class; `guideSays()` returns null for an empty line and otherwise contains exactly one `.bubble` with the text; `statusLine` returns the due sentence with the count for `due: 6` and the clear sentence for `due: 0`. Keep the existing `statusModel` and `guideLine` tests.
+- [ ] **Step 2: Run it.** Expected: fails, `poseFor` is not exported.
+- [ ] **Step 3: Implement** in `guide.js`. Delete the isometric drawing code.
+- [ ] **Step 4: Move the callers.** Each place that showed the stack light shows the wolf through `guide()` or `guideSays()`. Where the lights carried status (home, course home, subject map), the status goes into the bubble through `statusLine`. The guide's introduction in `flairui.js` gets new copy (`kenIntro`): he is Ken, your guide, the wolf who leads his pack to mastery and walks with you to each next vantage point. The name's meaning is not told here; Task 8 saves it for the medal. Every user-facing "Andon" in `src/i18n.js` becomes "Ken", nl and en. Code names and the stored key `ui.andonIntro` stay, so no learner sees the introduction twice. A miss in `quiz.js` keeps its one line per quiz, now in a bubble. Remove the `.g-seg`, `.g-housing`, `.g-halo` and `.guide-svg` rules from `styles.css` and add `.guide`, `.guide.flip`, `.guide-says` and `.bubble` (surface `--card`, border `--hairline`, radius 14 px, a 10 px tail on the wolf's side, text 15 px on 22 px).
+- [ ] **Step 5: Run** `npm test`. Expected: `# fail 0`. Tests of the callers that looked for `.guide-svg` or a lit segment now look for `img.guide` and the bubble text.
+- [ ] **Step 6: Commit** "Look: Ken is a wolf and speaks in a bubble".
+
+### Task 4: The lesson's progress line
+
+**Files:**
+- Modify: `src/ui/lesson.js` (the part bar, around line 134), `styles.css`
+- Test: `tests/microlesson.test.js`
+
+**Interfaces:**
+- Produces: the same `ol.part-bar` with one `li` per part and the same `button.part-jump` for parts you may jump to. New: the wrapper gets `style="--done: {share}"` with the share of parts done as a number from 0 to 1, and the label reads "2 of 5" (`partOf`, nl "2 van 5").
+
+- [ ] **Step 1: Add the failing tests** in `tests/microlesson.test.js`: with 5 parts and 2 done, the wrapper's `--done` is `0.4` and the label is "2 of 5"; every `button.part-jump` keeps its `aria-label`.
+- [ ] **Step 2: Run them.** Expected: fail on `--done`.
+- [ ] **Step 3: Implement.** In CSS the bar is one 2 px track, a 2 px petrol fill to `--done`, and a 10 px petrol dot at the end of the fill. The jump buttons stay 44 px tall and are invisible on top of the line. The close button and the listen button sit on the same row as the line.
+- [ ] **Step 4: Run** `npm test` and `node e2e/micro.mjs`. Expected: `# fail 0`, and only the server line non-ok.
+- [ ] **Step 5: Commit** "Look: thin part line with the petrol dot".
+
+### Task 5: The view at the end of a lesson
+
+**Files:**
+- Create: `src/ui/lessonview.js`
+- Modify: `src/ui/lesson.js` (`done()`, around line 550), `styles.css`, `src/i18n.js`, `sw.js` (`SHELL`)
+- Test: `tests/lessonview.test.js`, `tests/lesson.test.js`
+
+**Interfaces:**
+- Consumes: `guide()` from Task 3, `brand/mountain.webp` from Task 1.
+- Produces, in `src/ui/lessonview.js`:
+  - `ROUTE: Array<[number, number]>`: the ridge from the valley to the summit as fractions of the picture's width and height: `[0.104,0.625],[0.240,0.547],[0.345,0.481],[0.425,0.385],[0.513,0.300],[0.633,0.178]`.
+  - `routeDots(n: number) -> Array<{x: number, y: number}>`: `n` points evenly spaced by length along `ROUTE`, the last one on the summit. `n` is clamped to 1 through 8.
+  - `lessonView(app, { lesson, partsDone, partsTotal, place, celebration, next, onNext, onBack, more }) -> HTMLElement`. `place` is the line "Engineering, Werkkennis" and the lesson's number in its module, both from state. `next` is `{ label } | null`. `more` is an array of elements.
+
+- [ ] **Step 1: Write the failing tests** `tests/lessonview.test.js`: `routeDots(5)` has 5 points, the last equals the last `ROUTE` point, and x rises strictly; `routeDots(3)` and `routeDots(8)` have 3 and 8 points and no two closer than 0.03; `routeDots(0)` has 1; `lessonView` renders one `img` of the mountain, `partsTotal` dots of which `partsDone` are marked done, the lesson's `gist` as text, exactly one `.btn-primary`, and a closed `details.more` holding the `more` elements; with `next: null` the primary button is the way back and there is no second link; with the guide off there is no `img.guide`.
+- [ ] **Step 2: Run them.** Expected: fail, module missing.
+- [ ] **Step 3: Implement `lessonview.js`.** The hero is the mountain at full width with an SVG overlay: a dotted paper-coloured route, a ring per part done, the petrol dot on the summit. Andon is `guide(state, { mood: 'view', size: 124, flip: true })` in the bottom right corner of the hero, cut off slightly by its lower edge. Under it: a muted line (`viewWalked`: "Kaizen, all 5 parts walked"), the title `viewTitle` ("The view from here", nl "Het uitzicht vanaf hier"), the gist at reading size, the celebration's XP and goal lines as quiet text, the place line, then the primary button (`nextLesson` with the label), one quiet link back and `details.more` with the summary `more` ("More", nl "Meer").
+- [ ] **Step 4: Wire it in `lesson.js`.** `done(res)` shows `lessonView(...)`. `more` gets, in this order: the situation button, the say-it button, `explainBack()`, `planCard()`, `guessCard()`. `next` comes from the existing `lessonEndNext`. A retake shows the same view with the retake line in place of XP.
+- [ ] **Step 5: Run** `npm test`. Expected: `# fail 0`; `tests/lesson.test.js` is updated where it looked for the old stack of buttons.
+- [ ] **Step 6: Commit** "Look: the view at the end of a lesson".
+
+### Task 6: Home, where you stand
+
+**Files:**
+- Create: `src/ui/standing.js`
+- Modify: `src/ui/coursehome.js`, `styles.css`, `src/i18n.js`, `sw.js` (`SHELL`)
+- Test: `tests/standing.test.js`, `tests/coursehome.test.js`
+
+**Interfaces:**
+- Consumes: `guideSays()` and `statusLine()` from Task 3, `ROUTE` from Task 5.
+- Produces, in `src/ui/standing.js`:
+  - `standing(state, subject) -> { level: 0|1|2|3, lessonsDone: number, lessonsTotal: number }`. Pure. `level` is the lowest of the four levels (Basis, Werkkennis, Gevorderd, Expert) in which the subject still has an unpassed lesson, or 3 when all are passed.
+  - `standingPanel(app, subject) -> HTMLElement`: the mountain with four dots on `ROUTE` at lengths 0, 1/3, 2/3 and 1, a label at each, the current one as the petrol dot, and one line under the picture (`standLine`: "You stand at Werkkennis in Engineering. 14 of 22 lessons walked.").
+
+- [ ] **Step 1: Read first.** How `coursehome.js` builds its start card and where the level of a lesson is stored (`placeLabel` in `lesson.js` uses it). Write the answer as a comment at the top of `standing.js`.
+- [ ] **Step 2: Write the failing tests** `tests/standing.test.js`: an empty state gives level 0 and `lessonsDone` 0; a state with every Basis lesson of the subject passed gives level 1; every lesson passed gives level 3 and done equal to total; `lessonsTotal` equals the number of lessons of that subject in the course index. `tests/coursehome.test.js`: the home has one `.standing` panel above the start card, and the start card holds exactly one `.bubble`.
+- [ ] **Step 3: Run them.** Expected: fail, module missing.
+- [ ] **Step 4: Implement** `standing.js` and place the panel at the top of the course home. The start card becomes: Ken with `mood: 'go'` at 72 px and a bubble, then one primary button. The bubble says what is left and how long the next part takes (`andonLeft`), or, when reviews are due, the `statusLine`. The card's separate title and meta lines go, since the bubble and the button say it.
+- [ ] **Step 5: Run** `npm test`. Expected: `# fail 0`.
+- [ ] **Step 6: Commit** "Look: the mountain on home shows where you stand".
+
+### Task 8: The look back and Ken's medal
+
+**Files:**
+- Create: `src/core/lookback.js`, `src/ui/lookback.js`
+- Modify: `src/core/flair.js`, `src/ui/flairui.js`, `src/ui/modulescreen.js`, `src/ui/practicetest.js`, `src/i18n.js`, `styles.css`, `sw.js` (`SHELL`)
+- Test: `tests/lookback.test.js`, `tests/flair.test.js`
+
+**Interfaces:**
+- Consumes: `guide()` from Task 3 (`mood: 'view'` gives the back pose), `testStatus` and `levelTests` from `src/core/testrules.js` (a level test is open once that level is passed in every topic of the module).
+- Produces, in `src/core/lookback.js`, all pure:
+  - `newLookBacks(state, modules) -> Array<{ moduleId, level }>`: level tests that are open and whose pop-up has not been shown, from `state.ui.lookBack` (a list of `"{moduleId}:{level}"`).
+  - `markLookBack(state, moduleId, level) -> state`.
+  - `kenMedalEarned(state, modules) -> boolean`: true once any level test is passed.
+- In `src/core/flair.js`: the name medal `ken` is awarded once by `awardFlair` when `kenMedalEarned` turns true, and `backfillFlair` gives it silently to a learner who already passed a level test (their celebration shows it once, on the next open).
+- In `src/ui/lookback.js`: `lookBackSheet(app, { moduleId, level, onOpen, onLater }) -> HTMLElement`: a sheet with Ken from behind at 124 px, the line `lookBackLine` ("You've reached your next vantage point. Take a look back at where you came from.", nl "Je hebt je volgende uitkijkpunt bereikt. Kijk eens terug naar waar je vandaan kwam."), the level's name, one primary button to the test (`lookBackOpen`) and one quiet "Later".
+
+- [ ] **Step 1: Write the failing tests** `tests/lookback.test.js`: an empty state gives no look backs; with every Basis lesson of a module passed, `newLookBacks` gives exactly that module at level 1; after `markLookBack` it gives none; with the guide off the sheet has no `img.guide` but still has the line and both buttons. `tests/flair.test.js`: no level test passed, no `ken` medal; one passed, `awardFlair` adds it once and a second call adds nothing; `backfillFlair` adds it for an old state with a passed level test.
+- [ ] **Step 2: Run them.** Expected: fail, module missing.
+- [ ] **Step 3: Implement.** The sheet shows on the module screen, the first time it opens after a level test opens, one sheet at a time, and is marked shown whether the learner opens the test or picks Later. The level test intro in `practicetest.js` gets one quiet line above the questions: `lookBackIntro` ("A look back over {level}"). The `ken` medal's celebration says, in Ken's bubble, `kenMedal`: "Ken is an old word for the range of what you can see and what you know. Yours just got wider." (nl: "Ken is een oud woord voor hoe ver je kunt kijken en wat je weet. Dat van jou is net groter geworden."). It appears nowhere else in advance.
+- [ ] **Step 4: Run** `npm test`. Expected: `# fail 0`.
+- [ ] **Step 5: Commit** "Look: the look back at a level test, and Ken's medal".
+
+### Task 7: Check on a phone, review, push
+
+Run this task last, after Task 8.
+
+**Files:**
+- Create: `e2e/look.mjs`
+- Modify: `sw.js` (`CACHE`), `docs/superpowers/plans/model-ledger.md`
+
+- [ ] **Step 1: Write `e2e/look.mjs`** after the pattern of `e2e/micro.mjs`: at 390 by 844 and at 320 by 640, in light and in dark, open home, a lesson part, the lesson end and the look-back sheet; assert no horizontal scroll, that `.bubble` and `img.guide` do not overlap the screen edge, that the summit dot lies inside the hero, and save a screenshot of each to `e2e/out-look/`.
+- [ ] **Step 2: Run it** and view every screenshot. Compare with `docs/superpowers/specs/look-and-feel/concept-screens.png` and `concept-view.png`.
+- [ ] **Step 3: Review.** One opus review of the whole branch against the spec and this plan's Review focus.
+- [ ] **Step 4: Run the push checks** from Global constraints, bump `CACHE`, push.
+- [ ] **Step 5: Ask Merijn** to open the live site on his phone and judge the three screens.
+
+## Not in this plan
+
+Each gets its own plan once this look is live: swiping up to the next part with a question gating the scroll; the storytelling pass over lesson text; a "take this with you" thought per lesson; the speaking home (`src/ui/home.js`) beyond the shared tokens and the wolf; a redesign of the dark theme.

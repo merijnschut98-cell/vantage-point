@@ -1,0 +1,886 @@
+diff --git a/films/eng.mechanics.strength/build.mjs b/films/eng.mechanics.strength/build.mjs
+index 457f735e4..ebb4004b4 100644
+--- a/films/eng.mechanics.strength/build.mjs
++++ b/films/eng.mechanics.strength/build.mjs
+@@ -396,7 +396,7 @@ const spec = {
+         { nl: '{t:Bros|Bros} gietijzer breekt bijna zonder rek en zonder waarschuwing, met een vlak breukvlak.', en: '{t:Brittle|Brittle} cast iron breaks with almost no strain and no warning, with a flat fracture.', cue: { Bros: 'britC' }, focus: ['spec'], points: ['t3.1'] },
+         { nl: 'Kou maakt sommige staalsoorten bros. Dat meet de kerfslagproef, met een slingerhamer.', en: 'Cold makes some steels brittle. The impact test measures that, with a swinging hammer.', focus: null, points: ['t3.2'] },
+         { nl: 'Bijvoorbeeld kwaliteit J2: minstens {n:27} J bij −{n:20} °C.', en: 'For example grade J2: at least {n:27} J at −{n:20} °C.', focus: null, points: ['t3.2'] },
+-        { nl: 'Het 3.1-certificaat (EN 10204) geeft de gemeten waarden van de partij.', en: 'The 3.1 certificate (EN 10204) gives the measured values of the batch.', focus: null, points: ['t5.1'] },
++        { nl: 'Het 3.1-certificaat (EN 10204): meetwaarden van de partij, kerfslag alleen als gevraagd.', en: 'The 3.1 certificate (EN 10204): measured values of the batch, impact energy only if required.', focus: null, points: ['t5.1'] },
+       ],
+     },
+     {
+@@ -471,8 +471,8 @@ const SAY = [
+       en: 'Cold makes some steels brittle. The impact test measures that, where a swinging hammer breaks a notched bar. The less high the hammer swings on afterwards, the more energy the bar absorbed.' },
+     { nl: 'Een gangbare eis is minstens {n:27} joule bij min {n:20} graden. Dan blijft het staal ook in de winter taai.',
+       en: 'A common requirement is at least {n:27} joules at minus {n:20} degrees. Then the steel stays ductile in winter too.' },
+-    { nl: 'Die waarde staat op het materiaalcertificaat van de partij, vaak een certificaat drie punt één. Daarop staan de gemeten waarden. Vraag erom bij veiligheidskritische onderdelen.',
+-      en: 'That value is on the batch\'s material certificate, often a three point one certificate. It lists the measured values. Ask for it on safety-critical parts.' },
++    { nl: 'Het materiaalcertificaat van de partij, vaak een certificaat drie punt één, geeft de gemeten waarden. De kerfslagwaarde staat er alleen op als de staalsoort of de bestelling die proef vraagt. Vraag bij veiligheidskritische onderdelen om dat certificaat.',
++      en: 'The batch\'s material certificate, often a three point one certificate, lists the measured values. The impact energy is only on it if the steel grade or the order asks for that test. Ask for that certificate on safety-critical parts.' },
+   ],
+   [ // s6 safety factor against what?
+     { nl: 'Hoeveel marge heb je? De {t:Veiligheidsfactor|veiligheidsfactor} is de vloeigrens gedeeld door de werkspanning, de spanning bij normaal gebruik. Een console van S235 met een werkspanning van {n:120} megapascal komt op bijna twee. Prima bij een rustige belasting.',
+diff --git a/index.html b/index.html
+index aee4bc279..a91681ef2 100644
+--- a/index.html
++++ b/index.html
+@@ -2,7 +2,7 @@
+ <html lang="nl">
+ <head>
+   <meta charset="utf-8">
+-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+2vusJ0DnsJZ89vMLv8Sm9FIBnYbHZeJ4AJFAEJdev8=' 'sha256-+QiB5cQQ4ivFSv81K7zSyQ3a87dqCIqlNiguQToRcIE=' 'sha256-//gva6PjJgW6Z7eoUWxuCclMTXo44GeC0XFikK4OyVw=' 'sha256-/QS5Fc9oDU8efKS6KEsohvH2M7wC9teab0ST0a9ECX4=' 'sha256-0gQ3/bx65zbersYmenRaPXveproHafEKLAFkhcay9hc=' 'sha256-12t0HBB6zG4WtqzCQabHgZ2N29VvHYAiBFXNVrBig90=' 'sha256-1B9QONVKVGyy4zW+lXC9WmZWYvvSlQegPL6g+FAWLPM=' 'sha256-1Q5rFxEZXp7Vjpu9OLTa/0niFPzSQQsIRq17DnDyCnE=' 'sha256-1g7bIG51BuTNgG+FAsoaDoLowzu2w1o5Rf2WsN6hCOE=' 'sha256-1uXpwlYKHJjV9fLIINbwxOAsLtJ+fWjyBbb8vFSpwW4=' 'sha256-1v0zVpl8JLkD20eFM9gq+yCMTM1jWStqQaU1qoDmGzs=' 'sha256-2A+jcYGz7UxI5STWggiPnfND1ES6gv1eJeTtC53x/gQ=' 'sha256-2FH+/edZikrwsViJGtxcli7kTZA9CzhW2nMMPrQBPvs=' 'sha256-2LpeMCD4dJbWJNq5hztvpISYXGoipujDinofGAppwhk=' 'sha256-2kjNmfemRpuCC6d/FCfsBvgebMi/Q8McrQObtEjjYl4=' 'sha256-2yDcdugFq6XJMHUHT6fgLNn0Ttn/ZxxCEGWmOpXB7rk=' 'sha256-3NujwISgJBs0CZumKfbLoOmmtd4AZ1EriAjUKAawyWk=' 'sha256-3aco3Nwa2bUy5D8F9shIVgQMRgx9QltxG3/8GqaQC7g=' 'sha256-40mKP0vT+XpWjkgcIv4nefDr9bR3hFsgyoEOZjC7Xig=' 'sha256-5I8ZmwKSOtG0OSnd++3yFJ1Sj9J1CXRR4lVFoi15uJo=' 'sha256-5O8JuqjKd9L6sGaL2xmDfWRAqrTnOFLOybu8MtGrlVE=' 'sha256-5cROz/TrDg4WbwCHniP1OibLYePQIqHyFRKyW4xBmFU=' 'sha256-5j8rRNiN6IWyvDc2y18gnU7B5xayYWV5G6ePuiM44mE=' 'sha256-5ts2ojryhLdu5NdAAZohSSc7GuXB0Jgb4jk/It/ax/Y=' 'sha256-5y6Rdk88BxF7YBBU3YccGj9BoBuhqkVFDQeLUM1wHng=' 'sha256-5zUA9adWbmIY7xSY+b2vqVK6ORxS1uWrqyzR1M/co5Q=' 'sha256-62qYkE3N/vnoE/4oqTwmSxBTuZsBgqMi9kvRCCb05pI=' 'sha256-6RVkEz2kOiSe9AIpMZQAyltlqvKli2u8JLQNPz/9VuI=' 'sha256-6ZJySoecl1wwQUzj1oICDEGJ4nVcIqIeipEGreMReVU=' 'sha256-6beRSvJ/b/sQfMcDOxnUpdoRU2SchmLLwJN9ifRXzbI=' 'sha256-6nUv6WYE4SYs87HmsHE+ViLm5THkW/8x53baCKIbnDs=' 'sha256-72/jRODdGF2NiIy8jvGfyU6FHmEbzTdUH4nlw34rlH8=' 'sha256-7IaaTlSdpUQAUgMz5sus9B9HGmQ+dwQWgzk7GvQOQ24=' 'sha256-7ZHMuipdLovUor1o5xETIuA3cSnpo0Ol3iR6CWUcB9o=' 'sha256-86MBKSuPXd+o9BhTdnNK7Gn7cAEWgvCtMEoMv5Zx3Xo=' 'sha256-8GiABxrO0fx7pc/+hlA1y1tLowCfMA05fWy+vXTiick=' 'sha256-8UfDB9x81ywdVVuTrkKkWv3iL8xnS7co2ZiOZUPXpPw=' 'sha256-9/EQXY4B7tPuUlTWcsUbC4/e46gcZOaQPf4x5sNyJTY=' 'sha256-9PSppzv7ulrKGoaC5k4KvTfRX3RGTC3kQfh5i9NNDFQ=' 'sha256-9g9asyQhSpUAJHC44DEY17t1p/oDL29VW9w36rHBlwM=' 'sha256-9wQMbhYfn3iEk1Z/p9oAD7PAst6gn/stlUIJwb28T28=' 'sha256-AOnzJiJOwqD7G1Xz4qPDA16k+Nnm2nK5p9JdzAk58qE=' 'sha256-B3xreLTsRhSXKiQ+pIG0GbNyNMy44MD8OmqaNaEKl10=' 'sha256-BGJw/jQKVpT2RASzvWZ3r2xZCvl3N0XSGgok6vaOYJk=' 'sha256-BPi7smxveQivbBMInIJSrbGCWA9v/hwQuj/YktYQULE=' 'sha256-BTZq2ek9AU9ViPkkJ4m412RJYHPfMeMDO8y2XTd8a9s=' 'sha256-C+grv0yjp7Mioj4MkN0+SaIq5IKT5ZBF7XZZr9ffUlg=' 'sha256-COX4jzTvBRWm2rjI/9zIH0kyDIWLvEFDL+SU5c+w+Rc=' 'sha256-CjIUmpzuCqLgBreDnQ1b1yCBoVJEK8KOdcdJHgs5kbE=' 'sha256-DEK37KwdowD2SqIlMoolO92QxLKxM32p+gmum8NBS3A=' 'sha256-DJ23TDNx95YZVznYFQ6AeUj3ym4QkFoytvxZNj2Cbuk=' 'sha256-DJpEF3+bquoG8xcDX9OGuWyjC0DeEWAIBJeARgsGw3o=' 'sha256-DipYmCgMZj2D9iF3oPyKbj+LbFQyAZZwYhOMc6Go8NA=' 'sha256-DkUAhWdBoeLHw1PLYdA2H6qPRUhXCDBMCljiTSuHdAI=' 'sha256-DxvudowyubtTnvTn4WoK4fBuJCfYgtWsNQmcnyYlYbA=' 'sha256-E2GEE0EjoN6CFhLIutqIFRUWCtgdnjoDe6dzwLsnjdg=' 'sha256-EINrJbDFQ60TWSDHBV0MvvcGmdVJO4qAnMJ7qa4jQOg=' 'sha256-ET7rypEUg+0EyVg0NAVwJEQe6z2kPPlh6brImzQwf+s=' 'sha256-F/ivrM/ZTDlvu5bIF0K7OW1DT1WFlhlEaJx3yFVOXU0=' 'sha256-FVmhjRbkLv8eGXNpxfiivgacwKHyrD6nb0YMLwhhUp0=' 'sha256-FtOnCqP/ZenIVlHq+hF0cm1wm2+LTck2nh9Pp8dUnKw=' 'sha256-GEI/J30CK8pkg5mCYIBtOOZUcmITvlQnzdMdeab6ijQ=' 'sha256-GP59UvbT3rwTp+uVIkB7qCw4hS8iwQ+fCSAQyNFVi1M=' 'sha256-GcHgZF9JbwL8rxaiRzV5IsAZj69jPpIFT1TWWHq6z+E=' 'sha256-HQSMDz9OEnhXfwz4DbpEvlr2bADm7GZ8fZjnuLG7HbA=' 'sha256-Hgp5X0RMZ7vFFrfdVYCSrdPn60+W0nASgOX6EhV+/S4=' 'sha256-Hn/3SloswpR/DGfhfmEJoroBr1Dli7CqavNgqEOJmiQ=' 'sha256-IHZtr5V7cadZq4o83pvGRufeJKZjpr2CJ0UT88G207o=' 'sha256-IX7KOl1cTzcByNDYV1hp93Ir3C0wd4uvbPTl+ORPcW4=' 'sha256-JDcHPn4+x65TC5MK6m4PLmumifDHMziFfOa4TIPcoDg=' 'sha256-JEPrBwB0Q09dR59TGl46eYWUR9fNiXsP+PFwtTtGyfM=' 'sha256-KhjRGe7SCzoQfNSqJvB3UKRNcBxl6tn1jfZu0A/iYsc=' 'sha256-Klmz+us2Cr9P1GcHd8VMl6NU7/yzbUEJN3N9S94of/s=' 'sha256-LYK9sCN+w9yB1IcM2jh2ERFYG92IxMTJFCMM3sihthU=' 'sha256-LsoWy/1Q0msvapFSx6T/iREWIFl+9PShfr2j+0OXXq8=' 'sha256-LuDndNQv6mJHM6jXPrlXR+8PBDinKwKsSXaoWzxTo48=' 'sha256-M/bBjF0lOqlgDMv4ErZCWi4OqNu/1NTcFtWZY00rLug=' 'sha256-M9kagMD+NvTGCCTq1h3qIpvt6z60H1MNKu7u154+hmI=' 'sha256-MGLgs1mKFFuNFdWBkvYqbc65r+qyPVi9vvGOmmUjCF4=' 'sha256-MJcG8HikCOXWXx0nzNdJmrg2c20idO+l0NfATM43c9g=' 'sha256-MQl5hw4PR6XYmVDiPn3q3jAgyJ6e1MO70d9wMspAHI4=' 'sha256-MUhRQkEwBW1cgkCf4VexERTUQMMqtMVFD2Flo+QXOfo=' 'sha256-MkTTU5aCa0WLAzGEAqAVwyMy9d3el4ukAUBVmquZWF0=' 'sha256-NEO6bmVpP+2sZdqLWl5Wu6/sch9NXow1Ybu7frhaC/c=' 'sha256-NEuspmpi8B2Q6JmHZxmkFzW21wG/1EVNFA8RlVS8y9o=' 'sha256-NQY5FbRBifhacqiLQ7Zy5Ok3BBXQdTI23QvLkdN64s0=' 'sha256-OJHOR2+zwxOoHw3oY8GtuWp7sS8qjMYkHarJNCTf8GI=' 'sha256-OQZoTUEPHveCUCkIxwysXb8XmrVQZVFoGk2wnHTmKXA=' 'sha256-OTecU9txKNdd2G2ibGxNVlOupUZZxI9FX8Yp2wy0FW0=' 'sha256-OiZBtlQowhzMMDwlHIdCj3oM3S+GR8FS1BK4NQ7G64k=' 'sha256-P02R6ba635RumhKjzWcNUpBkoVtOmLve9kcKFiRkJss=' 'sha256-PB5weUayb3ID9SMvnAEQJF9znow2Krg0g7mPoBO/4L4=' 'sha256-PECGsRnN3r36xJwCjxrhOK+8dmq573Ll6D7nl7VOnBs=' 'sha256-PFtdcHB+1EWJVJTQmhg1HfTtpV3YfTPFTNeiX5Ya1TA=' 'sha256-PL+P/41FXHVyt8vt9NwKlCwSa7QqGZPaK101lqiH3HA=' 'sha256-Poe3XOTwDysFYulNp0HmGrXsE6h4HIvMlfgTOD6NQkg=' 'sha256-Pw01dLX0KZ2NucRxGQZVxqVFTcTHJ6zCUsCyL0GjV0s=' 'sha256-Q1zA4huTsZIsNvoST3O25nvKn98N6GT/5sjt9QplwOc=' 'sha256-QbFlCLpEPdN/b6xgMtatcIGgzV2lvhGINxDvySb8FIc=' 'sha256-Qfnk7xlEeIJMHri7Ld4e+/+oLnMh6+II/O4ruJs79qM=' 'sha256-Qwi27eIP8AR1HLHPC0Ag7TeriXmt/JocH2ucgdnneME=' 'sha256-RCZ0hpYyaWsEj8Xwt+mQhWSN9P2Tw5048cuTYMXrjz8=' 'sha256-ROLCFHHXu3Dlnzv21H1aQjVpK9vdyxRsr2wvGgJl3+M=' 'sha256-RolqdPiHhujRUHTRLSykB2yyF8C7Fp8YOn/zo64bslU=' 'sha256-S8ciC5XJu2s75ORgOBP0KHlUAA6rQ/l7+YM/LznvBmk=' 'sha256-SgTbVTXwT9qvupAY66J3Mf107pw3L9sLys2Mt+e5cOE=' 'sha256-SjT8Crlcd8+kCLwR2h9uqWv3aiITeBI5YKQoOQCppW8=' 'sha256-SqJZEhTQEv2k/JA1xBGiter3mhwl/uHuiNG/4FWIQ4s=' 'sha256-T8wEg35/yB7XOj3YvO70aYpfhsGljHp5P8OPznKmjIQ=' 'sha256-TKcz9Oldqxt4KHAp02YW0PReOzlE1Fw5othEHg4Ax88=' 'sha256-TWi6BIrvU2Q/f23alsu1yDMaatSnjrHZ4bQ6N2krvK4=' 'sha256-TjaR1NGm/AxqxtVOGkHUS+R2lMfI9Fr7ZGIFW5w4llk=' 'sha256-UCp/V9ymn0sm/ycw1+WhPToJt8FnpNiIbq/yTVitWZI=' 'sha256-VjLnMBuJ3vPXICUQhz6YsQ8af6pkjF1L+tCxbKIk+j8=' 'sha256-VmC58FZEgBiuKKOmcb0jVtupmOfXaS+ift1yGpKO0G8=' 'sha256-W/kAlYW6xm+pNMzI0dB2qGjfwy521hdL22Kie/vTEDc=' 'sha256-WbMz9++q+DCH8vUDQIolUQ+UPbXR3u0ihED1aVdDRoM=' 'sha256-X69mhD3KGMR5UOsvTQnu6g/NlLSCc9iqVbNrMZ4fYYI=' 'sha256-XbuPlIzGo2PdWLOqv8oxTJcht9f1sFiJKVnmRr4Jx7I=' 'sha256-Xk/yULjdp3wfWXsWxvLZsQYWwwGIHJHb1pZuCdNO7xI=' 'sha256-Y0gvpp4FXug6SfsISxhQzESSRt1U9rAxOMgjWuMYudY=' 'sha256-Z0XyBNKTBFYNqpdyrGCx8+1PTYHrIoRjiD4sHGZBH+Q=' 'sha256-Z2U74/HwFM803m7Jz5zUzlDu3NFwkwKIUaHSYu3Ri7g=' 'sha256-ZCM5IUXhjiZvmqlgZg33wPCSq/dbhyPil+GoNR0dvGg=' 'sha256-ZGob5W+6f6CmMehDhX7MKHrC3xklBiMt9YiDpWcTWg4=' 'sha256-ZKjEggI0+P+A/AX+rP/u4p9u4buV+6kih8U6kIUBhFI=' 'sha256-ZPz7MeJJmO9Uj7gKwOhATcxSLU6NYFk15B1+lM+6ADA=' 'sha256-Zs/YXpvRTcMCueksXxCsU7hYP79UhrO6SJfzU7mJKxg=' 'sha256-aHVpHATYiso8O8MFtXIDiCHeXtcwU8zhKqHX/plnWHs=' 'sha256-aQGtL8rLGlWOf9Fn9GNZeFd+q9ne0cuqD7poNvrzSXs=' 'sha256-cO8vE7jXaBgKuCyHUxBUDtM997hT4Jxu7ESreUAoQTY=' 'sha256-d8JbLICwjYkwsHaYgrhRw738AIAo9IiSGfjEJ+r/EZ4=' 'sha256-dp2/Qc9dOoclcN2xxmMNwbEnObOg4lVqAPsEOJ7KsT0=' 'sha256-eDINiesrBL6vyTaVyvTQFFSaxip4NQUTKR7kzAtfneg=' 'sha256-emN1l71aS98dZHipmN1AAsgSJ+J4PxIMG2IszIcDaXY=' 'sha256-fFPa8GEUdKfYe8RX5WWJ3M/90w1TtUG5CA4t3yVEg9A=' 'sha256-fKCT//e9D/BJayRaIBCBlzZyYE5Gjx+t9OnnZmW/Q+g=' 'sha256-fKq/sB1+BuAhrbw1S39W1kjKURJkG9AsyFzeU+CLUEY=' 'sha256-fj4Qor5YrHaxsaK8gGVDQoM1jaRm/8ewkvHiHXwKzoE=' 'sha256-fnF3QzdeswiGD7XI5QzVqFe2T+o0O904HTYZaelL+lc=' 'sha256-fySzgPsuJSOqUKXpMQ/EnhYUVQigLORFtSmB0+gn2qs=' 'sha256-guHlm0HgvPqD68Sh/jTQ7Dp+w5x5PTUHcryCb201iAY=' 'sha256-guvexQbehVgfAQAYuUAmjDXRcRekIMa2rAtPReY1D1Y=' 'sha256-gwQ2vgHqfg3uHxdJ3XBnMCXzgBscueHEkYxqVo/8DCw=' 'sha256-h23Fc5i+TD+DJ+7J0l8MtdZpLMeJGCuOnB8QY4CXdkU=' 'sha256-i0rlnnK3ULAcZQArlQ1rtHam182jvUNf3od3fjBQvs4=' 'sha256-jO+b4QP1O4ZenE/hef4RAVq3TlwtKRjNzcEjJEmJqcQ=' 'sha256-jR7oy7u3CyKXySQAC/bcqiZG0PRkiw0z0AbGsEyHCj0=' 'sha256-jYa8CPDPVXxZ0QrkJqWsCIVlgkrEfhDG06gKewCouDU=' 'sha256-ja1fDTeZoQOHpmwC4Zkh5TT4XPO56Sh3gEgSnm4CePc=' 'sha256-jrty3xIFzLm0YpKnCBUDqsCeEfvqg7H+GnWlBg49h7o=' 'sha256-jz6tgljA1/T3zBGuV3Q5mhanevdh24gA2HjB3PXXoYQ=' 'sha256-kVFb3CFp5saP0WGI+gxu4N9Nbsu9cpma1+BoIeYW+RU=' 'sha256-kdebRB+C36bFscoSOO2M0mtLI9cA6LBHsa2PFpl6FGw=' 'sha256-kpEO5W+scODOHm1PcGyjXA4LutlDFabf1Ob+x3jmL3A=' 'sha256-lUdht7gh+lNjt0Ohk8bOm9Jd2jlRY5gUlxMy3vbjbig=' 'sha256-mFfYVashm+7ViD2FNOF4n/Lk9X0nk7fFOLsZGm1RG9Q=' 'sha256-mdtHkSC4oeR/TLpW2uqsZCP4wnA1lFlRtCBPo/HYOLQ=' 'sha256-n7w1XgnWDOjJghX2VDer9l0Ny0kR+5ToFvvedIX3jVI=' 'sha256-nFp+A6cntsPiYXnnCzRDyXm56be7Y4p8smyKkJehZYs=' 'sha256-nI1LJhGAOHzhCA7YbmkYoXfAnUNOP/PirCVHzAM3tjQ=' 'sha256-nSa10pqn1U3vjXxHe1YmWr+IFWSvGa0+8pkjSKmZ7WU=' 'sha256-nmqtqJziGs9MWYcAwMFmG6LbflWumN80sCpjAECD6S8=' 'sha256-o+Urd0SHlXSxJha5P4Fq19tBL4CZR66EIn9kHjk2d60=' 'sha256-pikJkbcAF3NmTrLxDZwH+LiQf5Y8P4b8xRkUgJ+/Vxg=' 'sha256-qC79GQcyj8Hqs7RVmjDoG940zI9oRHpSpoDNae85Kw0=' 'sha256-qITjZbC2whgyHMAnko0OGpjLToJILjsXZIg38d/PjIY=' 'sha256-qbuEAFypPUohIyWJoZGnTT6qKTzQSY6J2UZXJOd1eHY=' 'sha256-qpBXtsq36MY6ptbOkHS4lvLiCjpiYpXIUHzu0Ad56GQ=' 'sha256-r52eP2/ampLlIjAadxd22TxWCHmZyE3q1NFfPt5DSSk=' 'sha256-r6yf5gQB145iqF5Yj5d9qRRY8WX5op2pU1hdQkRSEq0=' 'sha256-r9ogdv5au+bQ08KIFk7XYI2oBMVK0CGoUCKax7DTcPM=' 'sha256-s3TuwezkjmR7XgtJRCoy+C4SByHdGyOHc8M0tlSMXfE=' 'sha256-s8kVEaDXUpUccFq9A4/5fWRFctM+ZwHeTsgbv7wGM+o=' 'sha256-sdV+CexIKa/tLvo+u3IVtSISWeOj4QDAIFrr6VJxR3Q=' 'sha256-suBwRqTDpboRuLMYOPNgCsMbRwzij0LuPQYHwgbtcO4=' 'sha256-tGVCIE/eTax8ckzHo0GAgHjzXh4ywIdeVZxWvTMWlUI=' 'sha256-tQ98gxn9PFiwjW3duMEWU452V0I60mATdVX9heAjzL4=' 'sha256-uzhdptdVGLabXIzWY3oPYV9WpHbUdJF8pelrruI1MoQ=' 'sha256-vvOxklU4+sReWZCYc132mHsN8G6BcPdYDFvNDA3eI1c=' 'sha256-vygLAVb0QcrGe0cOZsZULgnEjCnz7umld84E8LOkPm8=' 'sha256-wVtzRwYAx8tXrHIhpEKTs4fLlcOZLmOEAMzSoR70I10=' 'sha256-wxHqjkJRUTczeaPEua6YgsLsEVNB0IeNXzlbsVdOeIY=' 'sha256-xHVCrhjQBwtTNkYQUwON3FPpbfPjvq0626HN9AGWujo=' 'sha256-xy18qV+Qz6MrWzan8RQLtsNJMw6kJ2DgvVPGkt8jfLI=' 'sha256-zBstevUkAjdmZDGBLnDJefIZ9s8lov76Gn2NfDJ04e4=' 'sha256-zR7o0ZIc1bgaIANn6mdfOk/BzJAwZbLoCsSMURJp5BE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: https://pub-11fcc989fdb04e8cb2f67d14e92da596.r2.dev; font-src 'self'; connect-src 'self' https://ysybqtdzcutmyabfwijl.supabase.co https://api.anthropic.com https://pub-11fcc989fdb04e8cb2f67d14e92da596.r2.dev; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
++  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+2vusJ0DnsJZ89vMLv8Sm9FIBnYbHZeJ4AJFAEJdev8=' 'sha256-+QiB5cQQ4ivFSv81K7zSyQ3a87dqCIqlNiguQToRcIE=' 'sha256-//gva6PjJgW6Z7eoUWxuCclMTXo44GeC0XFikK4OyVw=' 'sha256-/QS5Fc9oDU8efKS6KEsohvH2M7wC9teab0ST0a9ECX4=' 'sha256-0gQ3/bx65zbersYmenRaPXveproHafEKLAFkhcay9hc=' 'sha256-12t0HBB6zG4WtqzCQabHgZ2N29VvHYAiBFXNVrBig90=' 'sha256-1B9QONVKVGyy4zW+lXC9WmZWYvvSlQegPL6g+FAWLPM=' 'sha256-1Q5rFxEZXp7Vjpu9OLTa/0niFPzSQQsIRq17DnDyCnE=' 'sha256-1g7bIG51BuTNgG+FAsoaDoLowzu2w1o5Rf2WsN6hCOE=' 'sha256-1uXpwlYKHJjV9fLIINbwxOAsLtJ+fWjyBbb8vFSpwW4=' 'sha256-1v0zVpl8JLkD20eFM9gq+yCMTM1jWStqQaU1qoDmGzs=' 'sha256-2A+jcYGz7UxI5STWggiPnfND1ES6gv1eJeTtC53x/gQ=' 'sha256-2FH+/edZikrwsViJGtxcli7kTZA9CzhW2nMMPrQBPvs=' 'sha256-2LpeMCD4dJbWJNq5hztvpISYXGoipujDinofGAppwhk=' 'sha256-2kjNmfemRpuCC6d/FCfsBvgebMi/Q8McrQObtEjjYl4=' 'sha256-2yDcdugFq6XJMHUHT6fgLNn0Ttn/ZxxCEGWmOpXB7rk=' 'sha256-3NujwISgJBs0CZumKfbLoOmmtd4AZ1EriAjUKAawyWk=' 'sha256-3aco3Nwa2bUy5D8F9shIVgQMRgx9QltxG3/8GqaQC7g=' 'sha256-40mKP0vT+XpWjkgcIv4nefDr9bR3hFsgyoEOZjC7Xig=' 'sha256-5I8ZmwKSOtG0OSnd++3yFJ1Sj9J1CXRR4lVFoi15uJo=' 'sha256-5O8JuqjKd9L6sGaL2xmDfWRAqrTnOFLOybu8MtGrlVE=' 'sha256-5cROz/TrDg4WbwCHniP1OibLYePQIqHyFRKyW4xBmFU=' 'sha256-5j8rRNiN6IWyvDc2y18gnU7B5xayYWV5G6ePuiM44mE=' 'sha256-5ts2ojryhLdu5NdAAZohSSc7GuXB0Jgb4jk/It/ax/Y=' 'sha256-5y6Rdk88BxF7YBBU3YccGj9BoBuhqkVFDQeLUM1wHng=' 'sha256-5zUA9adWbmIY7xSY+b2vqVK6ORxS1uWrqyzR1M/co5Q=' 'sha256-62qYkE3N/vnoE/4oqTwmSxBTuZsBgqMi9kvRCCb05pI=' 'sha256-6RVkEz2kOiSe9AIpMZQAyltlqvKli2u8JLQNPz/9VuI=' 'sha256-6ZJySoecl1wwQUzj1oICDEGJ4nVcIqIeipEGreMReVU=' 'sha256-6beRSvJ/b/sQfMcDOxnUpdoRU2SchmLLwJN9ifRXzbI=' 'sha256-6nUv6WYE4SYs87HmsHE+ViLm5THkW/8x53baCKIbnDs=' 'sha256-72/jRODdGF2NiIy8jvGfyU6FHmEbzTdUH4nlw34rlH8=' 'sha256-7IaaTlSdpUQAUgMz5sus9B9HGmQ+dwQWgzk7GvQOQ24=' 'sha256-7ZHMuipdLovUor1o5xETIuA3cSnpo0Ol3iR6CWUcB9o=' 'sha256-86MBKSuPXd+o9BhTdnNK7Gn7cAEWgvCtMEoMv5Zx3Xo=' 'sha256-8GiABxrO0fx7pc/+hlA1y1tLowCfMA05fWy+vXTiick=' 'sha256-8UfDB9x81ywdVVuTrkKkWv3iL8xnS7co2ZiOZUPXpPw=' 'sha256-9/EQXY4B7tPuUlTWcsUbC4/e46gcZOaQPf4x5sNyJTY=' 'sha256-9PSppzv7ulrKGoaC5k4KvTfRX3RGTC3kQfh5i9NNDFQ=' 'sha256-9g9asyQhSpUAJHC44DEY17t1p/oDL29VW9w36rHBlwM=' 'sha256-9wQMbhYfn3iEk1Z/p9oAD7PAst6gn/stlUIJwb28T28=' 'sha256-AOnzJiJOwqD7G1Xz4qPDA16k+Nnm2nK5p9JdzAk58qE=' 'sha256-B3xreLTsRhSXKiQ+pIG0GbNyNMy44MD8OmqaNaEKl10=' 'sha256-BGJw/jQKVpT2RASzvWZ3r2xZCvl3N0XSGgok6vaOYJk=' 'sha256-BPi7smxveQivbBMInIJSrbGCWA9v/hwQuj/YktYQULE=' 'sha256-BTZq2ek9AU9ViPkkJ4m412RJYHPfMeMDO8y2XTd8a9s=' 'sha256-C+grv0yjp7Mioj4MkN0+SaIq5IKT5ZBF7XZZr9ffUlg=' 'sha256-COX4jzTvBRWm2rjI/9zIH0kyDIWLvEFDL+SU5c+w+Rc=' 'sha256-CjIUmpzuCqLgBreDnQ1b1yCBoVJEK8KOdcdJHgs5kbE=' 'sha256-DEK37KwdowD2SqIlMoolO92QxLKxM32p+gmum8NBS3A=' 'sha256-DJ23TDNx95YZVznYFQ6AeUj3ym4QkFoytvxZNj2Cbuk=' 'sha256-DJpEF3+bquoG8xcDX9OGuWyjC0DeEWAIBJeARgsGw3o=' 'sha256-DipYmCgMZj2D9iF3oPyKbj+LbFQyAZZwYhOMc6Go8NA=' 'sha256-DkUAhWdBoeLHw1PLYdA2H6qPRUhXCDBMCljiTSuHdAI=' 'sha256-DxvudowyubtTnvTn4WoK4fBuJCfYgtWsNQmcnyYlYbA=' 'sha256-E2GEE0EjoN6CFhLIutqIFRUWCtgdnjoDe6dzwLsnjdg=' 'sha256-EINrJbDFQ60TWSDHBV0MvvcGmdVJO4qAnMJ7qa4jQOg=' 'sha256-ET7rypEUg+0EyVg0NAVwJEQe6z2kPPlh6brImzQwf+s=' 'sha256-F/ivrM/ZTDlvu5bIF0K7OW1DT1WFlhlEaJx3yFVOXU0=' 'sha256-FVmhjRbkLv8eGXNpxfiivgacwKHyrD6nb0YMLwhhUp0=' 'sha256-FtOnCqP/ZenIVlHq+hF0cm1wm2+LTck2nh9Pp8dUnKw=' 'sha256-GEI/J30CK8pkg5mCYIBtOOZUcmITvlQnzdMdeab6ijQ=' 'sha256-GP59UvbT3rwTp+uVIkB7qCw4hS8iwQ+fCSAQyNFVi1M=' 'sha256-GcHgZF9JbwL8rxaiRzV5IsAZj69jPpIFT1TWWHq6z+E=' 'sha256-HQSMDz9OEnhXfwz4DbpEvlr2bADm7GZ8fZjnuLG7HbA=' 'sha256-Hgp5X0RMZ7vFFrfdVYCSrdPn60+W0nASgOX6EhV+/S4=' 'sha256-Hn/3SloswpR/DGfhfmEJoroBr1Dli7CqavNgqEOJmiQ=' 'sha256-IHZtr5V7cadZq4o83pvGRufeJKZjpr2CJ0UT88G207o=' 'sha256-IX7KOl1cTzcByNDYV1hp93Ir3C0wd4uvbPTl+ORPcW4=' 'sha256-JDcHPn4+x65TC5MK6m4PLmumifDHMziFfOa4TIPcoDg=' 'sha256-JEPrBwB0Q09dR59TGl46eYWUR9fNiXsP+PFwtTtGyfM=' 'sha256-KhjRGe7SCzoQfNSqJvB3UKRNcBxl6tn1jfZu0A/iYsc=' 'sha256-Klmz+us2Cr9P1GcHd8VMl6NU7/yzbUEJN3N9S94of/s=' 'sha256-LYK9sCN+w9yB1IcM2jh2ERFYG92IxMTJFCMM3sihthU=' 'sha256-LsoWy/1Q0msvapFSx6T/iREWIFl+9PShfr2j+0OXXq8=' 'sha256-LuDndNQv6mJHM6jXPrlXR+8PBDinKwKsSXaoWzxTo48=' 'sha256-M/bBjF0lOqlgDMv4ErZCWi4OqNu/1NTcFtWZY00rLug=' 'sha256-M9kagMD+NvTGCCTq1h3qIpvt6z60H1MNKu7u154+hmI=' 'sha256-MGLgs1mKFFuNFdWBkvYqbc65r+qyPVi9vvGOmmUjCF4=' 'sha256-MJcG8HikCOXWXx0nzNdJmrg2c20idO+l0NfATM43c9g=' 'sha256-MQl5hw4PR6XYmVDiPn3q3jAgyJ6e1MO70d9wMspAHI4=' 'sha256-MUhRQkEwBW1cgkCf4VexERTUQMMqtMVFD2Flo+QXOfo=' 'sha256-MkTTU5aCa0WLAzGEAqAVwyMy9d3el4ukAUBVmquZWF0=' 'sha256-NEO6bmVpP+2sZdqLWl5Wu6/sch9NXow1Ybu7frhaC/c=' 'sha256-NEuspmpi8B2Q6JmHZxmkFzW21wG/1EVNFA8RlVS8y9o=' 'sha256-NQY5FbRBifhacqiLQ7Zy5Ok3BBXQdTI23QvLkdN64s0=' 'sha256-OJHOR2+zwxOoHw3oY8GtuWp7sS8qjMYkHarJNCTf8GI=' 'sha256-OQZoTUEPHveCUCkIxwysXb8XmrVQZVFoGk2wnHTmKXA=' 'sha256-OTecU9txKNdd2G2ibGxNVlOupUZZxI9FX8Yp2wy0FW0=' 'sha256-OiZBtlQowhzMMDwlHIdCj3oM3S+GR8FS1BK4NQ7G64k=' 'sha256-P02R6ba635RumhKjzWcNUpBkoVtOmLve9kcKFiRkJss=' 'sha256-PB5weUayb3ID9SMvnAEQJF9znow2Krg0g7mPoBO/4L4=' 'sha256-PECGsRnN3r36xJwCjxrhOK+8dmq573Ll6D7nl7VOnBs=' 'sha256-PFtdcHB+1EWJVJTQmhg1HfTtpV3YfTPFTNeiX5Ya1TA=' 'sha256-Poe3XOTwDysFYulNp0HmGrXsE6h4HIvMlfgTOD6NQkg=' 'sha256-Pw01dLX0KZ2NucRxGQZVxqVFTcTHJ6zCUsCyL0GjV0s=' 'sha256-Q1zA4huTsZIsNvoST3O25nvKn98N6GT/5sjt9QplwOc=' 'sha256-QbFlCLpEPdN/b6xgMtatcIGgzV2lvhGINxDvySb8FIc=' 'sha256-Qfnk7xlEeIJMHri7Ld4e+/+oLnMh6+II/O4ruJs79qM=' 'sha256-Qwi27eIP8AR1HLHPC0Ag7TeriXmt/JocH2ucgdnneME=' 'sha256-RCZ0hpYyaWsEj8Xwt+mQhWSN9P2Tw5048cuTYMXrjz8=' 'sha256-ROLCFHHXu3Dlnzv21H1aQjVpK9vdyxRsr2wvGgJl3+M=' 'sha256-RolqdPiHhujRUHTRLSykB2yyF8C7Fp8YOn/zo64bslU=' 'sha256-S8ciC5XJu2s75ORgOBP0KHlUAA6rQ/l7+YM/LznvBmk=' 'sha256-SgTbVTXwT9qvupAY66J3Mf107pw3L9sLys2Mt+e5cOE=' 'sha256-SjT8Crlcd8+kCLwR2h9uqWv3aiITeBI5YKQoOQCppW8=' 'sha256-SqJZEhTQEv2k/JA1xBGiter3mhwl/uHuiNG/4FWIQ4s=' 'sha256-T8wEg35/yB7XOj3YvO70aYpfhsGljHp5P8OPznKmjIQ=' 'sha256-TKcz9Oldqxt4KHAp02YW0PReOzlE1Fw5othEHg4Ax88=' 'sha256-TWi6BIrvU2Q/f23alsu1yDMaatSnjrHZ4bQ6N2krvK4=' 'sha256-TjaR1NGm/AxqxtVOGkHUS+R2lMfI9Fr7ZGIFW5w4llk=' 'sha256-UCp/V9ymn0sm/ycw1+WhPToJt8FnpNiIbq/yTVitWZI=' 'sha256-VjLnMBuJ3vPXICUQhz6YsQ8af6pkjF1L+tCxbKIk+j8=' 'sha256-VmC58FZEgBiuKKOmcb0jVtupmOfXaS+ift1yGpKO0G8=' 'sha256-W/kAlYW6xm+pNMzI0dB2qGjfwy521hdL22Kie/vTEDc=' 'sha256-WbMz9++q+DCH8vUDQIolUQ+UPbXR3u0ihED1aVdDRoM=' 'sha256-X69mhD3KGMR5UOsvTQnu6g/NlLSCc9iqVbNrMZ4fYYI=' 'sha256-XbuPlIzGo2PdWLOqv8oxTJcht9f1sFiJKVnmRr4Jx7I=' 'sha256-Xk/yULjdp3wfWXsWxvLZsQYWwwGIHJHb1pZuCdNO7xI=' 'sha256-Y0gvpp4FXug6SfsISxhQzESSRt1U9rAxOMgjWuMYudY=' 'sha256-Z0XyBNKTBFYNqpdyrGCx8+1PTYHrIoRjiD4sHGZBH+Q=' 'sha256-Z2U74/HwFM803m7Jz5zUzlDu3NFwkwKIUaHSYu3Ri7g=' 'sha256-ZCM5IUXhjiZvmqlgZg33wPCSq/dbhyPil+GoNR0dvGg=' 'sha256-ZGob5W+6f6CmMehDhX7MKHrC3xklBiMt9YiDpWcTWg4=' 'sha256-ZKjEggI0+P+A/AX+rP/u4p9u4buV+6kih8U6kIUBhFI=' 'sha256-ZPz7MeJJmO9Uj7gKwOhATcxSLU6NYFk15B1+lM+6ADA=' 'sha256-Zs/YXpvRTcMCueksXxCsU7hYP79UhrO6SJfzU7mJKxg=' 'sha256-aHVpHATYiso8O8MFtXIDiCHeXtcwU8zhKqHX/plnWHs=' 'sha256-aQGtL8rLGlWOf9Fn9GNZeFd+q9ne0cuqD7poNvrzSXs=' 'sha256-cO8vE7jXaBgKuCyHUxBUDtM997hT4Jxu7ESreUAoQTY=' 'sha256-d8JbLICwjYkwsHaYgrhRw738AIAo9IiSGfjEJ+r/EZ4=' 'sha256-dp2/Qc9dOoclcN2xxmMNwbEnObOg4lVqAPsEOJ7KsT0=' 'sha256-eDINiesrBL6vyTaVyvTQFFSaxip4NQUTKR7kzAtfneg=' 'sha256-emN1l71aS98dZHipmN1AAsgSJ+J4PxIMG2IszIcDaXY=' 'sha256-fFPa8GEUdKfYe8RX5WWJ3M/90w1TtUG5CA4t3yVEg9A=' 'sha256-fKCT//e9D/BJayRaIBCBlzZyYE5Gjx+t9OnnZmW/Q+g=' 'sha256-fKq/sB1+BuAhrbw1S39W1kjKURJkG9AsyFzeU+CLUEY=' 'sha256-fj4Qor5YrHaxsaK8gGVDQoM1jaRm/8ewkvHiHXwKzoE=' 'sha256-fnF3QzdeswiGD7XI5QzVqFe2T+o0O904HTYZaelL+lc=' 'sha256-fySzgPsuJSOqUKXpMQ/EnhYUVQigLORFtSmB0+gn2qs=' 'sha256-guHlm0HgvPqD68Sh/jTQ7Dp+w5x5PTUHcryCb201iAY=' 'sha256-guvexQbehVgfAQAYuUAmjDXRcRekIMa2rAtPReY1D1Y=' 'sha256-gwQ2vgHqfg3uHxdJ3XBnMCXzgBscueHEkYxqVo/8DCw=' 'sha256-h23Fc5i+TD+DJ+7J0l8MtdZpLMeJGCuOnB8QY4CXdkU=' 'sha256-i0rlnnK3ULAcZQArlQ1rtHam182jvUNf3od3fjBQvs4=' 'sha256-jO+b4QP1O4ZenE/hef4RAVq3TlwtKRjNzcEjJEmJqcQ=' 'sha256-jR7oy7u3CyKXySQAC/bcqiZG0PRkiw0z0AbGsEyHCj0=' 'sha256-jYa8CPDPVXxZ0QrkJqWsCIVlgkrEfhDG06gKewCouDU=' 'sha256-ja1fDTeZoQOHpmwC4Zkh5TT4XPO56Sh3gEgSnm4CePc=' 'sha256-jrty3xIFzLm0YpKnCBUDqsCeEfvqg7H+GnWlBg49h7o=' 'sha256-jz6tgljA1/T3zBGuV3Q5mhanevdh24gA2HjB3PXXoYQ=' 'sha256-kVFb3CFp5saP0WGI+gxu4N9Nbsu9cpma1+BoIeYW+RU=' 'sha256-kdebRB+C36bFscoSOO2M0mtLI9cA6LBHsa2PFpl6FGw=' 'sha256-kpEO5W+scODOHm1PcGyjXA4LutlDFabf1Ob+x3jmL3A=' 'sha256-lUdht7gh+lNjt0Ohk8bOm9Jd2jlRY5gUlxMy3vbjbig=' 'sha256-mFfYVashm+7ViD2FNOF4n/Lk9X0nk7fFOLsZGm1RG9Q=' 'sha256-mdtHkSC4oeR/TLpW2uqsZCP4wnA1lFlRtCBPo/HYOLQ=' 'sha256-n7w1XgnWDOjJghX2VDer9l0Ny0kR+5ToFvvedIX3jVI=' 'sha256-nFp+A6cntsPiYXnnCzRDyXm56be7Y4p8smyKkJehZYs=' 'sha256-nI1LJhGAOHzhCA7YbmkYoXfAnUNOP/PirCVHzAM3tjQ=' 'sha256-nSa10pqn1U3vjXxHe1YmWr+IFWSvGa0+8pkjSKmZ7WU=' 'sha256-nmqtqJziGs9MWYcAwMFmG6LbflWumN80sCpjAECD6S8=' 'sha256-o+Urd0SHlXSxJha5P4Fq19tBL4CZR66EIn9kHjk2d60=' 'sha256-pikJkbcAF3NmTrLxDZwH+LiQf5Y8P4b8xRkUgJ+/Vxg=' 'sha256-qC79GQcyj8Hqs7RVmjDoG940zI9oRHpSpoDNae85Kw0=' 'sha256-qITjZbC2whgyHMAnko0OGpjLToJILjsXZIg38d/PjIY=' 'sha256-qbuEAFypPUohIyWJoZGnTT6qKTzQSY6J2UZXJOd1eHY=' 'sha256-qpBXtsq36MY6ptbOkHS4lvLiCjpiYpXIUHzu0Ad56GQ=' 'sha256-r52eP2/ampLlIjAadxd22TxWCHmZyE3q1NFfPt5DSSk=' 'sha256-r6yf5gQB145iqF5Yj5d9qRRY8WX5op2pU1hdQkRSEq0=' 'sha256-r9ogdv5au+bQ08KIFk7XYI2oBMVK0CGoUCKax7DTcPM=' 'sha256-s3TuwezkjmR7XgtJRCoy+C4SByHdGyOHc8M0tlSMXfE=' 'sha256-s8kVEaDXUpUccFq9A4/5fWRFctM+ZwHeTsgbv7wGM+o=' 'sha256-sdV+CexIKa/tLvo+u3IVtSISWeOj4QDAIFrr6VJxR3Q=' 'sha256-suBwRqTDpboRuLMYOPNgCsMbRwzij0LuPQYHwgbtcO4=' 'sha256-tGVCIE/eTax8ckzHo0GAgHjzXh4ywIdeVZxWvTMWlUI=' 'sha256-tQ98gxn9PFiwjW3duMEWU452V0I60mATdVX9heAjzL4=' 'sha256-uzhdptdVGLabXIzWY3oPYV9WpHbUdJF8pelrruI1MoQ=' 'sha256-vvOxklU4+sReWZCYc132mHsN8G6BcPdYDFvNDA3eI1c=' 'sha256-vygLAVb0QcrGe0cOZsZULgnEjCnz7umld84E8LOkPm8=' 'sha256-wVtzRwYAx8tXrHIhpEKTs4fLlcOZLmOEAMzSoR70I10=' 'sha256-wxHqjkJRUTczeaPEua6YgsLsEVNB0IeNXzlbsVdOeIY=' 'sha256-xHVCrhjQBwtTNkYQUwON3FPpbfPjvq0626HN9AGWujo=' 'sha256-xy18qV+Qz6MrWzan8RQLtsNJMw6kJ2DgvVPGkt8jfLI=' 'sha256-yIoeA5wMsTg1EqQlg1ybsMyIsb3EYlGDBLbSupxfEwo=' 'sha256-zBstevUkAjdmZDGBLnDJefIZ9s8lov76Gn2NfDJ04e4=' 'sha256-zR7o0ZIc1bgaIANn6mdfOk/BzJAwZbLoCsSMURJp5BE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: https://pub-11fcc989fdb04e8cb2f67d14e92da596.r2.dev; font-src 'self'; connect-src 'self' https://ysybqtdzcutmyabfwijl.supabase.co https://api.anthropic.com https://pub-11fcc989fdb04e8cb2f67d14e92da596.r2.dev; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+   <title>Vantage Point</title>
+   <meta name="description" content="Daily practice in speaking, engineering and project work: think clearly, talk clearly.">
+diff --git a/src/content/courses/films/eng.mechanics.strength.en.vtt b/src/content/courses/films/eng.mechanics.strength.en.vtt
+index ae9156c67..11f8721da 100644
+--- a/src/content/courses/films/eng.mechanics.strength.en.vtt
++++ b/src/content/courses/films/eng.mechanics.strength.en.vtt
+@@ -1,293 +1,293 @@
+ WEBVTT
+ 
+ 1
+-00:00:00.830 --> 00:00:02.664
++00:00:00.835 --> 00:00:02.693
+ This is a tensile testing machine.
+ 
+ 2
+-00:00:03.356 --> 00:00:07.455
++00:00:03.375 --> 00:00:07.450
+ At the bottom is a fixed grip, at the top a crosshead that slowly moves up.
+ 
+ 3
+-00:00:08.188 --> 00:00:10.684
++00:00:08.169 --> 00:00:10.758
+ Between them we clamp a round steel test bar.
+ 
+ 4
+-00:00:11.689 --> 00:00:14.626
++00:00:11.754 --> 00:00:14.691
+ In a tensile test you pull the bar until it breaks.
+ 
+ 5
+-00:00:15.485 --> 00:00:18.712
++00:00:15.463 --> 00:00:18.633
+ The machine measures the force and how much longer the bar gets,
+ 
+ 6
+-00:00:18.887 --> 00:00:21.464
++00:00:18.818 --> 00:00:21.512
+ and draws from that the line of stress against strain.
+ 
+ 7
+-00:00:22.437 --> 00:00:26.733
++00:00:22.499 --> 00:00:26.783
+ Stress is the force divided by the bar's cross-section, in megapascals.
+ 
+ 8
+-00:00:27.500 --> 00:00:31.807
++00:00:27.541 --> 00:00:31.825
+ Strain is how much longer the bar gets, divided by its original length.
+ 
+ 9
+-00:00:32.525 --> 00:00:35.277
++00:00:32.550 --> 00:00:35.278
+ That way thick and thin bars compare fairly.
+ 
+ 10
+-00:00:36.253 --> 00:00:38.227
++00:00:36.262 --> 00:00:38.236
+ At first the line runs straight up.
+ 
+ 11
+-00:00:38.932 --> 00:00:42.229
++00:00:38.932 --> 00:00:42.194
+ That is the elastic range and the bar behaves like a spring.
+ 
+ 12
+-00:00:42.909 --> 00:00:45.289
++00:00:42.876 --> 00:00:45.256
+ Take the force away and it springs back.
+ 
+ 13
+-00:00:45.972 --> 00:00:50.093
++00:00:45.941 --> 00:00:50.109
+ The card stretches this part, because real steel strains much less here.
+ 
+ 14
+-00:00:51.413 --> 00:00:52.922
++00:00:51.417 --> 00:00:52.915
+ Then the line bends over.
+ 
+ 15
+-00:00:53.605 --> 00:00:55.499
++00:00:53.601 --> 00:00:55.470
+ That point is the yield strength.
+ 
+ 16
+-00:00:56.251 --> 00:00:58.933
++00:00:56.209 --> 00:00:58.879
+ There the material starts to deform permanently.
+ 
+ 17
+-00:00:59.931 --> 00:01:04.249
++00:00:59.872 --> 00:01:04.191
+ Take the force away now, and the line drops back parallel to the straight part.
+ 
+ 18
+-00:01:05.035 --> 00:01:08.007
++00:01:04.971 --> 00:01:08.013
+ Some strain stays behind and the bar has stayed longer.
+ 
+ 19
+-00:01:09.035 --> 00:01:13.249
++00:01:09.022 --> 00:01:13.260
+ European structural steels carry their minimum yield strength in their name.
+ 
+ 20
+-00:01:13.898 --> 00:01:23.232
++00:01:13.905 --> 00:01:23.135
+ S235 yields at 235 megapascals or more and S355 at 355.
+ 
+ 21
+-00:01:24.212 --> 00:01:28.752
++00:01:24.118 --> 00:01:28.495
+ That holds for plate up to 16 millimetres thick, thicker plate is slightly lower.
+ 
+ 22
+-00:01:29.482 --> 00:01:32.396
++00:01:29.217 --> 00:01:32.027
+ A designer keeps the stress below the yield strength.
+ 
+ 23
+-00:01:33.703 --> 00:01:36.105
++00:01:33.333 --> 00:01:35.710
+ Pull on and the stress rises further still.
+ 
+ 24
+-00:01:36.791 --> 00:01:40.181
++00:01:36.399 --> 00:01:39.870
+ Over the whole gauge length the bar gets evenly thinner and longer.
+ 
+ 25
+-00:01:41.201 --> 00:01:44.487
++00:01:40.883 --> 00:01:44.284
+ The highest point of the line is the tensile strength, or UTS.
+ 
+ 26
+-00:01:45.204 --> 00:01:47.857
++00:01:45.015 --> 00:01:47.697
+ That is the greatest stress the material reaches.
+ 
+ 27
+-00:01:48.918 --> 00:01:49.974
++00:01:48.752 --> 00:01:49.808
+ Then the bar necks.
+ 
+ 28
+-00:01:50.730 --> 00:01:55.269
++00:01:50.563 --> 00:01:55.265
+ In one spot it gets visibly thinner and all further stretching goes into that neck.
+ 
+ 29
+-00:01:56.252 --> 00:01:57.738
++00:01:56.258 --> 00:01:57.732
+ Then it breaks in the neck.
+ 
+ 30
+-00:01:58.422 --> 00:02:01.777
++00:01:58.409 --> 00:02:01.845
+ But for a design the limit is the yield strength, not the break.
+ 
+ 31
+-00:02:03.069 --> 00:02:04.683
++00:02:03.125 --> 00:02:04.704
+ Bolts carry a property class.
+ 
+ 32
+-00:02:05.432 --> 00:02:08.369
++00:02:05.454 --> 00:02:08.403
+ The head shows, for example, eight point eight.
+ 
+ 33
+-00:02:09.412 --> 00:02:13.568
++00:02:09.477 --> 00:02:13.703
+ The first number times one hundred is the tensile strength in megapascals.
+ 
+ 34
+-00:02:14.323 --> 00:02:16.610
++00:02:14.457 --> 00:02:16.825
+ For eight point eight that is 800.
+ 
+ 35
+-00:02:17.637 --> 00:02:20.296
++00:02:17.843 --> 00:02:20.374
+ The second number times ten is the yield strength
+ 
+ 36
+-00:02:20.389 --> 00:02:22.479
++00:02:20.479 --> 00:02:22.580
+ as a percentage of the tensile strength.
+ 
+ 37
+-00:02:23.218 --> 00:02:27.003
++00:02:23.313 --> 00:02:27.028
+ Here that is 80 percent, so 640 megapascals.
+ 
+ 38
+-00:02:28.046 --> 00:02:29.648
++00:02:28.074 --> 00:02:29.734
+ Those are nominal values.
+ 
+ 39
+-00:02:30.432 --> 00:02:33.845
++00:02:30.523 --> 00:02:33.867
+ So never replace a broken bolt with whatever is in the drawer,
+ 
+ 40
+-00:02:33.962 --> 00:02:36.005
++00:02:33.995 --> 00:02:36.050
+ because a lower class yields sooner.
+ 
+ 41
+-00:02:37.307 --> 00:02:38.967
++00:02:37.372 --> 00:02:39.055
+ The steel we pulled is ductile.
+ 
+ 42
+-00:02:39.654 --> 00:02:42.719
++00:02:39.732 --> 00:02:42.820
+ It stretches a lot before it breaks and that gives a warning.
+ 
+ 43
+-00:02:43.427 --> 00:02:45.749
++00:02:43.560 --> 00:02:45.859
+ A part bends, necks or sags first.
+ 
+ 44
+-00:02:46.839 --> 00:02:48.731
++00:02:46.948 --> 00:02:48.840
+ Now a bar of grey cast iron.
+ 
+ 45
+-00:02:49.421 --> 00:02:50.164
++00:02:49.558 --> 00:02:50.266
+ It is brittle.
+ 
+ 46
+-00:02:50.826 --> 00:02:55.180
++00:02:50.944 --> 00:02:55.286
+ The line stops almost at once and it breaks without necking, so without warning.
+ 
+ 47
+-00:02:56.155 --> 00:02:57.862
++00:02:56.243 --> 00:02:57.892
+ Cold makes some steels brittle.
+ 
+ 48
+-00:02:58.549 --> 00:03:02.601
++00:02:58.565 --> 00:03:02.593
+ The impact test measures that, where a swinging hammer breaks a notched bar.
+ 
+ 49
+-00:03:03.277 --> 00:03:07.724
++00:03:03.301 --> 00:03:07.701
+ The less high the hammer swings on afterwards, the more energy the bar absorbed.
+ 
+ 50
+-00:03:08.752 --> 00:03:13.570
++00:03:08.730 --> 00:03:13.444
+ A common requirement is at least 27 joules at minus 20 degrees.
+ 
+ 51
+-00:03:14.359 --> 00:03:17.029
++00:03:14.226 --> 00:03:16.838
+ Then the steel stays ductile in winter too.
+ 
+ 52
+-00:03:18.020 --> 00:03:20.760
+-That value is on the batch's material certificate,
++00:03:17.796 --> 00:03:21.814
++The batch's material certificate, often a three point one certificate,
+ 
+ 53
+-00:03:20.934 --> 00:03:22.896
+-often a three point one certificate.
++00:03:21.999 --> 00:03:23.369
++lists the measured values.
+ 
+ 54
+-00:03:23.678 --> 00:03:25.199
+-It lists the measured values.
++00:03:24.126 --> 00:03:28.712
++The impact energy is only on it if the steel grade or the order asks for that test.
+ 
+ 55
+-00:03:25.991 --> 00:03:28.116
+-Ask for it on safety-critical parts.
++00:03:29.481 --> 00:03:32.232
++Ask for that certificate on safety-critical parts.
+ 
+ 56
+-00:03:29.471 --> 00:03:30.783
++00:03:33.581 --> 00:03:34.893
+ How much margin do you have?
+ 
+ 57
+-00:03:31.505 --> 00:03:35.476
++00:03:35.623 --> 00:03:39.628
+ The safety factor is the yield strength divided by the working stress,
+ 
+ 58
+-00:03:35.720 --> 00:03:37.183
++00:03:39.837 --> 00:03:41.312
+ the stress in normal use.
+ 
+ 59
+-00:03:37.972 --> 00:03:45.240
++00:03:42.077 --> 00:03:49.229
+ A bracket of S235 with a working stress of 120 megapascals comes out at nearly two.
+ 
+ 60
+-00:03:45.910 --> 00:03:47.315
++00:03:49.895 --> 00:03:51.335
+ Fine for a steady load.
+ 
+ 61
+-00:03:48.343 --> 00:03:50.688
++00:03:52.373 --> 00:03:54.648
+ After a process change the load doubles.
+ 
+ 62
+-00:03:51.436 --> 00:03:55.244
++00:03:55.355 --> 00:03:59.094
+ That is above the yield strength, so the bracket will bend permanently.
+ 
+ 63
+-00:03:56.262 --> 00:04:01.150
++00:04:00.104 --> 00:04:04.853
+ Switching to S355 gives a factor of nearly one and a half.
+ 
+ 64
+-00:04:01.833 --> 00:04:04.886
++00:04:05.535 --> 00:04:08.623
+ It holds, but the margin is thin if the load vibrates.
+ 
+ 65
+-00:04:05.658 --> 00:04:09.803
++00:04:09.398 --> 00:04:13.636
+ A thicker bracket in S235 restores the old margin.
+ 
+ 66
+-00:04:10.752 --> 00:04:16.348
++00:04:14.579 --> 00:04:20.279
+ Typical is about 1.5 for well-known steady loads and 3 or more for uncertain ones.
+ 
+ 67
+-00:04:17.110 --> 00:04:19.989
++00:04:21.036 --> 00:04:23.892
+ Lifting gear uses 4 to 7 against breaking.
+ 
+ 68
+-00:04:21.001 --> 00:04:22.603
++00:04:24.900 --> 00:04:26.491
+ The factor covers the unknowns,
+ 
+ 69
+-00:04:22.743 --> 00:04:26.040
++00:04:26.619 --> 00:04:29.905
+ such as scatter in the material or a load nobody foresaw.
+ 
+ 70
+-00:04:26.737 --> 00:04:29.187
++00:04:30.624 --> 00:04:33.062
+ It is not spare capacity for extra load.
+ 
+ 71
+-00:04:30.202 --> 00:04:33.372
++00:04:34.086 --> 00:04:37.290
+ A factor of two against breaking is not two against yield.
+ 
+ 72
+-00:04:34.124 --> 00:04:37.828
++00:04:38.053 --> 00:04:41.664
+ Experts talk less about the number than about what it is set against.
+ 
+ 73
+-00:04:38.617 --> 00:04:42.192
++00:04:42.445 --> 00:04:45.847
+ So always ask safety factor against what, and on which load?
+diff --git a/src/content/courses/films/eng.mechanics.strength.html b/src/content/courses/films/eng.mechanics.strength.html
+index 76a4a32c6..cb64b0ff9 100644
+--- a/src/content/courses/films/eng.mechanics.strength.html
++++ b/src/content/courses/films/eng.mechanics.strength.html
+@@ -265,7 +265,7 @@ html[data-render="1"],html[data-render="1"] body{width:100%;height:100%;overflow
+ <button type="button" class="fp-btn" data-act="scenes" aria-expanded="false"><svg class="fp-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg></button>
+ </div>
+ <div class="fp-sheet" hidden><div class="fp-sheet-head"><p class="fp-sheet-title"></p><button type="button" class="fp-speed" data-act="speed" aria-pressed="false"><span class="fp-speed-l"></span> <span class="fp-speed-v">1×</span></button><button type="button" class="fp-btn" data-act="close"><svg class="fp-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="fp-list"></div></div>
+-</main><script type="application/json" id="film-data">{"id":"eng.mechanics.strength","title":{"nl":"De trekproef","en":"The tensile test"},"lessons":["eng.mechanics.strength"],"scenes":[{"id":"s1","n":1,"level":1,"dur":49,"still":0.9,"title":{"nl":"Trekken tot hij breekt","en":"Pulling until it breaks"},"beats":[{"seg":{"nl":["Een trekbank: onderin een vaste klem, bovenin een dwarsbalk die omhoog loopt."],"en":["A testing machine: a fixed grip at the bottom, a crosshead at the top that moves up."]},"text":{"nl":"Een trekbank: onderin een vaste klem, bovenin een dwarsbalk die omhoog loopt.","en":"A testing machine: a fixed grip at the bottom, a crosshead at the top that moves up."},"speak":{"nl":"Een trekbank: onderin een vaste klem, bovenin een dwarsbalk die omhoog loopt.","en":"A testing machine: a fixed grip at the bottom, a crosshead at the top that moves up."},"cues":["grip","xh"],"focus":["grip","xh"],"still":0.188,"say":{"nl":["Dit is een trekbank. Onderin zit een vaste klem, bovenin een dwarsbalk die langzaam omhoog loopt. Daartussen klemmen we een ronde staaf van staal."],"en":["This is a tensile testing machine. At the bottom is a fixed grip, at the top a crosshead that slowly moves up. Between them we clamp a round steel test bar."]},"voice":{"nl":"Dit is een trekbank. Onderin zit een vaste klem, bovenin een dwarsbalk die langzaam omhoog loopt. Daartussen klemmen we een ronde staaf van staal.","en":"This is a tensile testing machine. At the bottom is a fixed grip, at the top a crosshead that slowly moves up. Between them we clamp a round steel test bar."}},{"seg":{"nl":["De ",{"t":"trekproef","c":"spec","k":"eng.mechanics.strength#0","en":"tensile test"},": een staaf uittrekken tot hij breekt, en spanning tegen rek uitzetten."],"en":["The ",{"t":"tensile test","c":"spec","k":"eng.mechanics.strength#0"},": pull a bar until it breaks, and plot stress against strain."]},"text":{"nl":"De trekproef (tensile test): een staaf uittrekken tot hij breekt, en spanning tegen rek uitzetten.","en":"The tensile test: pull a bar until it breaks, and plot stress against strain."},"speak":{"nl":"De trek-proef: een staaf uittrekken tot hij breekt, en spanning tegen rek uitzetten.","en":"The tensile test: pull a bar until it breaks, and plot stress against strain."},"cues":["cell","ext","spec"],"focus":["cell","ext","spec"],"still":0.453,"say":{"nl":["Bij een ",{"t":"trekproef","k":"eng.mechanics.strength#0","en":"tensile test"}," trek je de staaf uit tot hij breekt. De machine meet de kracht en hoeveel langer de staaf wordt, en tekent daaruit de lijn van spanning tegen rek."],"en":["In a ",{"t":"tensile test","k":"eng.mechanics.strength#0"}," you pull the bar until it breaks. The machine measures the force and how much longer the bar gets, and draws from that the line of stress against strain."]},"voice":{"nl":"Bij een trek-proef trek je de staaf uit tot hij breekt. De machine meet de kracht en hoeveel langer de staaf wordt, en tekent daaruit de lijn van spanning tegen rek.","en":"In a tensile test you pull the bar until it breaks. The machine measures the force and how much longer the bar gets, and draws from that the line of stress against strain."}},{"seg":{"nl":["Spanning is kracht gedeeld door doorsnede, in MPa. Rek is verlenging gedeeld door lengte."],"en":["Stress is force divided by cross-section, in MPa. Strain is extension divided by length."]},"text":{"nl":"Spanning is kracht gedeeld door doorsnede, in MPa. Rek is verlenging gedeeld door lengte.","en":"Stress is force divided by cross-section, in MPa. Strain is extension divided by length."},"speak":{"nl":"Spanning is kracht gedeeld door doorsnede, in MPa. Rek is verlenging gedeeld door lengte.","en":"Stress is force divided by cross-section, in MPa. Strain is extension divided by length."},"cues":["spec","cell","ext"],"focus":["spec","cell","ext"],"still":0.71,"say":{"nl":["Spanning is de kracht gedeeld door de doorsnede van de staaf, in megapascal. Rek is hoeveel de staaf langer wordt, gedeeld door zijn oorspronkelijke lengte. Zo vergelijk je dikke en dunne staven eerlijk."],"en":["Stress is the force divided by the bar's cross-section, in megapascals. Strain is how much longer the bar gets, divided by its original length. That way thick and thin bars compare fairly."]},"voice":{"nl":"Spanning is de kracht gedeeld door de doorsnede van de staaf, in megapascal. Rek is hoeveel de staaf langer wordt, gedeeld door zijn oorspronkelijke lengte. Zo vergelijk je dikke en dunne staven eerlijk.","en":"Stress is the force divided by the bar's cross-section, in megapascals. Strain is how much longer the bar gets, divided by its original length. That way thick and thin bars compare fairly."}},{"seg":{"nl":["Eerst loopt de lijn recht: elastisch. Laat je los, dan veert de staaf terug."],"en":["At first the line is straight: elastic. Let go and the bar springs back."]},"text":{"nl":"Eerst loopt de lijn recht: elastisch. Laat je los, dan veert de staaf terug.","en":"At first the line is straight: elastic. Let go and the bar springs back."},"speak":{"nl":"Eerst loopt de lijn recht: elastisch. Laat je los, dan veert de staaf terug.","en":"At first the line is straight: elastic. Let go and the bar springs back."},"cues":["spec"],"focus":["spec"],"still":0.964,"say":{"nl":["In het begin loopt de lijn recht omhoog. Dat is het elastische gebied en de staaf gedraagt zich als een veer. Haal je de kracht weg, dan veert hij terug. Op de kaart is dit stuk uitgerekt, want echt staal rekt hier veel minder."],"en":["At first the line runs straight up. That is the elastic range and the bar behaves like a spring. Take the force away and it springs back. The card stretches this part, because real steel strains much less here."]},"voice":{"nl":"In het begin loopt de lijn recht omhoog. Dat is het elastische gebied en de staaf gedraagt zich als een veer. Haal je de kracht weg, dan veert hij terug. Op de kaart is dit stuk uitgerekt, want echt staal rekt hier veel minder.","en":"At first the line runs straight up. That is the elastic range and the bar behaves like a spring. Take the force away and it springs back. The card stretches this part, because real steel strains much less here."}}],"terms":[{"lesson":"eng.mechanics.strength","index":0,"nl":"Trekproef","en":"Tensile test","cue":"spec"}]},{"id":"s2","n":2,"level":1,"dur":32,"still":0.9,"title":{"nl":"De vloeigrens","en":"The yield strength"},"beats":[{"seg":{"nl":["Bij de ",{"t":"vloeigrens","c":"yieldPt","k":"eng.mechanics.strength#1","en":"yield strength"}," buigt de lijn af: de staaf vervormt blijvend."],"en":["At the ",{"t":"yield strength","c":"yieldPt","k":"eng.mechanics.strength#1"}," the line bends over: the bar deforms permanently."]},"text":{"nl":"Bij de vloeigrens (yield strength) buigt de lijn af: de staaf vervormt blijvend.","en":"At the yield strength the line bends over: the bar deforms permanently."},"speak":{"nl":"Bij de vloeigrens buigt de lijn af: de staaf vervormt blijvend.","en":"At the yield strength the line bends over: the bar deforms permanently."},"cues":["spec","yieldPt"],"focus":["spec","yieldPt"],"still":0.196,"say":{"nl":["Dan buigt de lijn af. Dat punt is de ",{"t":"vloeigrens","k":"eng.mechanics.strength#1","en":"yield strength"},". Daar begint het materiaal blijvend te vervormen."],"en":["Then the line bends over. That point is the ",{"t":"yield strength","k":"eng.mechanics.strength#1"},". There the material starts to deform permanently."]},"voice":{"nl":"Dan buigt de lijn af. Dat punt is de vloeigrens. Daar begint het materiaal blijvend te vervormen.","en":"Then the line bends over. That point is the yield strength. There the material starts to deform permanently."}},{"seg":{"nl":["Ontlast je nu, dan zakt de lijn evenwijdig terug en blijft de staaf langer."],"en":["Unload now and the line drops back parallel, and the bar stays longer."]},"text":{"nl":"Ontlast je nu, dan zakt de lijn evenwijdig terug en blijft de staaf langer.","en":"Unload now and the line drops back parallel, and the bar stays longer."},"speak":{"nl":"Ontlast je nu, dan zakt de lijn evenwijdig terug en blijft de staaf langer.","en":"Unload now and the line drops back parallel, and the bar stays longer."},"cues":["spec","ext"],"focus":["spec","ext"],"still":0.439,"say":{"nl":["Haal je de kracht nu weg, dan zakt de lijn evenwijdig aan het rechte stuk terug. Er blijft rek over en de staaf is langer gebleven."],"en":["Take the force away now, and the line drops back parallel to the straight part. Some strain stays behind and the bar has stayed longer."]},"voice":{"nl":"Haal je de kracht nu weg, dan zakt de lijn evenwijdig aan het rechte stuk terug. Er blijft rek over en de staaf is langer gebleven.","en":"Take the force away now, and the line drops back parallel to the straight part. Some strain stays behind and the bar has stayed longer."}},{"seg":{"nl":["S235 vloeit bij ","235"," MPa of meer, S355 bij ","355"," MPa: de vloeigrens staat in de naam."],"en":["S235 yields at ","235"," MPa or more, S355 at ","355"," MPa: the yield strength is in the name."]},"text":{"nl":"S235 vloeit bij 235 MPa of meer, S355 bij 355 MPa: de vloeigrens staat in de naam.","en":"S235 yields at 235 MPa or more, S355 at 355 MPa: the yield strength is in the name."},"speak":{"nl":"Es 235 vloeit bij 235 MPa of meer, es 355 bij 355 MPa: de vloeigrens staat in de naam.","en":"S235 yields at 235 MPa or more, S355 at 355 MPa: the yield strength is in the name."},"cues":["yieldPt"],"focus":["yieldPt"],"still":0.73,"say":{"nl":["Europese constructiestaalsoorten dragen hun minimale vloeigrens in de naam. S235 vloeit bij ","235"," megapascal of meer en S355 bij ","355","."],"en":["European structural steels carry their minimum yield strength in their name. S235 yields at ","235"," megapascals or more and S355 at ","355","."]},"voice":{"nl":"Europese constructiestaalsoorten dragen hun minimale vloeigrens in de naam. Es 235 vloeit bij 235 megapascal of meer en es 355 bij 355.","en":"European structural steels carry their minimum yield strength in their name. S235 yields at 235 megapascals or more and S355 at 355."}},{"seg":{"nl":["Dat geldt voor plaat tot ","16"," mm dik; dikkere plaat zit iets lager."],"en":["That holds for plate up to ","16"," mm thick; thicker plate is slightly lower."]},"text":{"nl":"Dat geldt voor plaat tot 16 mm dik; dikkere plaat zit iets lager.","en":"That holds for plate up to 16 mm thick; thicker plate is slightly lower."},"speak":{"nl":"Dat geldt voor plaat tot 16 millimeter dik; dikkere plaat zit iets lager.","en":"That holds for plate up to 16 millimetres thick; thicker plate is slightly lower."},"cues":["yieldPt"],"focus":["yieldPt"],"still":0.968,"say":{"nl":["Dat geldt voor plaat tot ","16"," millimeter dik, dikkere plaat zit iets lager. Een ontwerper houdt de spanning onder de vloeigrens."],"en":["That holds for plate up to ","16"," millimetres thick, thicker plate is slightly lower. A designer keeps the stress below the yield strength."]},"voice":{"nl":"Dat geldt voor plaat tot 16 millimeter dik, dikkere plaat zit iets lager. Een ontwerper houdt de spanning onder de vloeigrens.","en":"That holds for plate up to 16 millimetres thick, thicker plate is slightly lower. A designer keeps the stress below the yield strength."}}],"terms":[{"lesson":"eng.mechanics.strength","index":1,"nl":"Vloeigrens","en":"Yield strength","cue":"yieldPt"}]},{"id":"s3","n":3,"level":1,"dur":29,"still":0.92,"title":{"nl":"Treksterkte, insnoeren, breken","en":"Tensile strength, necking, fracture"},"beats":[{"seg":{"nl":["Trek je door, dan stijgt de spanning nog: de staaf wordt overal gelijk dunner en langer."],"en":["Pull on and the stress still rises: the bar gets evenly thinner and longer."]},"text":{"nl":"Trek je door, dan stijgt de spanning nog: de staaf wordt overal gelijk dunner en langer.","en":"Pull on and the stress still rises: the bar gets evenly thinner and longer."},"speak":{"nl":"Trek je door, dan stijgt de spanning nog: de staaf wordt overal gelijk dunner en langer.","en":"Pull on and the stress still rises: the bar gets evenly thinner and longer."},"cues":["spec"],"focus":["spec"],"still":0.241,"say":{"nl":["Trek je door, dan stijgt de spanning nog verder. Over de hele meetlengte wordt de staaf gelijkmatig dunner en langer."],"en":["Pull on and the stress rises further still. Over the whole gauge length the bar gets evenly thinner and longer."]},"voice":{"nl":"Trek je door, dan stijgt de spanning nog verder. Over de hele meetlengte wordt de staaf gelijkmatig dunner en langer.","en":"Pull on and the stress rises further still. Over the whole gauge length the bar gets evenly thinner and longer."}},{"seg":{"nl":["Het hoogste punt is de ",{"t":"treksterkte","c":"utsPt","k":"eng.mechanics.strength#2","en":"tensile strength"},": de grootste spanning die dit staal haalt."],"en":["The highest point is the ",{"t":"tensile strength","c":"utsPt","k":"eng.mechanics.strength#2"},": the greatest stress this steel reaches."]},"text":{"nl":"Het hoogste punt is de treksterkte (tensile strength): de grootste spanning die dit staal haalt.","en":"The highest point is the tensile strength: the greatest stress this steel reaches."},"speak":{"nl":"Het hoogste punt is de treksterkte: de grootste spanning die dit staal haalt.","en":"The highest point is the tensile strength: the greatest stress this steel reaches."},"cues":["utsPt"],"focus":["utsPt"],"still":0.507,"say":{"nl":["Het hoogste punt van de lijn is de ",{"t":"treksterkte","k":"eng.mechanics.strength#2","en":"tensile strength"},". Dat is de grootste spanning die het materiaal haalt."],"en":["The highest point of the line is the ",{"t":"tensile strength","k":"eng.mechanics.strength#2"},", or UTS. That is the greatest stress the material reaches."]},"voice":{"nl":"Het hoogste punt van de lijn is de treksterkte. Dat is de grootste spanning die het materiaal haalt.","en":"The highest point of the line is the tensile strength, or UTS. That is the greatest stress the material reaches."}},{"seg":{"nl":["Daarna snoert de staaf in: op één plek wordt hij zichtbaar dunner."],"en":["Then the bar necks: in one spot it gets visibly thinner."]},"text":{"nl":"Daarna snoert de staaf in: op één plek wordt hij zichtbaar dunner.","en":"Then the bar necks: in one spot it gets visibly thinner."},"speak":{"nl":"Daarna snoert de staaf in: op één plek wordt hij zichtbaar dunner.","en":"Then the bar necks: in one spot it gets visibly thinner."},"cues":["spec"],"focus":["spec"],"still":0.725,"say":{"nl":["Daarna snoert de staaf in. Op één plek wordt hij zichtbaar dunner en alle verdere rek gaat naar die hals."],"en":["Then the bar necks. In one spot it gets visibly thinner and all further stretching goes into that neck."]},"voice":{"nl":"Daarna snoert de staaf in. Op één plek wordt hij zichtbaar dunner en alle verdere rek gaat naar die hals.","en":"Then the bar necks. In one spot it gets visibly thinner and all further stretching goes into that neck."}},{"seg":{"nl":["In de hals breekt hij. Voor een ontwerp telt de vloeigrens, niet de breuk."],"en":["It breaks in the neck. For a design the yield strength counts, not the break."]},"text":{"nl":"In de hals breekt hij. Voor een ontwerp telt de vloeigrens, niet de breuk.","en":"It breaks in the neck. For a design the yield strength counts, not the break."},"speak":{"nl":"In de hals breekt hij. Voor een ontwerp telt de vloeigrens, niet de breuk.","en":"It breaks in the neck. For a design the yield strength counts, not the break."},"cues":["spec","yieldPt"],"focus":["spec","yieldPt"],"still":0.966,"say":{"nl":["Dan breekt hij in de hals. Maar voor een ontwerp is de vloeigrens de grens en niet de breuk."],"en":["Then it breaks in the neck. But for a design the limit is the yield strength, not the break."]},"voice":{"nl":"Dan breekt hij in de hals. Maar voor een ontwerp is de vloeigrens de grens en niet de breuk.","en":"Then it breaks in the neck. But for a design the limit is the yield strength, not the break."}}],"terms":[{"lesson":"eng.mechanics.strength","index":2,"nl":"Treksterkte","en":"Tensile strength","cue":"utsPt"}]},{"id":"s4","n":4,"level":1,"dur":28,"still":0.9,"title":{"nl":"De klasse op een bout","en":"The class on a bolt"},"beats":[{"seg":{"nl":["Op de kop van een bout staat zijn sterkteklasse, bijvoorbeeld 8.8 (ISO 898-1)."],"en":["A bolt's head shows its property class, for example 8.8 (ISO 898-1)."]},"text":{"nl":"Op de kop van een bout staat zijn sterkteklasse, bijvoorbeeld 8.8 (ISO 898-1).","en":"A bolt's head shows its property class, for example 8.8 (ISO 898-1)."},"speak":{"nl":"Op de kop van een bout staat zijn sterkteklasse, bijvoorbeeld 8.8 (ISO 898-1).","en":"A bolt's head shows its property class, for example 8.8 (ISO 898-1)."},"cues":[],"focus":null,"still":0.207,"say":{"nl":["Bouten hebben een sterkteklasse. Op de kop staat bijvoorbeeld acht punt acht."],"en":["Bolts carry a property class. The head shows, for example, eight point eight."]},"voice":{"nl":"Bouten hebben een sterkteklasse. Op de kop staat bijvoorbeeld acht punt acht.","en":"Bolts carry a property class. The head shows, for example, eight point eight."}},{"seg":{"nl":["Het eerste getal maal 100 is de treksterkte: ","800"," MPa."],"en":["The first number times 100 is the tensile strength: ","800"," MPa."]},"text":{"nl":"Het eerste getal maal 100 is de treksterkte: 800 MPa.","en":"The first number times 100 is the tensile strength: 800 MPa."},"speak":{"nl":"Het eerste getal maal 100 is de treksterkte: 800 MPa.","en":"The first number times 100 is the tensile strength: 800 MPa."},"cues":[],"focus":null,"still":0.4,"say":{"nl":["Het eerste getal maal honderd is de treksterkte in megapascal. Bij acht punt acht is dat ","800","."],"en":["The first number times one hundred is the tensile strength in megapascals. For eight point eight that is ","800","."]},"voice":{"nl":"Het eerste getal maal honderd is de treksterkte in megapascal. Bij acht punt acht is dat 800.","en":"The first number times one hundred is the tensile strength in megapascals. For eight point eight that is 800."}},{"seg":{"nl":["Het tweede getal maal 10 geeft de vloeigrens als percentage daarvan: ","80","%, dus ","640"," MPa."],"en":["The second number times 10 gives the yield as a percentage of it: ","80","%, so ","640"," MPa."]},"text":{"nl":"Het tweede getal maal 10 geeft de vloeigrens als percentage daarvan: 80%, dus 640 MPa.","en":"The second number times 10 gives the yield as a percentage of it: 80%, so 640 MPa."},"speak":{"nl":"Het tweede getal maal 10 geeft de vloeigrens als percentage daarvan: 80 procent, dus 640 MPa.","en":"The second number times 10 gives the yield as a percentage of it: 80 percent, so 640 MPa."},"cues":[],"focus":null,"still":0.665,"say":{"nl":["Het tweede getal maal tien is de vloeigrens als percentage van de treksterkte. Dat is hier ","80"," procent, dus ","640"," megapascal."],"en":["The second number times ten is the yield strength as a percentage of the tensile strength. Here that is ","80"," percent, so ","640"," megapascals."]},"voice":{"nl":"Het tweede getal maal tien is de vloeigrens als percentage van de treksterkte. Dat is hier 80 procent, dus 640 megapascal.","en":"The second number times ten is the yield strength as a percentage of the tensile strength. Here that is 80 percent, so 640 megapascals."}},{"seg":{"nl":["Nominale waarden om mee te rekenen. Een bout uit de la kan een lagere klasse hebben."],"en":["Nominal values to calculate with. A bolt from the drawer may be a lower class."]},"text":{"nl":"Nominale waarden om mee te rekenen. Een bout uit de la kan een lagere klasse hebben.","en":"Nominal values to calculate with. A bolt from the drawer may be a lower class."},"speak":{"nl":"Nominale waarden om mee te rekenen. Een bout uit de la kan een lagere klasse hebben.","en":"Nominal values to calculate with. A bolt from the drawer may be a lower class."},"cues":[],"focus":null,"still":0.958,"say":{"nl":["Dat zijn nominale waarden. Vervang een gebroken bout dus nooit door wat er in de la ligt, want een lagere klasse vloeit eerder."],"en":["Those are nominal values. So never replace a broken bolt with whatever is in the drawer, because a lower class yields sooner."]},"voice":{"nl":"Dat zijn nominale waarden. Vervang een gebroken bout dus nooit door wat er in de la ligt, want een lagere klasse vloeit eerder.","en":"Those are nominal values. So never replace a broken bolt with whatever is in the drawer, because a lower class yields sooner."}}],"terms":[]},{"id":"s5","n":5,"level":1,"dur":47,"still":0.9,"title":{"nl":"Taai of bros","en":"Ductile or brittle"},"beats":[{"seg":{"nl":[{"t":"Taai","c":"ductC","k":"eng.mechanics.strength#3","en":"ductile"}," staal rekt flink uit voor het breekt, en dat waarschuwt: het buigt en snoert in."],"en":[{"t":"Ductile","c":"ductC","k":"eng.mechanics.strength#3"}," steel stretches a lot before it breaks, and that warns you: it bends and necks."]},"text":{"nl":"Taai (ductile) staal rekt flink uit voor het breekt, en dat waarschuwt: het buigt en snoert in.","en":"Ductile steel stretches a lot before it breaks, and that warns you: it bends and necks."},"speak":{"nl":"Taai staal rekt flink uit voor het breekt, en dat waarschuwt: het buigt en snoert in.","en":"Ductile steel stretches a lot before it breaks, and that warns you: it bends and necks."},"cues":["spec","ductC"],"focus":["spec","ductC"],"still":0.232,"say":{"nl":["Het staal dat we trokken is ",{"t":"taai","k":"eng.mechanics.strength#3","en":"ductile"},". Het rekt flink uit voor het breekt en dat geeft een waarschuwing. Een onderdeel buigt, snoert in of zakt door."],"en":["The steel we pulled is ",{"t":"ductile","k":"eng.mechanics.strength#3"},". It stretches a lot before it breaks and that gives a warning. A part bends, necks or sags first."]},"voice":{"nl":"Het staal dat we trokken is taai. Het rekt flink uit voor het breekt en dat geeft een waarschuwing. Een onderdeel buigt, snoert in of zakt door.","en":"The steel we pulled is ductile. It stretches a lot before it breaks and that gives a warning. A part bends, necks or sags first."}},{"seg":{"nl":[{"t":"Bros","c":"britC","k":"eng.mechanics.strength#4","en":"brittle"}," gietijzer breekt bijna zonder rek en zonder waarschuwing, met een vlak breukvlak."],"en":[{"t":"Brittle","c":"britC","k":"eng.mechanics.strength#4"}," cast iron breaks with almost no strain and no warning, with a flat fracture."]},"text":{"nl":"Bros (brittle) gietijzer breekt bijna zonder rek en zonder waarschuwing, met een vlak breukvlak.","en":"Brittle cast iron breaks with almost no strain and no warning, with a flat fracture."},"speak":{"nl":"Bros gietijzer breekt bijna zonder rek en zonder waarschuwing, met een vlak breukvlak.","en":"Brittle cast iron breaks with almost no strain and no warning, with a flat fracture."},"cues":["spec","britC"],"focus":["spec","britC"],"still":0.461,"say":{"nl":["Nu een staaf grijs gietijzer. Die is ",{"t":"bros","k":"eng.mechanics.strength#4","en":"brittle"},". De lijn stopt bijna meteen en hij breekt zonder in te snoeren, dus zonder waarschuwing."],"en":["Now a bar of grey cast iron. It is ",{"t":"brittle","k":"eng.mechanics.strength#4"},". The line stops almost at once and it breaks without necking, so without warning."]},"voice":{"nl":"Nu een staaf grijs gietijzer. Die is bros. De lijn stopt bijna meteen en hij breekt zonder in te snoeren, dus zonder waarschuwing.","en":"Now a bar of grey cast iron. It is brittle. The line stops almost at once and it breaks without necking, so without warning."}},{"seg":{"nl":["Kou maakt sommige staalsoorten bros. Dat meet de kerfslagproef, met een slingerhamer."],"en":["Cold makes some steels brittle. The impact test measures that, with a swinging hammer."]},"text":{"nl":"Kou maakt sommige staalsoorten bros. Dat meet de kerfslagproef, met een slingerhamer.","en":"Cold makes some steels brittle. The impact test measures that, with a swinging hammer."},"speak":{"nl":"Kou maakt sommige staalsoorten bros. Dat meet de kerfslag-proef, met een slingerhamer.","en":"Cold makes some steels brittle. The impact test measures that, with a swinging hammer."},"cues":[],"focus":null,"still":0.656,"say":{"nl":["Kou maakt sommige staalsoorten bros. Dat meet de kerfslagproef, waarbij een slingerhamer een staafje met een kerf breekt. Hoe minder hoog de hamer doorzwaait, hoe meer energie het staafje opnam."],"en":["Cold makes some steels brittle. The impact test measures that, where a swinging hammer breaks a notched bar. The less high the hammer swings on afterwards, the more energy the bar absorbed."]},"voice":{"nl":"Kou maakt sommige staalsoorten bros. Dat meet de kerfslag-proef, waarbij een slingerhamer een staafje met een kerf breekt. Hoe minder hoog de hamer doorzwaait, hoe meer energie het staafje opnam.","en":"Cold makes some steels brittle. The impact test measures that, where a swinging hammer breaks a notched bar. The less high the hammer swings on afterwards, the more energy the bar absorbed."}},{"seg":{"nl":["Bijvoorbeeld kwaliteit J2: minstens ","27"," J bij −","20"," °C."],"en":["For example grade J2: at least ","27"," J at −","20"," °C."]},"text":{"nl":"Bijvoorbeeld kwaliteit J2: minstens 27 J bij −20 °C.","en":"For example grade J2: at least 27 J at −20 °C."},"speak":{"nl":"Bijvoorbeeld kwaliteit J2: minstens 27 J bij −20 gradenC.","en":"For example grade J2: at least 27 J at −20 degreesC."},"cues":[],"focus":null,"still":0.805,"say":{"nl":["Een gangbare eis is minstens ","27"," joule bij min ","20"," graden. Dan blijft het staal ook in de winter taai."],"en":["A common requirement is at least ","27"," joules at minus ","20"," degrees. Then the steel stays ductile in winter too."]},"voice":{"nl":"Een gangbare eis is minstens 27 joule bij min 20 graden. Dan blijft het staal ook in de winter taai.","en":"A common requirement is at least 27 joules at minus 20 degrees. Then the steel stays ductile in winter too."}},{"seg":{"nl":["Het 3.1-certificaat (EN 10204) geeft de gemeten waarden van de partij."],"en":["The 3.1 certificate (EN 10204) gives the measured values of the batch."]},"text":{"nl":"Het 3.1-certificaat (EN 10204) geeft de gemeten waarden van de partij.","en":"The 3.1 certificate (EN 10204) gives the measured values of the batch."},"speak":{"nl":"Het 3.1-certificaat (EN 10204) geeft de gemeten waarden van de partij.","en":"The 3.1 certificate (EN 10204) gives the measured values of the batch."},"cues":[],"focus":null,"still":0.976,"say":{"nl":["Die waarde staat op het materiaalcertificaat van de partij, vaak een certificaat drie punt één. Daarop staan de gemeten waarden. Vraag erom bij veiligheidskritische onderdelen."],"en":["That value is on the batch's material certificate, often a three point one certificate. It lists the measured values. Ask for it on safety-critical parts."]},"voice":{"nl":"Die waarde staat op het materiaalcertificaat van de partij, vaak een certificaat drie punt één. Daarop staan de gemeten waarden. Vraag erom bij veiligheidskritische onderdelen.","en":"That value is on the batch's material certificate, often a three point one certificate. It lists the measured values. Ask for it on safety-critical parts."}}],"terms":[{"lesson":"eng.mechanics.strength","index":3,"nl":"Taai","en":"Ductile","cue":"ductC"},{"lesson":"eng.mechanics.strength","index":4,"nl":"Bros","en":"Brittle","cue":"britC"}]},{"id":"s6","n":6,"level":1,"dur":61,"still":0.92,"title":{"nl":"Veiligheidsfactor tegen wat?","en":"Safety factor against what?"},"beats":[{"seg":{"nl":[{"t":"Veiligheidsfactor","c":"sfC","k":"eng.mechanics.strength#5","en":"safety factor"},": vloeigrens gedeeld door werkspanning. ","235"," / ","120"," = ","1,96","."],"en":[{"t":"Safety factor","c":"sfC","k":"eng.mechanics.strength#5"},": yield divided by working stress. ","235"," / ","120"," = ","1.96","."]},"text":{"nl":"Veiligheidsfactor (safety factor): vloeigrens gedeeld door werkspanning. 235 / 120 = 1,96.","en":"Safety factor: yield divided by working stress. 235 / 120 = 1.96."},"speak":{"nl":"Veiligheidsfactor: vloeigrens gedeeld door werkspanning. 235 gedeeld door 120 is 1,96.","en":"Safety factor: yield divided by working stress. 235 divided by 120 is 1.96."},"cues":["sfC"],"focus":["sfC"],"still":0.131,"say":{"nl":["Hoeveel marge heb je? De ",{"t":"veiligheidsfactor","k":"eng.mechanics.strength#5","en":"safety factor"}," is de vloeigrens gedeeld door de werkspanning, de spanning bij normaal gebruik. Een console van S235 met een werkspanning van ","120"," megapascal komt op bijna twee. Prima bij een rustige belasting."],"en":["How much margin do you have? The ",{"t":"safety factor","k":"eng.mechanics.strength#5"}," is the yield strength divided by the working stress, the stress in normal use. A bracket of S235 with a working stress of ","120"," megapascals comes out at nearly two. Fine for a steady load."]},"voice":{"nl":"Hoeveel marge heb je? De veiligheidsfactor is de vloeigrens gedeeld door de werkspanning, de spanning bij normaal gebruik. Een console van es 235 met een werkspanning van 120 megapascal komt op bijna twee. Prima bij een rustige belasting.","en":"How much margin do you have? The safety factor is the yield strength divided by the working stress, the stress in normal use. A bracket of S235 with a working stress of 120 megapascals comes out at nearly two. Fine for a steady load."}},{"seg":{"nl":["De belasting verdubbelt: ","240"," MPa, boven de vloeigrens. De console verbuigt blijvend."],"en":["The load doubles: ","240"," MPa, above the yield strength. The bracket bends for good."]},"text":{"nl":"De belasting verdubbelt: 240 MPa, boven de vloeigrens. De console verbuigt blijvend.","en":"The load doubles: 240 MPa, above the yield strength. The bracket bends for good."},"speak":{"nl":"De belasting verdubbelt: 240 MPa, boven de vloeigrens. De console verbuigt blijvend.","en":"The load doubles: 240 MPa, above the yield strength. The bracket bends for good."},"cues":["sfC"],"focus":["sfC"],"still":0.283,"say":{"nl":["Na een proceswijziging verdubbelt de belasting. Dat is boven de vloeigrens, dus de console gaat blijvend verbuigen."],"en":["After a process change the load doubles. That is above the yield strength, so the bracket will bend permanently."]},"voice":{"nl":"Na een proceswijziging verdubbelt de belasting. Dat is boven de vloeigrens, dus de console gaat blijvend verbuigen.","en":"After a process change the load doubles. That is above the yield strength, so the bracket will bend permanently."}},{"seg":{"nl":["S355 geeft ","355"," / ","240"," = ","1,48",": krap als het trilt. Een dikkere console herstelt de marge."],"en":["S355 gives ","355"," / ","240"," = ","1.48",": thin if it vibrates. A thicker bracket restores the margin."]},"text":{"nl":"S355 geeft 355 / 240 = 1,48: krap als het trilt. Een dikkere console herstelt de marge.","en":"S355 gives 355 / 240 = 1.48: thin if it vibrates. A thicker bracket restores the margin."},"speak":{"nl":"Es 355 geeft 355 gedeeld door 240 is 1,48: krap als het trilt. Een dikkere console herstelt de marge.","en":"S355 gives 355 divided by 240 is 1.48: thin if it vibrates. A thicker bracket restores the margin."},"cues":["sfC"],"focus":["sfC"],"still":0.489,"say":{"nl":["Overstappen op S355 geeft een factor van bijna anderhalf. Hij houdt het, maar de marge is krap als de last trilt. Een dikkere console in S235 herstelt de oude marge."],"en":["Switching to S355 gives a factor of nearly one and a half. It holds, but the margin is thin if the load vibrates. A thicker bracket in S235 restores the old margin."]},"voice":{"nl":"Overstappen op es 355 geeft een factor van bijna anderhalf. Hij houdt het, maar de marge is krap als de last trilt. Een dikkere console in es 235 herstelt de oude marge.","en":"Switching to S355 gives a factor of nearly one and a half. It holds, but the margin is thin if the load vibrates. A thicker bracket in S235 restores the old margin."}},{"seg":{"nl":["Gangbaar: zo’n ","1,5"," bij rustige lasten, ","3"," of meer bij onzekere, ","4"," à ","7"," voor hijsmiddelen, tegen breuk."],"en":["Typical: about ","1.5"," for steady loads, ","3"," or more for uncertain ones, ","4"," to ","7"," for lifting gear, against breaking."]},"text":{"nl":"Gangbaar: zo’n 1,5 bij rustige lasten, 3 of meer bij onzekere, 4 à 7 voor hijsmiddelen, tegen breuk.","en":"Typical: about 1.5 for steady loads, 3 or more for uncertain ones, 4 to 7 for lifting gear, against breaking."},"speak":{"nl":"Gangbaar: zo'n 1,5 bij rustige lasten, 3 of meer bij onzekere, 4 à 7 voor hijsmiddelen, tegen breuk.","en":"Typical: about 1.5 for steady loads, 3 or more for uncertain ones, 4 to 7 for lifting gear, against breaking."},"cues":["sfC"],"focus":["sfC"],"still":0.715,"say":{"nl":["Gangbaar is zo'n ","1,5"," bij goed bekende rustige lasten en ","3"," of meer bij onzekere. Voor hijsen geldt ","4"," tot ","7"," tegen breuk."],"en":["Typical is about ","1.5"," for well-known steady loads and ","3"," or more for uncertain ones. Lifting gear uses ","4"," to ","7"," against breaking."]},"voice":{"nl":"Gangbaar is zo'n 1,5 bij goed bekende rustige lasten en 3 of meer bij onzekere. Voor hijsen geldt 4 tot 7 tegen breuk.","en":"Typical is about 1.5 for well-known steady loads and 3 or more for uncertain ones. Lifting gear uses 4 to 7 against breaking."}},{"seg":{"nl":["De factor dekt het onbekende af. Hij is geen reserve voor extra last."],"en":["The factor covers the unknowns. It is no reserve for extra load."]},"text":{"nl":"De factor dekt het onbekende af. Hij is geen reserve voor extra last.","en":"The factor covers the unknowns. It is no reserve for extra load."},"speak":{"nl":"De factor dekt het onbekende af. Hij is geen reserve voor extra last.","en":"The factor covers the unknowns. It is no reserve for extra load."},"cues":["sfC"],"focus":["sfC"],"still":0.888,"say":{"nl":["De factor dekt het onbekende af, zoals spreiding in het materiaal of een belasting die niemand voorzag. Het is geen reservecapaciteit voor extra belasting."],"en":["The factor covers the unknowns, such as scatter in the material or a load nobody foresaw. It is not spare capacity for extra load."]},"voice":{"nl":"De factor dekt het onbekende af, zoals spreiding in het materiaal of een belasting die niemand voorzag. Het is geen reservecapaciteit voor extra belasting.","en":"The factor covers the unknowns, such as scatter in the material or a load nobody foresaw. It is not spare capacity for extra load."}},{"seg":{"nl":["Veiligheidsfactor tegen wat, en op welke belasting?"],"en":["Safety factor against what, and on which load?"]},"text":{"nl":"Veiligheidsfactor tegen wat, en op welke belasting?","en":"Safety factor against what, and on which load?"},"speak":{"nl":"Veiligheidsfactor tegen wat, en op welke belasting?","en":"Safety factor against what, and on which load?"},"cues":["sfC"],"focus":["sfC"],"still":0.988,"say":{"nl":["Een factor twee tegen breuk is geen twee tegen vloeien. Experts praten minder over het getal dan over waar het tegen afgezet is. Vraag dus altijd veiligheidsfactor tegen wat, en op welke belasting?"],"en":["A factor of two against breaking is not two against yield. Experts talk less about the number than about what it is set against. So always ask safety factor against what, and on which load?"]},"voice":{"nl":"Een factor twee tegen breuk is geen twee tegen vloeien. Experts praten minder over het getal dan over waar het tegen afgezet is. Vraag dus altijd veiligheidsfactor tegen wat, en op welke belasting?","en":"A factor of two against breaking is not two against yield. Experts talk less about the number than about what it is set against. So always ask safety factor against what, and on which load?"}}],"terms":[{"lesson":"eng.mechanics.strength","index":5,"nl":"Veiligheidsfactor","en":"Safety factor","cue":"sfC"}]}],"skip":[],"numbers":[{"lesson":"eng.mechanics.strength","value":"235","scene":"s2"},{"lesson":"eng.mechanics.strength","value":"355","scene":"s2"},{"lesson":"eng.mechanics.strength","value":"16","scene":"s2"},{"lesson":"eng.mechanics.strength","value":"800","scene":"s4"},{"lesson":"eng.mechanics.strength","value":"80","scene":"s4"},{"lesson":"eng.mechanics.strength","value":"640","scene":"s4"},{"lesson":"eng.mechanics.strength","value":"27","scene":"s5"},{"lesson":"eng.mechanics.strength","value":"20","scene":"s5"},{"lesson":"eng.mechanics.strength","value":"120","scene":"s6"},{"lesson":"eng.mechanics.strength","value":"1,96","scene":"s6"},{"lesson":"eng.mechanics.strength","value":"240","scene":"s6"},{"lesson":"eng.mechanics.strength","value":"1,48","scene":"s6"},{"lesson":"eng.mechanics.strength","value":"1,5","scene":"s6"},{"lesson":"eng.mechanics.strength","value":"3","scene":"s6"},{"lesson":"eng.mechanics.strength","value":"4","scene":"s6"},{"lesson":"eng.mechanics.strength","value":"7","scene":"s6"}],"points":[{"key":"eng.mechanics.strength#t1.1","fp":"6aad4186","beats":["s1.1","s1.2","s1.3","s1.4"]},{"key":"eng.mechanics.strength#t1.2","fp":"11e6ac6d","beats":["s2.1","s2.2","s3.1","s3.2","s3.3","s3.4"]},{"key":"eng.mechanics.strength#t2.1","fp":"f0bd4eca","beats":["s2.3","s2.4","s3.4"]},{"key":"eng.mechanics.strength#t2.2","fp":"2263ad68","beats":["s4.1","s4.2","s4.3","s4.4"]},{"key":"eng.mechanics.strength#t3.1","fp":"5b5df18a","beats":["s5.1","s5.2"]},{"key":"eng.mechanics.strength#t3.2","fp":"150430c5","beats":["s5.3","s5.4"]},{"key":"eng.mechanics.strength#t4.1","fp":"ef10174f","beats":["s6.1","s6.4"]},{"key":"eng.mechanics.strength#t4.2","fp":"da30d987","beats":["s6.5"]},{"key":"eng.mechanics.strength#t5.1","fp":"75280cc6","beats":["s5.5"]},{"key":"eng.mechanics.strength#t5.2","fp":"b3ca3867","beats":["s6.6"]},{"key":"eng.mechanics.strength#ex.text.1","fp":"f0134df9","beats":["s6.1","s6.2"]},{"key":"eng.mechanics.strength#ex.text.2","fp":"4206fb64","beats":["s6.3"]}],"checkScope":{"scenes":["s1","s2","s3","s4","s5","s6"],"stageFns":["render","steelSvg","ironSvg","yieldSvg","utsSvg","tilesSvg","boltSvg","charpySvg","heights","consoleSvg","sfSvg","chipsSvg"]},"label":{"nl":"Een trekbank met twee kolommen op een voet met stelpoten: een vaste bovenbalk, een traverse die omhoog loopt met een krachtopnemer, wigklemmen boven en onder met een klemvenster en een hendel, een rekopnemer met twee meskanten op de staaf en een bedieningskastje met noodstop. Tussen de klemmen wordt een ronde proefstaaf uitgetrokken: hij rekt, wordt dunner, snoert in en breekt; later breekt een staaf gietijzer kort en vlak. Kaarten, elk gemarkeerd als voorbeeld, tonen de lijn van spanning tegen rek, de boutklasse 8.8, de kerfslagproef met een slingerhamer en een console met zijn veiligheidsfactor.","en":"A two-column testing machine on a base with levelling feet: a fixed top beam, a crosshead that moves up carrying a load cell, wedge grips above and below with a jaw window and a handle, an extensometer with two knife edges on the bar and a control pendant with an emergency stop. Between the grips a round test bar is pulled: it stretches, thins, necks and breaks; later a cast-iron bar breaks short and flat. Cards, each marked as an example, show the stress-strain line, the bolt class 8.8, the impact test with a swinging hammer and a bracket with its safety factor."}}</script><script>document.querySelector('.fp-again span').textContent=new URLSearchParams((location.search.length>1?location.search:(window.name.charAt(0)==="?"?window.name:""))).get('lang')==='en'?'Watch again':'Nog een keer';</script><script type="module">// Pure parts of the film player: caption markers, number formats, the speak
++</main><script type="application/json" id="film-data">{"id":"eng.mechanics.strength","title":{"nl":"De trekproef","en":"The tensile test"},"lessons":["eng.mechanics.strength"],"scenes":[{"id":"s1","n":1,"level":1,"dur":49,"still":0.9,"title":{"nl":"Trekken tot hij breekt","en":"Pulling until it breaks"},"beats":[{"seg":{"nl":["Een trekbank: onderin een vaste klem, bovenin een dwarsbalk die omhoog loopt."],"en":["A testing machine: a fixed grip at the bottom, a crosshead at the top that moves up."]},"text":{"nl":"Een trekbank: onderin een vaste klem, bovenin een dwarsbalk die omhoog loopt.","en":"A testing machine: a fixed grip at the bottom, a crosshead at the top that moves up."},"speak":{"nl":"Een trekbank: onderin een vaste klem, bovenin een dwarsbalk die omhoog loopt.","en":"A testing machine: a fixed grip at the bottom, a crosshead at the top that moves up."},"cues":["grip","xh"],"focus":["grip","xh"],"still":0.188,"say":{"nl":["Dit is een trekbank. Onderin zit een vaste klem, bovenin een dwarsbalk die langzaam omhoog loopt. Daartussen klemmen we een ronde staaf van staal."],"en":["This is a tensile testing machine. At the bottom is a fixed grip, at the top a crosshead that slowly moves up. Between them we clamp a round steel test bar."]},"voice":{"nl":"Dit is een trekbank. Onderin zit een vaste klem, bovenin een dwarsbalk die langzaam omhoog loopt. Daartussen klemmen we een ronde staaf van staal.","en":"This is a tensile testing machine. At the bottom is a fixed grip, at the top a crosshead that slowly moves up. Between them we clamp a round steel test bar."}},{"seg":{"nl":["De ",{"t":"trekproef","c":"spec","k":"eng.mechanics.strength#0","en":"tensile test"},": een staaf uittrekken tot hij breekt, en spanning tegen rek uitzetten."],"en":["The ",{"t":"tensile test","c":"spec","k":"eng.mechanics.strength#0"},": pull a bar until it breaks, and plot stress against strain."]},"text":{"nl":"De trekproef (tensile test): een staaf uittrekken tot hij breekt, en spanning tegen rek uitzetten.","en":"The tensile test: pull a bar until it breaks, and plot stress against strain."},"speak":{"nl":"De trek-proef: een staaf uittrekken tot hij breekt, en spanning tegen rek uitzetten.","en":"The tensile test: pull a bar until it breaks, and plot stress against strain."},"cues":["cell","ext","spec"],"focus":["cell","ext","spec"],"still":0.453,"say":{"nl":["Bij een ",{"t":"trekproef","k":"eng.mechanics.strength#0","en":"tensile test"}," trek je de staaf uit tot hij breekt. De machine meet de kracht en hoeveel langer de staaf wordt, en tekent daaruit de lijn van spanning tegen rek."],"en":["In a ",{"t":"tensile test","k":"eng.mechanics.strength#0"}," you pull the bar until it breaks. The machine measures the force and how much longer the bar gets, and draws from that the line of stress against strain."]},"voice":{"nl":"Bij een trek-proef trek je de staaf uit tot hij breekt. De machine meet de kracht en hoeveel langer de staaf wordt, en tekent daaruit de lijn van spanning tegen rek.","en":"In a tensile test you pull the bar until it breaks. The machine measures the force and how much longer the bar gets, and draws from that the line of stress against strain."}},{"seg":{"nl":["Spanning is kracht gedeeld door doorsnede, in MPa. Rek is verlenging gedeeld door lengte."],"en":["Stress is force divided by cross-section, in MPa. Strain is extension divided by length."]},"text":{"nl":"Spanning is kracht gedeeld door doorsnede, in MPa. Rek is verlenging gedeeld door lengte.","en":"Stress is force divided by cross-section, in MPa. Strain is extension divided by length."},"speak":{"nl":"Spanning is kracht gedeeld door doorsnede, in MPa. Rek is verlenging gedeeld door lengte.","en":"Stress is force divided by cross-section, in MPa. Strain is extension divided by length."},"cues":["spec","cell","ext"],"focus":["spec","cell","ext"],"still":0.71,"say":{"nl":["Spanning is de kracht gedeeld door de doorsnede van de staaf, in megapascal. Rek is hoeveel de staaf langer wordt, gedeeld door zijn oorspronkelijke lengte. Zo vergelijk je dikke en dunne staven eerlijk."],"en":["Stress is the force divided by the bar's cross-section, in megapascals. Strain is how much longer the bar gets, divided by its original length. That way thick and thin bars compare fairly."]},"voice":{"nl":"Spanning is de kracht gedeeld door de doorsnede van de staaf, in megapascal. Rek is hoeveel de staaf langer wordt, gedeeld door zijn oorspronkelijke lengte. Zo vergelijk je dikke en dunne staven eerlijk.","en":"Stress is the force divided by the bar's cross-section, in megapascals. Strain is how much longer the bar gets, divided by its original length. That way thick and thin bars compare fairly."}},{"seg":{"nl":["Eerst loopt de lijn recht: elastisch. Laat je los, dan veert de staaf terug."],"en":["At first the line is straight: elastic. Let go and the bar springs back."]},"text":{"nl":"Eerst loopt de lijn recht: elastisch. Laat je los, dan veert de staaf terug.","en":"At first the line is straight: elastic. Let go and the bar springs back."},"speak":{"nl":"Eerst loopt de lijn recht: elastisch. Laat je los, dan veert de staaf terug.","en":"At first the line is straight: elastic. Let go and the bar springs back."},"cues":["spec"],"focus":["spec"],"still":0.964,"say":{"nl":["In het begin loopt de lijn recht omhoog. Dat is het elastische gebied en de staaf gedraagt zich als een veer. Haal je de kracht weg, dan veert hij terug. Op de kaart is dit stuk uitgerekt, want echt staal rekt hier veel minder."],"en":["At first the line runs straight up. That is the elastic range and the bar behaves like a spring. Take the force away and it springs back. The card stretches this part, because real steel strains much less here."]},"voice":{"nl":"In het begin loopt de lijn recht omhoog. Dat is het elastische gebied en de staaf gedraagt zich als een veer. Haal je de kracht weg, dan veert hij terug. Op de kaart is dit stuk uitgerekt, want echt staal rekt hier veel minder.","en":"At first the line runs straight up. That is the elastic range and the bar behaves like a spring. Take the force away and it springs back. The card stretches this part, because real steel strains much less here."}}],"terms":[{"lesson":"eng.mechanics.strength","index":0,"nl":"Trekproef","en":"Tensile test","cue":"spec"}]},{"id":"s2","n":2,"level":1,"dur":32,"still":0.9,"title":{"nl":"De vloeigrens","en":"The yield strength"},"beats":[{"seg":{"nl":["Bij de ",{"t":"vloeigrens","c":"yieldPt","k":"eng.mechanics.strength#1","en":"yield strength"}," buigt de lijn af: de staaf vervormt blijvend."],"en":["At the ",{"t":"yield strength","c":"yieldPt","k":"eng.mechanics.strength#1"}," the line bends over: the bar deforms permanently."]},"text":{"nl":"Bij de vloeigrens (yield strength) buigt de lijn af: de staaf vervormt blijvend.","en":"At the yield strength the line bends over: the bar deforms permanently."},"speak":{"nl":"Bij de vloeigrens buigt de lijn af: de staaf vervormt blijvend.","en":"At the yield strength the line bends over: the bar deforms permanently."},"cues":["spec","yieldPt"],"focus":["spec","yieldPt"],"still":0.196,"say":{"nl":["Dan buigt de lijn af. Dat punt is de ",{"t":"vloeigrens","k":"eng.mechanics.strength#1","en":"yield strength"},". Daar begint het materiaal blijvend te vervormen."],"en":["Then the line bends over. That point is the ",{"t":"yield strength","k":"eng.mechanics.strength#1"},". There the material starts to deform permanently."]},"voice":{"nl":"Dan buigt de lijn af. Dat punt is de vloeigrens. Daar begint het materiaal blijvend te vervormen.","en":"Then the line bends over. That point is the yield strength. There the material starts to deform permanently."}},{"seg":{"nl":["Ontlast je nu, dan zakt de lijn evenwijdig terug en blijft de staaf langer."],"en":["Unload now and the line drops back parallel, and the bar stays longer."]},"text":{"nl":"Ontlast je nu, dan zakt de lijn evenwijdig terug en blijft de staaf langer.","en":"Unload now and the line drops back parallel, and the bar stays longer."},"speak":{"nl":"Ontlast je nu, dan zakt de lijn evenwijdig terug en blijft de staaf langer.","en":"Unload now and the line drops back parallel, and the bar stays longer."},"cues":["spec","ext"],"focus":["spec","ext"],"still":0.439,"say":{"nl":["Haal je de kracht nu weg, dan zakt de lijn evenwijdig aan het rechte stuk terug. Er blijft rek over en de staaf is langer gebleven."],"en":["Take the force away now, and the line drops back parallel to the straight part. Some strain stays behind and the bar has stayed longer."]},"voice":{"nl":"Haal je de kracht nu weg, dan zakt de lijn evenwijdig aan het rechte stuk terug. Er blijft rek over en de staaf is langer gebleven.","en":"Take the force away now, and the line drops back parallel to the straight part. Some strain stays behind and the bar has stayed longer."}},{"seg":{"nl":["S235 vloeit bij ","235"," MPa of meer, S355 bij ","355"," MPa: de vloeigrens staat in de naam."],"en":["S235 yields at ","235"," MPa or more, S355 at ","355"," MPa: the yield strength is in the name."]},"text":{"nl":"S235 vloeit bij 235 MPa of meer, S355 bij 355 MPa: de vloeigrens staat in de naam.","en":"S235 yields at 235 MPa or more, S355 at 355 MPa: the yield strength is in the name."},"speak":{"nl":"Es 235 vloeit bij 235 MPa of meer, es 355 bij 355 MPa: de vloeigrens staat in de naam.","en":"S235 yields at 235 MPa or more, S355 at 355 MPa: the yield strength is in the name."},"cues":["yieldPt"],"focus":["yieldPt"],"still":0.73,"say":{"nl":["Europese constructiestaalsoorten dragen hun minimale vloeigrens in de naam. S235 vloeit bij ","235"," megapascal of meer en S355 bij ","355","."],"en":["European structural steels carry their minimum yield strength in their name. S235 yields at ","235"," megapascals or more and S355 at ","355","."]},"voice":{"nl":"Europese constructiestaalsoorten dragen hun minimale vloeigrens in de naam. Es 235 vloeit bij 235 megapascal of meer en es 355 bij 355.","en":"European structural steels carry their minimum yield strength in their name. S235 yields at 235 megapascals or more and S355 at 355."}},{"seg":{"nl":["Dat geldt voor plaat tot ","16"," mm dik; dikkere plaat zit iets lager."],"en":["That holds for plate up to ","16"," mm thick; thicker plate is slightly lower."]},"text":{"nl":"Dat geldt voor plaat tot 16 mm dik; dikkere plaat zit iets lager.","en":"That holds for plate up to 16 mm thick; thicker plate is slightly lower."},"speak":{"nl":"Dat geldt voor plaat tot 16 millimeter dik; dikkere plaat zit iets lager.","en":"That holds for plate up to 16 millimetres thick; thicker plate is slightly lower."},"cues":["yieldPt"],"focus":["yieldPt"],"still":0.968,"say":{"nl":["Dat geldt voor plaat tot ","16"," millimeter dik, dikkere plaat zit iets lager. Een ontwerper houdt de spanning onder de vloeigrens."],"en":["That holds for plate up to ","16"," millimetres thick, thicker plate is slightly lower. A designer keeps the stress below the yield strength."]},"voice":{"nl":"Dat geldt voor plaat tot 16 millimeter dik, dikkere plaat zit iets lager. Een ontwerper houdt de spanning onder de vloeigrens.","en":"That holds for plate up to 16 millimetres thick, thicker plate is slightly lower. A designer keeps the stress below the yield strength."}}],"terms":[{"lesson":"eng.mechanics.strength","index":1,"nl":"Vloeigrens","en":"Yield strength","cue":"yieldPt"}]},{"id":"s3","n":3,"level":1,"dur":29,"still":0.92,"title":{"nl":"Treksterkte, insnoeren, breken","en":"Tensile strength, necking, fracture"},"beats":[{"seg":{"nl":["Trek je door, dan stijgt de spanning nog: de staaf wordt overal gelijk dunner en langer."],"en":["Pull on and the stress still rises: the bar gets evenly thinner and longer."]},"text":{"nl":"Trek je door, dan stijgt de spanning nog: de staaf wordt overal gelijk dunner en langer.","en":"Pull on and the stress still rises: the bar gets evenly thinner and longer."},"speak":{"nl":"Trek je door, dan stijgt de spanning nog: de staaf wordt overal gelijk dunner en langer.","en":"Pull on and the stress still rises: the bar gets evenly thinner and longer."},"cues":["spec"],"focus":["spec"],"still":0.241,"say":{"nl":["Trek je door, dan stijgt de spanning nog verder. Over de hele meetlengte wordt de staaf gelijkmatig dunner en langer."],"en":["Pull on and the stress rises further still. Over the whole gauge length the bar gets evenly thinner and longer."]},"voice":{"nl":"Trek je door, dan stijgt de spanning nog verder. Over de hele meetlengte wordt de staaf gelijkmatig dunner en langer.","en":"Pull on and the stress rises further still. Over the whole gauge length the bar gets evenly thinner and longer."}},{"seg":{"nl":["Het hoogste punt is de ",{"t":"treksterkte","c":"utsPt","k":"eng.mechanics.strength#2","en":"tensile strength"},": de grootste spanning die dit staal haalt."],"en":["The highest point is the ",{"t":"tensile strength","c":"utsPt","k":"eng.mechanics.strength#2"},": the greatest stress this steel reaches."]},"text":{"nl":"Het hoogste punt is de treksterkte (tensile strength): de grootste spanning die dit staal haalt.","en":"The highest point is the tensile strength: the greatest stress this steel reaches."},"speak":{"nl":"Het hoogste punt is de treksterkte: de grootste spanning die dit staal haalt.","en":"The highest point is the tensile strength: the greatest stress this steel reaches."},"cues":["utsPt"],"focus":["utsPt"],"still":0.507,"say":{"nl":["Het hoogste punt van de lijn is de ",{"t":"treksterkte","k":"eng.mechanics.strength#2","en":"tensile strength"},". Dat is de grootste spanning die het materiaal haalt."],"en":["The highest point of the line is the ",{"t":"tensile strength","k":"eng.mechanics.strength#2"},", or UTS. That is the greatest stress the material reaches."]},"voice":{"nl":"Het hoogste punt van de lijn is de treksterkte. Dat is de grootste spanning die het materiaal haalt.","en":"The highest point of the line is the tensile strength, or UTS. That is the greatest stress the material reaches."}},{"seg":{"nl":["Daarna snoert de staaf in: op één plek wordt hij zichtbaar dunner."],"en":["Then the bar necks: in one spot it gets visibly thinner."]},"text":{"nl":"Daarna snoert de staaf in: op één plek wordt hij zichtbaar dunner.","en":"Then the bar necks: in one spot it gets visibly thinner."},"speak":{"nl":"Daarna snoert de staaf in: op één plek wordt hij zichtbaar dunner.","en":"Then the bar necks: in one spot it gets visibly thinner."},"cues":["spec"],"focus":["spec"],"still":0.725,"say":{"nl":["Daarna snoert de staaf in. Op één plek wordt hij zichtbaar dunner en alle verdere rek gaat naar die hals."],"en":["Then the bar necks. In one spot it gets visibly thinner and all further stretching goes into that neck."]},"voice":{"nl":"Daarna snoert de staaf in. Op één plek wordt hij zichtbaar dunner en alle verdere rek gaat naar die hals.","en":"Then the bar necks. In one spot it gets visibly thinner and all further stretching goes into that neck."}},{"seg":{"nl":["In de hals breekt hij. Voor een ontwerp telt de vloeigrens, niet de breuk."],"en":["It breaks in the neck. For a design the yield strength counts, not the break."]},"text":{"nl":"In de hals breekt hij. Voor een ontwerp telt de vloeigrens, niet de breuk.","en":"It breaks in the neck. For a design the yield strength counts, not the break."},"speak":{"nl":"In de hals breekt hij. Voor een ontwerp telt de vloeigrens, niet de breuk.","en":"It breaks in the neck. For a design the yield strength counts, not the break."},"cues":["spec","yieldPt"],"focus":["spec","yieldPt"],"still":0.966,"say":{"nl":["Dan breekt hij in de hals. Maar voor een ontwerp is de vloeigrens de grens en niet de breuk."],"en":["Then it breaks in the neck. But for a design the limit is the yield strength, not the break."]},"voice":{"nl":"Dan breekt hij in de hals. Maar voor een ontwerp is de vloeigrens de grens en niet de breuk.","en":"Then it breaks in the neck. But for a design the limit is the yield strength, not the break."}}],"terms":[{"lesson":"eng.mechanics.strength","index":2,"nl":"Treksterkte","en":"Tensile strength","cue":"utsPt"}]},{"id":"s4","n":4,"level":1,"dur":28,"still":0.9,"title":{"nl":"De klasse op een bout","en":"The class on a bolt"},"beats":[{"seg":{"nl":["Op de kop van een bout staat zijn sterkteklasse, bijvoorbeeld 8.8 (ISO 898-1)."],"en":["A bolt's head shows its property class, for example 8.8 (ISO 898-1)."]},"text":{"nl":"Op de kop van een bout staat zijn sterkteklasse, bijvoorbeeld 8.8 (ISO 898-1).","en":"A bolt's head shows its property class, for example 8.8 (ISO 898-1)."},"speak":{"nl":"Op de kop van een bout staat zijn sterkteklasse, bijvoorbeeld 8.8 (ISO 898-1).","en":"A bolt's head shows its property class, for example 8.8 (ISO 898-1)."},"cues":[],"focus":null,"still":0.207,"say":{"nl":["Bouten hebben een sterkteklasse. Op de kop staat bijvoorbeeld acht punt acht."],"en":["Bolts carry a property class. The head shows, for example, eight point eight."]},"voice":{"nl":"Bouten hebben een sterkteklasse. Op de kop staat bijvoorbeeld acht punt acht.","en":"Bolts carry a property class. The head shows, for example, eight point eight."}},{"seg":{"nl":["Het eerste getal maal 100 is de treksterkte: ","800"," MPa."],"en":["The first number times 100 is the tensile strength: ","800"," MPa."]},"text":{"nl":"Het eerste getal maal 100 is de treksterkte: 800 MPa.","en":"The first number times 100 is the tensile strength: 800 MPa."},"speak":{"nl":"Het eerste getal maal 100 is de treksterkte: 800 MPa.","en":"The first number times 100 is the tensile strength: 800 MPa."},"cues":[],"focus":null,"still":0.4,"say":{"nl":["Het eerste getal maal honderd is de treksterkte in megapascal. Bij acht punt acht is dat ","800","."],"en":["The first number times one hundred is the tensile strength in megapascals. For eight point eight that is ","800","."]},"voice":{"nl":"Het eerste getal maal honderd is de treksterkte in megapascal. Bij acht punt acht is dat 800.","en":"The first number times one hundred is the tensile strength in megapascals. For eight point eight that is 800."}},{"seg":{"nl":["Het tweede getal maal 10 geeft de vloeigrens als percentage daarvan: ","80","%, dus ","640"," MPa."],"en":["The second number times 10 gives the yield as a percentage of it: ","80","%, so ","640"," MPa."]},"text":{"nl":"Het tweede getal maal 10 geeft de vloeigrens als percentage daarvan: 80%, dus 640 MPa.","en":"The second number times 10 gives the yield as a percentage of it: 80%, so 640 MPa."},"speak":{"nl":"Het tweede getal maal 10 geeft de vloeigrens als percentage daarvan: 80 procent, dus 640 MPa.","en":"The second number times 10 gives the yield as a percentage of it: 80 percent, so 640 MPa."},"cues":[],"focus":null,"still":0.665,"say":{"nl":["Het tweede getal maal tien is de vloeigrens als percentage van de treksterkte. Dat is hier ","80"," procent, dus ","640"," megapascal."],"en":["The second number times ten is the yield strength as a percentage of the tensile strength. Here that is ","80"," percent, so ","640"," megapascals."]},"voice":{"nl":"Het tweede getal maal tien is de vloeigrens als percentage van de treksterkte. Dat is hier 80 procent, dus 640 megapascal.","en":"The second number times ten is the yield strength as a percentage of the tensile strength. Here that is 80 percent, so 640 megapascals."}},{"seg":{"nl":["Nominale waarden om mee te rekenen. Een bout uit de la kan een lagere klasse hebben."],"en":["Nominal values to calculate with. A bolt from the drawer may be a lower class."]},"text":{"nl":"Nominale waarden om mee te rekenen. Een bout uit de la kan een lagere klasse hebben.","en":"Nominal values to calculate with. A bolt from the drawer may be a lower class."},"speak":{"nl":"Nominale waarden om mee te rekenen. Een bout uit de la kan een lagere klasse hebben.","en":"Nominal values to calculate with. A bolt from the drawer may be a lower class."},"cues":[],"focus":null,"still":0.958,"say":{"nl":["Dat zijn nominale waarden. Vervang een gebroken bout dus nooit door wat er in de la ligt, want een lagere klasse vloeit eerder."],"en":["Those are nominal values. So never replace a broken bolt with whatever is in the drawer, because a lower class yields sooner."]},"voice":{"nl":"Dat zijn nominale waarden. Vervang een gebroken bout dus nooit door wat er in de la ligt, want een lagere klasse vloeit eerder.","en":"Those are nominal values. So never replace a broken bolt with whatever is in the drawer, because a lower class yields sooner."}}],"terms":[]},{"id":"s5","n":5,"level":1,"dur":51,"still":0.9,"title":{"nl":"Taai of bros","en":"Ductile or brittle"},"beats":[{"seg":{"nl":[{"t":"Taai","c":"ductC","k":"eng.mechanics.strength#3","en":"ductile"}," staal rekt flink uit voor het breekt, en dat waarschuwt: het buigt en snoert in."],"en":[{"t":"Ductile","c":"ductC","k":"eng.mechanics.strength#3"}," steel stretches a lot before it breaks, and that warns you: it bends and necks."]},"text":{"nl":"Taai (ductile) staal rekt flink uit voor het breekt, en dat waarschuwt: het buigt en snoert in.","en":"Ductile steel stretches a lot before it breaks, and that warns you: it bends and necks."},"speak":{"nl":"Taai staal rekt flink uit voor het breekt, en dat waarschuwt: het buigt en snoert in.","en":"Ductile steel stretches a lot before it breaks, and that warns you: it bends and necks."},"cues":["spec","ductC"],"focus":["spec","ductC"],"still":0.228,"say":{"nl":["Het staal dat we trokken is ",{"t":"taai","k":"eng.mechanics.strength#3","en":"ductile"},". Het rekt flink uit voor het breekt en dat geeft een waarschuwing. Een onderdeel buigt, snoert in of zakt door."],"en":["The steel we pulled is ",{"t":"ductile","k":"eng.mechanics.strength#3"},". It stretches a lot before it breaks and that gives a warning. A part bends, necks or sags first."]},"voice":{"nl":"Het staal dat we trokken is taai. Het rekt flink uit voor het breekt en dat geeft een waarschuwing. Een onderdeel buigt, snoert in of zakt door.","en":"The steel we pulled is ductile. It stretches a lot before it breaks and that gives a warning. A part bends, necks or sags first."}},{"seg":{"nl":[{"t":"Bros","c":"britC","k":"eng.mechanics.strength#4","en":"brittle"}," gietijzer breekt bijna zonder rek en zonder waarschuwing, met een vlak breukvlak."],"en":[{"t":"Brittle","c":"britC","k":"eng.mechanics.strength#4"}," cast iron breaks with almost no strain and no warning, with a flat fracture."]},"text":{"nl":"Bros (brittle) gietijzer breekt bijna zonder rek en zonder waarschuwing, met een vlak breukvlak.","en":"Brittle cast iron breaks with almost no strain and no warning, with a flat fracture."},"speak":{"nl":"Bros gietijzer breekt bijna zonder rek en zonder waarschuwing, met een vlak breukvlak.","en":"Brittle cast iron breaks with almost no strain and no warning, with a flat fracture."},"cues":["spec","britC"],"focus":["spec","britC"],"still":0.454,"say":{"nl":["Nu een staaf grijs gietijzer. Die is ",{"t":"bros","k":"eng.mechanics.strength#4","en":"brittle"},". De lijn stopt bijna meteen en hij breekt zonder in te snoeren, dus zonder waarschuwing."],"en":["Now a bar of grey cast iron. It is ",{"t":"brittle","k":"eng.mechanics.strength#4"},". The line stops almost at once and it breaks without necking, so without warning."]},"voice":{"nl":"Nu een staaf grijs gietijzer. Die is bros. De lijn stopt bijna meteen en hij breekt zonder in te snoeren, dus zonder waarschuwing.","en":"Now a bar of grey cast iron. It is brittle. The line stops almost at once and it breaks without necking, so without warning."}},{"seg":{"nl":["Kou maakt sommige staalsoorten bros. Dat meet de kerfslagproef, met een slingerhamer."],"en":["Cold makes some steels brittle. The impact test measures that, with a swinging hammer."]},"text":{"nl":"Kou maakt sommige staalsoorten bros. Dat meet de kerfslagproef, met een slingerhamer.","en":"Cold makes some steels brittle. The impact test measures that, with a swinging hammer."},"speak":{"nl":"Kou maakt sommige staalsoorten bros. Dat meet de kerfslag-proef, met een slingerhamer.","en":"Cold makes some steels brittle. The impact test measures that, with a swinging hammer."},"cues":[],"focus":null,"still":0.646,"say":{"nl":["Kou maakt sommige staalsoorten bros. Dat meet de kerfslagproef, waarbij een slingerhamer een staafje met een kerf breekt. Hoe minder hoog de hamer doorzwaait, hoe meer energie het staafje opnam."],"en":["Cold makes some steels brittle. The impact test measures that, where a swinging hammer breaks a notched bar. The less high the hammer swings on afterwards, the more energy the bar absorbed."]},"voice":{"nl":"Kou maakt sommige staalsoorten bros. Dat meet de kerfslag-proef, waarbij een slingerhamer een staafje met een kerf breekt. Hoe minder hoog de hamer doorzwaait, hoe meer energie het staafje opnam.","en":"Cold makes some steels brittle. The impact test measures that, where a swinging hammer breaks a notched bar. The less high the hammer swings on afterwards, the more energy the bar absorbed."}},{"seg":{"nl":["Bijvoorbeeld kwaliteit J2: minstens ","27"," J bij −","20"," °C."],"en":["For example grade J2: at least ","27"," J at −","20"," °C."]},"text":{"nl":"Bijvoorbeeld kwaliteit J2: minstens 27 J bij −20 °C.","en":"For example grade J2: at least 27 J at −20 °C."},"speak":{"nl":"Bijvoorbeeld kwaliteit J2: minstens 27 J bij −20 gradenC.","en":"For example grade J2: at least 27 J at −20 degreesC."},"cues":[],"focus":null,"still":0.793,"say":{"nl":["Een gangbare eis is minstens ","27"," joule bij min ","20"," graden. Dan blijft het staal ook in de winter taai."],"en":["A common requirement is at least ","27"," joules at minus ","20"," degrees. Then the steel stays ductile in winter too."]},"voice":{"nl":"Een gangbare eis is minstens 27 joule bij min 20 graden. Dan blijft het staal ook in de winter taai.","en":"A common requirement is at least 27 joules at minus 20 degrees. Then the steel stays ductile in winter too."}},{"seg":{"nl":["Het 3.1-certificaat (EN 10204): meetwaarden van de partij, kerfslag alleen als gevraagd."],"en":["The 3.1 certificate (EN 10204): measured values of the batch, impact energy only if required."]},"text":{"nl":"Het 3.1-certificaat (EN 10204): meetwaarden van de partij, kerfslag alleen als gevraagd.","en":"The 3.1 certificate (EN 10204): measured values of the batch, impact energy only if required."},"speak":{"nl":"Het 3.1-certificaat (EN 10204): meetwaarden van de partij, kerfslag alleen als gevraagd.","en":"The 3.1 certificate (EN 10204): measured values of the batch, impact energy only if required."},"cues":[],"focus":null,"still":0.974,"say":{"nl":["Het materiaalcertificaat van de partij, vaak een certificaat drie punt één, geeft de gemeten waarden. De kerfslagwaarde staat er alleen op als de staalsoort of de bestelling die proef vraagt. Vraag bij veiligheidskritische onderdelen om dat certificaat."],"en":["The batch's material certificate, often a three point one certificate, lists the measured values. The impact energy is only on it if the steel grade or the order asks for that test. Ask for that certificate on safety-critical parts."]},"voice":{"nl":"Het materiaalcertificaat van de partij, vaak een certificaat drie punt één, geeft de gemeten waarden. De kerfslagwaarde staat er alleen op als de staalsoort of de bestelling die proef vraagt. Vraag bij veiligheidskritische onderdelen om dat certificaat.","en":"The batch's material certificate, often a three point one certificate, lists the measured values. The impact energy is only on it if the steel grade or the order asks for that test. Ask for that certificate on safety-critical parts."}}],"terms":[{"lesson":"eng.mechanics.strength","index":3,"nl":"Taai","en":"Ductile","cue":"ductC"},{"lesson":"eng.mechanics.strength","index":4,"nl":"Bros","en":"Brittle","cue":"britC"}]},{"id":"s6","n":6,"level":1,"dur":61,"still":0.92,"title":{"nl":"Veiligheidsfactor tegen wat?","en":"Safety factor against what?"},"beats":[{"seg":{"nl":[{"t":"Veiligheidsfactor","c":"sfC","k":"eng.mechanics.strength#5","en":"safety factor"},": vloeigrens gedeeld door werkspanning. ","235"," / ","120"," = ","1,96","."],"en":[{"t":"Safety factor","c":"sfC","k":"eng.mechanics.strength#5"},": yield divided by working stress. ","235"," / ","120"," = ","1.96","."]},"text":{"nl":"Veiligheidsfactor (safety factor): vloeigrens gedeeld door werkspanning. 235 / 120 = 1,96.","en":"Safety factor: yield divided by working stress. 235 / 120 = 1.96."},"speak":{"nl":"Veiligheidsfactor: vloeigrens gedeeld door werkspanning. 235 gedeeld door 120 is 1,96.","en":"Safety factor: yield divided by working stress. 235 divided by 120 is 1.96."},"cues":["sfC"],"focus":["sfC"],"still":0.131,"say":{"nl":["Hoeveel marge heb je? De ",{"t":"veiligheidsfactor","k":"eng.mechanics.strength#5","en":"safety factor"}," is de vloeigrens gedeeld door de werkspanning, de spanning bij normaal gebruik. Een console van S235 met een werkspanning van ","120"," megapascal komt op bijna twee. Prima bij een rustige belasting."],"en":["How much margin do you have? The ",{"t":"safety factor","k":"eng.mechanics.strength#5"}," is the yield strength divided by the working stress, the stress in normal use. A bracket of S235 with a working stress of ","120"," megapascals comes out at nearly two. Fine for a steady load."]},"voice":{"nl":"Hoeveel marge heb je? De veiligheidsfactor is de vloeigrens gedeeld door de werkspanning, de spanning bij normaal gebruik. Een console van es 235 met een werkspanning van 120 megapascal komt op bijna twee. Prima bij een rustige belasting.","en":"How much margin do you have? The safety factor is the yield strength divided by the working stress, the stress in normal use. A bracket of S235 with a working stress of 120 megapascals comes out at nearly two. Fine for a steady load."}},{"seg":{"nl":["De belasting verdubbelt: ","240"," MPa, boven de vloeigrens. De console verbuigt blijvend."],"en":["The load doubles: ","240"," MPa, above the yield strength. The bracket bends for good."]},"text":{"nl":"De belasting verdubbelt: 240 MPa, boven de vloeigrens. De console verbuigt blijvend.","en":"The load doubles: 240 MPa, above the yield strength. The bracket bends for good."},"speak":{"nl":"De belasting verdubbelt: 240 MPa, boven de vloeigrens. De console verbuigt blijvend.","en":"The load doubles: 240 MPa, above the yield strength. The bracket bends for good."},"cues":["sfC"],"focus":["sfC"],"still":0.283,"say":{"nl":["Na een proceswijziging verdubbelt de belasting. Dat is boven de vloeigrens, dus de console gaat blijvend verbuigen."],"en":["After a process change the load doubles. That is above the yield strength, so the bracket will bend permanently."]},"voice":{"nl":"Na een proceswijziging verdubbelt de belasting. Dat is boven de vloeigrens, dus de console gaat blijvend verbuigen.","en":"After a process change the load doubles. That is above the yield strength, so the bracket will bend permanently."}},{"seg":{"nl":["S355 geeft ","355"," / ","240"," = ","1,48",": krap als het trilt. Een dikkere console herstelt de marge."],"en":["S355 gives ","355"," / ","240"," = ","1.48",": thin if it vibrates. A thicker bracket restores the margin."]},"text":{"nl":"S355 geeft 355 / 240 = 1,48: krap als het trilt. Een dikkere console herstelt de marge.","en":"S355 gives 355 / 240 = 1.48: thin if it vibrates. A thicker bracket restores the margin."},"speak":{"nl":"Es 355 geeft 355 gedeeld door 240 is 1,48: krap als het trilt. Een dikkere console herstelt de marge.","en":"S355 gives 355 divided by 240 is 1.48: thin if it vibrates. A thicker bracket restores the margin."},"cues":["sfC"],"focus":["sfC"],"still":0.489,"say":{"nl":["Overstappen op S355 geeft een factor van bijna anderhalf. Hij houdt het, maar de marge is krap als de last trilt. Een dikkere console in S235 herstelt de oude marge."],"en":["Switching to S355 gives a factor of nearly one and a half. It holds, but the margin is thin if the load vibrates. A thicker bracket in S235 restores the old margin."]},"voice":{"nl":"Overstappen op es 355 geeft een factor van bijna anderhalf. Hij houdt het, maar de marge is krap als de last trilt. Een dikkere console in es 235 herstelt de oude marge.","en":"Switching to S355 gives a factor of nearly one and a half. It holds, but the margin is thin if the load vibrates. A thicker bracket in S235 restores the old margin."}},{"seg":{"nl":["Gangbaar: zo’n ","1,5"," bij rustige lasten, ","3"," of meer bij onzekere, ","4"," à ","7"," voor hijsmiddelen, tegen breuk."],"en":["Typical: about ","1.5"," for steady loads, ","3"," or more for uncertain ones, ","4"," to ","7"," for lifting gear, against breaking."]},"text":{"nl":"Gangbaar: zo’n 1,5 bij rustige lasten, 3 of meer bij onzekere, 4 à 7 voor hijsmiddelen, tegen breuk.","en":"Typical: about 1.5 for steady loads, 3 or more for uncertain ones, 4 to 7 for lifting gear, against breaking."},"speak":{"nl":"Gangbaar: zo'n 1,5 bij rustige lasten, 3 of meer bij onzekere, 4 à 7 voor hijsmiddelen, tegen breuk.","en":"Typical: about 1.5 for steady loads, 3 or more for uncertain ones, 4 to 7 for lifting gear, against breaking."},"cues":["sfC"],"focus":["sfC"],"still":0.715,"say":{"nl":["Gangbaar is zo'n ","1,5"," bij goed bekende rustige lasten en ","3"," of meer bij onzekere. Voor hijsen geldt ","4"," tot ","7"," tegen breuk."],"en":["Typical is about ","1.5"," for well-known steady loads and ","3"," or more for uncertain ones. Lifting gear uses ","4"," to ","7"," against breaking."]},"voice":{"nl":"Gangbaar is zo'n 1,5 bij goed bekende rustige lasten en 3 of meer bij onzekere. Voor hijsen geldt 4 tot 7 tegen breuk.","en":"Typical is about 1.5 for well-known steady loads and 3 or more for uncertain ones. Lifting gear uses 4 to 7 against breaking."}},{"seg":{"nl":["De factor dekt het onbekende af. Hij is geen reserve voor extra last."],"en":["The factor covers the unknowns. It is no reserve for extra load."]},"text":{"nl":"De factor dekt het onbekende af. Hij is geen reserve voor extra last.","en":"The factor covers the unknowns. It is no reserve for extra load."},"speak":{"nl":"De factor dekt het onbekende af. Hij is geen reserve voor extra last.","en":"The factor covers the unknowns. It is no reserve for extra load."},"cues":["sfC"],"focus":["sfC"],"still":0.888,"say":{"nl":["De factor dekt het onbekende af, zoals spreiding in het materiaal of een belasting die niemand voorzag. Het is geen reservecapaciteit voor extra belasting."],"en":["The factor covers the unknowns, such as scatter in the material or a load nobody foresaw. It is not spare capacity for extra load."]},"voice":{"nl":"De factor dekt het onbekende af, zoals spreiding in het materiaal of een belasting die niemand voorzag. Het is geen reservecapaciteit voor extra belasting.","en":"The factor covers the unknowns, such as scatter in the material or a load nobody foresaw. It is not spare capacity for extra load."}},{"seg":{"nl":["Veiligheidsfactor tegen wat, en op welke belasting?"],"en":["Safety factor against what, and on which load?"]},"text":{"nl":"Veiligheidsfactor tegen wat, en op welke belasting?","en":"Safety factor against what, and on which load?"},"speak":{"nl":"Veiligheidsfactor tegen wat, en op welke belasting?","en":"Safety factor against what, and on which load?"},"cues":["sfC"],"focus":["sfC"],"still":0.988,"say":{"nl":["Een factor twee tegen breuk is geen twee tegen vloeien. Experts praten minder over het getal dan over waar het tegen afgezet is. Vraag dus altijd veiligheidsfactor tegen wat, en op welke belasting?"],"en":["A factor of two against breaking is not two against yield. Experts talk less about the number than about what it is set against. So always ask safety factor against what, and on which load?"]},"voice":{"nl":"Een factor twee tegen breuk is geen twee tegen vloeien. Experts praten minder over het getal dan over waar het tegen afgezet is. Vraag dus altijd veiligheidsfactor tegen wat, en op welke belasting?","en":"A factor of two against breaking is not two against yield. Experts talk less about the number than about what it is set against. So always ask safety factor against what, and on which load?"}}],"terms":[{"lesson":"eng.mechanics.strength","index":5,"nl":"Veiligheidsfactor","en":"Safety factor","cue":"sfC"}]}],"skip":[],"numbers":[{"lesson":"eng.mechanics.strength","value":"235","scene":"s2"},{"lesson":"eng.mechanics.strength","value":"355","scene":"s2"},{"lesson":"eng.mechanics.strength","value":"16","scene":"s2"},{"lesson":"eng.mechanics.strength","value":"800","scene":"s4"},{"lesson":"eng.mechanics.strength","value":"80","scene":"s4"},{"lesson":"eng.mechanics.strength","value":"640","scene":"s4"},{"lesson":"eng.mechanics.strength","value":"27","scene":"s5"},{"lesson":"eng.mechanics.strength","value":"20","scene":"s5"},{"lesson":"eng.mechanics.strength","value":"120","scene":"s6"},{"lesson":"eng.mechanics.strength","value":"1,96","scene":"s6"},{"lesson":"eng.mechanics.strength","value":"240","scene":"s6"},{"lesson":"eng.mechanics.strength","value":"1,48","scene":"s6"},{"lesson":"eng.mechanics.strength","value":"1,5","scene":"s6"},{"lesson":"eng.mechanics.strength","value":"3","scene":"s6"},{"lesson":"eng.mechanics.strength","value":"4","scene":"s6"},{"lesson":"eng.mechanics.strength","value":"7","scene":"s6"}],"points":[{"key":"eng.mechanics.strength#t1.1","fp":"6aad4186","beats":["s1.1","s1.2","s1.3","s1.4"]},{"key":"eng.mechanics.strength#t1.2","fp":"11e6ac6d","beats":["s2.1","s2.2","s3.1","s3.2","s3.3","s3.4"]},{"key":"eng.mechanics.strength#t2.1","fp":"f0bd4eca","beats":["s2.3","s2.4","s3.4"]},{"key":"eng.mechanics.strength#t2.2","fp":"2263ad68","beats":["s4.1","s4.2","s4.3","s4.4"]},{"key":"eng.mechanics.strength#t3.1","fp":"5b5df18a","beats":["s5.1","s5.2"]},{"key":"eng.mechanics.strength#t3.2","fp":"150430c5","beats":["s5.3","s5.4"]},{"key":"eng.mechanics.strength#t4.1","fp":"ef10174f","beats":["s6.1","s6.4"]},{"key":"eng.mechanics.strength#t4.2","fp":"da30d987","beats":["s6.5"]},{"key":"eng.mechanics.strength#t5.1","fp":"75280cc6","beats":["s5.5"]},{"key":"eng.mechanics.strength#t5.2","fp":"b3ca3867","beats":["s6.6"]},{"key":"eng.mechanics.strength#ex.text.1","fp":"f0134df9","beats":["s6.1","s6.2"]},{"key":"eng.mechanics.strength#ex.text.2","fp":"4206fb64","beats":["s6.3"]}],"checkScope":{"scenes":["s1","s2","s3","s4","s5","s6"],"stageFns":["render","steelSvg","ironSvg","yieldSvg","utsSvg","tilesSvg","boltSvg","charpySvg","heights","consoleSvg","sfSvg","chipsSvg"]},"label":{"nl":"Een trekbank met twee kolommen op een voet met stelpoten: een vaste bovenbalk, een traverse die omhoog loopt met een krachtopnemer, wigklemmen boven en onder met een klemvenster en een hendel, een rekopnemer met twee meskanten op de staaf en een bedieningskastje met noodstop. Tussen de klemmen wordt een ronde proefstaaf uitgetrokken: hij rekt, wordt dunner, snoert in en breekt; later breekt een staaf gietijzer kort en vlak. Kaarten, elk gemarkeerd als voorbeeld, tonen de lijn van spanning tegen rek, de boutklasse 8.8, de kerfslagproef met een slingerhamer en een console met zijn veiligheidsfactor.","en":"A two-column testing machine on a base with levelling feet: a fixed top beam, a crosshead that moves up carrying a load cell, wedge grips above and below with a jaw window and a handle, an extensometer with two knife edges on the bar and a control pendant with an emergency stop. Between the grips a round test bar is pulled: it stretches, thins, necks and breaks; later a cast-iron bar breaks short and flat. Cards, each marked as an example, show the stress-strain line, the bolt class 8.8, the impact test with a swinging hammer and a bracket with its safety factor."}}</script><script>document.querySelector('.fp-again span').textContent=new URLSearchParams((location.search.length>1?location.search:(window.name.charAt(0)==="?"?window.name:""))).get('lang')==='en'?'Watch again':'Nog een keer';</script><script type="module">// Pure parts of the film player: caption markers, number formats, the speak
+ // variant, the timeline, beats, the narration hold and the page parameters.
+ // No imports and no DOM: the build inlines this file into every film page (with
+ // its `export` words stripped), and tests/film.test.js imports it as it is.
+@@ -1095,7 +1095,7 @@ const ISO_CSS = `
+ `;
+ 
+ const P = {"origin":[320,350.3155842299425],"scale":1.4427735078413828,"azimuth":66,"elevation":22};
+-const C = {"SPEC":{"z0":46,"f0":50,"g0":52,"g1":68,"f1":70,"z1":74,"rHead":2.4,"rGauge":1.4},"EXT":{"x0":1.4,"x1":6,"zLo":54,"zHi":66,"body":[55,62.5]},"COLX":30,"COLR":3.4,"TOP_Z":170,"C0":99,"COLLAR":[111,114],"CURVE":{"eY":0.02,"eS":0.035,"eU":0.2,"eF":0.27,"sY":235,"sS":238,"sU":364,"sF":294},"E_UN":0.06,"SET":0.03674133989801301,"S235":235,"S355":355,"B88":{"rm":800,"pct":80,"re":640},"KV":27,"KV_T":-20,"WORK":120,"DOUBLE":240,"SF1":1.9583333333333333,"SF2":1.4791666666666667,"SF_STATIC":1.5,"SF_UNSURE":3,"SF_LIFT":[4,7],"dur":[49,32,29,28,47,61]};
++const C = {"SPEC":{"z0":46,"f0":50,"g0":52,"g1":68,"f1":70,"z1":74,"rHead":2.4,"rGauge":1.4},"EXT":{"x0":1.4,"x1":6,"zLo":54,"zHi":66,"body":[55,62.5]},"COLX":30,"COLR":3.4,"TOP_Z":170,"C0":99,"COLLAR":[111,114],"CURVE":{"eY":0.02,"eS":0.035,"eU":0.2,"eF":0.27,"sY":235,"sS":238,"sU":364,"sF":294},"E_UN":0.06,"SET":0.03674133989801301,"S235":235,"S355":355,"B88":{"rm":800,"pct":80,"re":640},"KV":27,"KV_T":-20,"WORK":120,"DOUBLE":240,"SF1":1.9583333333333333,"SF2":1.4791666666666667,"SF_STATIC":1.5,"SF_UNSURE":3,"SF_LIFT":[4,7],"dur":[49,32,29,28,51,61]};
+ const CAM = [{"from":[320,201.4,615],"to":[401,225.7,230],"a":0.2,"b":0.42},{"from":[401,225.7,230],"to":[370.6,247.7,140],"a":0,"b":0.3},{"from":[370.6,247.7,140],"to":[367.9,247.7,132]},{"from":[377.3,247.7,160],"to":[374,247.7,150]},{"from":[374,247.7,150],"to":[370.6,247.7,140]},{"from":[374,247.7,150],"to":[376.7,247.7,158]}];
+ const W = 640, H = 400;
+ /* global P, C, CAM, W, H, iso, span, beatStarts, cylinder, solidSvg */
+diff --git a/src/content/courses/films/eng.mechanics.strength.nl.vtt b/src/content/courses/films/eng.mechanics.strength.nl.vtt
+index 157774863..48f311b31 100644
+--- a/src/content/courses/films/eng.mechanics.strength.nl.vtt
++++ b/src/content/courses/films/eng.mechanics.strength.nl.vtt
+@@ -1,293 +1,297 @@
+ WEBVTT
+ 
+ 1
+-00:00:00.826 --> 00:00:01.917
++00:00:00.809 --> 00:00:01.773
+ Dit is een trekbank.
+ 
+ 2
+-00:00:02.599 --> 00:00:06.651
++00:00:02.469 --> 00:00:06.486
+ Onderin zit een vaste klem, bovenin een dwarsbalk die langzaam omhoog loopt.
+ 
+ 3
+-00:00:07.370 --> 00:00:09.483
++00:00:07.211 --> 00:00:09.289
+ Daartussen klemmen we een ronde staaf van staal.
+ 
+ 4
+-00:00:10.418 --> 00:00:12.844
++00:00:10.238 --> 00:00:12.723
+ Bij een trekproef (tensile test) trek je de staaf uit tot hij breekt.
+ 
+ 5
+-00:00:13.516 --> 00:00:16.221
++00:00:13.402 --> 00:00:16.130
+ De machine meet de kracht en hoeveel langer de staaf wordt,
+ 
+ 6
+-00:00:16.488 --> 00:00:18.531
++00:00:16.375 --> 00:00:18.511
+ en tekent daaruit de lijn van spanning tegen rek.
+ 
+ 7
+-00:00:19.533 --> 00:00:23.550
++00:00:19.496 --> 00:00:23.536
+ Spanning is de kracht gedeeld door de doorsnede van de staaf, in megapascal.
+ 
+ 8
+-00:00:24.245 --> 00:00:28.065
++00:00:24.215 --> 00:00:28.058
+ Rek is hoeveel de staaf langer wordt, gedeeld door zijn oorspronkelijke lengte.
+ 
+ 9
+-00:00:28.760 --> 00:00:31.082
++00:00:28.764 --> 00:00:31.167
+ Zo vergelijk je dikke en dunne staven eerlijk.
+ 
+ 10
+-00:00:32.080 --> 00:00:33.682
++00:00:32.156 --> 00:00:33.828
+ In het begin loopt de lijn recht omhoog.
+ 
+ 11
+-00:00:34.339 --> 00:00:37.435
++00:00:34.537 --> 00:00:37.648
+ Dat is het elastische gebied en de staaf gedraagt zich als een veer.
+ 
+ 12
+-00:00:38.067 --> 00:00:40.185
++00:00:38.274 --> 00:00:40.422
+ Haal je de kracht weg, dan veert hij terug.
+ 
+ 13
+-00:00:40.907 --> 00:00:44.343
++00:00:41.150 --> 00:00:44.691
+ Op de kaart is dit stuk uitgerekt, want echt staal rekt hier veel minder.
+ 
+ 14
+-00:00:45.589 --> 00:00:46.553
++00:00:45.957 --> 00:00:46.967
+ Dan buigt de lijn af.
+ 
+ 15
+-00:00:47.229 --> 00:00:48.796
++00:00:47.640 --> 00:00:49.180
+ Dat punt is de vloeigrens (yield strength).
+ 
+ 16
+-00:00:49.472 --> 00:00:51.446
++00:00:49.847 --> 00:00:51.832
+ Daar begint het materiaal blijvend te vervormen.
+ 
+ 17
+-00:00:52.390 --> 00:00:55.915
++00:00:52.785 --> 00:00:56.379
+ Haal je de kracht nu weg, dan zakt de lijn evenwijdig aan het rechte stuk terug.
+ 
+ 18
+-00:00:56.653 --> 00:00:58.975
++00:00:57.097 --> 00:00:59.431
+ Er blijft rek over en de staaf is langer gebleven.
+ 
+ 19
+-00:00:59.973 --> 00:01:04.094
++00:01:00.445 --> 00:01:04.578
+ Europese constructiestaalsoorten dragen hun minimale vloeigrens in de naam.
+ 
+ 20
+-00:01:04.739 --> 00:01:11.786
++00:01:05.248 --> 00:01:12.353
+ S235 vloeit bij 235 megapascal of meer en S355 bij 355.
+ 
+ 21
+-00:01:12.821 --> 00:01:16.710
++00:01:13.418 --> 00:01:17.318
+ Dat geldt voor plaat tot 16 millimeter dik, dikkere plaat zit iets lager.
+ 
+ 22
+-00:01:17.412 --> 00:01:19.885
++00:01:18.031 --> 00:01:20.527
+ Een ontwerper houdt de spanning onder de vloeigrens.
+ 
+ 23
+-00:01:21.143 --> 00:01:23.337
++00:01:21.799 --> 00:01:24.028
+ Trek je door, dan stijgt de spanning nog verder.
+ 
+ 24
+-00:01:23.960 --> 00:01:27.140
++00:01:24.663 --> 00:01:27.855
+ Over de hele meetlengte wordt de staaf gelijkmatig dunner en langer.
+ 
+ 25
+-00:01:28.064 --> 00:01:30.401
++00:01:28.822 --> 00:01:31.179
+ Het hoogste punt van de lijn is de treksterkte (tensile strength).
+ 
+ 26
+-00:01:31.093 --> 00:01:33.194
++00:01:31.893 --> 00:01:34.041
+ Dat is de grootste spanning die het materiaal haalt.
+ 
+ 27
+-00:01:34.208 --> 00:01:35.439
++00:01:35.077 --> 00:01:36.284
+ Daarna snoert de staaf in.
+ 
+ 28
+-00:01:36.096 --> 00:01:39.591
++00:01:36.993 --> 00:01:40.569
+ Op één plek wordt hij zichtbaar dunner en alle verdere rek gaat naar die hals.
+ 
+ 29
+-00:01:40.546 --> 00:01:41.602
++00:01:41.541 --> 00:01:42.632
+ Dan breekt hij in de hals.
+ 
+ 30
+-00:01:42.275 --> 00:01:45.212
++00:01:43.303 --> 00:01:46.229
+ Maar voor een ontwerp is de vloeigrens de grens en niet de breuk.
+ 
+ 31
+-00:01:46.495 --> 00:01:48.086
++00:01:47.531 --> 00:01:49.133
+ Bouten hebben een sterkteklasse.
+ 
+ 32
+-00:01:48.821 --> 00:01:50.806
++00:01:49.839 --> 00:01:51.766
+ Op de kop staat bijvoorbeeld acht punt acht.
+ 
+ 33
+-00:01:51.799 --> 00:01:54.922
++00:01:52.737 --> 00:01:55.906
+ Het eerste getal maal honderd is de treksterkte in megapascal.
+ 
+ 34
+-00:01:55.617 --> 00:01:57.486
++00:01:56.613 --> 00:01:58.505
+ Bij acht punt acht is dat 800.
+ 
+ 35
+-00:01:58.510 --> 00:02:02.574
++00:01:59.524 --> 00:02:03.506
+ Het tweede getal maal tien is de vloeigrens als percentage van de treksterkte.
+ 
+ 36
+-00:02:03.286 --> 00:02:06.699
++00:02:04.221 --> 00:02:07.635
+ Dat is hier 80 procent, dus 640 megapascal.
+ 
+ 37
+-00:02:07.665 --> 00:02:08.907
++00:02:08.613 --> 00:02:09.844
+ Dat zijn nominale waarden.
+ 
+ 38
+-00:02:09.585 --> 00:02:12.162
++00:02:10.524 --> 00:02:13.113
+ Vervang een gebroken bout dus nooit door wat er in de la ligt,
+ 
+ 39
+-00:02:12.348 --> 00:02:14.043
++00:02:13.299 --> 00:02:14.959
+ want een lagere klasse vloeit eerder.
+ 
+ 40
+-00:02:15.278 --> 00:02:16.810
++00:02:16.183 --> 00:02:17.684
+ Het staal dat we trokken is taai (ductile).
+ 
+ 41
+-00:02:17.464 --> 00:02:19.960
++00:02:18.318 --> 00:02:20.756
+ Het rekt flink uit voor het breekt en dat geeft een waarschuwing.
+ 
+ 42
+-00:02:20.654 --> 00:02:22.964
++00:02:21.456 --> 00:02:23.767
+ Een onderdeel buigt, snoert in of zakt door.
+ 
+ 43
+-00:02:23.983 --> 00:02:25.434
++00:02:24.734 --> 00:02:26.243
+ Nu een staaf grijs gietijzer.
+ 
+ 44
+-00:02:26.083 --> 00:02:26.861
++00:02:26.889 --> 00:02:27.667
+ Die is bros (brittle).
+ 
+ 45
+-00:02:27.555 --> 00:02:30.434
++00:02:28.364 --> 00:02:31.290
+ De lijn stopt bijna meteen en hij breekt zonder in te snoeren,
+ 
+ 46
+-00:02:30.794 --> 00:02:31.781
++00:02:31.662 --> 00:02:32.661
+ dus zonder waarschuwing.
+ 
+ 47
+-00:02:32.769 --> 00:02:34.509
++00:02:33.638 --> 00:02:35.368
+ Kou maakt sommige staalsoorten bros.
+ 
+ 48
+-00:02:35.193 --> 00:02:39.302
++00:02:36.031 --> 00:02:40.048
+ Dat meet de kerfslagproef, waarbij een slingerhamer een staafje met een kerf breekt.
+ 
+ 49
+-00:02:39.958 --> 00:02:43.573
++00:02:40.714 --> 00:02:44.253
+ Hoe minder hoog de hamer doorzwaait, hoe meer energie het staafje opnam.
+ 
+ 50
+-00:02:44.568 --> 00:02:48.202
++00:02:45.266 --> 00:02:48.877
+ Een gangbare eis is minstens 27 joule bij min 20 graden.
+ 
+ 51
+-00:02:48.867 --> 00:02:50.539
++00:02:49.542 --> 00:02:51.214
+ Dan blijft het staal ook in de winter taai.
+ 
+ 52
+-00:02:51.514 --> 00:02:54.475
+-Die waarde staat op het materiaalcertificaat van de partij,
++00:02:52.181 --> 00:02:56.593
++Het materiaalcertificaat van de partij, vaak een certificaat drie punt één,
+ 
+ 53
+-00:02:54.823 --> 00:02:56.739
+-vaak een certificaat drie punt één.
++00:02:56.837 --> 00:02:57.975
++geeft de gemeten waarden.
+ 
+ 54
+-00:02:57.407 --> 00:02:58.842
+-Daarop staan de gemeten waarden.
++00:02:58.661 --> 00:03:00.565
++De kerfslagwaarde staat er alleen op als de
+ 
+ 55
+-00:02:59.490 --> 00:03:01.824
+-Vraag erom bij veiligheidskritische onderdelen.
++00:03:00.588 --> 00:03:02.818
++staalsoort of de bestelling die proef vraagt.
+ 
+ 56
+-00:03:03.058 --> 00:03:03.931
+-Hoeveel marge heb je?
++00:03:03.472 --> 00:03:06.851
++Vraag bij veiligheidskritische onderdelen om dat certificaat.
+ 
+ 57
+-00:03:04.630 --> 00:03:07.904
+-De veiligheidsfactor (safety factor) is de vloeigrens gedeeld door de werkspanning,
++00:03:08.118 --> 00:03:09.026
++Hoeveel marge heb je?
+ 
+ 58
+-00:03:08.252 --> 00:03:09.575
+-de spanning bij normaal gebruik.
++00:03:09.748 --> 00:03:13.022
++De veiligheidsfactor (safety factor) is de vloeigrens gedeeld door de werkspanning,
+ 
+ 59
+-00:03:10.255 --> 00:03:16.095
+-Een console van S235 met een werkspanning van 120 megapascal komt op bijna twee.
++00:03:13.335 --> 00:03:14.635
++de spanning bij normaal gebruik.
+ 
+ 60
+-00:03:16.745 --> 00:03:18.370
+-Prima bij een rustige belasting.
++00:03:15.320 --> 00:03:21.055
++Een console van S235 met een werkspanning van 120 megapascal komt op bijna twee.
+ 
+ 61
+-00:03:19.395 --> 00:03:21.961
+-Na een proceswijziging verdubbelt de belasting.
++00:03:21.689 --> 00:03:23.338
++Prima bij een rustige belasting.
+ 
+ 62
+-00:03:22.618 --> 00:03:26.182
+-Dat is boven de vloeigrens, dus de console gaat blijvend verbuigen.
++00:03:24.327 --> 00:03:26.858
++Na een proceswijziging verdubbelt de belasting.
+ 
+ 63
+-00:03:27.152 --> 00:03:31.308
+-Overstappen op S355 geeft een factor van bijna anderhalf.
++00:03:27.509 --> 00:03:31.210
++Dat is boven de vloeigrens, dus de console gaat blijvend verbuigen.
+ 
+ 64
+-00:03:32.022 --> 00:03:34.692
+-Hij houdt het, maar de marge is krap als de last trilt.
++00:03:32.192 --> 00:03:36.256
++Overstappen op S355 geeft een factor van bijna anderhalf.
+ 
+ 65
+-00:03:35.415 --> 00:03:39.246
+-Een dikkere console in S235 herstelt de oude marge.
++00:03:36.965 --> 00:03:39.589
++Hij houdt het, maar de marge is krap als de last trilt.
+ 
+ 66
+-00:03:40.252 --> 00:03:45.047
+-Gangbaar is zo'n 1,5 bij goed bekende rustige lasten en 3 of meer bij onzekere.
++00:03:40.327 --> 00:03:44.100
++Een dikkere console in S235 herstelt de oude marge.
+ 
+ 67
+-00:03:45.744 --> 00:03:47.834
+-Voor hijsen geldt 4 tot 7 tegen breuk.
++00:03:45.105 --> 00:03:49.946
++Gangbaar is zo'n 1,5 bij goed bekende rustige lasten en 3 of meer bij onzekere.
+ 
+ 68
+-00:03:48.805 --> 00:03:50.721
+-De factor dekt het onbekende af,
++00:03:50.622 --> 00:03:52.723
++Voor hijsen geldt 4 tot 7 tegen breuk.
+ 
+ 69
+-00:03:50.930 --> 00:03:54.053
+-zoals spreiding in het materiaal of een belasting die niemand voorzag.
++00:03:53.708 --> 00:03:55.531
++De factor dekt het onbekende af,
+ 
+ 70
+-00:03:54.774 --> 00:03:57.549
+-Het is geen reservecapaciteit voor extra belasting.
++00:03:55.763 --> 00:03:58.932
++zoals spreiding in het materiaal of een belasting die niemand voorzag.
+ 
+ 71
+-00:03:58.561 --> 00:04:01.138
+-Een factor twee tegen breuk is geen twee tegen vloeien.
++00:03:59.658 --> 00:04:02.433
++Het is geen reservecapaciteit voor extra belasting.
+ 
+ 72
+-00:04:01.813 --> 00:04:05.656
+-Experts praten minder over het getal dan over waar het tegen afgezet is.
++00:04:03.447 --> 00:04:06.106
++Een factor twee tegen breuk is geen twee tegen vloeien.
+ 
+ 73
+-00:04:06.316 --> 00:04:10.031
++00:04:06.779 --> 00:04:10.645
++Experts praten minder over het getal dan over waar het tegen afgezet is.
++
++74
++00:04:11.307 --> 00:04:15.057
+ Vraag dus altijd veiligheidsfactor tegen wat, en op welke belasting?
+diff --git a/src/content/courses/films/manifest.json b/src/content/courses/films/manifest.json
+index e5c56e451..b126bcf2f 100644
+--- a/src/content/courses/films/manifest.json
++++ b/src/content/courses/films/manifest.json
+@@ -1652,7 +1652,7 @@
+     "eng.joining.weldcell": {
+       "poster": "src/content/courses/films/eng.joining.weldcell.jpg",
+       "nl": {
+-        "dur": 144.0,
++        "dur": 144,
+         "bytes": 18483003,
+         "scenes": [
+           0,
+@@ -2065,28 +2065,28 @@
+     "eng.mechanics.strength": {
+       "poster": "src/content/courses/films/eng.mechanics.strength.jpg",
+       "nl": {
+-        "dur": 251.7,
+-        "bytes": 4081444,
++        "dur": 256.7,
++        "bytes": 4141224,
+         "scenes": [
+           0,
+-          45.18,
+-          80.74,
+-          106.06,
+-          134.88,
+-          182.66
++          45.54,
++          81.39,
++          107.1,
++          135.78,
++          187.72
+         ],
+         "vtt": "src/content/courses/films/eng.mechanics.strength.nl.vtt"
+       },
+       "en": {
+-        "dur": 283.9,
+-        "bytes": 4474864,
++        "dur": 287.6,
++        "bytes": 4526954,
+         "scenes": [
+           0,
+-          50.97,
+-          93.3,
+-          122.65,
+-          156.88,
+-          209.04
++          50.98,
++          92.93,
++          122.7,
++          156.95,
++          213.15
+         ],
+         "vtt": "src/content/courses/films/eng.mechanics.strength.en.vtt"
+       }

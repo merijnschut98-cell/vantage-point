@@ -1,0 +1,101 @@
+{
+  "about": "The planned alias rows of design 3.2: old lesson, module and new lesson per wave.",
+  "rows": [
+    {
+      "wave": 1,
+      "module": "perf.kpis",
+      "old": "pm.perform.kpis",
+      "new": "perf.kpis.steer"
+    },
+    {
+      "wave": 1,
+      "module": "perf.kpis",
+      "old": "pm.perform.tree",
+      "new": "perf.kpis.tree"
+    },
+    {
+      "wave": 1,
+      "module": "perf.kpis",
+      "old": "pm.perform.kpicard",
+      "new": "perf.kpis.kpicard"
+    },
+    {
+      "wave": 1,
+      "module": "perf.kpis",
+      "old": "pm.perform.strategymap",
+      "new": "perf.kpis.strategymap"
+    },
+    {
+      "wave": 2,
+      "module": "perf.goals",
+      "old": "pm.perform.smart",
+      "new": "perf.goals.smart"
+    },
+    {
+      "wave": 2,
+      "module": "perf.goals",
+      "old": "pm.perform.targets",
+      "new": "perf.goals.targets"
+    },
+    {
+      "wave": 2,
+      "module": "perf.goals",
+      "old": "pm.perform.hoshin",
+      "new": "perf.goals.hoshin"
+    },
+    {
+      "wave": 2,
+      "module": "perf.goals",
+      "old": "pm.perform.deming",
+      "new": "perf.goals.deming"
+    },
+    {
+      "wave": 3,
+      "module": "perf.variation",
+      "old": "pm.perform.signals",
+      "new": "perf.variation.signals"
+    },
+    {
+      "wave": 4,
+      "module": "perf.dashboards",
+      "old": "pm.perform.board",
+      "new": "perf.dashboards.board"
+    },
+    {
+      "wave": 5,
+      "module": "perf.rhythm",
+      "old": "pm.perform.rhythm",
+      "new": "perf.rhythm.cadence"
+    },
+    {
+      "wave": 5,
+      "module": "perf.rhythm",
+      "old": "pm.perform.monthly",
+      "new": "perf.rhythm.monthly"
+    },
+    {
+      "wave": 6,
+      "module": "perf.behaviour",
+      "old": "pm.perform.gaming",
+      "new": "perf.behaviour.gaming"
+    },
+    {
+      "wave": 6,
+      "module": "perf.behaviour",
+      "old": "pm.perform.campbell",
+      "new": "perf.behaviour.campbell"
+    },
+    {
+      "wave": 7,
+      "module": "perf.conversation",
+      "old": "pm.perform.dialogue",
+      "new": "perf.conversation.dialogue"
+    },
+    {
+      "wave": 7,
+      "module": "perf.conversation",
+      "old": "pm.perform.coach",
+      "new": "perf.conversation.coach"
+    }
+  ]
+}

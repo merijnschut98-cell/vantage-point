@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.833 --> 00:00:01.959
+This is a robot cell.
+
+2
+00:00:02.648 --> 00:00:06.538
+An industrial robot, bolted to the floor, with a fence around it.
+
+3
+00:00:07.620 --> 00:00:12.705
+On the left a belt brings parts up to a stop, so each part lies in a known place.
+
+4
+00:00:13.743 --> 00:00:17.331
+The robot puts them on the loading table of the machine on the right.
+
+5
+00:00:18.409 --> 00:00:21.428
+Outside the fence stands the controller, with the drives.
+
+6
+00:00:22.226 --> 00:00:25.813
+Each joint has a servo motor that drives to an exact position.
+
+7
+00:00:26.786 --> 00:00:29.886
+So it repeats the same cycle, day in, day out.
+
+8
+00:00:31.290 --> 00:00:33.159
+Each turning joint is an axis.
+
+9
+00:00:33.886 --> 00:00:37.044
+The base turns the arm round, shoulder and elbow lift,
+
+10
+00:00:37.206 --> 00:00:40.108
+and three axes in the wrist turn and tilt the hand.
+
+11
+00:00:41.144 --> 00:00:42.549
+On the wrist sits a gripper.
+
+12
+00:00:43.260 --> 00:00:46.836
+Two or three fingers that close round the part on compressed air.
+
+13
+00:00:47.825 --> 00:00:50.495
+A suction cup holds a flat part with vacuum.
+
+14
+00:00:51.111 --> 00:00:54.466
+For welding the tool is a welding torch, for gluing a glue gun.
+
+15
+00:00:55.165 --> 00:00:58.706
+The same robot loads a machine today and welds tomorrow.
+
+16
+00:00:59.386 --> 00:01:00.791
+The tool decides the job.
+
+17
+00:01:01.803 --> 00:01:04.508
+The program is a list of positions of one point.
+
+18
+00:01:05.285 --> 00:01:08.408
+That is the tool centre point, the working tip of the tool.
+
+19
+00:01:09.072 --> 00:01:13.077
+With a gripper it sits between the fingers, with a torch at the tip of the wire.
+
+20
+00:01:14.096 --> 00:01:18.357
+If the tool gets bent in a crash, every position is off by the same amount.
+
+21
+00:01:19.144 --> 00:01:22.186
+After a crash, the setter checks the tool centre point.
+
+22
+00:01:23.576 --> 00:01:25.805
+You teach positions with the teach pendant.
+
+23
+00:01:26.584 --> 00:01:30.334
+A heavy tablet on a cable, with a joystick and an emergency stop.
+
+24
+00:01:31.341 --> 00:01:34.651
+On the back sits the enabling switch, with three positions.
+
+25
+00:01:35.418 --> 00:01:37.519
+The robot only moves in the middle one.
+
+26
+00:01:38.190 --> 00:01:41.359
+Let go, or squeeze hard in a fright, and it stops.
+
+27
+00:01:42.452 --> 00:01:47.108
+In manual mode the tool moves at most 250 millimetres a second,
+
+28
+00:01:47.259 --> 00:01:52.042
+the limit from the robot safety standards, ISO 10218.
+
+29
+00:01:52.717 --> 00:01:58.766
+A point 1,500 millimetres away takes at least 6 seconds, and in practice longer.
+
+30
+00:01:59.482 --> 00:02:03.000
+The setter works in small steps and checks the position by eye.
+
+31
+00:02:04.042 --> 00:02:07.339
+With the cell empty, it runs in automatic at full speed,
+
+32
+00:02:07.502 --> 00:02:09.905
+and the same move takes well under a second.
+
+33
+00:02:10.615 --> 00:02:12.670
+Teaching a new product can take hours.
+
+34
+00:02:13.420 --> 00:02:15.394
+A cycle after that takes seconds.

@@ -1,0 +1,237 @@
+WEBVTT
+
+1
+00:00:00.832 --> 00:00:03.270
+Een bottellijn met zes machines achter elkaar.
+
+2
+00:00:03.938 --> 00:00:06.016
+Op het scherm ziet elke machine er goed uit.
+
+3
+00:00:06.672 --> 00:00:09.493
+Toch haalt de lijn te weinig, en we zoeken waar dat verlies zit.
+
+4
+00:00:10.773 --> 00:00:14.744
+OEE is het deel van de ideale output dat een lijn echt haalt.
+
+5
+00:00:15.454 --> 00:00:17.195
+Beschikbaarheid, dus draait hij.
+
+6
+00:00:17.856 --> 00:00:20.422
+Maal prestatie, dus op volle snelheid.
+
+7
+00:00:21.125 --> 00:00:23.238
+Maal kwaliteit, dus goede producten.
+
+8
+00:00:23.939 --> 00:00:29.512
+Elke machine meldt boven 90 procent beschikbaarheid, maar de lijn OEE is 58 procent.
+
+9
+00:00:30.528 --> 00:00:31.619
+Het verborgen verlies.
+
+10
+00:00:32.324 --> 00:00:34.867
+De microstop (micro-stop), seconden tot minuten stil,
+
+11
+00:00:35.180 --> 00:00:37.641
+snel gereset en bijna nooit opgeschreven.
+
+12
+00:00:38.627 --> 00:00:42.482
+Een onderdeel dat vastzit in de toevoer, een sensor die verkeerd leest,
+
+13
+00:00:42.691 --> 00:00:44.432
+een operator die op reset drukt.
+
+14
+00:00:45.120 --> 00:00:46.780
+Ze worden zelden opgeschreven,
+
+15
+00:00:46.978 --> 00:00:51.413
+maar volgens een grove vuistregel kosten ze vaak 10 tot 20 procent van de output.
+
+16
+00:00:52.399 --> 00:00:53.897
+Het team wil de vuller vervangen,
+
+17
+00:00:54.153 --> 00:00:57.113
+de machine die de flessen vult en op papier de langzaamste is.
+
+18
+00:00:57.762 --> 00:00:58.215
+Terecht?
+
+19
+00:00:58.909 --> 00:00:59.664
+Wat zou jij nu doen?
+
+20
+00:01:00.992 --> 00:01:04.254
+Elke PLC kan de machinestatussen (machine states) van elk station loggen.
+
+21
+00:01:04.945 --> 00:01:06.071
+Draaien en storing.
+
+22
+00:01:06.750 --> 00:01:08.573
+Starved, wachten op aanvoer.
+
+23
+00:01:09.245 --> 00:01:11.184
+En blocked, het product niet kwijt kunnen.
+
+24
+00:01:12.153 --> 00:01:14.870
+Is een station vaak starved, dan wacht het op iets ervoor.
+
+25
+00:01:15.537 --> 00:01:17.685
+Is het vaak blocked, dan wacht het op iets erna.
+
+26
+00:01:18.647 --> 00:01:20.923
+Alleen machinedata laat microstops zien.
+
+27
+00:01:21.572 --> 00:01:24.684
+Tel dus stops per uur, en niet alleen de uren stilstand.
+
+28
+00:01:25.668 --> 00:01:29.384
+De vuller draait 71 procent, 22 procent blocked.
+
+29
+00:01:30.057 --> 00:01:33.981
+De sluiter 68 procent, 25 procent blocked.
+
+30
+00:01:34.664 --> 00:01:39.366
+De etiketteerder draait 74 procent, 23 procent in storing.
+
+31
+00:01:40.365 --> 00:01:44.464
+En de etiketteerder logt zo’n 40 stops per uur, de meeste korter dan een minuut.
+
+32
+00:01:45.458 --> 00:01:48.047
+De etiketteerder draait het meest en wacht bijna nooit.
+
+33
+00:01:48.760 --> 00:01:50.292
+Dat is de verborgen bottleneck (hidden bottleneck),
+
+34
+00:01:50.594 --> 00:01:52.614
+ook al is hij op papier niet de langzaamste.
+
+35
+00:01:53.304 --> 00:01:55.858
+Vuller en sluiter staan een kwart van de tijd blocked,
+
+36
+00:01:56.172 --> 00:01:59.005
+dus een nieuwe vuller staat alleen vaker blocked en levert niets op.
+
+37
+00:02:00.269 --> 00:02:02.139
+De etiketteerder verliest bijna een kwart
+
+38
+00:02:02.174 --> 00:02:04.728
+van zijn tijd aan die 40 microstops per uur,
+
+39
+00:02:05.169 --> 00:02:06.040
+dus focus daar.
+
+40
+00:02:06.702 --> 00:02:09.082
+Log een week de stopredenen en los de top twee op.
+
+41
+00:02:09.723 --> 00:02:12.498
+Kijk of een grotere buffer vóór de etiketteerder helpt.
+
+42
+00:02:13.485 --> 00:02:15.784
+Zoek de bottleneck dus op in de statusdata,
+
+43
+00:02:16.132 --> 00:02:18.686
+en zet daar de verbeterkracht en de bufferbescherming neer.
+
+44
+00:02:19.297 --> 00:02:23.740
+Kijk na elke verbetering opnieuw naar de statusdata, want de bottleneck verschuift.
+
+45
+00:02:25.032 --> 00:02:26.414
+In een star gekoppelde lijn,
+
+46
+00:02:26.657 --> 00:02:29.792
+zonder buffers, vermenigvuldigen de beschikbaarheden zich.
+
+47
+00:02:30.490 --> 00:02:34.228
+Vier machines van 90 procent geven zo’n 66 procent.
+
+48
+00:02:34.922 --> 00:02:38.695
+Vijf van 95 procent geven zo’n 77 procent.
+
+49
+00:02:39.433 --> 00:02:41.233
+Buffers winnen daar een deel van terug.
+
+50
+00:02:42.250 --> 00:02:45.292
+Meet de lijn OEE bij de bottleneck of aan het eind van de lijn.
+
+51
+00:02:45.982 --> 00:02:48.676
+Meet die tegen de ideale cyclus van de bottleneck,
+
+52
+00:02:49.024 --> 00:02:51.207
+de snelste cyclus waarvoor hij gebouwd is.
+
+53
+00:02:52.183 --> 00:02:53.936
+Een robot is niet vanzelf sneller.
+
+54
+00:02:54.580 --> 00:02:59.003
+Een robotstation met een cyclus van 36 seconden maakt er op papier 100 per uur.
+
+55
+00:02:59.654 --> 00:03:02.998
+Met 90 procent beschikbaarheid en 20 microstops per
+
+56
+00:03:03.056 --> 00:03:06.342
+uur van elk 30 seconden haalt hij echt 75 per uur.
+
+57
+00:03:06.981 --> 00:03:10.986
+Een mens die steeds 45 seconden per product doet, maakt er 80.
+
+58
+00:03:12.002 --> 00:03:13.465
+De scherpe vraag is dus.
+
+59
+00:03:14.127 --> 00:03:16.877
+Hoeveel stops per uur, en hoe lang duurt elke stop?

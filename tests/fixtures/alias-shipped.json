@@ -1,0 +1,4 @@
+{
+  "about": "Every alias block that has ever shipped, byte for byte, in order. An undone block stays here with \"withdrawn\": true. ALIAS_WAVES must equal the blocks without the withdrawn mark (design 3.4, rule 1).",
+  "blocks": []
+}
