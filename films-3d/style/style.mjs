@@ -159,8 +159,8 @@ export function concreteSet(size = 1024) {
 }
 
 // painted steel: orange-peel, mottling, scratches (lighter, rougher), small chips that show grey primer
-export function paintSet(size = 512) {
-  return once('paint', () => {
+export function paintSet(size = 512, chips = true) {
+  return once(chips ? 'paint' : 'paint-whole', () => {
     const peel = fbm(21, 2, 64); const mott = fbm(22, 3, 4); const chipN = fbm(23, 4, 8);
     const h = new Float32Array(size * size); const al = new Float32Array(size * size); const ro = new Float32Array(size * size); const mt = new Float32Array(size * size);
     const mask = new Float32Array(size * size);
@@ -173,7 +173,7 @@ export function paintSet(size = 512) {
     scratchInto(h, mask, size, 24, 60, size * 0.25, 0.6);
     for (let i = 0; i < mask.length; i++) {
       const u = (i % size) / size; const v = Math.floor(i / size) / size;
-      const chip = chipN(u, v) > 0.74 ? 1 : 0;
+      const chip = chips && chipN(u, v) > 0.74 ? 1 : 0;
       const m = Math.max(mask[i] * 0.8, chip);
       al[i] = al[i] * (1 - m) + 0.62 * m; // the colour is multiplied in: scratches and chips read as grey primer or steel
       ro[i] = ro[i] * (1 - m) + 0.62 * m;
@@ -373,7 +373,7 @@ roughnessFactor = clamp(roughnessFactor + dustM * ${WEAR.dustRough.toFixed(2)}, 
 export const MAT = {
   // painted steel: semi-gloss enamel with a faint clearcoat, scratches and chips (paintSet)
   paint(color, o = {}) {
-    const t = paintSet();
+    const t = paintSet(512, o.chips !== false); // chips: false keeps the scratches and leaves the dark chips out
     return wear(new THREE.MeshPhysicalMaterial({ color, map: t.map, roughnessMap: t.rough, metalnessMap: t.rough, normalMap: t.normal, normalScale: new THREE.Vector2(0.35, 0.35), roughness: 1, metalness: 1, clearcoat: o.clearcoat ?? 0.25, clearcoatRoughness: 0.35, envMapIntensity: 0.7 }), o);
   },
   brushed(color = PALETTE.alu, o = {}) {

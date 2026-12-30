@@ -135,3 +135,76 @@ stays flat; keep the full-quality shadow map. New stills: `weldcell/stills/v2/` 
    become a 3D still?
 5. About 8 hours per language on this machine: acceptable for one film, or should the full render wait for faster
    hardware (or a 2048 shadow map at about half the time)?
+
+# Semi-realistic "Getting to know a robot": whole film as a scene, stills (23 Dec 2026)
+
+Film: eng.lines.robotbasics ("Een robot leren kennen / Getting to know a robot"), EN 137.2 s, NL 129.6 s. Not yet
+rendered in full: the stills wait for Merijn.
+
+Output (git-ignored), in `films-out/films-3d/eng.lines.robotbasics/stills/`: `en-start.png` (scene 1, beat 1),
+`en-middle.png` and `nl-middle.png` (scene 2, the program P10 to P40), `en-end.png` (scene 3, automatic mode),
+`en-sheet.png` (12 moments).
+
+## How it is built
+
+- `films-3d/robotbasics/`: `main.mjs` (the cell, the moment's state, camera, the flat words), `harness.cjs` (overlay
+  with read-only hooks, server, browser), `render-stills.cjs`, `render-sheet.cjs`, `render-frames.cjs` (chunked,
+  resumable), `assemble.sh`, `probe.cjs` (scans every frame for jumps without rendering).
+- New, additive, in `films-3d/style/`: `kit.mjs` (building helpers and focus cue) and `robot6.mjs` (six-axis arm with
+  one rotation per joint, inverse and forward kinematics). No existing file changed, so the weld cell is untouched.
+- The clock is the narration's (`node films/_kit/narrate.mjs eng.lines.robotbasics --lang en,nl --local`).
+- Frame scan of the whole EN film: no jump inside a scene (largest step per frame: joint 0.19 rad, tool 6.8 cm; the
+  nest's quick run is the only thing over 6 cm), a part changes hands only at the belt or the nest.
+
+## Checked against a real arm
+
+Joint order and kind as on common six-axis arms (J1 base, J2 shoulder, J3 elbow, J4 forearm roll, J5 wrist bend, J6
+flange; e.g. control.com/technical-articles/what-are-six-axis-robots). Upper arm beside the shoulder and elbow
+housings, forearm in the centre plane, fork wrist, motors behind the elbow, air hoses to the gripper. The pendant has
+a screen, keys, joystick, a red emergency stop on a yellow collar and the enabling switch on the back; its place on the
+back comes from the film's narration, not from a source checked here.
+
+## The three things that looked most fake, and the fixes
+
+1. The machine and cabinet were covered in large paint blotches (the 60 cm paint texture on big flat panels): now a
+   plain coated sheet metal with panel seams.
+2. The guard mesh was a heavy black grid that read as a wireframe drawn over the picture: thinner-looking, part
+   transparent wire; the light-curtain beams only faintly, in the wide shots.
+3. Parts and gripper were near-black lumps that merged: light machined blanks, a bright gripper body, dark fingers.
+
+Also fixed: the flat film's thin labels and path were unreadable on the lit floor (small dark cards and under-strokes);
+the near corner of the fence stood in front of the nest in the two close-ups (it steps aside during the glide); the
+setter was a ball-and-stick mannequin (now one smooth silhouette).
+
+## Differences from the flat film
+
+- Axis tour: exactly one joint moves per axis (the flat drawing moved the whole tool for axes 2 to 4).
+- Where the flat film cuts from one arm pose to another between beats, the arm drives there (put the part back, take it
+  again, the part leaves on the nest before the crash). The belt part stays on the belt where the flat one vanished.
+- The loading table's nest slides into the machine with each part (the flat part just disappeared). Parts stay square
+  to the belt and nest; the next one rides up to the stop.
+- The bent tool bends at the flange; the tool centre point is off by the flat film's amount.
+- The setter is 1.55 times the flat figure's height (the flat one is child-sized next to the fence) and stands a little
+  further left, turned side-on so the pendant shows; its cable runs under the fence to the controller.
+- The near corner (light-curtain column, fence post, one mesh panel) is hidden in the two close-ups.
+- Stack light: green for automatic, amber for hand mode (the flat film uses one colour).
+
+## Time per frame
+
+About 6 to 7.5 s for a single still; 7.9 s sustained over 25 frames with other renders running (4 cores, SwiftShader).
+EN 4,115 frames is about 9 hours, NL about 8.5 hours. A PNG frame is about 3.1 MB, so one language needs about 13 GB
+of frames: more than is safely free while another render runs. Clear the other frames first, or encode in pieces.
+
+## After the review (30 Dec 2026)
+
+- **In step with the words.** `harness.cjs` reads the word times of the narration (`spokenMarks`): axes 1 to 3 of the axis
+  tour, the rows of the tools card, and the joints that light up at "each joint has a servo motor".
+- **The 1.5 m move (beat 3.3)** lasts six real seconds, centred on the sentence that says it. The path is exactly 1.5 m
+  long at the setter's scale (he is 1.80 m with his helmet, so one unit is 1.5 cm) and leads away from him, over the
+  loading table and down onto the nest. Tool, counter and drawn path share one clock; before and after it the robot stands
+  still. The camera steps back for the move. The straight distance from start to end is shorter, about 0.75 m: a straight
+  1.5 m away from him does not fit in this cell.
+- **Dutch.** Panel "ingeknepen", narration "in de automatische stand" and "controleert de positie op het oog". NL is now
+  130.5 s, 3,915 frames. The committed Dutch subtitles have the new text with the times of the flat video that is live;
+  when the 3D video goes live, take `films-out/eng.lines.robotbasics/nl.vtt` with it.
+- The build of the flat page needs `ANATOMY_SKILL` (see the realism inventory).

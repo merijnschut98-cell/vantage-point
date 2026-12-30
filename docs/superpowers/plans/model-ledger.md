@@ -1663,3 +1663,19 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-29 | Model cards perf.behaviour (18) | sonnet | 96 | 76 min | 343k | 7da1d648a on perf-w6-cards; opus review |
 | 2026-12-29 | Review of the third batch of small faults | opus | 45 | 91 min | 247k | can go live with five commits on top: back warning was hidden behind the header |
 | 2026-12-29 | Cold reading of the changed council question | sonnet | 1 | 1 min | 86k | clear in both languages, answers match the key |
+| 2026-12-29 | Joined waves 3, 4 and 5 (variation, dashboards, rhythm) | opus | ~20 | ~27 min | ~250k | loss check 0 outside the known pointers; 4248 pass |
+| 2026-12-29 | Review of the 24 rhythm cards | opus | 85 | 54 min | 232k | all stay, most redrawn; one sum in the lesson repaired after it |
+| 2026-12-30 | Review of the 18 behaviour cards | opus | 88 | 107 min | 186k | 16 left, most redrawn, 4 moved away from the question they answered |
+| 2026-12-30 | Review of the 14 conversation cards | opus | 66 | 113 min | 168k | all stay, all changed, 4 moved |
+| 2026-12-30 | 828 into waves 1 to 5, waves 6 and 7 joined | opus | 27 | 50 min | 322k | chain w1..w7 on 828, three-way loss check 0 |
+| 2026-12-30 | Review of the English 3D robot film | opus | ? | ~60 min | ? | good after two repairs; 250 mm/s part gets redone (gripper moved towards the setter) |
+| 2026-12-30 | Final review of the KPI release + rollback rehearsal | opus | ? | ~75 min | ? | can go live 4 Jan; 4 tests added, runbook written |
+| 2026-12-30 | Playful touches, seventh batch (20) | sonnet | 39 | 8 min | 273k | reviewed by the integrator, all 20 kept, 3 polished |
+| 2026-12-30 | Cold reading of four changed questions | sonnet | 1 | 1 min | 87k | all clear, answers match; one question now names its connection |
+| 2026-12-30 | Learner tests per wave, final review of perf.goals, runbook rehearsed, merges to w7 | opus | ? | ? | ? | w2 can go live; 0 failures in all waves |
+| 2026-12-30 | Final review of perf.dashboards (w4) | opus | ? | ? | ? | can go live; two questions and one feedback better, month names |
+| 2026-12-30 | Robot film: the 1.5 m move, joint lights, Dutch words, English final | opus | 126 | 2 h 40 | 137k | English film final (4,115 frames), Dutch ready to render |
+| 2026-12-30 | Final review of perf.rhythm (w5) | opus | 62 | 37 min | 195k | can go live; two repairs |
+| 2026-12-30 | Final review of perf.variation (w3) | opus | ? | ? | ? | can go live; 'loos alarm' everywhere, funnel plot checked |
+| 2026-12-30 | Final review of perf.behaviour (w6) | opus | 71 | 83 min | 168k | can go live; who decides on a bonus, pointers, bill 35.592 checked |
+| 2026-12-30 | Final review of perf.conversation (w7) | opus | ? | ? | ? | can go live; AP page to be opened in a normal browser first |
