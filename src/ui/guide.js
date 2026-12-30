@@ -32,15 +32,16 @@ export const guideOn = (state) => !(state && state.settings && state.settings.gu
 
 // Ken as a picture (48, 72, 96, 124 or 128 px high), or null when the guide is off.
 // motion: '' | 'walk-in' | 'peek-up' | 'hop' | 'tilt' | 'rise' adds the class ken-<motion>.
-export function guide(state, { mood = 'idle', size = 48, flip = false, motion = '' } = {}) {
-  if (!guideOn(state)) return null;
+// sober: null as well, for a sober lesson and its cards (core/micro.js isSober).
+export function guide(state, { mood = 'idle', size = 48, flip = false, motion = '', sober = false } = {}) {
+  if (sober || !guideOn(state)) return null;
   return h('img', { class: `guide guide-${size}${flip ? ' flip' : ''}${motion ? ` ken-${motion}` : ''}`, src: `brand/ken/${poseFor(mood)}.webp`, alt: '', draggable: 'false' });
 }
 
 // Ken with one bubble beside him. Null with the guide off or no line, so
 // nothing is left where he stood (no bubble without a speaker).
-export function guideSays(state, { mood = 'idle', size = 72, line = '' } = {}) {
-  const wolf = line ? guide(state, { mood, size }) : null;
+export function guideSays(state, { mood = 'idle', size = 72, line = '', sober = false } = {}) {
+  const wolf = line ? guide(state, { mood, size, sober }) : null;
   if (!wolf) return null;
   return h('div', { class: 'guide-says' }, wolf, h('p', { class: 'bubble guide-say' }, line));
 }

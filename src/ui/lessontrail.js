@@ -91,7 +91,7 @@ export function lessonTrail(app, { lesson, model, onStart }) {
     const node = s.state === 'done' || s.state === 'now'
       ? h('button', { type: 'button', class: cls, 'aria-label': s.state === 'done' ? t('trailDoneLabel', title) : title, onclick: () => onStart(s.state === 'now' ? start : s.card) }, s.state === 'now' ? h('span', { class: 'trail-halo pulse2', 'aria-hidden': 'true' }) : null, inner)
       : h('span', { class: cls, 'aria-hidden': 'true' }, inner);
-    const ken = s.state === 'now' ? guide(app.state, { mood: 'go', size: 72, motion: 'walk-in' }) : null;
+    const ken = s.state === 'now' ? guide(app.state, { mood: 'go', size: 72, motion: 'walk-in', sober: lesson.sober === true }) : null;
     return h('li', { class: `trail-row trail-x${i % 2}${s.state === 'now' ? ' trail-now' : ''}`, 'aria-current': s.state === 'now' ? 'step' : null },
       node, h('span', { class: 'trail-label' }, h('span', { class: 'trail-title' }, title), sub ? h('span', { class: 'trail-sub small muted' }, subParts(sub)) : null), ken);
   });

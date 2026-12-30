@@ -141,7 +141,7 @@ export default {
           kind: 'all',
           options: ['On the 400-volt side much more current flows', 'Almost as much power comes out as goes in', 'At night, with no use, it loses no energy', 'Its core is solid copper, not iron', 'It hums softly, even when nothing is wrong'],
           answers: ['On the 400-volt side much more current flows', 'Almost as much power comes out as goes in', 'It hums softly, even when nothing is wrong'],
-          why: 'A lower voltage at the same power means more current. The core is iron, because that carries the magnetic field well. That field goes back and forth day and night. That makes it hum, and that is why it loses some energy at night too.',
+          why: 'A lower voltage at the same power means more current. The core is iron, because that carries the magnetic field well. That field goes back and forth day and night. That makes it hum, and that is why it loses some energy at night too. That hum is mainly a 100 hertz tone: twice the grid frequency.',
         },
       ],
       practice: [

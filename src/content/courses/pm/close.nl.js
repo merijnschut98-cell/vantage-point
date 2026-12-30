@@ -2226,7 +2226,7 @@ export default {
             "Mensen denken beter na als ze eerst een kwartier stil zijn"
           ],
           "answer": "Zodat de stille stemmen meetellen en niet alleen de eerste spreker",
-          "why": "Zegt de eerste spreker dat alles aan IT lag, dan praat de rest daar al snel op door. Heeft iedereen zijn eigen briefje al geschreven, dan komen ook de andere verhalen op tafel."
+          "why": "Zegt de eerste spreker dat alles aan IT lag, dan praat de rest daar al snel op door. Heeft iedereen zijn eigen briefje al geschreven, dan komen ook de andere verhalen op tafel. En een post-it valt niemand in de rede."
         },
         {
           "q": "De terugblik slaat om in schuldigen zoeken. Wat zeg je?",

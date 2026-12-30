@@ -1,7 +1,8 @@
 // An answer card: a question of a test he handed in, on a card of its own. The front holds the question and what he
 // answered; a tap turns it to the right answer and the why. A part for ui/cardrun.js (`after`).
-//   answerCard(app, { q, value, ok, skipped, count, quiet }, el)   fills el, the card
+//   answerCard(app, { q, value, ok, skipped, count, quiet, sober }, el)   fills el, the card
 //     skipped   he flagged it ("Klopt niet"): it was not scored, so there is no answer to turn to
+//     sober     from a sober lesson (core/micro.js isSober): no Ken on the answer
 //     quiet     (face) => a quiet button or text of the caller on that side, or null
 import { h } from './dom.js';
 import { flipTo, backFace } from './flashcard.js';
@@ -9,7 +10,7 @@ import { answerNode, kindDetail } from './quiz.js';
 import { questionChart, chartAgain } from './chart.js';
 import { valueText } from '../core/questionkinds.js';
 
-export function answerCard(app, { q, value, ok, skipped = false, count = '', quiet = () => null }, el) {
+export function answerCard(app, { q, value, ok, skipped = false, count = '', quiet = () => null, sober = false }, el) {
   const t = app.t;
   const yours = () => h('p', { class: 'fc-yours small' }, t('quizYours', valueText(q, value)));
   const host = h('div', { class: 'fc' });
@@ -23,6 +24,7 @@ export function answerCard(app, { q, value, ok, skipped = false, count = '', qui
       question: q.q,
       answer: [ok ? null : yours(), kindDetail(t, q, value, ok), ok ? null : h('p', { class: 'fc-label' }, t('fcAnswer')), answerNode(q), chartAgain(t, q, app.lang)],
       why: q.why || '',
+      ken: !sober,
     });
     const own = quiet('back');
     if (own) back.append(h('div', { class: 'quiet-row' }, own));

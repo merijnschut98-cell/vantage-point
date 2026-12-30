@@ -29,7 +29,7 @@ export default {
      "children": [
       {
        "label": {
-        "en": "delivery reliability against the requested date",
+        "en": "on-time delivery against the requested date",
         "nl": "leverbetrouwbaarheid tegen de gevraagde datum"
        }
       }

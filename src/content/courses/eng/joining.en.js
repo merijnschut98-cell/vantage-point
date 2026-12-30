@@ -2586,7 +2586,7 @@ export default {
             'The class of the nut and how tight you turn it',
           ],
           answer: 'The thickness of the bolt and the distance between threads',
-          why: 'The pitch is how far a nut moves on per turn. Nut and bolt must match in thickness and in pitch, or the nut jams after a few turns. There is also an M8 with a finer thread.',
+          why: 'The pitch is how far a nut moves on per turn. Nut and bolt must match in thickness and in pitch, or the nut jams after a few turns. There is also an M8 with a finer thread. Look at your bike: the left pedal has a left-hand thread, or it could work itself loose.',
         },
         {
           q: 'A bolt has a smooth shank and a threaded part. When an engineer wants to know how much the bolt can carry, he uses the cross-section of the threaded part. Why?',

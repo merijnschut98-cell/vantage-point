@@ -20,7 +20,10 @@ import { seededRng } from '../src/core/lesson.js';
 
 const LETTERS = 'abcdefghij';
 const MARKS = { C: 'clear at once', S: 'second reading', V: 'vague' };
-const ASK = { best: 'beste antwoord', all: 'alle juiste', order: 'zet op volgorde', match: 'koppel', gap: 'vul in', num: 'getal' };
+const ASK = {
+  nl: { best: 'beste antwoord', all: 'alle juiste', order: 'zet op volgorde', match: 'koppel', gap: 'vul in', num: 'getal', picture: 'met plaatje' },
+  en: { best: 'best answer', all: 'all that are right', order: 'put in order', match: 'match', gap: 'fill in', num: 'number', picture: 'with picture' },
+};
 const SLOTS = { p: 'pre', r: 'recall', c: 'practice' };
 
 const seedOf = (s) => { let h = 2166136261; for (const ch of String(s)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
@@ -42,10 +45,11 @@ export function questionsOf(meta, mod) {
 // Every item of a module's test bank, in the same shape; the level is the item's own.
 export const bankQuestionsOf = (meta, bank) => bank.items.map((q) => ({ id: `${meta.id}#${q.id}`, slot: 'bank', subject: meta.subject, module: meta.id, level: q.level, q }));
 
-export function render(items, seed) {
+export function render(items, seed, lang = 'nl') {
+  const ask = ASK[lang] || ASK.nl;
   return items.map(({ id, q }, i) => {
     const kind = kindOf(q);
-    const out = [`${i + 1}. ${ASK[kind] ? `[${ASK[kind]}] ` : ''}${q.chart || q.picture ? '[met plaatje] ' : ''}${q.q}`];
+    const out = [`${i + 1}. ${ask[kind] ? `[${ask[kind]}] ` : ''}${q.chart || q.picture ? `[${ask.picture}] ` : ''}${q.q}`];
     if (q.text) out.push(`   ${q.text}`);
     if (kind === 'match') {
       out.push(`   ${q.pairs.map((p) => p[0]).join(' | ')}`);
@@ -117,7 +121,7 @@ export async function main(argv) {
   items = shuffled(items, `${opt.seed}|order`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(items.map(({ q, ...x }) => ({ ...x, answer: q.answer ?? q.answers ?? q.number ?? q.items ?? q.pairs ?? q.accept })), null, 1));
-  console.log(render(items, opt.seed));
+  console.log(render(items, opt.seed, opt.lang));
   console.error(`key: ${file}`);
 }
 

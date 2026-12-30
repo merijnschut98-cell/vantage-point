@@ -1,7 +1,7 @@
 // The spoken check for gold (docs/superpowers/plans/2026-12-23-speak-gold-check.md): the quiet line on the module
 // screen and the screen of the module piece. He records it (the voice card of a lesson, with its microphone rules),
 // listens back, checks himself and gives it 1 to 5. Only that number and the moment are stored.
-import { h } from './dom.js';
+import { h, clearOfButtons } from './dom.js';
 import { ico } from './icons.js';
 import { metaOf } from '../content/courses/index.js';
 import { awardFlair, goldSteps, storedMedal } from '../core/flair.js';
@@ -58,6 +58,7 @@ export function renderPiece(app, { moduleId } = {}, root) {
     askedAt = Date.now();
     leave.hidden = false;
     leave.textContent = t('recLeave');
+    clearOfButtons(leave, main);
     leaveTimer = setTimeout(quiet, LEAVE_MS);
   };
   const quiet = () => { askedAt = 0; clearTimeout(leaveTimer); leave.hidden = true; leave.textContent = ''; };

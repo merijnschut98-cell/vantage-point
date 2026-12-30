@@ -13,7 +13,7 @@ const WIDE = wideLayout('world', [
   sec('world.field.works', [
     { h: 104, items: [['world.how', 'machine'], ['world.earth', 'road-stop']] }]),
   sec('world.field.society', [
-    { h: 104, items: [['world.money', 'dashboard'], ['world.power', 'gate'], ['world.business', 'handshake'], ['world.history', 'contract']] }]),
+    { h: 104, items: [['world.money', 'dashboard'], ['world.power', 'gate'], ['world.history', 'contract'], ['world.business', 'handshake']] }]),
 ]);
 
 // The phone: rows of two.
@@ -22,7 +22,7 @@ const PHONE = phoneLayout([
     { cols: 2, h: 58, items: [['world.how', 'machine'], ['world.earth', 'road-stop']] }]),
   sec('world.field.society', [
     { cols: 2, h: 58, items: [['world.money', 'dashboard'], ['world.power', 'gate']] },
-    { cols: 2, h: 58, items: [['world.business', 'handshake'], ['world.history', 'contract']] }]),
+    { cols: 2, h: 58, items: [['world.history', 'contract'], ['world.business', 'handshake']] }]),
 ]);
 
 export default { ...WIDE, phone: PHONE };

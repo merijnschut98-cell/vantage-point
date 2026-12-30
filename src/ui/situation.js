@@ -6,7 +6,7 @@
 // rubric), the model card (a tap turns it to his own answer) and the end card. The push-back adds two question cards and
 // a result card. The points are stored where they always were: when the rubric is done, and at the end of the push-back.
 import { exitTarget, nextParams } from '../core/moduleexit.js';
-import { h } from './dom.js';
+import { h, clearOfButtons } from './dom.js';
 import { ico } from './icons.js';
 import { applySituation, paragraphs } from '../core/course.js';
 import { paraNodes } from './lesson.js';
@@ -49,6 +49,7 @@ export function renderSituation(app, params, root) {
     askedAt = Date.now();
     leave.hidden = false;
     leave.textContent = t('recLeave');
+    clearOfButtons(leave, main);
     leaveTimer = setTimeout(quiet, LEAVE_MS);
   };
 

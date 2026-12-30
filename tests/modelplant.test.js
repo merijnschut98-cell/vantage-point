@@ -184,7 +184,8 @@ test('overfitting: the misses are worked out, and the chasing line must do worse
 
 test('the cards use these drawings, fit them, and the files are small and in the shell', () => {
   const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-  assert.equal(Object.keys(it).length, 10);
+  assert.equal(Object.keys(it).length, 11);
+  assert.equal(it['eng.itbasics.datamodel.star'].shape, 'star');
   assert.equal(Object.keys(plant).length, 8);
   for (const card of [...Object.values(it), ...Object.values(plant)]) for (const lang of ['nl', 'en']) assert.ok(drawing(card, lang)[1] <= MAX_HEIGHT);
   assert.ok(fs.statSync(new URL('../src/ui/modelplant.js', import.meta.url)).size <= 25 * 1024);
