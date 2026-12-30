@@ -32,7 +32,7 @@ Files: `review.nl.js`, `review.en.js`, `review.pictures.js`. Not wired, no pract
 
 - Maintenance row: 42, 41, 36, 37 against 40 a month; to date 42/40, 83/80, 119/120, 156/160; with May 45: 201/200.
 - June conversation (recall 4 of `adjust`): 40 by June gives 80 at this pace (was 85); 95 with help, 25 short of 120.
-- Connections: 70, 75, 80, 75, 80, 80 = 460 by June; 80 a month gives 940 in December; goal 1200, so 740 in six months (about 123 a month). Four crews, about 20 each a month; a fifth from August adds 100: 1040.
+- Connections: 75, 75, 80, 80, 80, 80 = 470 by June; the same pace gives 940 in December; goal 1200, so 730 in six months (about 122 a month). Four crews, about 20 each a month; a fifth from August adds 100: 1040.
 - Parts example: 9 by June, 18 expected, 21 with one engineer, 3 short of 24.
 
 ## Pictures

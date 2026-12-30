@@ -25,14 +25,14 @@ export default {
     }),
     q('b3', 'signal', 1, 'normal', 'A signal is a change bigger or different from that ordinary noise.', {
       chart: 'perf.variation.test.odd',
-      q: 'At a laundry the manager wants an explanation for week 14: it fell from 90 to 85. The axis starts at 70, not at zero. What do you say?',
+      q: 'A laundry records each week what share of orders is ready on time. The manager wants an explanation for week 14: it fell from 90 to 85. The axis starts at 70, not at zero. What do you say?',
       options: [
         '“Five points in one week is a lot, so find out what happened in week 14.”',
         '“Nothing stands out, as the number goes up and down the whole time.”',
-        '“Week 14 fits the row. If you want to dig into something, take week 6.”',
+        '“Week 14 fits the other weeks. To look into something, take week 6.”',
         '“Week 13 was the best one, so find out what we did better back then.”',
       ],
-      answer: '“Week 14 fits the row. If you want to dig into something, take week 6.”',
+      answer: '“Week 14 fits the other weeks. To look into something, take week 6.”',
       why: 'Values around 85 turn up often, even though week 13 was higher. Week 6, at 72, lies far below all the other weeks: something probably happened there.',
     }),
     q('b4', 'signal', 1, 'normal', 'The line shows which values are ordinary for this number.', {
@@ -51,7 +51,7 @@ export default {
     }),
     q('b6', 'signal', 2, 'readchart', 'About twenty, if they exist, is better.', {
       chart: 'perf.variation.test.five',
-      q: 'A team leader made this chart themselves. The system holds thirty weeks. The axis starts at 50, not at zero. What do you change first?',
+      q: 'A team leader made their own chart of jobs done on time, with an average and limits that the number usually stays between. The system holds thirty weeks. The axis starts at 50, not at zero. What do you change first?',
       options: [
         'Let the axis start at zero, so that the weeks look calmer',
         'Enter the crew’s target as the new upper limit on the chart',
@@ -63,17 +63,17 @@ export default {
     }),
     q('b7', 'signal', 2, 'readchart', 'The limits come from the first twelve weeks.', {
       kind: 'match',
-      q: 'You put together a chart to show whether repair time at a bicycle shop has become different. Match each part with its job.',
+      q: 'A bicycle repairer wants to know whether his repairs take longer these days. You make a chart of repair time per week, with limit lines. Match each part of the chart with its job.',
       pairs: [
         ['Weeks from left to right in time', 'Show when something started'],
-        ['Limits from the number’s own earlier weeks', 'Show how far the number usually goes'],
-        ['The word “provisional” by the limits', 'Say that few weeks lie under them yet'],
+        ['Limit lines, worked out from the number’s own earlier weeks', 'Show how far the number usually goes'],
+        ['The word “provisional” by the limit lines', 'Warn that the lines rest on only a few weeks'],
       ],
       why: 'Time along the axis shows the moment, the limits show what is ordinary, and “provisional” warns that the lines may still move.',
     }),
     q('b35', 'signal', 2, 'readchart', 'a point outside the limits is a signal', {
       chart: 'perf.variation.test.high',
-      q: 'A glass merchant has limits set from the first twelve weeks. The axis starts at 70, not at zero. Which sentence fits this chart?',
+      q: 'A glass merchant measures what share of panes is delivered on time. The limits, which that number usually stays between, come from the first twelve weeks. A signal is a sign of change. The axis starts at 70. Which sentence fits this chart?',
       options: [
         '“No signal, as week 15 is actually a good week.”',
         '“Week 15 is a signal, even though it is a good week.”',
@@ -84,7 +84,7 @@ export default {
       why: 'Week 15 is above the upper limit, and in the good direction that is a signal too: find out what helped. Week 17 is low, but it lies inside the limits.',
     }),
     q('b8', 'signal', 3, 'signals', 'A jump above the upper range limit (3.268 times the average moving range) counts too.', {
-      q: 'Complaints per week: average 60, limits about 44 and 76, upper range limit about 20. Week 13 has 50 complaints, week 14 has 73, so 23 more. Is that a signal?',
+      q: 'Complaints per week: average 60, limits about 44 and 76. For the jump from week to week the limit is about 20. Week 13 has 50 complaints, week 14 has 73. Is that a signal, a sign of change?',
       options: [
         'Yes: from 50 to 73 is a bigger jump than is usual here',
         'No: 50 and 73 both lie inside the limits of 44 and 76',
@@ -92,10 +92,10 @@ export default {
         'No: a signal needs eight weeks in a row on one side',
       ],
       answer: 'Yes: from 50 to 73 is a bigger jump than is usual here',
-      why: 'The jump of 23 is above the upper range limit of about 20. That is a rule of its own, even when both weeks lie inside the limits. Being above the average is not a signal by itself.',
+      why: 'The jump of 23 is above the limit of about 20 for jumps. That is a rule of its own, even when both weeks lie within 44 and 76. Being above the average is not a signal by itself.',
     }),
     q('b9', 'signal', 3, 'signals', 'If the target lies inside them, you meet and miss it by chance.', {
-      q: 'A call centre’s complaints are stable around 42 a week, with limits of 30 and 54. The target is at most 60. After twelve green weeks the director calls the problem solved. What is the best response?',
+      q: 'A call centre gets about 42 complaints a week; according to the chart that usually stays between 30 and 54. The target is at most 60. After twelve green weeks the director calls the problem solved. What is the best response?',
       options: [
         '“Agreed: twelve weeks below the target shows that things are better.”',
         '“Shall we set the target to 50, so the colour says something again?”',
@@ -103,10 +103,10 @@ export default {
         '“First have new limits worked out over just these twelve green weeks.”',
       ],
       answer: '“Green says nothing here. Is about 42 a week good enough for customers?”',
-      why: 'The target lies above the upper limit, so green comes by itself. Nothing has changed. A target of 50 sits in the middle of the noise. If 42 is too many, the work itself has to change.',
+      why: 'The target lies above the upper limit of 54, so green comes by itself and nothing has changed. A target of 50 sits amid the ordinary ups and downs. If 42 is too many, the work itself has to change.',
     }),
     q('b10', 'signal', 3, 'signals', 'Have the limits worked out again only after a real, explainable change', {
-      q: 'A plant’s on-time delivery has been above the old average for ten weeks. Nobody knows why. The director wants new limits at once. What do you advise?',
+      q: 'A plant measures what share of its deliveries is on time. For ten weeks that has been above the earlier average, and nobody knows why. The director wants new limits at once: the lines that show what is ordinary. What do you advise?',
       options: [
         'Do it at once, as ten high weeks make a new level',
         'First check the count and find out what has changed',
@@ -114,13 +114,13 @@ export default {
         'Take limits over the whole year, old and new together',
       ],
       answer: 'First check the count and find out what has changed',
-      why: 'Ten weeks above the average are a signal, and you look into that first. New limits fit a real, explainable change that lasts. Mixing old and new would hide it.',
+      why: 'Ten weeks in a row above the average point to a change, and you look into that first. New limits fit an explainable change that lasts. Mixing old and new would hide it.',
     }),
     q('b11', 'signal', 4, 'culture', 'Keep the group’s red-green report beside it, so nobody has to give anything up.', {
       chart: 'perf.variation.test.green',
-      q: 'A hotel director says: “Twenty weeks green. Why would I want a chart beside that?” Average and lower limit come from the first twelve weeks. The axis starts at 70. What do you answer?',
+      q: 'A hotel has shown green for twenty weeks on rooms ready on time. The director says: “Why would I want a chart beside that?” Average and lower limit come from the first twelve weeks. The axis starts at 70. What do you answer?',
       options: [
-        '“Little: no week is below the lower limit, so it is ordinary noise.”',
+        '“Little: no week is below the lower limit, so it is just up and down.”',
         '“It shows that your green report is wrong and had better be dropped.”',
         '“It shows that week 20 needs explaining, as 86 is below the 88.”',
         '“It shows that the last eight weeks are all below the average.”',
@@ -129,7 +129,7 @@ export default {
       why: 'Eight weeks in a row below the average is a signal, also above the target. The report is right and may stay; it just does not say whether something changed. No single week needs explaining on its own. The upper limit, around 97, is not drawn here.',
     }),
     q('b12', 'signal', 4, 'culture', 'Pick one number that is often red and whose weeks are in the system.', {
-      q: 'A health insurer wants to try looking at red differently with one number. Which number do you suggest?',
+      q: 'A health insurer wants to learn to look at red numbers differently: first see whether a number has really changed before anyone has to explain it. They start with one number. Which do you suggest?',
       options: [
         'The annual result, which the directors care about the most',
         'Telephone waiting time, often red and counted weekly for two years',
@@ -141,7 +141,7 @@ export default {
     }),
     q('b13', 'signal', 4, 'culture', 'That trial was too small to rule out a difference.', {
       kind: 'all',
-      q: 'A director says: “In a hospital trial, use of control charts rose without training too. So training is pointless.” What can you truthfully say? Choose every correct answer.',
+      q: 'In a hospital trial, people used control charts, charts with limits, more often, even without training. A director says: “So training is pointless.” What can you truthfully say? Choose every correct answer.',
       options: [
         '“With sixteen hospitals you can easily miss a difference.”',
         '“It looked at the use of charts, not at the decisions.”',
@@ -155,7 +155,7 @@ export default {
 
     q('b14', 'compare', 1, 'fair', 'Is it the same period? A holiday week next to a normal week says little.', {
       chart: 'perf.variation.test.periods',
-      q: 'A manager at a delivery firm wants to use this chart to show that crew South works worse. What do you change first?',
+      q: 'A manager at a delivery firm wants to use this chart of parcels delivered on time to show that crew South works worse than crew North. What do you change first in the chart?',
       options: [
         'Start the axis at 70, so that the difference becomes clearly visible',
         'Add a line for the target, so that you can see who falls below it',
@@ -185,11 +185,11 @@ export default {
         'The stores learn in this way which part of their work keeps lagging behind',
       ],
       answer: 'Time and again some store has to account for something that was chance',
-      why: 'Among equally good stores the last place moves around. Whoever then has to explain is explaining noise. No weakest store comes to light and a table keeps having a bottom.',
+      why: 'Among equally good stores the last place moves around. Whoever then has to explain is explaining chance. No weakest store comes to light and a table keeps having a bottom.',
     }),
     q('b17', 'compare', 2, 'regress', 'Compare with the usual level over more weeks or months, not with the worst one.', {
       chart: 'perf.variation.test.rota',
-      q: 'A workshop started a new roster in week 15. With this chart the manager says: “We have been sinking since, scrap it.” The axis starts at 70. What do you change first?',
+      q: 'A workshop started a new roster in week 15. The chart shows from week 14 the repairs ready on time. The manager says: “We have been sinking since, scrap that roster.” The axis starts at 70. What do you change first in the chart?',
       options: [
         'Add the weeks from before week 14, to see what the usual level is',
         'Leave out week 14, so the chart begins where the roster begins',
@@ -224,7 +224,7 @@ export default {
     }),
     q('b20', 'compare', 3, 'smallcounts', 'How small a site is decides how far chance can push its figure.', {
       chart: 'perf.variation.test.sites',
-      q: 'Four of a chain’s thirty sites. Behind each name is the number of orders, and in brackets the percentages that chance can give there. Which site do you check first?',
+      q: 'A chart shows four of a chain’s thirty sites, with the percentage on time. Behind each name are the number of orders and, in brackets, the percentages that chance alone can give at that number. Which site do you check first?',
       options: [
         'Lochem, as at 65 percent it lies the furthest below the average',
         'Rijssen, as 92 percent is so high that there is something to learn',
@@ -236,7 +236,7 @@ export default {
     }),
     q('b21', 'compare', 3, 'smallcounts', 'If a site is inside its limits, its place in a ranking tells you nothing.', {
       kind: 'order',
-      q: 'You read a funnel plot to see whether one site really differs. Put the steps in order.',
+      q: 'A funnel plot shows each site as a dot, further right the more orders it had, with two limit lines for what chance can give. You want to know whether one site really differs. Put the steps in order.',
       items: [
         'Find the dot for the site and see how many orders it had',
         'Look where the two limits lie at that number',
@@ -306,7 +306,7 @@ export default {
       pairs: [
         ['The cold store door does not close and the fitter can come today', 'Act'],
         ['Many more dead plants for three weeks, and nobody knows why', 'Look further'],
-        ['Nine complaints, where 6 to 12 is usual and that is good enough', 'Leave it'],
+        ['Nine complaints, usually it is 6 to 12, and that is good enough', 'Leave it'],
       ],
       why: 'If you know what is wrong and what helps, you act. If something is there but you do not know what, you look further. If nothing is unusual and it is good enough, you leave it.',
     }),
@@ -335,7 +335,7 @@ export default {
     q('b30', 'decide', 3, 'threshold', 'For a number that should be high, it lies below the average; for complaints, above it.', {
       kind: 'all',
       chart: 'perf.variation.test.complaints',
-      q: 'A help desk chooses an action line for these complaints. Which proposals are right? Choose every correct answer.',
+      q: 'A help desk wants an action line: a number of complaints a week above which someone does something. The chart shows the weeks so far. Which proposals are right? Choose every correct answer.',
       options: [
         '“Around 26, if reacting a week late costs you customers.”',
         '“Around 14, if reacting a week late costs you customers.”',
@@ -347,9 +347,9 @@ export default {
     }),
     q('b31', 'decide', 3, 'threshold', 'A late line only postpones the costly step, not the search for the cause.', {
       chart: 'perf.variation.test.leadtime',
-      q: 'Agreed: above the action line an outside expert is called in. It is now week 14. The axis starts at 5 days. What do you do?',
+      q: 'A company measures lead time, the days from order to delivery. It is agreed that an outside expert is called in if the lead time goes above the action line. It is now week 14. The axis starts at 5 days. What do you do?',
       options: [
-        'Nothing, as long as the action line is not reached it is ordinary noise',
+        'Nothing, as below the action line it is ordinary up and down',
         'Call the expert, as 19 days is far above what is ordinary here',
         'No expert, but check the count and look for the cause yourselves',
         'Move the action line to 17 and count week 14 as an alarm anyway',
@@ -358,7 +358,7 @@ export default {
       why: 'The action line is not crossed, so the costly step is not needed. Week 14 is above the upper limit, though: that is a signal and you look into it. Moving the line afterwards breaks the agreement.',
     }),
     q('b32', 'decide', 3, 'threshold', 'With an early line the first step is small, such as checking the count, because many alarms are noise.', {
-      q: 'A laboratory counts each week how many results are on time. A missed drop is serious, so the action line lies close to the average. Which first step do you agree for an alarm?',
+      q: 'A laboratory counts each week the results that are on time. Because missing a drop is serious, the action line, the value below which someone acts, lies close to the average. Which first step do you agree for an alarm?',
       options: [
         'Hire extra staff the same day until the number is back above the line',
         'The analyst on duty checks that the count is right and what is still open',
@@ -370,7 +370,7 @@ export default {
     }),
     q('b33', 'decide', 4, 'pressure', 'record what the sponsor will do if the number crosses the action line or shows a signal', {
       chart: 'perf.variation.test.run',
-      q: 'Agreed beforehand: below 70, or on a signal, the sponsor hires a second van. They say: “Well above 70, so nothing.” The axis starts at 65. What do you say?',
+      q: 'A sponsor agreed to hire a second van if on-time delivery drops below 70, or on a signal: a sign of change in the chart. He says: “Well above 70, so nothing.” The axis starts at 65. What do you say?',
       options: [
         '“Right, no week is below the lower limit, so there is no signal.”',
         '“Put the line at 82 now, then it will still go off this very week.”',

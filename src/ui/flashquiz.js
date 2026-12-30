@@ -6,6 +6,7 @@
 // from: the questions before this index were answered earlier (a check he goes on with): it starts at this one.
 // skippable: a quiet "Overslaan" under a question he has not tried yet; the next card comes, nothing is answered.
 // quiet(q, face): a quiet button of the caller, on the front beside the hint and on the back below the why, or null.
+// sober(q): the question is from a sober lesson (core/micro.js isSober): no Ken on its back.
 // onFirst({ q, ok, sure }): his first try on a question, when he makes it; sure = without a hint. onSkip({ q, last }).
 // silent: a test. Nothing tells whether an answer is right: no turn, no buzz, no mark, no word. A tap (or the button of a
 // kind that needs one) gives the answer and the next question comes; prev() goes back to any question, where he can change
@@ -34,7 +35,7 @@ const WRONG = 'fc-wrong-part';
 
 export function renderFlashQuiz(app, {
   questions, termsOf = () => [], stakeOf = () => 'earn', comesBack = false, series = false, intro = '', once = false, from = 0,
-  silent = false, kept = null, skipText = '', onEnd = null, skippable = false, quiet = null, onFirst = null, onSkip = null, onCard = null, onFace = null, onDone,
+  silent = false, kept = null, skipText = '', onEnd = null, skippable = false, quiet = null, sober = () => false, onFirst = null, onSkip = null, onCard = null, onFace = null, onDone,
 }, box) {
   const t = app.t;
   const total = questions.length;
@@ -113,6 +114,7 @@ export function renderFlashQuiz(app, {
         : !revealed && 'guess' in q ? guessSteps(t, q, value) : [answerNode(q), chartAgain(t, q, app.lang)],
       why: q.why || '',
       note,
+      ken: !sober(q),
     });
   }
 

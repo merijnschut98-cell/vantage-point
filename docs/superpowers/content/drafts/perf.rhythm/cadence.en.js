@@ -53,6 +53,7 @@ export default {
         },
         {
           id: 'wrong',
+          model: { id: 'perf.rhythm.meetings.wrong', after: 1 },
           title: 'In the wrong meeting',
           teach: [
             'A problem in the wrong meeting goes wrong in two ways. If today’s shortage only shows up in the monthly review, the order is already late. If a big choice lands at the board, the team talks about something it cannot decide.',
@@ -79,11 +80,11 @@ export default {
       recall: [
         {
           kind: 'match',
-          q: 'At a workshop four questions come in. Match each question to the meeting where it is decided.',
+          q: 'At a workshop four questions come in. Match each question to the meeting it belongs in.',
           pairs: [
             ['“The welder is ill, who takes over his job?”', 'Daily meeting'],
             ['“Why has the paint now been late three times?”', 'Weekly meeting'],
-            ['“Is our reject rate this half year good enough?”', 'Monthly review'],
+            ['“Is the reject rate coming down fast enough?”', 'Monthly review'],
             ['“Do we buy a second oven?”', 'Quarterly review'],
           ],
           why: 'A sick colleague affects today. A cause that keeps returning is for the week. You look at a trend monthly and a big purchase quarterly.',
@@ -124,14 +125,14 @@ export default {
           why: 'A missing pallet asks for action on the day itself. More time or a second chair does not fix that it comes too late.',
         },
         {
-          q: 'A customer calls: tomorrow’s delivery will not make it. It is the third time this month. What do you do with those two things?',
+          q: 'A delivery to a customer will not make it tomorrow. It is the third time this month that a delivery goes wrong. What do you discuss in which meeting?',
           options: [
-            'Both to the week, because there is time for the cause',
-            'Both to the daily meeting, because the customer will not wait longer',
-            'Tomorrow’s delivery to the daily, the repeat to the weekly',
-            'Report tomorrow to the chief and keep the repeat for the quarter',
+            'Both in the weekly meeting, because there is time for the cause',
+            'Both in the daily meeting, because the customer will not wait longer',
+            'Tomorrow’s delivery in the daily meeting, the repeat in the weekly one',
+            'Report tomorrow to the chief and keep the repeat for the quarterly review',
           ],
-          answer: 'Tomorrow’s delivery to the daily, the repeat to the weekly',
+          answer: 'Tomorrow’s delivery in the daily meeting, the repeat in the weekly one',
           why: 'There are two questions: save this delivery and find out why it keeps coming back. Each belongs in its own meeting.',
         },
       ],
@@ -199,6 +200,7 @@ export default {
       parts: [
         {
           id: 'often',
+          model: { id: 'perf.rhythm.cadence.often', after: 0 },
           title: 'How often?',
           teach: [
             'Build a review cascade: a chain of short meetings that feed each other.\n• Daily or weekly at team level, about 15 minutes standing at the board\n• Weekly or every two weeks at department level\n• Monthly for management.\nThe same definitions all the way up.\n\nEscalation is how the levels connect: a problem a team can’t solve goes up one level, with a date by which a decision comes back down. The daily ladder in a plant is in Land (Tiered meetings and escalation).',
@@ -230,6 +232,7 @@ export default {
         },
         {
           id: 'chair',
+          model: { id: 'perf.rhythm.cadence.chair', after: 1 },
           title: 'Who chairs?',
           teach: [
             'Design for your exit from day one. A line manager chairs as early as possible, preferably from the first meeting; you open the first few at most. You coach from the side, then step back. That gradual handover to the people who run the work is the real deliverable.\n\nA line manager runs the daily work, such as a production chief. Coaching means watching along and talking afterwards about what can go better.',
@@ -252,6 +255,7 @@ export default {
         },
         {
           id: 'stops',
+          model: { id: 'perf.rhythm.cadence.stops', after: 0 },
           title: 'How you see it stopping',
           teach: [
             'What you see when it fails:\n• Meetings cancelled “just this once” in busy weeks, then for good\n• The same action carried over for six weeks\n• A board kept up by one enthusiast who then goes on holiday.\n\nCount the cost honestly: minutes, people and times a week. The meeting must bring more than that time is worth.\n\nA sharp question for the owner: “If I don’t show up next week, will this meeting happen?”',
@@ -307,7 +311,7 @@ export default {
           q: 'Four lines from a weekly meeting with a fixed agenda. Put them in the order in which they are said.',
           items: [
             '“Noor’s action from last week is done.”',
-            '“Lead time is 12 days and the target is 10.”',
+            '“Still, lead time is 12 days, and the target is 10.”',
             '“Why does the final check take so long this time?”',
             '“Tom looks at the schedule for the check on Friday.”',
           ],
@@ -328,7 +332,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Which things suggest that a review rhythm is stopping? Choose all the right answers.',
+          q: 'A team has fixed meetings about figures and actions. You want to see early whether they are petering out. Which things point to that? Select all that apply.',
           options: [
             '“Not this week, too busy”, for the third week in a row',
             'The same action has been on the board for six weeks',
@@ -399,6 +403,7 @@ export default {
       parts: [
         {
           id: 'done',
+          model: { id: 'perf.rhythm.followup.done', after: 0 },
           title: 'Done is not worked',
           teach: [
             'An action is done when the work is carried out: the instruction is written, the parts are ordered. Worked is something else: the problem you did it for has become smaller.\n\nSo write next to each action which number or complaint should change, and when you will look.',
@@ -441,6 +446,7 @@ export default {
         },
         {
           id: 'choose',
+          model: { id: 'perf.rhythm.followup.choose', after: 0 },
           title: 'Keep, renew, drop or hand over',
           teach: [
             'Go through the list and choose one of four for each action:\n• Keep: still needed, with an owner and a date.\n• Renew: the problem is still there, but this step does not work. New step, new date.\n• Drop: no longer needed. Write why.\n• Hand over: too big for an action list, so to a project with an owner.',
@@ -455,6 +461,7 @@ export default {
         },
         {
           id: 'hours',
+          model: { id: 'perf.rhythm.followup.hours', after: 1 },
           title: 'How much fits in a week?',
           teach: [
             'Before you add an action, count how many hours people have for it next to their normal work. Say: five people with two hours a week each. That is ten hours. If actions worth forty hours are already open, those alone take four weeks.',
@@ -498,27 +505,27 @@ export default {
             '“Great, but compare with a normal week, not that worst one.”',
           ],
           answer: '“Great, but compare with a normal week, not that worst one.”',
-          why: 'After an extreme, recovery often comes by itself. Whether the check did anything you only see next to what was usual. Scrapping it is not possible yet either, because you do not know that either.',
+          why: 'A very bad week is often followed by recovery on its own. Whether the check did anything only shows next to what was normal. Dropping it is not right yet either, since you do not know that any more.',
         },
         {
-          q: 'An action list has 43 open lines, some of them a year old. Why is that a problem?',
+          q: 'An action list has 43 open actions, some of them a year old. Why is that a problem?',
           options: [
-            'Nobody can see what comes first now, so the list does not steer',
-            'The oldest lines have by now become the most important ones',
-            'The number of lines shows how many problems the department really has',
-            'The owners then first have to rewrite their old lines neatly',
+            'Nobody can see what comes first now, so the list does not help',
+            'The oldest actions have by now become the most important ones',
+            'The number of actions shows how many problems the department really has',
+            'The owners then first have to rewrite their old actions neatly',
           ],
-          answer: 'Nobody can see what comes first now, so the list does not steer',
+          answer: 'Nobody can see what comes first now, so the list does not help',
           why: 'A list is there to choose what gets attention now. Age or number says nothing about what matters, and rewriting does not shorten the list.',
         },
         {
           kind: 'match',
-          q: 'Four open actions on the list of a packing department. What do you do with each?',
+          q: 'A packing department goes through four open actions. What do you do with each?',
           pairs: [
-            ['A new hose is ordered and arrives next week', 'Keep'],
-            ['Extra check brought in, the fault happens just as often', 'Renew'],
-            ['Job for a packing line that has since closed', 'Drop'],
-            ['Lay out the warehouse again, with building work', 'Hand over'],
+            ['A new hose is ordered and arrives next week', 'Keep: leave it as it is'],
+            ['Extra check brought in, the fault happens just as often', 'Renew: think of a different step'],
+            ['Job for a packing line that has since closed', 'Drop: take it off the list'],
+            ['Lay out the warehouse again, with building work', 'Hand over: run it as a project'],
           ],
           why: 'What runs and is still needed, you keep. What does not work gets a new step. What no longer matters goes off. What is too big becomes a project.',
         },
@@ -584,15 +591,15 @@ export default {
       title: 'Fitting the company’s calendar',
       pre: [
         {
-          q: 'Extra shifts for a month are only decided once that month is already running. What do you want to know first?',
+          q: 'At a client, extra shifts for a month are only decided once that month is already running. You want that to happen sooner. What do you want to know first?',
           options: [
             'Which meeting in the whole company takes the longest time at the moment',
-            'When it has to be made at the latest and when the numbers are there',
+            'When it has to be decided at the latest and when the numbers are there',
             'Whether the manager came on time to the last meeting',
             'How many people worked the previous extra shift',
           ],
-          answer: 'When it has to be made at the latest and when the numbers are there',
-          why: 'With those two days you see the window in which the decision can be made. The rest helps later, or not at all.',
+          answer: 'When it has to be decided at the latest and when the numbers are there',
+          why: 'With those two days you see between which dates the decision can be made. The rest helps later, or not at all.',
         },
       ],
       parts: [
@@ -640,6 +647,7 @@ export default {
         },
         {
           id: 'proposal',
+          model: { id: 'perf.rhythm.calendar.proposal', after: 0 },
           title: 'One proposal',
           teach: [
             'Propose one change, not five. There are two forms:\n• Move a meeting to after the moment the numbers are there.\n• Take the decision in a meeting that already exists, on the right day.\n\nThe second form usually asks the least extra time, so look there first.',
@@ -687,7 +695,7 @@ export default {
           why: 'That sentence names what, for when and how it goes now. You can build a move on it. The other three complain without a decision.',
         },
         {
-          q: 'The sales plan is ready on the 18th. You order agency staff for next month by the 24th at the latest. When do you let the decision be made?',
+          q: 'You have to decide how many agency staff to take on next month. The sales plan is ready on the 18th, and you can order until the 24th at the latest. When do you make that decision?',
           options: [
             'Before the 18th, so there is plenty of time left until the last day',
             'Between the 18th and the 24th, in a meeting that already exists',
@@ -695,18 +703,18 @@ export default {
             'In the first week of the next month, at the review',
           ],
           answer: 'Between the 18th and the 24th, in a meeting that already exists',
-          why: 'Before the 18th you do not have the plan, after the 24th the order is too late. The window lies in between.',
+          why: 'Before the 18th you do not have the plan, after the 24th the order is too late. It fits in between.',
         },
         {
           kind: 'all',
-          q: 'You look at a client’s month. Which moments can the manager usually move himself? Choose all the right answers.',
+          q: 'At a client, the manager keeps taking a decision too late. You look at which fixed moments in his month can move. Which can he usually move himself? Select all that apply.',
           options: [
-            'The agenda point in the weekly planning meeting',
+            'The item on the agenda of the weekly planning meeting',
             'The day of the month close at bookkeeping',
             'The deadline of the group report to the group',
             'The day on which he himself decides on extra shifts',
           ],
-          answers: ['The agenda point in the weekly planning meeting', 'The day on which he himself decides on extra shifts'],
+          answers: ['The item on the agenda of the weekly planning meeting', 'The day on which he himself decides on extra shifts'],
           why: 'His own agenda and his own moment of decision belong to the manager. The close and the group report follow someone else’s schedule.',
         },
         {
@@ -723,7 +731,7 @@ export default {
           why: 'A trial with an end point is neat, but costs extra time every week while a meeting at the right moment already exists. The monthly review does not help: it comes when the month is already running.',
         },
         {
-          q: 'You want to move the decision to Thursday in week 3. What do you do before you propose it in a meeting?',
+          q: 'At a client the decision on extra shifts comes too late. You want it to be taken on the Thursday of the third week of the month. What do you do before you propose that in a meeting?',
           options: [
             'Talk separately with the chair, the planner and the manager',
             'Already change the Thursday invitation for the whole group',
@@ -737,13 +745,13 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'A client asks you to move a decision that keeps coming too late. Put your steps in order.',
+          q: 'A client keeps taking a decision too late and asks you to move it to a better moment in the month. Put your steps in order.',
           items: [
             'Say in one sentence which decision it is and who makes it',
-            'Draw the month in weeks and add the two days',
-            'See which moments cannot move',
-            'Choose one change that fits in that room',
-            'Talk with whoever has to say yes and then propose it',
+            'Draw the month of that decision, with the day of the numbers and the last day',
+            'See in that drawing which moments cannot move',
+            'In the room that is left, choose one change',
+            'Talk about that change with whoever has to say yes, then propose it',
           ],
           why: 'Without a decision you do not know what you are drawing, without a drawing not what is fixed. Only then can you choose, and after that you get the yes.',
         },

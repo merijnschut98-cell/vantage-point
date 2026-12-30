@@ -109,7 +109,9 @@ for (const subject of SUBJECTS) {
     const names = /\b(?:N-1|SF6|CO2|A3|8D|3D|ISA-95|4DX)\b|5 whys|artikel 5|Article 5/g;
     for (const [key, levels] of Object.entries(OPENERS[subject])) {
       for (const level of [2, 3, 4]) for (const lang of ['nl', 'en']) {
-        assert.ok(!/\d/.test(levels[level][lang].replace(names, '')), `${key} ${level} ${lang}: has a number`);
+        // History only: a year there is the name of an event (the war of 1914, the talks of 1990, the two end dates of slavery).
+        const text = key.startsWith('world.history/') ? levels[level][lang].replace(/\b(?:1863|1873|1914|1990)\b/g, '') : levels[level][lang];
+        assert.ok(!/\d/.test(text.replace(names, '')), `${key} ${level} ${lang}: has a number`);
       }
     }
   });

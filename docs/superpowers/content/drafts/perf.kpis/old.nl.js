@@ -128,7 +128,7 @@ export default {
           why: 'De klant wil het weten, dus rapporteren. Maar niemand handelt erop, dus het is geen KPI voor het team. Een doelwaarde maakt een cijfer nog niet tot iets waar iemand mee stuurt.',
         },
         {
-          q: 'Koppel elk cijfer dat een team wil verbeteren aan het cijfer dat je ernaast zet.',
+          q: 'Een team wil een cijfer verbeteren. Je zet er een tweede cijfer naast, om te zien of de winst niet ten koste van iets anders gaat. Welk tweede cijfer hoort bij welk cijfer?',
           kind: 'match',
           pairs: [
             ['Klantgesprekken afgehandeld per uur', 'Klanten die binnen een week opnieuw bellen'],
@@ -221,7 +221,7 @@ export default {
           title: 'Een eigenaar per tak',
           teach: [
             'In de boom van de perslijn heeft elke tak een logische eigenaar. Beschikbare uren, eigenaar: planning. Draaiaandeel, eigenaar: onderhoud. Snelheid, eigenaar: engineering. Aandeel goed, eigenaar: kwaliteit.\n\nEen tak zonder eigenaar staat wel op papier, maar niemand werkt eraan.',
-            'Een team krijgt een cijfer uit zijn eigen tak, geen plakje van het cijfer bovenaan. “Doorlooptijd 20% omlaag” voor elk team is een slogan. “Klussen gestart op de geplande dag van 70% naar 85%” is een teamcijfer.\n\nDoelen van niveau naar niveau vertalen heet doorvertalen (cascading); dat leer je in de les Van fabrieksdoel naar teamdoel van de module Doelen en targets.',
+            'Een team krijgt een cijfer uit zijn eigen tak, geen plakje van het cijfer bovenaan. “Doorlooptijd 20% omlaag” voor elk team is een slogan. “Klussen gestart op de geplande dag van 70% naar 85%” is een teamcijfer.\n\nDoelen van niveau naar niveau vertalen heet doorvertalen (cascading); dat hoort bij Doelen en targets.',
           ],
           why: ['Een naam bij de tak zegt wie er deze week naar kijkt. Zonder die naam blijft de boom een plaatje voor een slide.', 'Een ploeg beïnvloedt maar een stuk van het grote resultaat. Op haar eigen stuk kan ze zien of haar werk helpt.'],
           simpler: ['Denk aan een takenlijst op de koelkast. Staat er bij de vuilnisbak geen naam, dan denkt iedereen dat een ander hem buitenzet, en hij blijft staan.', 'Denk aan een voetbalelftal. “Word kampioen” zegt de keeper weinig over zijn training. “Laat minder ballen door” is iets van hem zelf.'],
@@ -280,26 +280,26 @@ export default {
       ],
       practice: [
         {
-          q: 'Welke van deze zijn teamcijfers uit een eigen tak, en geen plakje van het resultaat bovenaan? Kies alle juiste antwoorden.',
+          q: 'Een team wil cijfers over zijn eigen werk, niet gewoon een stukje van het bedrijfsdoel. Welke cijfers zijn dat? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Kosten van de fabriek 5% omlaag, op het teambord', 'Minuten ongeplande stops per dienst op de eigen lijn', 'Doorlooptijd 20% omlaag, voor de werkvoorbereiding', 'Aandeel klussen met vergunning en materiaal rond vóór de planning', 'Winstgroei van het bedrijf, voor de ploegen'],
           answers: ['Minuten ongeplande stops per dienst op de eigen lijn', 'Aandeel klussen met vergunning en materiaal rond vóór de planning'],
-          why: 'Stops op de eigen lijn en de eigen klussen rond krijgen zijn dingen die een team kan bewegen. Kosten, doorlooptijd en winst van het geheel zijn plakjes van het resultaat.',
+          why: 'Stops op de eigen lijn en de eigen klussen rond krijgen zijn dingen die een team kan bewegen. Kosten, doorlooptijd en winst van het geheel zijn gewoon het bedrijfsdoel, in stukjes verdeeld.',
         },
         {
-          q: 'De goede output van een perslijn zakt in sommige weken flink. Over acht weken stonden de uren op 80, het draaiaandeel tussen 58 en 76%, de snelheid op 200 stuks per draaiuur en het aandeel goed op 97 of 98%. Welke tak splits je op om de slechte weken te verklaren?',
-          options: ['De uren, want zonder beschikbare uren komt er niets van de lijn', 'Het draaiaandeel, want daar zit het verschil tussen de weken', 'De snelheid, want sneller draaien maakt een slechte week weer goed', 'Het aandeel goed, want slechte stuks zijn verspilde tijd'],
-          answer: 'Het draaiaandeel, want daar zit het verschil tussen de weken',
+          q: 'Goede output van een perslijn = uren × draaiaandeel × snelheid × aandeel goed. Acht weken lang waren er 80 uren. De lijn draaide 58 tot 76% daarvan, met 200 stuks per draaiuur en 97 of 98% goed. Waar zoek je de slechte weken?',
+          options: ['Bij de uren, want zonder beschikbare uren komt er niets van de lijn', 'Bij het draaiaandeel, want daar zit het verschil tussen de weken', 'Bij de snelheid, want sneller draaien maakt een slechte week weer goed', 'Bij het aandeel goed, want slechte stuks zijn verspilde tijd'],
+          answer: 'Bij het draaiaandeel, want daar zit het verschil tussen de weken',
           why: 'De andere drie staan bijna stil, dus zij maken een week niet goed of slecht. Ze doen er wel toe: een vaste tak die laag staat, kan een goede plek zijn om winst te zoeken. Dat is een andere vraag.',
         },
         {
-          q: 'Je hebt een eerste boom getekend. Zet de volgende stappen in de goede volgorde.',
+          q: 'Je hebt een boom getekend met bovenaan een resultaat en daaronder de eerste takken. Zet de volgende stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Haal per tak de cijfers van de afgelopen weken op', 'Zoek de tak met het grootste gat tot een realistisch niveau', 'Splits die tak verder op', 'Geef de onderste tak een eigenaar en een weekcijfer'],
-          why: 'Zonder cijfers weet je niet waar het gat zit, en pas na het splitsen weet je wat de onderste tak is die een eigenaar krijgt.',
+          items: ['Haal per tak de cijfers van de afgelopen weken op', 'Zoek de tak die het verst achterblijft bij wat haalbaar is', 'Splits die tak verder op', 'Geef de onderste tak een eigenaar en een weekcijfer'],
+          why: 'Zonder cijfers weet je niet welke tak achterblijft, en pas na het splitsen weet je wat de onderste tak is die een eigenaar krijgt.',
         },
         {
-          q: 'Een magazijn tekent twee bomen. De eerste gaat over de kosten per maand: lonen, huur en transport. De tweede gaat over de vraag waarom ervaren medewerkers vertrekken. Welke soort boom past bij welke vraag?',
+          q: 'Een magazijn tekent twee bomen: een over de maandkosten (lonen, huur, transport) en een over waarom ervaren mensen vertrekken. In een rekenboom tel of vermenigvuldig je de takken tot het getal erboven; in een logische boom zijn de takken redenen. Welke past waar?',
           options: ['Voor beide een rekenboom, zodat je van de takken weet hoeveel ze wegen', 'Voor beide een logische boom, omdat een formule er ook naast kan zitten', 'Kosten: een rekenboom, want posten tellen op. Vertrek: een logische boom', 'Kosten: een logische boom, want posten verschillen. Vertrek: een rekenboom'],
           answer: 'Kosten: een rekenboom, want posten tellen op. Vertrek: een logische boom',
           why: 'Lonen, huur en transport zijn samen echt de kosten. Voor vertrek kun je redenen noemen, maar er is geen som die van die redenen een aantal maakt. Een rekenboom zou daar preciezer lijken dan hij is.',
@@ -423,7 +423,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een kaart voor “onderhoud op tijd” noemt de naam, de formule, wat telt, de bron, de frequentie, de eigenaar en het doel. Een collega zegt dat hij klaar is. Welke velden ontbreken nog? Kies alle juiste antwoorden.',
+          q: 'Op een KPI-kaart leg je vast hoe een cijfer werkt. De kaart voor “onderhoud op tijd” noemt naam, formule, wat telt, bron, frequentie, eigenaar en doel. Wat ontbreekt nog? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Het besluit dat het cijfer ondersteunt', 'De grafiek van het afgelopen jaar', 'De actiegrens', 'De lijst van mensen die het cijfer lezen', 'Of hoger of lager beter is'],
           answers: ['Het besluit dat het cijfer ondersteunt', 'De actiegrens', 'Of hoger of lager beter is'],
@@ -551,16 +551,16 @@ export default {
       said: 'Wat je hoort in projecten: “Die pijl ziet er logisch uit. Heeft iemand ooit gecheckt of het hier ook klopt?”',
       recall: [
         {
-          q: 'Op de strategiekaart heeft één doel geen maatstaf op de scorecard. Wat zegt dat?',
-          options: ['Een weescijfer: verplaats het doel naar de maandrapportage', 'Nog niets: een doel krijgt pas een maatstaf als het rood wordt', 'Een gat: voeg er een maatstaf voor toe en spreek een eigenaar af', 'Een fout in de kaart: haal het doel eraf tot het een maatstaf heeft'],
+          q: 'Een strategiekaart tekent de doelen van een bedrijf; de scorecard zet bij elk doel een maatstaf, een cijfer. Eén doel op de kaart heeft geen maatstaf. Wat zegt dat?',
+          options: ['Het doel doet niet mee: verplaats het naar de maandrapportage', 'Nog niets: een doel krijgt pas een maatstaf als het rood wordt', 'Een gat: voeg er een maatstaf voor toe en spreek een eigenaar af', 'Een fout in de kaart: haal het doel eraf tot het een maatstaf heeft'],
           answer: 'Een gat: voeg er een maatstaf voor toe en spreek een eigenaar af',
           why: 'Een doel zonder maatstaf is een gat in het verhaal: niemand ziet of het beweegt. Weescijfers zijn het omgekeerde: maatstaven zonder doel.',
         },
         {
-          q: 'Op de strategiekaart van een bedrijf loopt een pijl van “meer training” naar “meer winst”. Dit jaar stegen ze allebei. “Zie je wel, de kaart klopt,” zegt de directeur. Welk bezwaar past bij de kritiek van onderzoeker Hanne Nørreklit?',
+          q: 'Een bedrijf tekende zijn strategie met een pijl van “meer training” naar “meer winst”. Dit jaar stegen ze allebei. “Zie je wel, de pijl klopt,” zegt de directeur. Wat is het sterkste bezwaar?',
           options: ['“Training hoort op zo’n kaart onder processen.”', '“Winst is geen goed cijfer om een strategie te volgen.”', '“Op zo’n kaart horen meer pijlen tussen de doelen.”', '“De winst kan ook door iets anders gestegen zijn.”'],
           answer: '“De winst kan ook door iets anders gestegen zijn.”',
-          why: 'Een pijl is een verwachting, geen bewijs. Misschien trok de markt aan. Ook kan training pas na een jaar effect hebben, en dan hoort deze winst er niet bij. Kijk dus wat er tussen die twee gebeurt: maakten de getrainde mensen echt minder fouten?',
+          why: 'Een pijl is een verwachting, geen bewijs, en samen stijgen kan toeval of de markt zijn. Onderzoeker Hanne Nørreklit had die kritiek op zulke kaarten. Kijk wat er tussen de twee gebeurt: maakten de getrainde mensen echt minder fouten?',
         },
         {
           q: 'Je verwachtte dat orders sneller klaar zouden zijn als je de drukste machine sneller ombouwt. Na zes maanden is het ombouwen een derde korter, maar orders duren nog even lang. Wat doe je eerst?',
@@ -584,7 +584,7 @@ export default {
           why: 'Loonkosten en omzet volgen uit hoe ze worden uitgerekend. Of training, snelheid of reactietijd het gewenste effect hebben, hangt van mensen en omstandigheden af en moet je toetsen.',
         },
         {
-          q: 'Je toetst de pijl van kortere omstellingen naar kortere doorlooptijd, met een verwachte vertraging van twee maanden. Koppel elk beeld aan de conclusie.',
+          q: 'Op een strategiekaart staat een pijl: kortere omsteltijden leiden tot kortere doorlooptijd, na ongeveer twee maanden. Je kijkt in de cijfers of dat klopt. Welke conclusie hoort bij elk beeld?',
           kind: 'match',
           pairs: [
             ['Omsteltijd daalt, doorlooptijd volgt na twee maanden', 'De pijl krijgt steun'],
@@ -592,10 +592,10 @@ export default {
             ['Omsteltijd blijft zoals hij was', 'De pijl is nog niet op de proef gesteld'],
             ['Doorlooptijd daalde al vóór de omsteltijd', 'Iets anders verklaart die daling'],
           ],
-          why: 'Een toets vraagt eerst een verandering aan het begin van de pijl, en daarna een effect in de verwachte volgorde. Komt het effect eerder, dan kan de pijl het niet hebben veroorzaakt.',
+          why: 'Een toets vraagt eerst een verandering aan het begin van de pijl, en daarna een effect in de verwachte volgorde. Daalde de doorlooptijd al eerder, dan kan de omsteltijd die daling niet hebben veroorzaakt.',
         },
         {
-          q: 'De HR-directeur van een metaalbedrijf eist een eigen vak op de strategiekaart, met het aantal gehouden functioneringsgesprekken. Geen ander vak leunt daarop. Wat is je beste antwoord?',
+          q: 'Een strategiekaart tekent doelen als vakken, met pijlen van oorzaak naar gevolg. De HR-directeur eist een eigen vak met “aantal gehouden functioneringsgesprekken”. Geen ander doel hangt daarvan af. Wat is je beste antwoord?',
           kind: 'best',
           options: [
             'Het vak toevoegen, zodat ook HR zich in de strategie herkent en blijft meedoen',
@@ -608,7 +608,7 @@ export default {
           why: 'De vraag naar het doel geeft HR een plek als die er is, met een cijfer dat iets zegt. Alleen verwijzen naar de rapportage klopt voor dit cijfer, maar laat liggen wat HR wel bijdraagt, en dat is pas het beste als er geen doel blijkt te zijn.',
         },
         {
-          q: 'Het managementteam van een metaalbedrijf kan dit halfjaar één pijl van zijn strategiekaart toetsen. Welke stel je voor?',
+          q: 'Op een strategiekaart is elke pijl een verwacht verband tussen twee doelen. Het managementteam van een metaalbedrijf kan dit halfjaar één pijl nakijken met cijfers. Welke stel je voor?',
           options: ['Lagere inkoopprijs naar meer marge: de cijfers liggen al klaar', 'Kortere levertijd naar meer orders: vorig jaar twee keer bevestigd', 'Training naar minder uitval: veel budget, nog door niemand nagekeken', 'Nieuwe kantine naar minder verloop: klein bedrag, nog niet nagekeken'],
           answer: 'Training naar minder uitval: veel budget, nog door niemand nagekeken',
           why: 'Aan deze pijl hangt veel geld en er is geen bewijs voor. De marge volgt uit de rekensom, de levertijd is al bevestigd, en bij de kantine staat er weinig op het spel.',

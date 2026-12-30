@@ -129,15 +129,15 @@ export default {
           why: 'Date, counting unit and part shipments change the number itself. The target and the person who explains it belong on the KPI card, but they do not change what is counted.',
         },
         {
-          q: 'Two departments report a different number for the same week. Put the steps in the right order.',
+          q: 'Two departments report a different “delivered on time” percentage for the same week. You want one agreed way of calculating. Put the steps in the right order.',
           kind: 'order',
           items: [
             'Ask both how they calculated it',
-            'Put their answers to the four questions side by side',
-            'Find the question they answer differently',
-            'Choose one answer together and write it down',
+            'Set their explanations side by side: what they count, how, when and from which source',
+            'Find in that overview the point where they do it differently',
+            'Choose one rule for that point together and write it down',
           ],
-          why: 'First you bring the rules to the table, then you find the difference, and only then do you choose. Choosing straight away means arguing about numbers instead of rules.',
+          why: 'First you bring the ways of calculating to the table, then you find the difference, and only then do you choose. Choosing straight away means arguing about outcomes instead of rules.',
         },
       ],
       situation: {
@@ -281,14 +281,14 @@ export default {
           why: 'A change costs the series, targets and trust, and is only justified if a decision gets better from it. Taste or habit is not that.',
         },
         {
-          q: 'You run the old and the new rule side by side for three months. The new number is about four points lower every week. What do you conclude?',
+          q: 'You change the rule by which a number is calculated. For three months you work it out both the old and the new way. The new outcome is about four points lower every week. What do you conclude?',
           options: ['The work is four points worse, because the difference does not go away', 'The new rule is unreliable, because it deviates from the old one', 'A fixed shift caused by the rule, so old and new can be translated', 'Three months is too little to say anything about the rule'],
           answer: 'A fixed shift caused by the rule, so old and new can be translated',
           why: 'A difference that is the same every week comes from the rule and not from the work. That lets you convert the target and the old series.',
         },
         {
           kind: 'best',
-          q: 'The raw times of the call and the restoration have been kept for three years. The director wants one long, comparable series for the annual report. What is the best approach?',
+          q: 'You have changed the rule for when a power outage counts as “restored”. The times of the call and the restoration have been kept for three years. The director wants one comparable series in the annual report. What is the best approach?',
           options: ['Restate the three years with the new rule and say so', 'Start a new series and close the old one with a dated note', 'Show old and new numbers as one continuous line', 'Show the new numbers and leave the gap unexplained'],
           answer: 'Restate the three years with the new rule and say so',
           close: 'Start a new series and close the old one with a dated note',
@@ -325,7 +325,7 @@ export default {
           why: 'A good reason is that the number misleads a decision. Taste, a new default of the system and a green number are not reasons in themselves.',
         },
         {
-          q: 'Match each situation to the approach that fits.',
+          q: 'You are going to change the rule by which a number is calculated, and there is already a series of outcomes and a target. What do you do in each situation?',
           kind: 'match',
           pairs: [
             ['The raw times were kept', 'Restate the history with the new rule'],
@@ -336,11 +336,11 @@ export default {
           why: 'What you still have and what you want decides the way: restating needs raw data, a new series fits when data is missing, side by side fits uncertainty, and running both fits a target in progress.',
         },
         {
-          q: 'A new system goes live. Put the steps for one KPI in the right order.',
+          q: 'A company starts using a new system. How a number is calculated is written on its KPI card, but the system may calculate differently. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'Calculate the KPI over the same weeks in the old and the new system',
-            'Put the difference next to the KPI card',
+            'Calculate the number over the same weeks in the old and the new system',
+            'Put the difference you find next to the KPI card',
             'Let the owner choose: adjust the card or the system',
             'Put a note on the chart at the start date',
           ],
@@ -481,20 +481,20 @@ export default {
       said: 'What you hear in projects: “Which number is the right one now? The one in the management report or the one in our own dashboard?”',
       recall: [
         {
-          q: 'An entry in a KPI dictionary holds something extra compared with the KPI card of a team. What is it?', hint: 'Think of what you need when a definition changes later.',
+          q: 'A KPI card records for a team how a number is measured. A company collects those definitions in a KPI dictionary. What extra does the dictionary hold for each number?', hint: 'Think of what you need when a definition changes later.',
           options: ['A target for next year and an action limit for the number', 'A version number, the effective date and what changed', 'A chart of the last five years with the trend', 'The names of the people who look at the number'],
           answer: 'A version number, the effective date and what changed',
           why: 'The dictionary is the card with a history. Target and action limit are already on the card, and a chart or a list of viewers does not belong there.',
         },
         {
           q: 'Why is it risky if the owner of a number can also change the definition alone, without a second look?',
-          options: ['A bad figure can be fixed with a softer rule, not better work', 'The owner does not know the rule well enough to write it down', 'The dictionary fills up because owners add new numbers too often', 'The owner is not allowed to see the data in the system'],
-          answer: 'A bad figure can be fixed with a softer rule, not better work',
+          options: ['A disappointing number can then be fixed with a softer rule instead of with better work', 'The owner does not know the rule well enough to write it down', 'The dictionary fills up because owners add new numbers too often', 'The owner is not allowed to see the data in the system'],
+          answer: 'A disappointing number can then be fixed with a softer rule instead of with better work',
           why: 'Someone who gains from the outcome should not be able to change the rule alone. That the owner does not know the rule or lacks access is not the problem here.',
         },
         {
           kind: 'best',
-          q: 'Plant 2 measures delivery reliability against the first confirmed date and wants to keep it that way. The group reports against the requested date. What is your best advice?',
+          q: 'Of the three plants, plant 2 measures delivery reliability against the first confirmed date and wants to keep it that way. The group reports against the date the customer asked for. What is your best advice?',
           options: ['Give the plant’s number a name of its own and refer to the group number in the dictionary', 'Let the plant’s number keep the same name, with a footnote in the group report about its other rule', 'Take the rule of the plant with the highest number as the group rule', 'Have the plant replace its rule with the average of the other two'],
           answer: 'Give the plant’s number a name of its own and refer to the group number in the dictionary',
           close: 'Let the plant’s number keep the same name, with a footnote in the group report about its other rule',
@@ -507,15 +507,15 @@ export default {
           why: 'If the calculation sits in one place, the reports cannot drift apart. A note or a merge leaves the three formulas in place, and an average adds a fourth.',
         },
         {
-          q: 'A number for senior management has a definition, a source, a version and an owner. What is still missing from the check?',
-          options: ['A second number that measures the same thing, as confirmation', 'A chart with the scores of the three plants', 'One sentence about what the number hides', 'An approval from the group controller'],
+          q: 'Management is going to decide on a number. You have checked its definition, source, version and owner. What do you add, so that management does not read too much into the number?',
+          options: ['A second number that measures the same thing', 'A chart with the scores of the three plants', 'One sentence about what the number hides', 'An approval from the group controller'],
           answer: 'One sentence about what the number hides',
-          why: 'The fifth check is what a director could read wrongly. A second number, a plant chart or a signature does not replace it.',
+          why: 'A number always leaves something unseen, for example a few large orders that are far too late. One sentence about that prevents a wrong conclusion. A second number, a plant chart or a signature does not.',
         },
       ],
       practice: [
         {
-          q: 'Match each finding to the check for senior management that it concerns.',
+          q: 'Before a number goes to senior management, you look at its source, owner, version and what the number hides. Under which of those four does each finding belong?',
           kind: 'match',
           pairs: [
             ['The data was last updated three weeks ago', 'Source'],
@@ -526,7 +526,7 @@ export default {
           why: 'Old data is a matter of the source, unknown management of the owner, an unmarked change of the version, and outliers that disappear in the average belong to what the number hides.',
         },
         {
-          q: 'Which agreements belong to a group definition with local variants? Pick all that apply.',
+          q: 'A group records how all its plants count a number, but a plant may have a variant of its own. Which agreements go with that? Pick all that apply.',
           kind: 'all',
           options: [
             'The same name means the same definition',
@@ -545,9 +545,9 @@ export default {
           kind: 'order',
           items: [
             'A proposal names the decision that goes wrong',
-            'The owner of the definition measures old and new side by side',
-            'The users of the number are warned',
-            'The dictionary gets a new version with an effective date',
+            'The owner of the definition measures the proposed rule next to the old one',
+            'The users hear how big the difference is and from when the rule applies',
+            'The announced version goes into the dictionary with its effective date',
           ],
           why: 'First the reason, then measuring the effect, then warning the users, and only then letting the new version start. That way the jump is explained before anyone sees it.',
         },
@@ -578,7 +578,7 @@ export default {
       terms: [
         { term: 'KPI dictionary', def: 'One place where every shared number is written down with its definition and version; the KPI card with a history.' },
         { term: 'Owner of the definition', def: 'The person who manages what a number means and has no stake in a nicer number.' },
-        { term: 'Local variant', def: 'A plant’s own rule alongside the group definition, with a name of its own and an entry of its own in the dictionary.' },
+        { term: 'Local variant', def: 'A rule of a plant next to the group definition, with a name of its own and an entry of its own in the dictionary.' },
         { term: 'What it hides', def: 'One sentence with a number for senior management about what that number does not show, such as outliers in an average.' },
       ],
     },

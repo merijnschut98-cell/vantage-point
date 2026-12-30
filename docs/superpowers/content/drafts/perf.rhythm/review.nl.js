@@ -22,6 +22,7 @@ export default {
       parts: [
         {
           id: 'speeds',
+          model: { id: 'perf.rhythm.decidemonth.speeds', after: 0 },
           title: 'Sneller en langzamer',
           teach: [
             'Een dagstart en een weekoverleg zijn snel: ze gaan over wat vandaag of deze week moet gebeuren.\n\nSommige vragen kun je zo niet beantwoorden. Is de onderhoudsploeg al maanden te klein? Lopen de opleveringen langzaam terug? Dat zie je alleen aan de trend: de richting van een cijfer over meerdere maanden.',
@@ -62,6 +63,7 @@ export default {
         },
         {
           id: 'example',
+          model: { id: 'perf.rhythm.decidemonth.example', after: 'example' },
           title: 'Een voorbeeld',
           example: {
             kind: 'worked',
@@ -84,7 +86,7 @@ export default {
           why: 'De maandreview is er voor de trend over maanden en voor keuzes die een ploeg niet zelf kan maken. Netter opschrijven, een rapport of gemiste dagen nalopen is daar niet het doel van.',
         },
         {
-          q: 'Een rij met opleveringen: mei 23 bij een plan van 20, groen. Jaar tot en met mei: 91 bij een plan van 100, rood. Wat zeg je?',
+          q: 'In de maandreview, het maandelijkse overleg over de cijfers, gaat het over opleveringen. In mei waren het er 23 bij een plan van 20 (groen). Van januari tot en met mei zijn het er 91, bij een plan van 100 (rood). Wat zeg je?',
           options: [
             '“Mei is groen, dus de achterstand van eerder dit jaar is ingelopen.”',
             '“Mei was goed, maar over het jaar staan we negen opleveringen achter.”',
@@ -96,7 +98,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elk stukje van een bowlingkaart aan wat het je vertelt.',
+          q: 'Een fabriek gebruikt in haar maandoverleg een tabel met maanden, de bowlingkaart. Koppel elk stukje daarvan aan wat het je vertelt.',
           pairs: [
             ['Een hele rij', 'Hoe het met één doel gaat, maand na maand'],
             ['Plan in juni', 'Wat we in die maand wilden halen'],
@@ -107,13 +109,13 @@ export default {
         },
         {
           kind: 'all',
-          q: 'De rij van het onderhoud loopt door. Mei: 45 klussen, plan 40. Tot en met mei: 201 gedaan, 200 gepland. Wat klopt? Kies alle juiste antwoorden.',
+          q: 'In de maandreview gaat het over het aantal onderhoudsklussen. Maart en april waren rood. In mei: 45 gedaan, plan 40. Van januari tot en met mei: 201 gedaan, 200 gepland. Wat klopt? Kies alle juiste antwoorden.',
           options: [
             'Ook maart en april zijn nu groen geworden',
             'Mei haalt het plan voor de maand',
             'Het jaar blijft nu tot en met december groen',
             'Over het jaar ligt de ploeg één klus voor',
-            'De rode maanden hoeven niet meer op de kaart te staan',
+            'De rode maanden hoeven niet meer op het overzicht te staan',
           ],
           answers: ['Mei haalt het plan voor de maand', 'Over het jaar ligt de ploeg één klus voor'],
           why: 'Een goede mei maakt maart en april niet achteraf groen en zegt niets over later. Wel is het jaar nu 201 tegenover 200.',
@@ -122,7 +124,7 @@ export default {
       practice: [
         {
           kind: 'best',
-          q: 'In de maandreview leest iemand voor: “Aanvragen afgehandeld, april, rood.” Wat is de beste vraag om de rij compleet te krijgen?',
+          q: 'In de maandreview, het maandelijkse overleg over de cijfers, leest iemand voor: “Aanvragen afgehandeld, april, rood.” Welke vraag is de beste om het beeld compleet te krijgen?',
           options: [
             '“Welke medewerker deed in april de minste aanvragen?”',
             '“Hoeveel aanvragen waren het in april van vorig jaar?”',
@@ -131,7 +133,7 @@ export default {
           ],
           answer: '“Wat was het plan, en hoe staan we sinds januari?”',
           close: '“Hoeveel aanvragen waren het in april van vorig jaar?”',
-          why: 'Zonder plan en jaar tot nu toe weet je niet hoe ver het afwijkt. Vorig jaar kan later helpen, maar hoort niet bij deze rij. Een naam zoeken helpt niet.',
+          why: 'Zonder plan en jaar tot nu toe weet je niet hoe ver het afwijkt. Vorig jaar kan later helpen, maar dat heb je nu niet als eerste nodig. Een naam zoeken helpt niet.',
         },
         {
           kind: 'all',
@@ -184,6 +186,7 @@ export default {
       parts: [
         {
           id: 'chart',
+          model: { id: 'perf.rhythm.monthly.chart', after: 1 },
           title: 'De bowlingkaart kort',
           teach: [
             'Het maandelijks prestatieoverleg, ook maandreview, is waar de plantmanager en zijn afdelingshoofden kijken naar de trage cijfers en de doorbraakdoelen, vaak in 60 tot 90 minuten. Het gaat over trends en over besluiten over mensen en geld, niet over de dag van gisteren.\n\nIn hoshin kanri is dit de maandelijkse check op elk doel (les “Hoshin kanri en catchball”).',
@@ -195,6 +198,7 @@ export default {
         },
         {
           id: 'exceptions',
+          model: { id: 'perf.rhythm.monthly.exceptions', after: 1 },
           title: 'Alleen de uitzonderingen',
           teach: [
             'Sturen op uitzonderingen (management by exception) betekent: bespreek de rode regels, plus groene regels die te mooi lijken om waar te zijn. Sla de rest over.',
@@ -206,6 +210,7 @@ export default {
         },
         {
           id: 'signal',
+          model: { id: 'perf.rhythm.monthly.signal', after: 1 },
           title: 'Eerst: is er een signaal?',
           teach: [
             'Een ernstig voorval, zoals een veiligheidsincident, wordt altijd uitgezocht, rood of niet. Dat wacht niet op dit overleg.\n\nVraag bij elke andere rode regel:\n1. Is de actiegrens overschreden? Doe wat is afgesproken.\n2. Zo niet: is er een grafiek met grenzen en zo’n tien punten? Nee: “nog te vroeg om te zeggen”, met wie de grafiek regelt en wanneer je weer kijkt.\n3. Is er een signaal? Ja: controleer eerst de telling, zoek dan de oorzaak. Nee: “binnen de gewone schommeling”.\n\nNiveau niet goed genoeg, signaal of niet: verbeterproject.',
@@ -223,6 +228,7 @@ export default {
         },
         {
           id: 'counter',
+          model: { id: 'perf.rhythm.monthly.counter', after: 1 },
           title: 'De tegenmaatregel op één pagina',
           teach: [
             'Voor een rode regel die actie vraagt brengt de eigenaar een tegenmaatregel (countermeasure) op één pagina: het gat, de oorzaak voor zover bekend, de actie, de eigenaar, de datum en het verwachte resultaat. Sommige fabrieken gebruiken een A3, één vel A3-papier.\n\nAndere rode regels krijgen een korte notitie.',
@@ -267,9 +273,9 @@ export default {
           why: 'Zo gaat je tijd naar de regels waar je iets aan kunt doen. Kijk ook naar groen dat te mooi lijkt, want misschien telt iemand anders of meldt hij iets niet. Bespreek je alle twintig regels, dan heb je er ruim twee minuten voor en los je niets op.',
         },
         {
-          q: 'In het maandoverleg duikt een probleem op dat de hele maand in geen enkel dag- of weekoverleg is genoemd. Wat zegt dat?',
-          options: ['Het maandoverleg doet zijn werk door problemen te vinden', 'Het probleem was te klein voor de dagelijkse overleggen', 'Het escaleren tussen de dagoverleggen werkt niet', 'De plantmanager moet deze KPI iedere week bekijken'],
-          answer: 'Het escaleren tussen de dagoverleggen werkt niet',
+          q: 'In het maandoverleg komt een probleem boven dat de hele maand in geen enkel dag- of weekoverleg is genoemd. Wat zegt dat?',
+          options: ['Het maandoverleg doet zijn werk door problemen te vinden', 'Het probleem was te klein voor de dagelijkse overleggen', 'Het doorgeven van problemen naar boven werkt niet', 'De plantmanager moet dit cijfer voortaan iedere week bekijken'],
+          answer: 'Het doorgeven van problemen naar boven werkt niet',
           why: 'Een ploeg die iets niet zelf kan oplossen, hoort dat dezelfde dag nog door te geven aan wie dat wel kan. Dat doorgeven heet escaleren. Hoor je het pas na een maand, dan heeft iemand het gezien en niet gemeld, of gemeld en niets teruggehoord. Zoek uit waar het bleef liggen.',
         },
         {
@@ -280,7 +286,7 @@ export default {
           why: 'Je weet wat er verandert, wie het doet en wanneer het klaar is, dus je kunt nagaan of er daarna minder wordt weggegooid. Volgen, opnieuw bespreken en bewust maken klinken actief, maar aan de lijn verandert er niets door.',
         },
         {
-          q: 'Het is mei. Levering op tijd was in april voor het eerst dit jaar rood. De eigenaar heeft vier maandcijfers en vraagt wat hij nog mee moet nemen. Wat zeg je?',
+          q: 'Levering op tijd was in april voor het eerst dit jaar rood. De eigenaar van dit cijfer heeft vier maandcijfers. Hij wil in de maandreview kunnen zeggen of april iets bijzonders is, en vraagt wat hij nog meeneemt. Wat zeg je?',
           options: [
             '“De oorzaak van april, met een actie en een datum erbij.”',
             '“Het cijfer van april vorig jaar, om het mee te vergelijken.”',
@@ -288,17 +294,17 @@ export default {
             '“De weekcijfers van het afgelopen half jaar, op volgorde.”',
           ],
           answer: '“De weekcijfers van het afgelopen half jaar, op volgorde.”',
-          why: 'Aan vier maandpunten zie je niet of er iets veranderd is, aan een half jaar weken wel. April vorig jaar is ook maar één punt. En een oorzaak zoek je pas als er een signaal is.',
+          why: 'Aan vier maandpunten zie je niet of er iets veranderd is, aan een half jaar weken wel. April vorig jaar is ook maar één punt. En een oorzaak zoek je pas als je ziet dat er echt iets veranderd is.',
         },
       ],
       practice: [
         {
           kind: 'best',
-          q: 'De regel klachten is ineens diep groen: ongeveer 20 per maand werden er 2, en niemand weet waardoor. Wat is het beste om te doen?',
+          q: 'Op een overzicht met maandcijfers staan de klachten ineens ver in het groen: van ongeveer 20 per maand naar 2, en niemand weet waardoor. Wat is het beste om te doen?',
           options: [
             'Het team complimenteren en zijn werkwijze naar andere teams brengen',
             'Eerst nagaan of klachten nog op dezelfde manier en volledig geteld worden',
-            'De regel overslaan, want aan groen besteed je geen overlegtijd',
+            'Dit cijfer overslaan, want aan groen besteed je geen overlegtijd',
             'Het doel direct verlagen naar 2 klachten per maand, nu dat kan',
           ],
           answer: 'Eerst nagaan of klachten nog op dezelfde manier en volledig geteld worden',
@@ -306,10 +312,10 @@ export default {
           why: 'Zo’n sprong zonder verklaring kan een telfout zijn. Complimenten en overnemen kunnen later, als blijkt dat de daling echt is. Overslaan of het doel verlagen bouwt op een getal dat je nog niet vertrouwt.',
         },
         {
-          q: 'De regel doorlooptijd is al het hele jaar rood. Op de weekgrafiek met grenzen is geen signaal te zien. De eigenaar zegt: “Geen signaal, dus noteren en door.” Wat antwoord je?',
+          q: 'De doorlooptijd (hoe lang een klus van begin tot eind duurt) haalt al het hele jaar het plan niet. De weekgrafiek met grenzen toont geen signaal van verandering. De eigenaar zegt: “Geen signaal, dus noteren en door.” Wat antwoord je?',
           options: [
             '“Dan zoeken we nu uit waarom juist de laatste maand rood was.”',
-            '“Akkoord, zonder signaal hoeft er met deze regel niets te gebeuren.”',
+            '“Akkoord, zonder signaal hoeft er met dit cijfer niets te gebeuren.”',
             '“Klopt voor deze maand. Wie trekt een project om het niveau te verbeteren?”',
             '“Laat de grenzen opnieuw berekenen, dan komt het signaal er wel uit.”',
           ],
@@ -318,15 +324,15 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een pagina bij een rode regel zegt: “Uitval 3,4% tegen 3,0%. Oorzaak onbekend. Actie: matrijzen nakijken. Klaar: zo snel mogelijk.” Wat ontbreekt er? Kies alle juiste antwoorden.',
+          q: 'Bij een cijfer dat in de maandreview rood staat, ligt een korte pagina: “Uitval 3,4% tegen plan 3,0%. Oorzaak onbekend. Actie: matrijzen nakijken. Klaar: zo snel mogelijk.” Wat ontbreekt er? Kies alle juiste antwoorden.',
           options: ['Het verschil met het plan in cijfers', 'Een eigenaar die de actie doet', 'Een grafiek van de dagen in de maand', 'Een echte datum voor de actie', 'Het resultaat dat je ervan verwacht'],
           answers: ['Een eigenaar die de actie doet', 'Een echte datum voor de actie', 'Het resultaat dat je ervan verwacht'],
           why: 'Het gat staat er al: 3,4% tegen 3,0%. “Zo snel mogelijk” is geen datum, en niemand staat genoemd. Een dagelijkse grafiek is niet nodig op deze pagina.',
         },
         {
           kind: 'order',
-          q: 'Zet de stappen rond een maandreview in de goede volgorde.',
-          items: ['De eigenaars vullen hun regels en pagina’s in', 'Alles gaat twee dagen voor het overleg de deur uit', 'Iedereen leest wat er is gestuurd', 'In het overleg valt het besluit', 'De volgende maand kijk je die afspraken als eerste na'],
+          q: 'Voor de maandreview, het maandelijkse overleg over de cijfers, leveren mensen hun stukken aan. Zet de stappen in de goede volgorde.',
+          items: ['Wie over een cijfer gaat, vult het in met een korte toelichting', 'Die toelichtingen gaan twee dagen voor het overleg rond', 'Iedereen leest wat is rondgestuurd', 'Daarna valt in het overleg het besluit', 'Een maand later kijk je eerst of dat besluit is uitgevoerd'],
           why: 'Eerst vullen, dan sturen en lezen, pas daarna besluiten. Een afspraak die je niet als eerste terugziet, verdwijnt.',
         },
       ],
@@ -367,23 +373,24 @@ export default {
       title: 'Bijsturen halverwege het jaar',
       pre: [
         {
-          q: 'Het is juni en een jaardoel lijkt niet meer haalbaar. Welke reactie kost op den duur het meest?',
+          q: 'Het is juni en een jaardoel lijkt niet meer haalbaar. Welke reactie doet op den duur de meeste schade?',
           options: [
             'Hardop zeggen dat de verwachting nu lager uitvalt dan het doel',
             'Een tweede maatregel proberen naast de eerste die niet genoeg doet',
             'Vragen of er mensen van ander werk tijdelijk bij kunnen komen',
-            'Het doel stilletjes bijstellen, zodat de kaart weer groen kleurt',
+            'Het doel stilletjes bijstellen, zodat het overzicht weer groen kleurt',
           ],
-          answer: 'Het doel stilletjes bijstellen, zodat de kaart weer groen kleurt',
+          answer: 'Het doel stilletjes bijstellen, zodat het overzicht weer groen kleurt',
           why: 'Wie later ontdekt dat het doel ongemerkt is verschoven, gelooft de volgende cijfers ook niet meer. De andere drie zijn zichtbare keuzes waar je over kunt praten.',
         },
       ],
       parts: [
         {
           id: 'ways',
+          model: { id: 'perf.rhythm.adjust.ways', after: 1 },
           title: 'Vier wegen',
           teach: [
-            'Juni. Een netbeheerder wil dit jaar 1200 nieuwe aansluitingen opleveren. Er zijn er 460. In dit tempo halen ze het niet.\n\nDan zijn er vier wegen: anders werken (een andere tegenmaatregel), mensen of geld verschuiven, openlijk zeggen dat je minder verwacht, of het doel veranderen.',
+            'Juni. Een netbeheerder wil dit jaar 1200 nieuwe aansluitingen opleveren. Er zijn er 470. In dit tempo halen ze het niet.\n\nDan zijn er vier wegen: anders werken (een andere tegenmaatregel), mensen of geld verschuiven, openlijk zeggen dat je minder verwacht, of het doel veranderen.',
             'Die vier kunnen samen: anders werken, een ploeg erbij en toch zeggen dat je minder verwacht. Niets doen en hopen op het najaar is geen vijfde weg: dan valt het besluit pas in december, als er niets meer te kiezen is.',
           ],
           why: ['Met vier benoemde wegen kiest iemand bewust, in plaats van te hopen.', 'In juni kun je nog iets veranderen. Hoe later je kiest, hoe minder maanden een maatregel nog heeft om iets te doen.'],
@@ -404,6 +411,7 @@ export default {
         },
         {
           id: 'change',
+          model: { id: 'perf.rhythm.adjust.change', after: 0 },
           title: 'Wanneer het doel wél mag',
           teach: [
             'Een doel mag veranderen als iets waar het op rustte niet meer klopt: een nieuwe regel van de gemeente, een grote klant die vertrekt, een leverancier die omvalt. Niet omdat het zwaar is.\n\nSpreek af dat alleen wie het doel stelde, of wie er nu over gaat, het wijzigt. Dat is een werkwijze uit de praktijk. Het gebeurt openlijk: het oude getal blijft zichtbaar, met het nieuwe ernaast, de reden en de datum. Stil bijstellen is de dure weg.',
@@ -415,6 +423,7 @@ export default {
         },
         {
           id: 'shift',
+          model: { id: 'perf.rhythm.adjust.shift', after: 0 },
           title: 'Mensen of geld verschuiven',
           teach: [
             'Een verschuiving haalt ergens iets weg. Neem bij elk voorstel drie dingen mee: wat het naar schatting oplevert, wat daardoor blijft liggen en tot wanneer, en wie over die mensen of dat geld gaat.\n\nIn het voorbeeld: een extra ploeg van onderhoud vanaf augustus geeft ongeveer 100 aansluitingen erbij, dus 1040 in plaats van 940. Onderhoud dat die ploeg zou doen, schuift op. Het doel van 1200 blijft buiten bereik.\n\nVeiligheidskeuringen gaan gewoon door. Vraag het hoofd onderhoud welke dat zijn.',
@@ -444,9 +453,9 @@ export default {
       recall: [
         {
           kind: 'match',
-          q: 'Een magazijn loopt achter op zijn jaardoel. Koppel elke zin aan de weg die iemand kiest.',
+          q: 'Een magazijn loopt achter op zijn jaardoel. Koppel elke zin aan wat de spreker daarmee doet.',
           pairs: [
-            ['“We leggen de snellopers voortaan vooraan.”', 'Een andere tegenmaatregel'],
+            ['“We leggen de best verkochte artikelen voortaan vooraan.”', 'Het werk anders aanpakken'],
             ['“Twee mensen van inkoop helpen tot oktober mee.”', 'Mensen of geld verschuiven'],
             ['“Reken op 430, niet op de 500 die we willen.”', 'Openlijk minder verwachten'],
             ['“De directie heeft van 500 nu 430 gemaakt.”', 'Het doel veranderen'],
@@ -466,7 +475,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Een netbeheerder kijkt in juli naar zijn jaardoel. In welk geval is wijzigen van het doel het beste te verdedigen?',
+          q: 'Een netbeheerder heeft een doel voor hoeveel huizen hij dit jaar op het stroomnet zet. In juli kijkt hij of dat doel nog klopt. In welk geval is wijzigen van het doel het beste te verdedigen?',
           options: [
             'Het eerste halfjaar liep veel slechter dan iedereen had gedacht',
             'Het verdeelstation voor 400 aansluitingen is pas een jaar later klaar',
@@ -479,7 +488,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Je stelt voor een onderhoudsploeg tijdelijk op aansluitingen te zetten. Wat zet je in het voorstel? Kies alle juiste antwoorden.',
+          q: 'Een netbeheerder loopt achter met nieuwe aansluitingen. Je stelt voor dat een onderhoudsploeg tijdelijk helpt aansluiten. Wat zet je in je voorstel? Kies alle juiste antwoorden.',
           options: [
             'De zekerheid dat het jaardoel hiermee gehaald wordt',
             'Welk onderhoud daardoor blijft liggen, en tot wanneer',
@@ -492,14 +501,14 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Zet de zinnen voor een juni-gesprek in de goede volgorde.',
+          q: 'Je bespreekt in juni een jaardoel van 120 opleveringen met degene die het stelde. Zet de zinnen van dat gesprek in de goede volgorde.',
           items: ['“Tot en met juni zijn het er 40, in dit tempo komen we op 80.”', '“Een extra medewerker en een andere werkwijze brengen ons op ongeveer 95.”', '“Dan ontbreken er nog 25 om aan 120 te komen.”', '“Jij stelde de 120: blijft die staan, met 95 als verwachting?”'],
           why: 'Eerst waar je staat en heen gaat, dan wat bijsturen oplevert, dan wat overblijft, en tot slot de keuze bij wie het doel stelde.',
         },
       ],
       practice: [
         {
-          q: 'Op de maandpagina staat ineens een jaardoel van 1000 in plaats van 1200, zonder toelichting. Wat doe je?',
+          q: 'Je maakt bij een klant elke maand een pagina met de cijfers. Daarop staat ineens een jaardoel van 1000 in plaats van 1200, zonder toelichting. Wat doe je?',
           options: [
             'Het nieuwe getal overnemen, want de pagina is van de klant',
             'Zelf het oude doel terugzetten voor iemand anders het ziet',
@@ -507,7 +516,7 @@ export default {
             'Met je projectleider navragen wie dit koos, en beide getallen tonen',
           ],
           answer: 'Met je projectleider navragen wie dit koos, en beide getallen tonen',
-          why: 'Een doel dat stil verschuift, maakt de cijfers ongeloofwaardig. Overnemen of zelf terugzetten houdt dat in stand, en wachten tot de zaal maakt er een verwijt van.',
+          why: 'Een doel dat stil verschuift, maakt de cijfers ongeloofwaardig. Overnemen of zelf terugzetten houdt dat in stand, en het pas in de kwartaalreview noemen, met iedereen erbij, maakt er een verwijt van.',
         },
         {
           kind: 'match',
@@ -544,14 +553,14 @@ export default {
       title: 'De kwartaalreview',
       pre: [
         {
-          q: 'De maandreviews lopen goed. Wat voegt een kwartaalreview daaraan vooral toe?',
+          q: 'De plantmanager bekijkt de cijfers al elke maand in een maandreview, en dat gaat goed. Wat voegt een kwartaalreview daar vooral aan toe?',
           options: [
-            'De besluiten van toen nalopen en kiezen wat doorgaat en wat stopt',
+            'Eerdere besluiten nalopen en kiezen wat doorgaat en wat stopt',
             'De drie maanden optellen, zodat het management minder pagina’s hoeft te lezen',
             'De rode cijfers van het kwartaal nog eens laten verklaren door de eigenaar',
             'De doelen voor volgend jaar alvast per afdeling vaststellen en verdelen',
           ],
-          answer: 'De besluiten van toen nalopen en kiezen wat doorgaat en wat stopt',
+          answer: 'Eerdere besluiten nalopen en kiezen wat doorgaat en wat stopt',
           why: 'Cijfers volg je al per maand. Drie maanden later kun je zien of een besluit deed wat je ervan verwachtte, en daaruit leren.',
         },
       ],
@@ -592,6 +601,7 @@ export default {
         },
         {
           id: 'again',
+          model: { id: 'perf.rhythm.quarter.again', after: 0 },
           title: 'Zouden we het weer doen?',
           teach: [
             'Per besluit vraagt het management: zouden we dit weer zo besluiten, met wat we toen wisten? De antwoorden: ja, nee, ja maar anders, of nog niet te zeggen, met een datum.\n\nEen goed besluit kan slecht aflopen. Meer daarover in Spreiding en besluiten (Beslissen onder druk).',
@@ -631,10 +641,10 @@ export default {
       said: 'Wat je hoort in projecten: “Met wat we toen wisten, zouden we het weer doen?”',
       recall: [
         {
-          q: 'Het kwartaal loopt af. De plantmanager vraagt wat jij voorbereidt. Wat is het nuttigst?',
+          q: 'Het kwartaal loopt af en er komt een kwartaalreview met de plantmanager. Hij vraagt wat jij daarvoor voorbereidt. Wat is het nuttigst?',
           options: [
             'De maandpagina’s van het kwartaal achter elkaar in één bundel',
-            'Per rode regel van het kwartaal een nieuwe tegenmaatregel om te kiezen',
+            'Per rood cijfer van het kwartaal een nieuwe maatregel om te kiezen',
             'Een lijst met besluiten die jij zelf voor het volgende kwartaal aanraadt',
             'De besluiten van vorig kwartaal, met wat verwacht werd en wat uitkwam',
           ],
@@ -643,7 +653,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Je vult de regel over het besluit voor een tweede ploeg. Welke aantekeningen horen erin? Kies alle juiste antwoorden.',
+          q: 'Het management besloot tot een extra ploeg. Jij houdt voor de kwartaalreview een lijst bij van zulke besluiten en hoe ze uitpakken. Welke aantekeningen zet je bij dit besluit? Kies alle juiste antwoorden.',
           options: [
             '“Besloten op 3 april door de plantmanager.”',
             '“Toen bekend: orders boven capaciteit tot en met juni.”',
@@ -653,7 +663,7 @@ export default {
             '“Zelf had ik die tweede ploeg liever niet gezien.”',
           ],
           answers: ['“Besloten op 3 april door de plantmanager.”', '“Toen bekend: orders boven capaciteit tot en met juni.”', '“Verwacht: achterstand weg vóór 1 juni.”', '“Tot nu toe: achterstand gehalveerd, stand 30 juni.”'],
-          why: 'De regel houdt vast wat besloten is, wat bekend was, wat verwacht werd en wat tot nu toe zichtbaar is. Een oordeel achteraf of jouw voorkeur hoort er niet in.',
+          why: 'Zo’n lijst houdt vast wat besloten is, wat bekend was, wat verwacht werd en wat tot nu toe zichtbaar is. Een oordeel achteraf of jouw voorkeur hoort er niet in.',
         },
         {
           kind: 'match',
@@ -692,7 +702,7 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Koppel elke aantekening aan het vakje waarin ze hoort.',
+          q: 'Een team houdt van elk groot besluit vier vakjes bij, zodat het later kan terugkijken. Koppel elke aantekening aan het vakje waarin ze hoort.',
           pairs: [
             ['“Planner extra bij aanvragen, vanaf 1 mei”', 'Besluit'],
             ['“Aanvragen lagen drie weken te wachten”', 'Toen bekend'],
@@ -702,19 +712,19 @@ export default {
           why: 'Wat je toen wist staat los van wat je verwachtte, en wat eruit kwam is een stand met een datum.',
         },
         {
-          q: 'In de kwartaalreview zegt het management over een besluit: “Dat is nog niet te zeggen.” Wat vraag je dan?',
+          q: 'In de kwartaalreview loopt het management eerdere besluiten na. Over één besluit zegt iemand: “Of dat goed was, is nog niet te zeggen.” Wat vraag je dan?',
           options: [
             '“Zullen we het als goed besluit noteren tot het tegendeel blijkt?”',
             '“Op welke datum kijken we weer, en wat willen we dan zien?”',
-            '“Kun je toch ja of nee zeggen, dan kan de regel van de lijst?”',
-            '“Zal ik de regel weghalen, zodat de lijst kort en leesbaar blijft?”',
+            '“Kun je toch ja of nee zeggen, dan kan het besluit van de lijst?”',
+            '“Zal ik het besluit weghalen, zodat de lijst kort en leesbaar blijft?”',
           ],
           answer: '“Op welke datum kijken we weer, en wat willen we dan zien?”',
           why: '“Nog niet te zeggen” mag, maar met een datum. Zonder datum komt het besluit nooit meer terug, en een ja of nee zonder bewijs is gokken.',
         },
         {
           kind: 'all',
-          q: 'Welke punten zet je onder “wat stopt” op tafel? Kies alle juiste antwoorden.',
+          q: 'In de kwartaalreview beslist het management ook waarmee het stopt. Wat zet je daarvoor op tafel? Kies alle juiste antwoorden.',
           options: [
             'Een maatregel die na een half jaar niet brengt wat verwacht werd',
             'Een maatregel die werkt, maar waar de manager op uitgekeken is',

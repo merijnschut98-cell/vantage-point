@@ -46,8 +46,8 @@ export default {
     x: { labels: [L('Jan', 'jan'), L('Feb', 'feb'), L('Mar', 'mrt'), L('Apr', 'apr'), L('May', 'mei'), L('Jun', 'jun'), L('Jul', 'jul'), L('Aug', 'aug'), L('Sep', 'sep'), L('Oct', 'okt'), L('Nov', 'nov'), L('Dec', 'dec')] },
     axis: { min: 0, max: 1500, step: 300, unit: L('connections', 'aansluitingen') },
     series: [
-      { look: 'solid', label: L('actual', 'werkelijk'), values: [70, 145, 225, 300, 380, 460, null, null, null, null, null, null] },
-      { look: 'hatched', label: L('forecast', 'verwachting'), values: [null, null, null, null, null, 460, 540, 620, 700, 780, 860, 940] },
+      { look: 'solid', label: L('actual', 'werkelijk'), values: [75, 150, 230, 310, 390, 470, null, null, null, null, null, null] },
+      { look: 'hatched', label: L('forecast', 'verwachting'), values: [null, null, null, null, null, 470, 548, 627, 705, 783, 862, 940] },
     ],
     refs: [{ role: 'target', at: 1200, label: L('year goal', 'jaardoel') }],
   },

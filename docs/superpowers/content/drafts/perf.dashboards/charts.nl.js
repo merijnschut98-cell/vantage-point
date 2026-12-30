@@ -63,6 +63,7 @@ export default {
           teach: [
             'Soms is er maar één getal dat telt, zoals het aantal storingen dat nu open staat. Dan mag het groot in beeld.\n\nEen getal alleen zegt weinig. Zet er iets naast om mee te vergelijken: het plan, vorige maand of een afgesproken grens. “26 open” is iets anders dan “26 open, afgesproken is hooguit 20”.\n\nWil je verloop of verschillen tussen namen zien, dan is één groot cijfer te weinig.',
           ],
+          model: { id: 'perf.dashboards.question.number', after: 0 },
           why: ['De lezer ziet in één blik of hij iets moet doen. Zonder vergelijking weet hij dat niet.'],
           simpler: ['Als de dokter alleen je bloeddruk noemt, weet je nog niets. Je wilt ook horen wat gewoon is. Met een cijfer op een scherm gaat het net zo.'],
           ask: ['r2', 'r4', 'c0'],
@@ -177,8 +178,9 @@ export default {
           id: 'eye',
           title: 'Wat het oog goed kan',
           teach: [
-            'Mensen vergelijken plaatsen en lengtes langs dezelfde lijn beter dan hoeken en oppervlakten. Dat bleek uit proeven van Cleveland en McGill (1986). Een staaf gebruikt lengte, een taartpunt een hoek, een grote en een kleine cirkel een oppervlak.\n\nDaarom zijn staven of punten op een gedeelde as een veilige eerste keuze als iemand kleine verschillen moet zien.',
+            'Mensen vergelijken plaatsen en lengtes langs dezelfde lijn beter dan hoeken en oppervlakten. Dat bleek uit proeven van Cleveland en McGill (1986). Bij staven op één lijn kijk je waar ze eindigen. Bij een taartpunt schat je een hoek, bij cirkels een oppervlak.\n\nDaarom zijn staven of punten op een gedeelde as een veilige eerste keuze als iemand kleine verschillen moet zien.',
           ],
+          model: { id: 'perf.dashboards.clean.eye', after: 0 },
           why: ['Kies je een vorm die het oog slecht kan schatten, dan moet de lezer de getallen lezen en helpt de grafiek niet.'],
           simpler: ['Twee stokken die op de grond staan vergelijk je met één blik. Welke van twee ronde taarten groter is, moet je gokken.'],
           ask: ['r0'],
@@ -209,6 +211,7 @@ export default {
           teach: [
             'Zet de naam bij de staaf of de lijn en de waarde er vlakbij. Door een losse legenda moeten de ogen van de lezer heen en weer.\n\nHaal weg wat geen gegevens toont: 3D, schaduwen, plaatjes, zware lijnen. 3D voegt niets toe en kost in proeven een beetje nauwkeurigheid. Meer hierover staat bij “Wat een goed KPI-dashboard is”.\n\nDe titel zegt waar de grafiek over gaat, of wat de boodschap is.',
           ],
+          model: { id: 'perf.dashboards.clean.labels', after: 0 },
           why: ['Elk ding dat niets toevoegt, vraagt toch aandacht. De lezer heeft die voor de cijfers nodig.'],
           simpler: ['Op een verkeersbord staat de plaatsnaam en de pijl, geen krul eromheen. Daarom kun je het ook lezen terwijl je er met de auto langs rijdt.'],
           ask: ['r3'],
@@ -254,7 +257,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke keuze aan de fout die je ermee voorkomt.',
+          q: 'Bij het maken van een grafiek kies je vier dingen. Koppel elke keuze aan de fout die je ermee voorkomt.',
           pairs: [
             ['De vorm', 'Een lijn loopt tussen losse teams'],
             ['De as', 'Een klein verschil lijkt heel groot'],
@@ -315,8 +318,8 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'Zet de keuzes voor een nieuwe grafiek in de volgorde van de les.',
-          items: ['Welke vraag beantwoordt hij', 'Welke vorm past daarbij', 'Waar begint de as', 'Welke titel en labels horen erbij'],
+          q: 'Je maakt een nieuwe grafiek en moet vier dingen kiezen. In welke volgorde beantwoord je deze vragen?',
+          items: ['Welke vraag moet de grafiek beantwoorden', 'Welke vorm past bij die vraag', 'Waar begint de as bij die vorm', 'Welke titel en labels maken de grafiek af'],
           why: 'De vraag bepaalt de vorm, de vorm bepaalt hoe de as moet, en de woorden komen als de rest staat.',
         },
         {
@@ -392,6 +395,7 @@ export default {
           teach: [
             'Een sparkline is een lijntje ter grootte van een woord, naast een getal in een tabel of zin. Edward Tufte maakte de naam bekend. Er staat geen as bij.\n\nDenk aan de lijn van team A uit het vorige deel, zo hoog als deze letters, achter “Team A 86%”. Je ziet de richting, niet het niveau. Hoe heftig hij slingert, hangt af van de gekozen schaal.\n\nTwintig studenten geneeskunde beoordeelden lastige uitslagen met sparklines sneller dan met een tabel. Voor bedrijven bewijst dat niets.',
           ],
+          model: { id: 'perf.dashboards.dense.spark', after: 0 },
           why: ['In veertig regels past zo bij elk cijfer een richting, zonder dat de tabel groter wordt.'],
           simpler: ['Het is als een gezichtje achter een berichtje: je ziet in één tel de stemming, maar niet wat er allemaal precies is gebeurd.'],
           ask: ['r2'],
@@ -444,7 +448,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een sparkline staat zonder as naast een teamnaam. Wat kun je er wel uit halen? Kies alle juiste.',
+          q: 'Naast een teamnaam staat een sparkline: een heel klein lijntje met het cijfer van de laatste weken, zonder as en zonder getallen. Wat kun je er wel uit halen? Kies alle juiste.',
           options: [
             'Of de lijn de laatste weken steeg of daalde',
             'Of het cijfer meer dan vijf punten schommelde',
@@ -457,18 +461,18 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke wens aan de vorm die er het minste voor verliest.',
+          q: 'Voor een rapport kies je bij vier wensen een weergave. Welke vorm past bij welke wens?',
           pairs: [
-            ['Eén cijfer beoordelen tegen doel en grenzen', 'Een bulletgrafiek'],
-            ['Zien welk van acht depots langzaam wegzakt', 'Small multiples'],
-            ['In een lopende zin tonen dat de omzet stijgt', 'Sparklines'],
-            ['De precieze waarde van één week nazoeken', 'Een tabel'],
+            ['Eén cijfer beoordelen tegen doel en grenzen', 'Een bulletgrafiek: één balk met een streep en gekleurde vakken'],
+            ['Zien welk van acht depots langzaam wegzakt', 'Small multiples: dezelfde kleine grafiek, één per groep'],
+            ['In een lopende zin tonen dat de omzet stijgt', 'Sparklines: piepkleine lijntjes zonder assen'],
+            ['De precieze waarde van één week nazoeken', 'Een tabel: rijen en kolommen met getallen'],
           ],
           why: 'Elke vorm bewaart precies dat onderdeel dat de wens nodig heeft.',
         },
         {
           kind: 'best',
-          q: 'Een productieleider zegt: “Die balkjes snap ik niet, geef me mijn meters terug.” Wat is de beste reactie?',
+          q: 'In een rapport heb je ronde meters, zoals in een auto, vervangen door smalle balken met een doelstreep. Een productieleider zegt: “Die balkjes snap ik niet, geef me mijn meters terug.” Wat is de beste reactie?',
           options: [
             '“Ik leg je even uit hoe je zo’n balk leest, dan kom je er wel uit.”',
             '“Prima, ik zet de meters terug en dan laten we de balken vallen.”',
@@ -554,6 +558,7 @@ export default {
           teach: [
             'Elke grafiek toont een uitsnede. Begint hij op een piek, dan zie je een daling; begint hij in een dal, dan zie je groei. Vraag daarom waarom de grafiek daar begint en wat er ervoor was.\n\nLet ook op wie ontbreekt. Als een vestiging, een ploeg of een productgroep is weggelaten, kan het totaal er heel anders uitzien. Zet erbij wat ontbreekt en waarom.',
           ],
+          model: { id: 'perf.dashboards.mislead.period', after: 0 },
           why: ['De uitsnede bepaalt wat de lezer ziet, en hij weet niet wat hij niet ziet.'],
           simpler: ['Een vakantiefoto waarop de bouwput naast het hotel net buiten beeld valt: niets is nagemaakt, en toch krijg je een verkeerd idee van de plek.'],
           ask: ['r2', 'c0'],
@@ -648,7 +653,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke fout aan wat je teruggeeft.',
+          q: 'Van collega’s krijg je vier grafieken die een verkeerd beeld geven. Koppel elke fout aan de verbeterde versie die je teruggeeft.',
           pairs: [
             ['Staven met een as vanaf 70', 'Staven die bij nul beginnen'],
             ['Twee assen over elkaar heen', 'Twee panelen met elk een schaal'],

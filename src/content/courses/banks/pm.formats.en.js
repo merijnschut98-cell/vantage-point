@@ -276,7 +276,7 @@ export default {
       id: 'b26',
       topic: 'ideas',
       level: 3,
-      source: { lesson: 'pm.formats.decide', quote: 'Consent: the decision goes ahead if nobody has a reasoned objection; the term comes from sociocracy.' },
+      source: { lesson: 'pm.formats.decide', quote: 'Consent: the decision goes ahead if nobody has a reasoned objection.' },
       kind: 'match',
       q: 'A team has to choose a new roster. The decision can be made in four ways. Which way do you hear in each sentence?',
       pairs: [

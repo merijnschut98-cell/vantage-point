@@ -63,6 +63,7 @@ export default {
         },
         {
           id: 'example',
+          model: { id: 'perf.goals.linesight.example', after: 'example' },
           title: 'Van boven naar beneden',
           teach: [
             'Een cascade is goed als je hem in twee richtingen kunt lezen. Omlaag beantwoordt hij “hoe komen we er?”. Omhoog beantwoordt hij “waarom doen we dit?”.\n\nHet voorbeeld hieronder volgt één fabrieksdoel tot aan één assemblageteam.',
@@ -98,7 +99,7 @@ export default {
           why: 'Het verbindt het eigen werk met het resultaat van de fabriek. Het fabrieksdoel kennen is een begin, maar zegt niet wat dit team toevoegt.',
         },
         {
-          q: 'Koppel elke naam aan de korte omschrijving.',
+          q: 'Vier methoden verbinden het doel van een bedrijf met het werk op de vloer. Koppel elke naam aan wat je ervan ziet.',
           kind: 'match',
           pairs: [
             ['MBO', 'Elke manager heeft doelen die het geheel dienen'],
@@ -106,15 +107,15 @@ export default {
             ['OKR', 'Een doel plus een paar resultaten om te tellen'],
             ['4DX', 'Een of twee topdoelen en een scorebord'],
           ],
-          why: 'De namen verschillen, maar elk verbindt een doel met werk dichter bij de vloer.',
+          why: 'Het verschil zit in wat je ziet: bij MBO heeft elke manager eigen doelen, OGSM past alles op één pagina, OKR zet bij een doel resultaten die je kunt tellen, en 4DX houdt het bij weinig doelen met een zichtbare stand.',
         },
         {
-          q: 'Een teamdoel wordt elke maand beter, maar niemand kan zeggen wat het voor het fabrieksdoel doet. Wat is de beste volgende stap?',
+          q: 'Het cijfer van een team wordt elke maand beter, maar niemand kan zeggen wat het voor het doel van de hele fabriek doet. Wat is de beste volgende stap?',
           kind: 'best',
-          options: ['Het doel houden, want een stijgend cijfer motiveert het team', 'De lijn omhoog natrekken, en het doel aanpassen als die ontbreekt', 'Het fabrieksdoel duidelijk op het teambord zetten, naast hun eigen cijfer', 'Het teamdoel verhogen, zodat het effect beter zichtbaar wordt'],
-          answer: 'De lijn omhoog natrekken, en het doel aanpassen als die ontbreekt',
+          options: ['Het doel houden, want een stijgend cijfer motiveert het team', 'Nagaan hoe het aan het fabrieksdoel raakt, en anders het teamdoel aanpassen', 'Het fabrieksdoel duidelijk op het teambord zetten, naast hun eigen cijfer', 'Het teamdoel verhogen, zodat het effect beter zichtbaar wordt'],
+          answer: 'Nagaan hoe het aan het fabrieksdoel raakt, en anders het teamdoel aanpassen',
           close: 'Het fabrieksdoel duidelijk op het teambord zetten, naast hun eigen cijfer',
-          why: 'Een doel zonder lijn omhoog kan moeite kosten en niets helpen. Twee cijfers naast elkaar maken nog geen verband.',
+          why: 'Een cijfer dat niet op het doel erboven inwerkt, kan moeite kosten zonder iets te helpen. Zoek dus het verband en pas het doel aan als dat er niet is. Twee cijfers naast elkaar op een bord zetten maakt nog geen verband.',
         },
       ],
       practice: [
@@ -184,6 +185,7 @@ export default {
       parts: [
         {
           id: 'control',
+          model: { id: 'perf.goals.translate.control', after: 0 },
           title: 'Wat dit team in handen heeft',
           teach: [
             'Begin bij het team, niet bij het percentage. Kijk naar grip en invloed: zet op een rij wat het fabriekscijfer veroorzaakt, en markeer dan wat dit team zelf kan veranderen, wat het met hulp kan beïnvloeden en waar het niet bij kan.\n\nHet teamdoel komt op de eerste groep. Neem late leveringen: een inpakteam bepaalt hoe snel het inpakt, beïnvloedt wanneer onderdelen komen en kan niets aan de besteldatum van de klant doen.',
@@ -226,6 +228,7 @@ export default {
         },
         {
           id: 'means',
+          model: { id: 'perf.goals.translate.means', after: 0 },
           title: 'Optellen, en vragen hoe',
           teach: [
             'Op niveau 1 las je een cascade in twee richtingen. Toets hem nu als maker: als alle teamdoelen eronder gehaald zijn, is het doel erboven dan ook gehaald? Tel het op; een tekort betekent dat iets niet gedekt is.\n\nVraag daarna naar de middelen: “Hoe ga je er komen?” Heeft niemand een antwoord, dan heb je een wens. Spreek eerst een eerste stap of een kort onderzoek af, dan pas het getal.',
@@ -255,14 +258,14 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Waarom mislukt “elk team min 20%” meestal als manier om een uitvaldoel te cascaderen?',
+          q: 'Een fabriek wil 20% minder uitval. Elk team krijgt daarom zelf ook “20% minder uitval” als doel. Waarom mislukt dat meestal?',
           options: ['Percentages zijn voor operators te lastig om elke week te volgen', 'De uitval komt niet in gelijke mate uit alle teams', 'Een doel van 20% is altijd te hoog om in één jaar te halen', 'De teams tellen hun cijfers samen op tot meer dan dat van de fabriek'],
           answer: 'De uitval komt niet in gelijke mate uit alle teams',
           why: 'Een gelijke korting vraagt veel van teams met weinig te winnen en geeft de grootste bron te weinig hulp.',
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Een teamleider heeft zes doelen uit de cascade. Wat is het beste advies?',
+          q: 'De doelen van de fabriek zijn stap voor stap naar de teams vertaald, en één teamleider houdt er zes over. Wat is het beste advies?',
           kind: 'best',
           options: ['Zes houden, maar er per weekoverleg om de beurt twee bespreken', 'Een of twee kiezen die het doel erboven bewegen, de rest volgen', 'De zes doelen dit jaar over de teamleden verdelen', 'De plantmanager vragen de zes tot één totaalscore te bundelen'],
           answer: 'Een of twee kiezen die het doel erboven bewegen, de rest volgen',
@@ -291,16 +294,16 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Wat hoort in een goed geschreven teamdoel uit een cascade? Kies alle juiste antwoorden.',
+          q: 'Een doel van de fabriek is vertaald naar een doel voor één team. Wat hoort in dat teamdoel te staan? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['De bonus van de plantmanager', 'Het niveau nu', 'Hetzelfde percentage als de andere teams', 'Het niveau om te halen en een datum', 'Wie de eerste actie doet'],
           answers: ['Het niveau nu', 'Het niveau om te halen en een datum', 'Wie de eerste actie doet'],
           why: 'Een begin, een eind, een datum en een eigenaar maken het werkbaar. Een bonus of gelijke percentages voegen daar niets aan toe.',
         },
         {
-          q: 'Zet de stappen van één cascadestap in een logische volgorde.',
+          q: 'De fabriek heeft een doel voor minder uitval. Je maakt daar samen met één team een teamdoel van. Zet de stappen in een logische volgorde.',
           kind: 'order',
-          items: ['Zoek uit waar het fabriekscijfer vandaan komt', 'Markeer wat dit team in de hand heeft', 'Spreek een of twee doelen en hun middelen af', 'Tel na of het doel erboven gehaald wordt'],
+          items: ['Zoek uit waar het fabriekscijfer vandaan komt', 'Markeer wat dit team in de hand heeft', 'Spreek een of twee doelen af, met hoe het team ze haalt', 'Tel na of het doel erboven gehaald wordt'],
           why: 'Eerst de bron van het probleem, dan de grip van het team, dan het doel en daarna de toets van het geheel.',
         },
       ],
@@ -350,6 +353,7 @@ export default {
       parts: [
         {
           id: 'breakthrough',
+          model: { id: 'perf.goals.hoshin.breakthrough', after: 1 },
           title: 'Doorbraak of dagelijks werk',
           teach: [
             'Hoshin kanri, Japans voor ruwweg “richting managen” en in het Engels vaak policy deployment genoemd, groeide in de jaren zestig in Japanse bedrijven als onderdeel van total quality control (integrale kwaliteitszorg). Het boek Hoshin Kanri, onder redactie van Yoji Akao (Engelse uitgave 1991), is een standaardwerk.',
@@ -367,6 +371,7 @@ export default {
         },
         {
           id: 'means',
+          model: { id: 'perf.goals.hoshin.means', after: 1 },
           title: 'Een paar, met hun middelen',
           teach: [
             'Houd het bij een paar. Praktijkmensen adviseren vaak zo’n drie tot vijf doorbraakdoelen per fabriek; meer, en de aandacht wordt te dun verdeeld.',
@@ -384,6 +389,7 @@ export default {
         },
         {
           id: 'catchball',
+          model: { id: 'perf.goals.hoshin.catchball', after: 0 },
           title: 'Catchball',
           teach: [
             'Catchball is hoe de doelen reizen. Een concept gaat omlaag; het niveau eronder antwoordt met wat het kan, wat het nodig heeft en waar het aan twijfelt; het concept gaat weer omhoog. Dat duurt weken, vaak in het najaar voor het planjaar.\n\nHet gaat om een plan waar mensen in geloven en dat zij als het hunne zien. Zo bouw je doelacceptatie, uit niveau 2 van het eerste onderwerp, in de planning zelf in. Zie een twijfel als informatie, niet als weerstand.',
@@ -404,6 +410,7 @@ export default {
         },
         {
           id: 'matrix',
+          model: { id: 'perf.goals.hoshin.matrix', after: 1 },
           title: 'Eén pagina en opvolgen',
           teach: [
             'Veel praktijkmensen zetten het resultaat op één pagina, de X-matrix: een raster dat de doorbraakdoelen, de jaardoelen, de verbeterprioriteiten, de maatstaven en de eigenaren met elkaar verbindt, met stippen die laten zien wat bij elkaar hoort.\n\nTel op wat de afdelingen toezeggen, leg dat naast het doel en benoem elk gat. Daarna komt de check: elke maand werkelijk tegen plan per doel, en een nieuw plan waar het afwijkt. Plan, do, check, act.',
@@ -444,15 +451,15 @@ export default {
           why: 'Dit heen-en-weer (catchball) is er om dit nu te horen, en niet in december. Er verandert dus iets: de middelen of het doel, en iedereen ziet dat. Eerst een kwartaal proberen klinkt redelijk, maar de afdeling heeft al gezegd dat het met deze mensen niet lukt.',
         },
         {
-          q: 'Een fabriek heeft vijftien doorbraakdoelen voor volgend jaar. Wat is het meest waarschijnlijke gevolg?',
-          options: ['Iedere afdeling vindt een doel waar ze zich verantwoordelijk voor voelt', 'De aandacht wordt zo dun verdeeld dat er weinig echt verandert', 'De fabriek verbetert sneller omdat er meer onderwerpen gedekt zijn', 'De X-matrix wordt de belangrijkste rapportage voor de raad van bestuur'],
+          q: 'Een doorbraakdoel vraagt dit jaar een echte verandering in hoe het werk gaat. Een fabriek kiest er vijftien voor volgend jaar. Wat is het meest waarschijnlijke gevolg?',
+          options: ['Iedere afdeling vindt een doel waar ze zich verantwoordelijk voor voelt', 'De aandacht wordt zo dun verdeeld dat er weinig echt verandert', 'De fabriek verbetert sneller omdat er meer onderwerpen gedekt zijn', 'Het overzicht van doelen en eigenaars wordt het hoofdrapport van de directie'],
           answer: 'De aandacht wordt zo dun verdeeld dat er weinig echt verandert',
           why: 'Een doorbraak vraagt mensen, tijd en aandacht van de leiding. Met vijftien tegelijk krijgt elk doel een beetje, en ben je aan het eind van het jaar met alles begonnen en met niets klaar. Kies er liever een paar.',
         },
       ],
       practice: [
         {
-          q: 'Een bottelfabriek wil 10% meer productie. Koppel elk middel van de fabriek aan het doel dat het een niveau lager wordt.',
+          q: 'Een bottelfabriek wil 10% meer productie en kiest daarvoor drie manieren. Elke manier wordt een doel voor het team eronder. Welk teamdoel hoort bij welke manier?',
           kind: 'match',
           pairs: [
             ['Minder tijdverlies bij het wisselen van product', 'Ombouwen binnen 30 minuten, uiterlijk in juni'],
@@ -462,17 +469,17 @@ export default {
           why: 'Wat het niveau erboven wil doen, wordt wat het niveau eronder moet bereiken.',
         },
         {
-          q: 'Zet één ronde catchball in volgorde.',
+          q: 'Bij de Japanse methode hoshin kanri gaat een doel tussen twee niveaus heen en weer, tot beide het eens zijn (catchball). Zet één ronde in volgorde.',
           kind: 'order',
           items: ['Een conceptdoel gaat omlaag', 'Het niveau eronder zegt wat het kan en nodig heeft', 'Het concept gaat omhoog en wordt aangepast', 'Beide niveaus spreken doel en middelen af'],
           why: 'Het antwoord van beneden komt vóór de afspraak. Eerst afspreken en daarna vragen is geen catchball.',
         },
         {
           lintOk: 'select-all: the absolute word is in a right answer, there is no single key',
-          q: 'Welke signalen laten zien dat hoshin hol is geworden? Kies alle juiste antwoorden.',
+          q: 'Hoshin kanri verdeelt jaardoelen over afdelingen, heen en weer (catchball), met een overzicht van doelen en eigenaars (de X-matrix). Wat toont dat het een lege vorm is geworden? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De maandcheck leidt tot een aangepast plan', 'De X-matrix gaat na januari nooit meer open', 'Een afdeling zegt wat ze niet kan', 'Het antwoord in catchball stond vooraf vast', 'Er zijn vijftien doorbraken', 'De X-matrix koppelt de doelen aan eigenaren'],
-          answers: ['De X-matrix gaat na januari nooit meer open', 'Het antwoord in catchball stond vooraf vast', 'Er zijn vijftien doorbraken'],
+          options: ['De maandcheck leidt tot een aangepast plan', 'De X-matrix gaat na januari nooit meer open', 'Een afdeling zegt wat ze niet kan', 'Wat de afdeling terugzegt, stond vooraf al vast', 'Er zijn vijftien grote jaardoelen tegelijk', 'De X-matrix koppelt de doelen aan eigenaren'],
+          answers: ['De X-matrix gaat na januari nooit meer open', 'Wat de afdeling terugzegt, stond vooraf al vast', 'Er zijn vijftien grote jaardoelen tegelijk'],
           why: 'Een uitgesproken grens, een aangepast plan en een genoemde eigenaar zijn juist de methode die werkt. De andere drie laten haar op papier staan.',
         },
       ],
@@ -514,7 +521,7 @@ export default {
       pre: [
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Een meta-analyse van sturen op doelstellingen vond grotere productiviteitswinst onder één voorwaarde. Welke?',
+          q: 'Onderzoekers legden 70 studies naar sturen op doelen (MBO) naast elkaar. Onder welke voorwaarde was de productiviteitswinst duidelijk groter?',
           options: ['De doelen waren gekoppeld aan een jaarbonus per manager', 'De top van de organisatie zette zich sterk voor de aanpak in', 'Medewerkers kregen een persoonlijke streefwaarde op papier', 'De doelen waren binnen één maand tot onderaan vertaald'],
           answer: 'De top van de organisatie zette zich sterk voor de aanpak in',
           why: 'Rodgers en Hunter (1991) vonden duidelijk grotere winst waar de top zich inzette.',
@@ -537,6 +544,7 @@ export default {
         },
         {
           id: 'clash',
+          model: { id: 'perf.goals.ownership.clash', after: 0 },
           title: 'Afdelingen die elkaar tegenwerken',
           teach: [
             'Elke afdeling kan een logisch doel krijgen dat een andere tegenwerkt: een doelconflict. Verkoop wordt op volume gestuurd en belooft korte levertijden; de fabriek wordt op lage voorraad gestuurd en kan die niet halen. Inkoop bespaart op prijs en productie krijgt de uitval.\n\nEen cascade die alleen omlaag loopt, laat dit nooit zien. Leg de doelen van buurafdelingen naast elkaar, zoek de botsingen en laat de manager boven beide de volgorde of de ondergrens bepalen.',
@@ -605,16 +613,16 @@ export default {
           why: 'Geen van beide kan zijn eigen cijfer alleen opgeven. Het niveau erboven kan de doelen rangschikken of een ondergrens zetten.',
         },
         {
-          q: 'Een klant zegt: “Onderzoek bewijst dat cascaderen werkt, 68 van de 70.” Wat is het beste antwoord?',
+          q: 'Een klant zegt: “Onderzoek bewijst dat doelen naar teams doorvertalen werkt, 68 van de 70 studies.” Je kent dat onderzoek. Wat is het beste antwoord?',
           kind: 'best',
-          options: ['“Dan is het beslist, we rollen de cascade deze maand uit.”', '“MBO-studies; met een betrokken top was de winst groter.”', '“Dat onderzoek is oud, dus wat het vond kunnen we negeren.”', '“Deming liet zien dat doelen schaden, dus schrap de cascade.”'],
-          answer: '“MBO-studies; met een betrokken top was de winst groter.”',
+          options: ['“Dan is het beslist, we rollen de cascade deze maand uit.”', '“Dat ging om sturen op doelen, en met een betrokken top hielp het meer.”', '“Dat onderzoek is oud, dus wat het vond kunnen we negeren.”', '“Deming liet zien dat doelen schaden, dus schrap de cascade.”'],
+          answer: '“Dat ging om sturen op doelen, en met een betrokken top hielp het meer.”',
           close: '“Dat onderzoek is oud, dus wat het vond kunnen we negeren.”',
-          why: 'Het zegt wat er onderzocht is en wat samenging met grotere winst, zonder een oorzaak te claimen. De leeftijd is een terechte kanttekening, maar geen reden om de uitkomst weg te gooien.',
+          why: 'Die studies gingen over sturen op doelen (MBO). Het zegt wat er onderzocht is en wat samenging met grotere winst, zonder een oorzaak te claimen. De leeftijd is een terechte kanttekening, maar geen reden om de uitkomst weg te gooien.',
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Wat is de beste vraag om te stellen voor je een concerndoel gaat cascaderen?',
+          q: 'Het concern geeft een doel dat stap voor stap naar de teams moet worden vertaald. Wat is de beste vraag om vooraf te stellen?',
           kind: 'best',
           options: ['Welk sjabloon gebruiken we, zodat de pagina’s er gelijk uitzien?', 'Wat staat hier vast, en wat mag het niveau eronder beslissen?', 'Hoe snel kunnen de teams hun eigen cijfer op het bord hebben staan?', 'Welke teamleider gaat het waarschijnlijkst bezwaar maken?'],
           answer: 'Wat staat hier vast, en wat mag het niveau eronder beslissen?',
@@ -624,26 +632,26 @@ export default {
       ],
       practice: [
         {
-          q: 'Welke signalen wijzen erop dat een cascade het eigenaarschap heeft weggenomen? Kies alle juiste antwoorden.',
+          q: 'Bedrijfsdoelen zijn stap voor stap naar de teams vertaald. Welke signalen wijzen erop dat de teams ze niet meer als hun eigen doel zien? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Een team vraagt hulp om een gat te dichten', 'Teams melden het cijfer maar doen er niets mee', 'Een gemist doel is de schuld van wie het stelde', 'Een team stelt een andere manier van meten voor', 'Geen team koos iets van zijn middelen'],
           answers: ['Teams melden het cijfer maar doen er niets mee', 'Een gemist doel is de schuld van wie het stelde', 'Geen team koos iets van zijn middelen'],
           why: 'Om hulp vragen en een betere maat voorstellen is wat eigenaars doen.',
         },
         {
-          q: 'Koppel elke uitspraak over de MBO-meta-analyse aan hoe je ermee omgaat.',
+          q: 'Een overzicht van 70 studies naar sturen op doelen (MBO): 68 vonden productiviteitswinst, meer waar de top zich inzette. Een collega zegt drie dingen. Hoe behandel je elk?',
           kind: 'match',
           pairs: [
-            ['De meeste studies lieten winst zien', 'Gerapporteerde uitkomst'],
-            ['Inzet veroorzaakt de grotere winst', 'Niet bewezen door een verband alleen'],
-            ['Dus werkt OKR', 'Niet wat er onderzocht is'],
+            ['“De meeste studies lieten winst zien”', 'Gerapporteerde uitkomst'],
+            ['“Inzet van de top veroorzaakt de grotere winst”', 'Niet bewezen door een verband alleen'],
+            ['“Dus werkt OKR, een nieuwere doelenmethode”', 'Niet wat er onderzocht is'],
           ],
           why: 'Houd de uitkomst, de verklaring en de sprong naar een andere methode uit elkaar.',
         },
         {
-          q: 'Zet de stappen bij een concerndoel dat “niet ter discussie” staat in volgorde.',
+          q: 'Het concern legt een fabriek een doel op dat “niet ter discussie” staat. Jij gaat het met de teams vertalen. Zet de stappen in volgorde.',
           kind: 'order',
-          items: ['Zeg welk deel vaststaat en welk open is', 'Leg het naast de doelen van buurafdelingen', 'Doe catchball op de middelen', 'Meld een gat omhoog, met opties'],
+          items: ['Zeg welk deel vaststaat en welk open is', 'Vergelijk het open deel met de doelen van buurafdelingen', 'Praat heen en weer over middelen om botsingen op te lossen', 'Meld omhoog wat dan nog niet lukt, met opties'],
           why: 'Eerst eerlijk zijn over de ruimte, dan de botsingen zoeken, dan aan de middelen werken en terugbrengen wat niet past.',
         },
       ],

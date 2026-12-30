@@ -69,6 +69,10 @@ export default {
      "teach": [
       "Mensen gebruiken cijfers op drie manieren.\nKijken: loopt het zoals bedoeld? Kort, op een vast moment.\nUitzoeken: waarom loopt het zo? Je klikt door of vraagt meer gegevens, over één vraag.\nOpzoeken: hoe staat het met dit ene ding? Een lijst of tabel.\n\nEen dashboard is vooral om te kijken. Uitzoeken en opzoeken hebben vaak een eigen scherm of rapport nodig.\n\nDe planner kijkt op maandag naar zijn late klussen. Wil hij weten waarom een klus te laat is, dan is dat uitzoeken. Eén klantafspraak nakijken is opzoeken."
      ],
+     "model": {
+      "id": "perf.dashboards.decide.uses",
+      "after": 0
+     },
      "why": [
       "Elk gebruik vraagt een ander detail. Alles op één scherm maakt kijken traag en zoeken lastig."
      ],
@@ -95,7 +99,7 @@ export default {
      "why": "Bij dit scherm is er een lezer, een moment en iets wat hij daarna doet. De andere drie tonen gegevens zonder dat duidelijk is wie er iets mee beslist."
     },
     {
-     "q": "Je schrijft op: “De teamleider onderhoud beslist welke machine eerst een beurt krijgt, op het aantal draaiuren.” Het overleg ken je niet. Wat doe je?",
+     "q": "Voor een nieuw scherm schrijf je een besluit in één zin op. Tot nu toe heb je: “De teamleider onderhoud beslist welke machine eerst een beurt krijgt, op het aantal draaiuren.” In welk overleg hij dat doet, weet je niet. Wat doe je?",
      "options": [
       "Het weekoverleg invullen, want daar zit hij meestal bij",
       "De zin zo laten, want dat blijkt wel als het scherm er is",
@@ -107,7 +111,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Koppel elke vraag aan het soort gebruik.",
+     "q": "Een dashboard gebruik je op verschillende manieren. Koppel elke vraag aan wat je dan aan het doen bent.",
      "pairs": [
       [
        "Liggen we vandaag op schema?",
@@ -136,7 +140,7 @@ export default {
      "why": "Ze zoekt één ding op. Een aantal of een kleur is om te kijken en geeft haar het onderdeel niet."
     },
     {
-     "q": "Een kantoorteam verwerkt aanvragen. Vier collega’s schrijven een besluitzin. Welke is compleet?",
+     "q": "Voor een nieuw scherm vraag je een kantoorteam, dat aanvragen verwerkt, om een besluitzin: één zin over het besluit dat ze met het scherm nemen. Vier collega’s schrijven er een. Welke is compleet?",
      "options": [
       "De teamleider verdeelt in het ochtendoverleg de aanvragen, op het aantal open dagen per aanvraag",
       "De teamleider bekijkt in het ochtendoverleg hoeveel dagen de aanvragen al openstaan",
@@ -148,7 +152,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Een planner geeft je deze antwoorden. Welke horen in een besluitzin? Kies alle juiste.",
+     "q": "Voor een nieuw scherm schrijf je met een planner een besluitzin: één zin over het besluit dat hij met het scherm neemt. Welke van zijn antwoorden horen in die zin? Kies alle juiste.",
      "options": [
       "Ik verschuif zo nodig een monteur naar een andere klus",
       "Het scherm moet op mijn telefoon goed leesbaar zijn",
@@ -390,7 +394,7 @@ export default {
      "why": "Aantallen zeggen niet hoe lang iemand wacht. Een schatting of een bijgestelde vraag verbergt dat het cijfer ontbreekt."
     },
     {
-     "q": "Een collega vult zijn schets alleen met goede weken, “dat oogt netter”. Wat gaat er mis bij de proef?",
+     "q": "Voordat er iets gebouwd wordt, test je bij een lezer een schets van zijn nieuwe scherm. Een collega vult die schets met cijfers van goede weken, “dat oogt netter”. Wat gaat er dan mis bij de test?",
      "options": [
       "De lezer ziet niet hoeveel werk het bouwen nog gaat kosten",
       "De lezer hoeft niets te beslissen, dus je leert weinig",
@@ -402,7 +406,7 @@ export default {
     },
     {
      "kind": "best",
-     "q": "De lezer bekijkt de schets en zegt: “Mooi, hoor.” Wat is de beste volgende stap?",
+     "q": "Je test een schets van een nieuw scherm bij de man die het gaat gebruiken. Hij bekijkt de schets en zegt: “Mooi, hoor.” Wat is de beste volgende stap?",
      "options": [
       "“Fijn, dan laat ik het bouwen zoals het hier staat.”",
       "“Zie je dat deze balk in week drie omhoog gaat?”",
@@ -417,19 +421,19 @@ export default {
    "practice": [
     {
      "kind": "order",
-     "q": "Zet de stappen van wens naar schets op volgorde.",
+     "q": "Iemand wil een nieuw dashboard. Zet de stappen van die wens naar een geteste schets op volgorde.",
      "items": [
       "Haal de besluiten uit de wens",
       "Maak van elk besluit een vraag",
       "Kies per vraag een cijfer",
-      "Teken de schets met verzonnen waarden",
-      "Vraag de lezer wat hij nu zou doen"
+      "Teken een schets met die cijfers, met verzonnen waarden",
+      "Vraag de lezer bij die schets wat hij nu zou doen"
      ],
      "why": "Elke stap bouwt op de vorige: zonder vraag geen cijfer, en zonder schets valt er niets te testen."
     },
     {
      "kind": "all",
-     "q": "Bij de proef zegt de lezer: “Ik zou eerst even bellen.” Wat doe je? Kies alle juiste.",
+     "q": "Je test een schets van een nieuw scherm en vraagt de lezer wat hij nu zou doen. Hij zegt: “Ik zou eerst even bellen.” Welke stappen zet je dan? Kies alle juiste.",
      "options": [
       "Vragen wie hij zou bellen en wat hij dan wil weten",
       "Uitleggen hoe hij de schets had moeten lezen",
@@ -523,6 +527,10 @@ export default {
      "teach": [
       "Doorklikken doe je om iets uit te zoeken. Een klik dieper staat wat je daarvoor nodig hebt: per lijn, per week, de redenen. Schrijf bij elk cijfer de volgende vraag: als dit afwijkt, wat wil je dan weten? Zo ontwerp je een weg, geen stapel schermen. Een driverboom helpt daarbij (“Een driverboom in één plaatje”).\n\nEen grafiek met grenzen hoort ook een klik dieper (“Een grafiek met grenzen lezen”). Verstop niets wat het overleg elke keer nodig heeft."
      ],
+     "model": {
+      "id": "perf.dashboards.layers.down",
+      "after": 0
+     },
      "why": [
       "Wat onder een klik zit, wordt minder snel gezien. Daarom bewaar je het voor de momenten waarop iemand echt doorvraagt."
      ],
@@ -626,7 +634,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Koppel elk geval aan de plek die het beste past.",
+     "q": "Een dashboard heeft een eerste scherm en details een klik dieper. Daarnaast zijn er rapporten en meldingen op iemands telefoon. Waar hoort elk geval?",
      "pairs": [
       [
        "Een koeling valt uit en de voorraad loopt nu gevaar",
@@ -686,7 +694,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Een team wil een live scherm. Welke nadelen noem je erbij? Kies alle juiste.",
+     "q": "Een team kijkt elke ochtend naar een scherm dat ’s nachts wordt bijgewerkt. Nu wil het een live scherm, dat de hele dag met het systeem meeloopt. Welke nadelen noem je erbij? Kies alle juiste.",
      "options": [
       "Het bouwen en onderhouden kost meer",
       "Het scherm is dan niet meer op een telefoon te lezen",
@@ -802,6 +810,10 @@ export default {
      "teach": [
       "Soms is er genoeg informatie en gebeurt er toch niets: mensen mogen niet ingrijpen, er is geen capaciteit, geen overleg waarin het besluit valt, of niemand durft het te zeggen. Een nieuw scherm lost dat niet op.\n\nBespreek je vermoeden eerst met je projectleider. Breng het dan samen aan de klant, als vraag. Zie ook “Wat voor helper ben je? Rollen volgens Block en Schein”."
      ],
+     "model": {
+      "id": "perf.dashboards.owner.not",
+      "after": 0
+     },
      "why": [
       "Een dashboard toont iets; het geeft niemand tijd, bevoegdheid of veiligheid. Daar moet een ander soort werk voor gebeuren."
      ],
@@ -1068,6 +1080,10 @@ export default {
      "teach": [
       "Soms is er maar één getal dat telt, zoals het aantal storingen dat nu open staat. Dan mag het groot in beeld.\n\nEen getal alleen zegt weinig. Zet er iets naast om mee te vergelijken: het plan, vorige maand of een afgesproken grens. “26 open” is iets anders dan “26 open, afgesproken is hooguit 20”.\n\nWil je verloop of verschillen tussen namen zien, dan is één groot cijfer te weinig."
      ],
+     "model": {
+      "id": "perf.dashboards.question.number",
+      "after": 0
+     },
      "why": [
       "De lezer ziet in één blik of hij iets moet doen. Zonder vergelijking weet hij dat niet."
      ],
@@ -1231,8 +1247,12 @@ export default {
      "id": "eye",
      "title": "Wat het oog goed kan",
      "teach": [
-      "Mensen vergelijken plaatsen en lengtes langs dezelfde lijn beter dan hoeken en oppervlakten. Dat bleek uit proeven van Cleveland en McGill (1986). Een staaf gebruikt lengte, een taartpunt een hoek, een grote en een kleine cirkel een oppervlak.\n\nDaarom zijn staven of punten op een gedeelde as een veilige eerste keuze als iemand kleine verschillen moet zien."
+      "Mensen vergelijken plaatsen en lengtes langs dezelfde lijn beter dan hoeken en oppervlakten. Dat bleek uit proeven van Cleveland en McGill (1986). Bij staven op één lijn kijk je waar ze eindigen. Bij een taartpunt schat je een hoek, bij cirkels een oppervlak.\n\nDaarom zijn staven of punten op een gedeelde as een veilige eerste keuze als iemand kleine verschillen moet zien."
      ],
+     "model": {
+      "id": "perf.dashboards.clean.eye",
+      "after": 0
+     },
      "why": [
       "Kies je een vorm die het oog slecht kan schatten, dan moet de lezer de getallen lezen en helpt de grafiek niet."
      ],
@@ -1283,6 +1303,10 @@ export default {
      "teach": [
       "Zet de naam bij de staaf of de lijn en de waarde er vlakbij. Door een losse legenda moeten de ogen van de lezer heen en weer.\n\nHaal weg wat geen gegevens toont: 3D, schaduwen, plaatjes, zware lijnen. 3D voegt niets toe en kost in proeven een beetje nauwkeurigheid. Meer hierover staat bij “Wat een goed KPI-dashboard is”.\n\nDe titel zegt waar de grafiek over gaat, of wat de boodschap is."
      ],
+     "model": {
+      "id": "perf.dashboards.clean.labels",
+      "after": 0
+     },
      "why": [
       "Elk ding dat niets toevoegt, vraagt toch aandacht. De lezer heeft die voor de cijfers nodig."
      ],
@@ -1351,7 +1375,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Koppel elke keuze aan de fout die je ermee voorkomt.",
+     "q": "Bij het maken van een grafiek kies je vier dingen. Koppel elke keuze aan de fout die je ermee voorkomt.",
      "pairs": [
       [
        "De vorm",
@@ -1427,12 +1451,12 @@ export default {
    "practice": [
     {
      "kind": "order",
-     "q": "Zet de keuzes voor een nieuwe grafiek in de volgorde van de les.",
+     "q": "Je maakt een nieuwe grafiek en moet vier dingen kiezen. In welke volgorde beantwoord je deze vragen?",
      "items": [
-      "Welke vraag beantwoordt hij",
-      "Welke vorm past daarbij",
-      "Waar begint de as",
-      "Welke titel en labels horen erbij"
+      "Welke vraag moet de grafiek beantwoorden",
+      "Welke vorm past bij die vraag",
+      "Waar begint de as bij die vorm",
+      "Welke titel en labels maken de grafiek af"
      ],
      "why": "De vraag bepaalt de vorm, de vorm bepaalt hoe de as moet, en de woorden komen als de rest staat."
     },
@@ -1558,6 +1582,10 @@ export default {
      "teach": [
       "Een sparkline is een lijntje ter grootte van een woord, naast een getal in een tabel of zin. Edward Tufte maakte de naam bekend. Er staat geen as bij.\n\nDenk aan de lijn van team A uit het vorige deel, zo hoog als deze letters, achter “Team A 86%”. Je ziet de richting, niet het niveau. Hoe heftig hij slingert, hangt af van de gekozen schaal.\n\nTwintig studenten geneeskunde beoordeelden lastige uitslagen met sparklines sneller dan met een tabel. Voor bedrijven bewijst dat niets."
      ],
+     "model": {
+      "id": "perf.dashboards.dense.spark",
+      "after": 0
+     },
      "why": [
       "In veertig regels past zo bij elk cijfer een richting, zonder dat de tabel groter wordt."
      ],
@@ -1634,7 +1662,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Een sparkline staat zonder as naast een teamnaam. Wat kun je er wel uit halen? Kies alle juiste.",
+     "q": "Naast een teamnaam staat een sparkline: een heel klein lijntje met het cijfer van de laatste weken, zonder as en zonder getallen. Wat kun je er wel uit halen? Kies alle juiste.",
      "options": [
       "Of de lijn de laatste weken steeg of daalde",
       "Of het cijfer meer dan vijf punten schommelde",
@@ -1650,30 +1678,30 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Koppel elke wens aan de vorm die er het minste voor verliest.",
+     "q": "Voor een rapport kies je bij vier wensen een weergave. Welke vorm past bij welke wens?",
      "pairs": [
       [
        "Eén cijfer beoordelen tegen doel en grenzen",
-       "Een bulletgrafiek"
+       "Een bulletgrafiek: één balk met een streep en gekleurde vakken"
       ],
       [
        "Zien welk van acht depots langzaam wegzakt",
-       "Small multiples"
+       "Small multiples: dezelfde kleine grafiek, één per groep"
       ],
       [
        "In een lopende zin tonen dat de omzet stijgt",
-       "Sparklines"
+       "Sparklines: piepkleine lijntjes zonder assen"
       ],
       [
        "De precieze waarde van één week nazoeken",
-       "Een tabel"
+       "Een tabel: rijen en kolommen met getallen"
       ]
      ],
      "why": "Elke vorm bewaart precies dat onderdeel dat de wens nodig heeft."
     },
     {
      "kind": "best",
-     "q": "Een productieleider zegt: “Die balkjes snap ik niet, geef me mijn meters terug.” Wat is de beste reactie?",
+     "q": "In een rapport heb je ronde meters, zoals in een auto, vervangen door smalle balken met een doelstreep. Een productieleider zegt: “Die balkjes snap ik niet, geef me mijn meters terug.” Wat is de beste reactie?",
      "options": [
       "“Ik leg je even uit hoe je zo’n balk leest, dan kom je er wel uit.”",
       "“Prima, ik zet de meters terug en dan laten we de balken vallen.”",
@@ -1808,6 +1836,10 @@ export default {
      "teach": [
       "Elke grafiek toont een uitsnede. Begint hij op een piek, dan zie je een daling; begint hij in een dal, dan zie je groei. Vraag daarom waarom de grafiek daar begint en wat er ervoor was.\n\nLet ook op wie ontbreekt. Als een vestiging, een ploeg of een productgroep is weggelaten, kan het totaal er heel anders uitzien. Zet erbij wat ontbreekt en waarom."
      ],
+     "model": {
+      "id": "perf.dashboards.mislead.period",
+      "after": 0
+     },
      "why": [
       "De uitsnede bepaalt wat de lezer ziet, en hij weet niet wat hij niet ziet."
      ],
@@ -1926,7 +1958,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Koppel elke fout aan wat je teruggeeft.",
+     "q": "Van collega’s krijg je vier grafieken die een verkeerd beeld geven. Koppel elke fout aan de verbeterde versie die je teruggeeft.",
      "pairs": [
       [
        "Staven met een as vanaf 70",
@@ -2173,7 +2205,7 @@ export default {
      "why": "Afwijking van het plan is werkelijk min plan: 52 en 60 verschillen 8. Vorig jaar is een andere vergelijking en die zeg je apart."
     },
     {
-     "q": "De afspraak: werkelijk gevuld, plan omlijnd, vorig jaar vaag, verwachting gearceerd. Pagina 1 toont werkelijk gevuld en plan omlijnd. Pagina 2: werkelijk gevuld, verwachting gearceerd. Pagina 3: plan omlijnd, verwachting gevuld. Welke pagina meld je bij de maker?",
+     "q": "In jullie rapporten is werkelijk een gevulde staaf, plan een omlijnde en de verwachting een gearceerde. Pagina 1 toont werkelijk gevuld en plan omlijnd, pagina 2 werkelijk gevuld en verwachting gearceerd, pagina 3 plan omlijnd en verwachting gevuld. Welke pagina moet de maker aanpassen?",
      "options": [
       "Pagina 1, want daar ontbreekt de verwachting",
       "Pagina 2, want daar ontbreekt het plan",
@@ -2282,6 +2314,10 @@ export default {
       "Staan plan en werkelijk naast elkaar, dan moet de lezer het verschil zelf schatten. Zet daarom de afwijking erbij: werkelijk min plan, in eenheden en in procenten. 6 duizend euro boven een plan van 50 duizend is 12 procent; dat laat je het programma uitrekenen.\n\nIn de grafiek staan per maand plan en werkelijk van de onderhoudskosten.",
       "Een afwijking is niet hetzelfde als spreiding. Afwijking: het gat tussen werkelijk en plan. Spreiding: hoeveel een cijfer uit zichzelf beweegt. Een afwijking kan binnen de spreiding vallen (“Een grafiek met grenzen lezen”)."
      ],
+     "model": {
+      "id": "perf.dashboards.variance.show",
+      "after": 1
+     },
      "why": [
       "Een getal voor het verschil haalt het rekenwerk bij de lezer weg, en hij ziet meteen welke maand het grootst afwijkt.",
       "Wie de twee woorden verwart, zoekt een oorzaak voor iets wat gewoon op en neer gaat."
@@ -2351,6 +2387,10 @@ export default {
      "teach": [
       "Zet naast de kleur ook een teken en een woord. Plus of min zegt de richting, “goed” of “slecht” het oordeel. Alleen een plus is niet genoeg: die is bij kosten slecht en bij omzet goed.\n\nOngeveer 1 op de 12 mannen van Europese afkomst ziet rood en groen slecht uit elkaar. Ook een zwart-witte afdruk of felle zon op een telefoon haalt de kleur weg.\n\nTest het: maak het scherm grijs. Kun je nog zien wat goed is en wat niet?"
      ],
+     "model": {
+      "id": "perf.dashboards.variance.notonly",
+      "after": 0
+     },
      "why": [
       "Kleur is snel, maar niet iedereen ziet haar. Een woord werkt in elk geval."
      ],
@@ -2574,6 +2614,10 @@ export default {
      "teach": [
       "Veel bedrijven willen hun merkkleuren in elke grafiek. Dat botst als een merkkleur al betekenis heeft: is het merk rood, dan kan rood niet ook “slecht” zijn.\n\nEen werkbare verdeling: de huisstijl in kop en logo, de cijfers in rustige tinten, en kleur voor goed of slecht. Beslis dit niet zelf; leg het voor aan wie over de huisstijl gaat, samen met je projectleider."
      ],
+     "model": {
+      "id": "perf.dashboards.standard.brand",
+      "after": 0
+     },
      "why": [
       "Een lezer moet uit de kleur iets kunnen afleiden. Kleur die vooral het merk toont, vraagt aandacht zonder iets te zeggen."
      ],
@@ -2590,6 +2634,10 @@ export default {
      "teach": [
       "Op een telefoon past minder. Houd wat de betekenis draagt: de vaste vorm van elke soort, plus of min met goed of slecht, de namen bij de reeksen en de periode.\n\nWat weg mag: rasterlijnen, versiering, oudere maanden en een tweede grafiek. Gaat er iets weg wat nodig is om te beslissen, dan is dat scherm niet geschikt voor de telefoon."
      ],
+     "model": {
+      "id": "perf.dashboards.standard.phone",
+      "after": 0
+     },
      "why": [
       "Wie op de telefoon andere vormen of kleuren gebruikt, moet de lezer twee keer iets laten leren."
      ],
@@ -2629,7 +2677,7 @@ export default {
    "recall": [
     {
      "kind": "all",
-     "q": "Je legt de klant voor wat een huisregel op één pagina kost. Wat noem je? Kies alle juiste.",
+     "q": "Een klant wil zijn eigen afspraken over grafieken op één pagina zetten, een huisregel, in plaats van een internationale norm te volgen. Je legt uit wat die eigen pagina kost. Wat noem je? Kies alle juiste.",
      "options": [
       "De medewerkers moeten er een cursus voor volgen",
       "Iemand moet hem bijhouden als er iets verandert",
@@ -2654,7 +2702,7 @@ export default {
      "why": "Bij weinig lezers en weinig rapporten is een korte eigen afspraak genoeg. De norm kost veel tijd, en niets afspreken laat de vormen blijven wisselen."
     },
     {
-     "q": "De directeur vraagt: “Lezen onze mensen met IBCS sneller?” Welk antwoord is eerlijk?",
+     "q": "IBCS is een set vaste afspraken over hoe je grafieken in rapporten tekent. De directeur vraagt: “Lezen onze mensen daarmee sneller?” Welk antwoord is eerlijk?",
      "options": [
       "“Ja, in een studie met 90 studenten is dat duidelijk bewezen.”",
       "“Nee, een studie met twaalf medewerkers laat juist zien dat het trager is.”",
@@ -2688,7 +2736,7 @@ export default {
     },
     {
      "kind": "best",
-     "q": "Je twijfelt tussen een gepubliceerde standaard en een huisregel. De klant heeft weinig tijd en vraagt jou om een voorstel. Wat is de beste eerste stap?",
+     "q": "Een klant wil vastleggen hoe zijn grafieken eruitzien. Je twijfelt tussen een gepubliceerde standaard en een eigen huisregel van één pagina. De klant heeft weinig tijd en vraagt jou om een voorstel. Wat is de beste eerste stap?",
      "options": [
       "Vragen wie de afspraak na jouw vertrek gaat bijhouden",
       "De huisregel alvast schrijven en die daarna aan de klant sturen",
@@ -2702,9 +2750,9 @@ export default {
    ],
    "practice": [
     {
-     "q": "Een collega zegt tegen de klant: “Wij werken volgens ISO 24896.” De rapporten volgen alleen de vaste vormen uit jullie huisregel. Wat is het probleem?",
+     "q": "ISO 24896 is een internationale norm voor grafieken in rapporten. Jullie rapporten volgen een paar vormen daaruit, vastgelegd in jullie eigen huisregel. Een collega zegt tegen de klant: “Wij werken volgens ISO 24896.” Wat is het probleem?",
      "options": [
-      "De norm bestaat niet en mag dus niet worden genoemd",
+      "De klant kent die norm niet, dus het noemen zegt hem niets",
       "Jullie beloven meer dan wat de huisregel werkelijk doet",
       "Het noemen van een norm is een zaak van de directie",
       "De huisregel is beter en de norm hoeft niet genoemd te worden"
@@ -2714,7 +2762,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Koppel elke klant aan de keuze die er het beste bij past.",
+     "q": "Drie klanten willen vastleggen hoe hun grafieken eruitzien, bijvoorbeeld hoe je plan en werkelijk tekent. Koppel elke klant aan de aanpak die het best bij hem past.",
      "pairs": [
       [
        "Rapporten voor banken in vijf landen, met een team dat ze bijhoudt",
@@ -2780,7 +2828,7 @@ export default {
    "title": "De rapporten van één afdeling omzetten",
    "pre": [
     {
-     "q": "Een afdeling heeft twaalf rapporten en wil ze naar de nieuwe stijl. Je projectleider vraagt met welke je zou beginnen. Wat stel je voor?",
+     "q": "Een afdeling wil haar twaalf rapporten voortaan met dezelfde vaste vormen voor plan en werkelijk tekenen. Je projectleider vraagt met welk rapport je zou beginnen. Wat stel je voor?",
      "options": [
       "Het grootste rapport, want daar valt de meeste winst te halen",
       "Een wekelijks rapport met een eigenaar die het graag wil",
@@ -2892,7 +2940,7 @@ export default {
    "said": "Wat je hoort bij de klant: “Vroeger zag ik het in één keer, nu moet ik zoeken.”",
    "recall": [
     {
-     "q": "Twee weekrapporten komen in aanmerking. Het eerste heeft de meeste lezers, maar de eigenaar ziet niets in de nieuwe stijl. Het tweede heeft er minder, en de eigenaar wil graag. Wat stel je voor?",
+     "q": "Als proef ga je één weekrapport overzetten op vaste vormen voor plan en werkelijk. Twee rapporten komen in aanmerking. Het eerste heeft de meeste lezers, maar de eigenaar ziet niets in de verandering. Het tweede heeft er minder, en de eigenaar wil graag. Wat stel je voor?",
      "options": [
       "Met het eerste beginnen, want daar zien de meeste mensen het verschil",
       "Met het eerste beginnen, want de eigenaar draait wel bij als het er staat",
@@ -2914,7 +2962,7 @@ export default {
      "why": "Zonder einddatum is er geen reden om te wisselen. Stil weghalen wekt wantrouwen, en direct intrekken weet je niet, want niemand heeft het echt geprobeerd."
     },
     {
-     "q": "In het nieuwe weekrapport zijn alle orders samengevat in staven per week. Een ervaren planner zoekt er elke ochtend één order in op en zegt: “Dit werkt niet.” Wat past bij zijn klacht?",
+     "q": "Je hebt een weekrapport vernieuwd: de orders staan nu samengevat in staven per week. Een ervaren planner zoekt er elke ochtend één order in op en zegt: “Dit werkt niet.” Wat stel je voor?",
      "options": [
       "De orderlijst weer toevoegen, naast de staven",
       "Hem een paar weken laten wennen aan de staven",
@@ -2926,7 +2974,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Een teamleider wil één grafiek in het rapport anders, voor een klant. Wat hoort erbij? Kies alle juiste.",
+     "q": "In jullie rapporten hebben grafieken vaste, afgesproken vormen. Een teamleider wil voor een klant één grafiek anders tekenen. Wat hoort daarbij? Kies alle juiste.",
      "options": [
       "Vragen wie een uitzondering mag toestaan en het daar voorleggen",
       "De uitzondering zelf goedkeuren omdat het maar om één grafiek gaat",
@@ -2942,7 +2990,7 @@ export default {
      "why": "Een uitzondering is mogelijk, maar vraagt iemand die mag besluiten, een reden en een datum. Zelf goedkeuren of stil invoeren maakt de regel waardeloos."
     },
     {
-     "q": "Het afdelingshoofd vraagt: “Wat kun je me beloven als we omzetten?” Wat zeg je?",
+     "q": "Jullie overwegen de rapporten van een afdeling in een nieuwe, vaste stijl te gaan tekenen. Het afdelingshoofd vraagt: “Wat kun je me beloven als we dat doen?” Wat zeg je?",
      "options": [
       "“Dat uw mensen in ongeveer de helft van de tijd beslissen.”",
       "“Dat er minder fouten worden gemaakt bij het lezen van de cijfers.”",
@@ -2953,20 +3001,20 @@ export default {
      "why": "Dat heb je zelf in de hand. Sneller beslissen, minder fouten of prettiger lezen heeft niemand bij deze mensen gemeten."
     },
     {
-     "q": "Je wilt weten of de nieuwe stijl helpt. Wat is een eerlijke, kleine proef?",
+     "q": "Jullie willen rapporten voortaan in een nieuwe stijl tekenen: gevuld voor werkelijk, omlijnd voor plan. Je wilt weten of lezers daar iets aan hebben. Wat is een eerlijke, kleine proef?",
      "options": [
       "Vragen of de lezers de nieuwe stijl mooier vinden dan de oude",
-      "Dezelfde lezers echte vragen laten doen met oud en nieuw",
+      "Dezelfde lezers echte vragen laten beantwoorden met oud en nieuw",
       "Een studie van een verkoper aanhalen als bewijs voor deze afdeling",
       "Tellen hoeveel minder pagina’s het rapport nu heeft"
      ],
-     "answer": "Dezelfde lezers echte vragen laten doen met oud en nieuw",
+     "answer": "Dezelfde lezers echte vragen laten beantwoorden met oud en nieuw",
      "why": "Zo zie je wat er met hun taken gebeurt. Mooi vinden of het aantal pagina’s zegt niets over lezen, en een studie van een ander is geen meting bij hen."
     }
    ],
    "practice": [
     {
-     "q": "Een lezer vindt de nieuwe stijl “moeilijker”, maar beantwoordt jouw vragen er even snel en goed mee. Wat doe je?",
+     "q": "Je hebt een rapport in een nieuwe stijl getekend, met vaste vormen voor plan en werkelijk. Een lezer vindt die stijl “moeilijker”, maar beantwoordt jouw testvragen ermee even snel en goed als met de oude. Wat doe je?",
      "options": [
       "Zijn oordeel negeren, want de meting zegt dat hij even snel is",
       "De meting herhalen tot hij het makkelijker vindt",
@@ -2989,7 +3037,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Drie notities op de huisregel over een uitzondering. Koppel elke notitie aan wat er ontbreekt.",
+     "q": "Jullie vaste vormen voor grafieken staan op één pagina, de huisregel. Wijkt een grafiek daarvan af, dan schrijf je dat erbij. Drie van die notities zijn niet compleet. Koppel elke notitie aan wat eraan ontbreekt.",
      "pairs": [
       [
        "“Grafiek 4 wijkt af. Het afdelingshoofd zei ja. In juni kijken we weer.”",
@@ -3173,7 +3221,7 @@ export default {
      "why": "Wat eruit kwam is het cijfer, wat was afgesproken het plan, de richting over weken de trend, en wie wat doet de actie."
     },
     {
-     "q": "Een team heeft op zijn bord orders op tijd, afkeur en overuren. Welk van de vier gebieden ontbreekt?",
+     "q": "Een team houdt op zijn bord bij: orders op tijd, afgekeurde stuks en overuren. Welk onderwerp dat op een teambord hoort, ontbreekt?",
      "options": [
       "Veiligheid: er staat niets over letsel of gevaar",
       "Kosten: er staat nergens een bedrag in euro’s",
@@ -3185,18 +3233,18 @@ export default {
     },
     {
      "kind": "order",
-     "q": "Bij een netbeheerder lees je de rij Levering hardop voor. Zet de zinnen in de leesvolgorde van de les.",
+     "q": "Bij een netbeheerder lees je op het teambord de rij Levering hardop voor, over het plaatsen van meters. Zet je zinnen in een volgorde die iemand zonder het bord kan volgen.",
      "items": [
       "“Gisteren zijn er 31 meters geplaatst.”",
-      "“Afgesproken waren er 35.”",
-      "“Dat loopt al drie weken iets terug.”",
-      "“Daan haalt om 10:00 de ontbrekende meters op.”"
+      "“Dat zijn er vier minder dan de 35 die waren afgesproken.”",
+      "“Dat tekort wordt al drie weken iets groter.”",
+      "“Omdat het tekort groeit, zoekt Daan om 10:00 uit waarom.”"
      ],
-     "why": "Eerst het cijfer, dan het plan, dan de trend en als laatste de actie."
+     "why": "Eerst het cijfer, dan het plan ernaast, dan de trend van het verschil en als laatste de actie die daaruit volgt."
     },
     {
      "kind": "all",
-     "q": "Welke dingen bij een inpaktafel zijn afwijkend? Kies alle juiste antwoorden.",
+     "q": "Je loopt langs een inpaktafel en let op wat anders is dan het hoort te zijn. Welke dingen wijken af? Kies alle juiste antwoorden.",
      "options": [
       "Er zijn 30 dozen ingepakt en het plan was 40",
       "Er zijn 40 dozen ingepakt en het plan was 40",
@@ -3214,7 +3262,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Een heftruck reed bijna iemand aan, waardoor een vracht te laat vertrok. De teamleider schrijft bij Levering: “vracht laat, bijna-aanrijding”. Wat stel je voor?",
+     "q": "Een teambord heeft vaste rijen, zoals Veiligheid, Levering en Kosten. Een heftruck reed bijna iemand aan, waardoor een vracht te laat vertrok. De teamleider schrijft in de rij Levering: “vracht laat, bijna-aanrijding”. Wat stel je voor?",
      "options": [
       "“Laat het zo staan, de late vracht kwam door dat voorval.”",
       "“Zet het bij Kosten, want te laat leveren kost geld.”",
@@ -3334,6 +3382,10 @@ export default {
       "Elke dag wordt rood of groen gekleurd tegenover het doel. De regel die het laat werken: bij elk rood staat een actie of een notitie.\n\nIets ernstigs, zoals een veiligheidsincident, wordt altijd uitgezocht, rood of niet.\n\nGemist uur of gemiste dag: schrijf de reden erbij; komt die steeds terug, dan wordt het een actie met een eigenaar. Grenzen en signalen leer je in “Waar leg je de actiegrens?” en “Signaal en ruis in het overleg”.",
       "Week- of maandcijfer:\n• Is de actiegrens overschreden, doe dan wat is afgesproken.\n• Anders: is er een signaal? Ja: controleer de telling, zoek dan de oorzaak. Nee: noteer “binnen de gewone schommeling, deze week geen actie” (of: deze maand).\n• Nog geen grafiek met grenzen of minder dan ongeveer tien punten: “nog te vroeg om te zeggen”, met wie de grafiek regelt en wanneer je weer kijkt.\n• Niveau niet goed genoeg, signaal of niet: verbeterproject."
      ],
+     "model": {
+      "id": "perf.dashboards.board.red",
+      "after": 1
+     },
      "why": [
       "Een reden weet je nog als het net gebeurd is, en dan kan iemand nog helpen. Een week later is het gokken.",
       "Eén rode week kan toeval zijn. Wie er toch een oorzaak bij zoekt, verandert iets wat niet kapot was."
@@ -3386,6 +3438,10 @@ export default {
       "Mann noemt vier elementen van lean management: leiderstandaardwerk, visuele sturing, dagelijkse verantwoording en discipline van leidinggevenden. Het bord is visuele sturing (visual control): het laat in één oogopslag normaal tegenover afwijkend zien. Op zichzelf is het behang; het werkt alleen als leidinggevenden er op vaste tijden naar kijken en de acties opvolgen.\n\nDe andere elementen staan in Landen (Leiderstandaardwerk en de gembawalk).",
       "In de praktijk ziet dat er zo uit.\n• Leiderstandaardwerk: de chef heeft een vaste ronde.\n• Dagelijkse verantwoording: wie een actie heeft, zegt hoe het staat.\n• Discipline: de ronde gaat ook door als het druk is.\n\nBij het bord vraagt de chef naar het werk en de acties, niet naar wie het fout deed."
      ],
+     "model": {
+      "id": "perf.dashboards.board.leaders",
+      "after": 1
+     },
      "why": [
       "Het team stopt met opschrijven als er niets met de redenen gebeurt. Opvolgen laat zien dat invullen zin heeft.",
       "Wie bij het bord een schuldige zoekt, krijgt de volgende keer vage redenen."
@@ -3423,7 +3479,7 @@ export default {
    "said": "Wat je hoort in projecten: “Als je het bord moet uitleggen, werkt het nog niet.”",
    "recall": [
     {
-     "q": "Een cel werkt met een takt van 2 minuten per stuk. In het uur van 9:00 tot 10:00 zit een pauze van 10 minuten. Hoeveel stuks moet het uur-per-uurbord voor dat uur plannen?",
+     "q": "In een werkcel moet er elke 2 minuten een stuk klaar zijn om de klant bij te houden, de takt. Op het bord staat per uur hoeveel stuks gepland zijn. Van 9:00 tot 10:00 is er 10 minuten pauze. Hoeveel stuks plan je voor dat uur?",
      "number": 25,
      "tolerance": 0.5,
      "unit": "stuks",
@@ -3465,7 +3521,7 @@ export default {
      "why": "Schrijf je zelf 34 op waar 40 gepland was, dan vraag je je af waar het aan lag. Je kunt er dat uur nog iets aan doen of hulp vragen. Een scherm vult zichzelf in, en dan kijkt soms de hele dienst niemand. De machine telt meestal wel nauwkeuriger."
     },
     {
-     "q": "Op een bord staat naast een gemist uur: “binnen de gewone schommeling”. Naast het rode weekcijfer klachten staat: “het was een drukke week”. Dat weekcijfer heeft geen signaal, de actiegrens is niet overschreden en het niveau is goed genoeg. Wat zeg je tegen het team?",
+     "q": "Op een teambord staat bij een uur dat jullie vanochtend misten: “gewone schommeling”. Bij het rode weekcijfer klachten staat: “drukke week”. Dat weekcijfer is niet ongewoon, blijft onder de actiegrens en het niveau is goed genoeg. Wat zeg je tegen het team?",
      "options": [
       "“Goed zo, want bij beide missers staat een notitie.”",
       "“Zet bij het weekcijfer ook een actie met een eigenaar.”",
@@ -3473,7 +3529,7 @@ export default {
       "“Draai het om: een reden bij het uur, niet bij de week.”"
      ],
      "answer": "“Draai het om: een reden bij het uur, niet bij de week.”",
-     "why": "Van een gemist uur weet het team de reden nog, dus die schrijf je op. Bij een weekcijfer zonder signaal is “drukke week” een gok. Daar hoort: “binnen de gewone schommeling, deze week geen actie”."
+     "why": "Van een gemist uur weet het team de reden nog, dus die schrijf je op. Wijkt een weekcijfer niet vreemd af, dan is “drukke week” een gok. Daar hoort: “binnen de gewone schommeling, deze week geen actie”."
     },
     {
      "q": "Een chef komt elke ochtend op vaste tijd bij het bord, leest de redenen, knikt en loopt door. Eerst schreef het team precies op wat er misging. Nu staat er alleen nog “storing”. Wat stel je de chef voor?",
@@ -3514,7 +3570,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Een inpakteam heeft rode vakken. Er is geen actiegrens overschreden. Bij welke staat een notitie die volstaat? Kies alle juiste antwoorden.",
+     "q": "Een inpakteam schrijft een notitie bij elk rood vak: daar is het doel niet gehaald. Geen cijfer is over de actiegrens. Een signaal is een uitschieter of patroon dat niet bij toeval past. Welke notities volstaan? Kies alle juiste antwoorden.",
      "options": [
       "Uur 9–10 rood: “tape op, Sam haalt om 10:00 nieuwe rollen”",
       "Dinsdag: “volgende keer beter opletten met z’n allen”",
@@ -3531,7 +3587,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Koppel wat je in een fabriek ziet aan het onderdeel van lean management.",
+     "q": "Lean vraagt ook iets van hoe chefs leidinggeven. Dat heet lean management en het heeft vier onderdelen. Koppel wat je in een fabriek ziet aan het onderdeel dat het laat zien.",
      "pairs": [
       [
        "Op de kaart van de chef staat: 8:30 lijn 2, 8:45 magazijn",
@@ -3640,6 +3696,10 @@ export default {
       "Muur, scherm of telefoon? Stel eerst drie vragen:\n1. Wie moet het zien, en waar is hij dan?\n2. Wie schrijft erop?\n3. Hoe snel moet het veranderen?\n\nEen team op één plek dat zelf schrijft, is goed geholpen met een muurbord. Verandert een cijfer elke minuut uit een systeem, dan ligt een scherm voor de hand. Is het team onderweg, dan komt de telefoon in beeld.",
       "Deskundigen zijn het niet eens over schermen en whiteboards. Een scherm is actueel en bespaart schrijven. Een bord dat het team zelf invult, geeft eigenaarschap. Beide komen uit ervaring, niet uit hard bewijs. Het verschil met een managementrapport staat in “Scherm op de vloer of managementrapport”."
      ],
+     "model": {
+      "id": "perf.dashboards.alive.three",
+      "after": 1
+     },
      "why": [
       "De vorm volgt uit het gebruik. Wie met het apparaat begint, ontdekt pas later dat de mensen er niet bij kunnen.",
       "Wie het bewijs groter maakt dan het is, kan het later niet waarmaken bij de klant."
@@ -3709,6 +3769,10 @@ export default {
      "teach": [
       "Er zijn drie uitwegen.\n• Repareren: het besluit bestaat nog, maar er mist een vast moment of een eigenaar.\n• Kleiner maken: een paar cijfers zijn nodig, de rest niet.\n• Stoppen: niemand beslist er nog iets mee.\n\nDat kies je niet alleen. Het team en zijn teamleider beslissen. Jij brengt wat je zag, samen met je projectleider. Voor een dashboard dat weg kan, zie “Van wie is dit dashboard?”."
      ],
+     "model": {
+      "id": "perf.dashboards.alive.repair",
+      "after": 0
+     },
      "why": [
       "Zij doen het werk en moeten ermee verder. Een bord dat van buiten is weggehaald of opgeknapt, is weer niet van hen."
      ],
@@ -3795,7 +3859,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Drie borden staan stil. Koppel elk bord aan het voorstel dat jij en je projectleider aan het team en zijn teamleider voorleggen.",
+     "q": "Drie teamborden werken niet meer zoals bedoeld. Koppel elk bord aan wat jij en je projectleider aan het team en de teamleider voorstellen.",
      "pairs": [
       [
        "Het team verdeelt bij het bord nog het werk, maar sinds Ria weg is vult niemand het in",
@@ -4004,6 +4068,10 @@ export default {
      "teach": [
       "Zeg zelf wat je grafiek niet kan dragen, voordat een directeur er te veel in leest. Zes maandpunten zijn te weinig om te zeggen of iets blijvend is (“Signaal en ruis in het overleg”). Een lijn die stijgt, zegt ook niet waardoor.\n\nWil je een cijfer van iemand anders rechtzetten, zie dan “De vergelijking die de directie maakt”."
      ],
+     "model": {
+      "id": "perf.dashboards.story.cannot",
+      "after": 0
+     },
      "why": [
       "Een directeur besluit op wat hij denkt te zien. Noemt niemand die grens, dan wordt er beleid gemaakt op toeval."
      ],
@@ -4076,7 +4144,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Je projectleider vraagt bij het oefenen of de andere drie grafieken er toch bij moeten, “dan zien ze hoe hard er gewerkt is”. Wat stel je voor?",
+     "q": "Je presenteert aan de directie met één grafiek die je boodschap draagt, en je hebt er nog drie gemaakt. Bij het oefenen vraagt je projectleider of die er ook bij moeten, “dan zien ze hoe hard er gewerkt is”. Wat stel je voor?",
      "options": [
       "De vier grafieken klein op één dia, voor de volledigheid",
       "Vier dia’s achter elkaar, met de belangrijkste als eerste",

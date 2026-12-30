@@ -66,6 +66,10 @@ export default {
     },
     {
      "id": "wrong",
+     "model": {
+      "id": "perf.rhythm.meetings.wrong",
+      "after": 1
+     },
      "title": "In het verkeerde overleg",
      "teach": [
       "Een probleem in het verkeerde overleg loopt op twee manieren mis. Komt het tekort van vandaag pas in het maandoverleg, dan is de order al te laat. Komt een grote keuze aan het bord, dan praat de ploeg over iets wat ze niet kan beslissen.",
@@ -100,7 +104,7 @@ export default {
    "recall": [
     {
      "kind": "match",
-     "q": "Bij een werkplaats komen vier vragen binnen. Koppel elke vraag aan het overleg waar hij besloten wordt.",
+     "q": "Bij een werkplaats komen vier vragen binnen. Koppel elke vraag aan het overleg waar hij thuishoort.",
      "pairs": [
       [
        "“De lasser is ziek, wie neemt zijn klus over?”",
@@ -111,7 +115,7 @@ export default {
        "Weekoverleg"
       ],
       [
-       "“Is de afkeur dit halfjaar goed genoeg?”",
+       "“Daalt de afkeur snel genoeg?”",
        "Maandoverleg"
       ],
       [
@@ -161,14 +165,14 @@ export default {
      "why": "Een ontbrekende pallet vraagt actie op de dag zelf. Meer tijd of een tweede voorzitter lost niet op dat het te laat komt."
     },
     {
-     "q": "Een klant belt: de levering van morgen lukt niet. Het is de derde keer deze maand. Wat doe je met die twee dingen?",
+     "q": "Morgen lukt een levering aan een klant niet. Het is de derde keer deze maand dat een levering misgaat. In welk overleg bespreek je wat?",
      "options": [
-      "Beide naar de week, want daar is tijd voor de oorzaak",
-      "Beide naar het dagoverleg, want de klant wil niet langer wachten",
-      "De levering van morgen naar de dag, de herhaling naar de week",
-      "Morgen aan de chef melden en de herhaling bewaren voor het kwartaal"
+      "Beide in het weekoverleg, want daar is tijd voor de oorzaak",
+      "Beide in het dagoverleg, want de klant wil niet langer wachten",
+      "De levering van morgen in het dagoverleg, de herhaling in het weekoverleg",
+      "Morgen aan de chef melden en de herhaling bewaren voor het kwartaaloverleg"
      ],
-     "answer": "De levering van morgen naar de dag, de herhaling naar de week",
+     "answer": "De levering van morgen in het dagoverleg, de herhaling in het weekoverleg",
      "why": "Er zijn twee vragen: deze levering redden en uitzoeken waarom het terugkomt. Elk hoort in zijn eigen overleg."
     }
    ],
@@ -260,6 +264,10 @@ export default {
    "parts": [
     {
      "id": "often",
+     "model": {
+      "id": "perf.rhythm.cadence.often",
+      "after": 0
+     },
      "title": "Hoe vaak?",
      "teach": [
       "Bouw een overlegstructuur (review cascade): een keten van korte overleggen die elkaar voeden.\n• Dagelijks of wekelijks op teamniveau, zo’n 15 minuten staand aan het bord\n• Wekelijks of tweewekelijks op afdelingsniveau\n• Maandelijks voor het management.\nDezelfde definities van onder tot boven.\n\nEscaleren verbindt de niveaus: een probleem dat een team niet kan oplossen gaat een niveau omhoog, met een datum waarop er een besluit terugkomt. De dagelijkse ladder in een fabriek staat in Landen (Getrapt overleg en escaleren).",
@@ -300,6 +308,10 @@ export default {
     },
     {
      "id": "chair",
+     "model": {
+      "id": "perf.rhythm.cadence.chair",
+      "after": 1
+     },
      "title": "Wie zit voor?",
      "teach": [
       "Ontwerp vanaf dag één voor je vertrek. Een lijnmanager zit zo vroeg mogelijk voor, liefst vanaf het eerste overleg; jij opent hooguit de eerste keren. Je coacht vanaf de zijlijn en stapt dan terug. Die geleidelijke overdracht aan de mensen die het werk draaien, is het echte resultaat.\n\nEen lijnmanager stuurt het dagelijkse werk aan, zoals een productiechef. Coachen is meekijken en na afloop bespreken wat beter kan.",
@@ -326,6 +338,10 @@ export default {
     },
     {
      "id": "stops",
+     "model": {
+      "id": "perf.rhythm.cadence.stops",
+      "after": 0
+     },
      "title": "Waaraan je ziet dat het stopt",
      "teach": [
       "Wat je ziet als het misgaat:\n• Overleggen die in drukke weken “één keertje” vervallen, en dan voorgoed\n• Dezelfde actie die zes weken wordt doorgeschoven\n• Een bord dat één enthousiasteling bijhoudt, die dan op vakantie gaat.\n\nReken de kosten eerlijk uit: minuten, mensen en keren per week. Het overleg moet meer opleveren dan die tijd waard is.\n\nEen scherpe vraag aan de eigenaar: “Als ik volgende week niet kom, gaat dit overleg dan door?”"
@@ -403,7 +419,7 @@ export default {
      "q": "Vier zinnen uit een weekoverleg met een vaste agenda. Zet ze in de volgorde waarin ze vallen.",
      "items": [
       "“De actie van Noor van vorige week is klaar.”",
-      "“De doorlooptijd is 12 dagen en het doel is 10.”",
+      "“Toch is de doorlooptijd nog 12 dagen, en het doel is 10.”",
       "“Waarom duurt de eindcontrole dit keer zo lang?”",
       "“Tom kijkt vrijdag naar de planning van de controle.”"
      ],
@@ -424,7 +440,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Welke dingen wijzen erop dat een overlegritme aan het stoppen is? Kies alle juiste antwoorden.",
+     "q": "Een team heeft vaste overleggen over cijfers en acties. Je wilt vroeg zien of die aan het doodbloeden zijn. Welke dingen wijzen daarop? Kies alle juiste antwoorden.",
      "options": [
       "“Deze week even niet, te druk”, voor de derde week op rij",
       "Dezelfde actie staat al zes weken op het bord",
@@ -517,6 +533,10 @@ export default {
    "parts": [
     {
      "id": "done",
+     "model": {
+      "id": "perf.rhythm.followup.done",
+      "after": 0
+     },
      "title": "Klaar is niet gelukt",
      "teach": [
       "Een actie is klaar als het werk gedaan is: de instructie is geschreven, de onderdelen zijn besteld. Gelukt is iets anders: het probleem waarvoor je het deed, is kleiner geworden.\n\nSchrijf daarom bij elke actie welk cijfer of welke klacht moet veranderen, en wanneer je kijkt.",
@@ -576,6 +596,10 @@ export default {
     },
     {
      "id": "choose",
+     "model": {
+      "id": "perf.rhythm.followup.choose",
+      "after": 0
+     },
      "title": "Houden, vernieuwen, schrappen of overdragen",
      "teach": [
       "Loop de lijst na en kies per actie één van vier:\n• Houden: nog nodig, met eigenaar en datum.\n• Vernieuwen: het probleem staat er nog, maar deze stap werkt niet. Nieuwe stap, nieuwe datum.\n• Schrappen: niet meer nodig. Schrijf waarom.\n• Overdragen: te groot voor een actielijst, dus naar een project met een eigenaar.",
@@ -595,6 +619,10 @@ export default {
     },
     {
      "id": "hours",
+     "model": {
+      "id": "perf.rhythm.followup.hours",
+      "after": 1
+     },
      "title": "Hoeveel past er in een week?",
      "teach": [
       "Tel voor je een actie toevoegt hoeveel uur mensen er naast hun gewone werk voor hebben. Stel: vijf mensen met elk twee uur per week. Dat is tien uur. Staan er al acties voor veertig uur open, dan duurt alleen dat al vier weken.",
@@ -646,38 +674,38 @@ export default {
       "“Mooi, maar vergelijk het met een gewone week, niet met die slechtste.”"
      ],
      "answer": "“Mooi, maar vergelijk het met een gewone week, niet met die slechtste.”",
-     "why": "Na een uitschieter komt vaak vanzelf herstel. Of de controle iets deed, zie je pas naast wat gewoon was. Weggooien kan ook nog niet, want dat weet je evenmin."
+     "why": "Na een heel slechte week komt vaak vanzelf herstel. Of de controle iets deed, zie je pas naast wat gewoon was. Weggooien kan ook nog niet, want dat weet je evenmin."
     },
     {
-     "q": "Op een actielijst staan 43 open regels, waarvan sommige een jaar oud zijn. Waarom is dat een probleem?",
+     "q": "Op een actielijst staan 43 open acties, waarvan sommige een jaar oud zijn. Waarom is dat een probleem?",
      "options": [
-      "Niemand ziet meer wat nu eerst moet, dus de lijst stuurt niet",
-      "De oudste regels zijn vanzelf de belangrijkste geworden",
-      "Het aantal regels laat zien hoeveel problemen de afdeling echt heeft",
-      "De eigenaren moeten dan eerst hun oude regels netjes herschrijven"
+      "Niemand ziet meer wat nu eerst moet, dus de lijst helpt niet",
+      "De oudste acties zijn vanzelf de belangrijkste geworden",
+      "Het aantal acties laat zien hoeveel problemen de afdeling echt heeft",
+      "De eigenaren moeten dan eerst hun oude acties netjes herschrijven"
      ],
-     "answer": "Niemand ziet meer wat nu eerst moet, dus de lijst stuurt niet",
+     "answer": "Niemand ziet meer wat nu eerst moet, dus de lijst helpt niet",
      "why": "Een lijst is er om te kiezen wat nu aandacht krijgt. Leeftijd of aantal zegt niet wat belangrijk is, en herschrijven maakt de lijst niet korter."
     },
     {
      "kind": "match",
-     "q": "Vier open acties op de lijst van een verpakkingsafdeling. Wat doe je met elk?",
+     "q": "Een verpakkingsafdeling loopt vier open acties na. Wat doe je met elk?",
      "pairs": [
       [
        "Nieuwe slang is besteld en komt volgende week",
-       "Houden"
+       "Houden: laten staan zoals ze is"
       ],
       [
        "Extra controle ingevoerd, de fout komt even vaak voor",
-       "Vernieuwen"
+       "Vernieuwen: een andere stap bedenken"
       ],
       [
        "Klus voor een inpaklijn die inmiddels is gesloten",
-       "Schrappen"
+       "Schrappen: van de lijst halen"
       ],
       [
        "Magazijn opnieuw indelen, met een verbouwing",
-       "Overdragen"
+       "Overdragen: als project oppakken"
       ]
      ],
      "why": "Wat loopt en nog nodig is, houd je. Wat niet werkt, krijgt een nieuwe stap. Wat niet meer speelt, gaat eraf. Wat te groot is, wordt een project."
@@ -764,15 +792,15 @@ export default {
    "title": "Passen in de agenda van het bedrijf",
    "pre": [
     {
-     "q": "Over extra diensten voor een maand wordt pas besloten als die maand al loopt. Wat wil je als eerste weten?",
+     "q": "Bij een klant wordt over extra diensten voor een maand pas besloten als die maand al loopt. Je wilt dat er eerder besloten wordt. Wat wil je als eerste weten?",
      "options": [
       "Welk overleg in het hele bedrijf op dit moment het langst duurt",
-      "Wanneer het uiterlijk moet vallen en wanneer de cijfers er zijn",
+      "Wanneer er uiterlijk besloten moet zijn en wanneer de cijfers er zijn",
       "Of de manager bij het vorige overleg op tijd binnen was",
       "Hoeveel mensen de vorige extra dienst hebben gedraaid"
      ],
-     "answer": "Wanneer het uiterlijk moet vallen en wanneer de cijfers er zijn",
-     "why": "Met die twee dagen zie je het venster waarin het besluit kan vallen. De rest helpt later, of helemaal niet."
+     "answer": "Wanneer er uiterlijk besloten moet zijn en wanneer de cijfers er zijn",
+     "why": "Met die twee dagen zie je tussen welke data besloten kan worden. De rest helpt later, of helemaal niet."
     }
    ],
    "parts": [
@@ -841,6 +869,10 @@ export default {
     },
     {
      "id": "proposal",
+     "model": {
+      "id": "perf.rhythm.calendar.proposal",
+      "after": 0
+     },
      "title": "Eén voorstel",
      "teach": [
       "Stel één verandering voor, niet vijf. Er zijn twee vormen:\n• Verplaats een overleg naar na het moment dat de cijfers er zijn.\n• Neem het besluit in een overleg dat al bestaat, op de goede dag.\n\nDe tweede vorm vraagt meestal de minste extra tijd, dus kijk daar eerst.",
@@ -900,7 +932,7 @@ export default {
      "why": "Die zin noemt wat, voor wanneer en hoe het nu gaat. Daar kun je een verschuiving op bouwen. De andere drie klagen zonder besluit."
     },
     {
-     "q": "Het verkoopplan is op de 18e klaar. Uitzendkrachten voor volgende maand bestel je uiterlijk de 24e. Wanneer moet het besluit genomen worden?",
+     "q": "Voor volgende maand moet worden besloten hoeveel uitzendkrachten er komen. Het verkoopplan is op de 18e klaar, en bestellen kan tot uiterlijk de 24e. Wanneer neem je dat besluit?",
      "options": [
       "Vóór de 18e, zodat er ruim tijd is tot de uiterste dag",
       "Tussen de 18e en de 24e, in een overleg dat er al is",
@@ -908,19 +940,19 @@ export default {
       "In de eerste week van de volgende maand, bij de review"
      ],
      "answer": "Tussen de 18e en de 24e, in een overleg dat er al is",
-     "why": "Vóór de 18e heb je het plan niet, na de 24e is de bestelling te laat. Daartussen ligt het venster."
+     "why": "Vóór de 18e heb je het plan niet, na de 24e is de bestelling te laat. Daartussen past het."
     },
     {
      "kind": "all",
-     "q": "Je kijkt naar de maand van een klant. Welke momenten kan de manager meestal zelf verschuiven? Kies alle juiste antwoorden.",
+     "q": "Bij een klant neemt de manager een besluit steeds te laat. Je bekijkt welke vaste momenten in zijn maand kunnen schuiven. Welke kan hij meestal zelf verschuiven? Kies alle juiste antwoorden.",
      "options": [
-      "Het agendapunt in het wekelijkse planningsoverleg",
+      "Het punt op de agenda van het wekelijkse planningsoverleg",
       "De dag van de maandafsluiting bij de boekhouding",
       "De deadline van het groepsrapport aan de groep",
       "De dag waarop hij zelf over extra diensten beslist"
      ],
      "answers": [
-      "Het agendapunt in het wekelijkse planningsoverleg",
+      "Het punt op de agenda van het wekelijkse planningsoverleg",
       "De dag waarop hij zelf over extra diensten beslist"
      ],
      "why": "De eigen agenda en het eigen besluitmoment zijn van de manager. De afsluiting en het groepsrapport volgen een schema van anderen."
@@ -939,7 +971,7 @@ export default {
      "why": "Een proef met een eindpunt is netjes, maar kost elke week extra tijd terwijl er al een overleg op het goede moment is. De maandreview helpt niet: die valt pas als de maand al loopt."
     },
     {
-     "q": "Je wilt het besluit naar de donderdag in week 3 brengen. Wat doe je voordat je het in een overleg voorstelt?",
+     "q": "Bij een klant valt het besluit over extra diensten te laat. Je wilt het voortaan op donderdag in de derde week van de maand laten vallen. Wat doe je voordat je dat in een overleg voorstelt?",
      "options": [
       "Apart praten met de voorzitter, de planner en de manager",
       "De uitnodiging voor donderdag alvast aanpassen voor de hele groep",
@@ -953,13 +985,13 @@ export default {
    "practice": [
     {
      "kind": "order",
-     "q": "Een klant vraagt je een besluit te verplaatsen dat steeds te laat valt. Zet je stappen in volgorde.",
+     "q": "Een klant neemt een besluit steeds te laat en vraagt je het naar een beter moment in de maand te verplaatsen. Zet je stappen in volgorde.",
      "items": [
       "Zeg in één zin welk besluit het is en wie het neemt",
-      "Teken de maand in weken en zet de twee dagen erbij",
-      "Kijk welke momenten niet kunnen bewegen",
-      "Kies één verandering die binnen die ruimte past",
-      "Praat met wie ja moet zeggen en stel het dan voor"
+      "Teken de maand van dat besluit, met de dag van de cijfers en de uiterste dag",
+      "Kijk in die tekening welke momenten niet kunnen schuiven",
+      "Kies in de ruimte die overblijft één verandering",
+      "Praat over die verandering met wie ja moet zeggen en stel die dan voor"
      ],
      "why": "Zonder besluit weet je niet wat je tekent, zonder tekening niet wat vaststaat. Pas dan kun je kiezen, en daarna haal je het ja."
     },
@@ -1116,7 +1148,7 @@ export default {
    "said": "Wat je hoort op de vloer: “Goed punt, maar dat zoeken we hierna uit. Wie heeft er vandaag hulp nodig?”",
    "recall": [
     {
-     "q": "Een monteur vraagt: “Waarom moet dit om zeven uur? Het kan toch ook bij de lunch?” Wat is het sterkste antwoord?",
+     "q": "Je team houdt elke ochtend om zeven uur een kort overleg over het werk, de dagstart. Een monteur vraagt: “Waarom moet dit om zeven uur? Het kan toch ook bij de lunch?” Wat is het sterkste antwoord?",
      "options": [
       "Om zeven uur kunnen we het werk van vandaag nog anders verdelen",
       "Om zeven uur zijn de cijfers van gisteren het nauwkeurigst uitgerekend",
@@ -1156,30 +1188,30 @@ export default {
      "why": "Een bijna-ongeluk, een gat in de bezetting en ontbrekend materiaal raken vandaag. De trilling uitzoeken doe je erna, en een overzicht voor de chef is verslag doen."
     },
     {
-     "q": "Om 7:06 begint een operator uit te leggen hoe hij de storing van gisteren stap voor stap vond. Jullie zijn bij “vandaag”. Wat past?",
+     "q": "Je leidt de dagstart, het korte ochtendoverleg. Om 7:06 begint een operator stap voor stap te vertellen hoe hij de storing van gisteren vond. Jullie zijn al bij het werk van vandaag. Wat doe je?",
      "options": [
-      "Vraag hem dat na de start te delen met wie er iets aan heeft",
+      "Vraag hem dat na afloop te delen met wie er iets aan heeft",
       "Laat hem uitpraten, want zijn aanpak is leerzaam voor de ploeg",
       "Zeg dat storingen van gisteren niet meer genoemd mogen worden",
       "Ga met de ploeg na of de storing te voorkomen was geweest"
      ],
-     "answer": "Vraag hem dat na de start te delen met wie er iets aan heeft",
+     "answer": "Vraag hem dat na afloop te delen met wie er iets aan heeft",
      "why": "Zijn kennis is nuttig, maar voor een paar mensen. Laten uitpraten of samen nakijken kost de hele ploeg tijd, en een verbod maakt dat hij niets meer vertelt."
     }
    ],
    "practice": [
     {
      "kind": "best",
-     "q": "Al dagen staat op het bord: “pers 2 haalt het uurdoel niet”. Wat is het beste om in de dagstart zelf te doen?",
+     "q": "Elke ochtend houdt je team een kort overleg bij een bord, de dagstart. Daar staat al dagen: “pers 2 haalt het uurdoel niet”. Wat is het beste om in dat overleg zelf te doen?",
      "options": [
-      "Eén eigenaar kiezen die het na de start uitzoekt en zegt wanneer",
+      "Eén persoon het na afloop laten uitzoeken, met een datum erbij",
       "Vaststellen dat het bekend is en naar het volgende punt gaan",
       "Met de hele ploeg tien minuten naar mogelijke oorzaken zoeken",
       "De operator van pers 2 zich tegenover de chef laten verantwoorden"
      ],
-     "answer": "Eén eigenaar kiezen die het na de start uitzoekt en zegt wanneer",
+     "answer": "Eén persoon het na afloop laten uitzoeken, met een datum erbij",
      "close": "Met de hele ploeg tien minuten naar mogelijke oorzaken zoeken",
-     "why": "Alleen noemen verandert niets. Samen zoeken lijkt nuttig, maar houdt iedereen vast voor iets wat twee mensen kunnen doen. Een eigenaar met een moment houdt de start kort en het probleem in beweging."
+     "why": "Alleen noemen verandert niets. Samen zoeken lijkt nuttig, maar houdt iedereen vast voor iets wat twee mensen kunnen doen. Eén persoon en een datum houden het overleg kort en het probleem in beweging."
     },
     {
      "kind": "match",
@@ -1202,7 +1234,7 @@ export default {
        "Niet aan het bord bespreken"
       ]
      ],
-     "why": "Gevaar gaat voor. Lange verhalen en lijstjes voor de chef horen niet in de start, een gat in morgen wel."
+     "why": "Gevaar gaat voor. Lange verhalen en lijstjes voor de chef horen niet in de start, iemand die morgen ontbreekt wel."
     },
     {
      "q": "Een nieuwe teamleider wil de dagstart openen met de actielijst, “net als het maandoverleg”. Wat leg je uit?",
@@ -1260,7 +1292,7 @@ export default {
    "title": "Zelf de dagstart leiden",
    "pre": [
     {
-     "q": "Het is zeven uur, de afgesproken tijd. Vijf van de acht mensen staan bij het bord. Jij leidt. Wat doe je?",
+     "q": "Het is zeven uur, de afgesproken tijd voor de dagstart die jij leidt. Vijf van de acht mensen staan bij het bord. Wat doe je?",
      "options": [
       "Even wachten tot iedereen er is, zodat niemand iets mist",
       "Twee van de mensen de anderen laten gaan ophalen",
@@ -1274,6 +1306,10 @@ export default {
    "parts": [
     {
      "id": "first",
+     "model": {
+      "id": "perf.rhythm.leadstart.first",
+      "after": 1
+     },
      "title": "Je eerste zin",
      "teach": [
       "Begin op de afgesproken tijd, met wie er staat. Wie later komt, sluit aan. Herhaal niets voor hem in de kring.\n\nHeeft hij iets gemist wat hij moet weten, zoals een gevaar, dan vertel je dat hem meteen na de start.",
@@ -1294,6 +1330,10 @@ export default {
     },
     {
      "id": "silent",
+     "model": {
+      "id": "perf.rhythm.leadstart.silent",
+      "after": 0
+     },
      "title": "Als het stil blijft",
      "teach": [
       "Stel je de groep een vraag en blijft het stil, tel dan in je hoofd rustig tot vijf. Vaak begint er dan iemand.\n\nGebeurt er niets, vraag dan één persoon bij naam iets kleins over zijn eigen werk: “Farid, wat heb jij vandaag nodig bij de kraan?” Vraag niet waarom iets niet af is. Zegt hij “niks”, bedank hem dan en ga door. Dat is ook een antwoord.\n\nMeer over wachten staat in Hoe je het zegt (Stilte als instrument)."
@@ -1310,6 +1350,10 @@ export default {
     },
     {
      "id": "long",
+     "model": {
+      "id": "perf.rhythm.leadstart.long",
+      "after": 1
+     },
      "title": "Als iemand blijft praten",
      "teach": [
       "Praat iemand te lang, onderbreek dan bij een adempauze. Komt die niet, zeg dan rustig zijn naam en wacht tot hij je aankijkt. Doe drie dingen achter elkaar:\n• erken het: “Goed punt.”\n• zeg waar het heen gaat: “Blijven jij en Lotte hierna even staan?”\n• ga door: “Wie heeft er vandaag hulp nodig?”\n\nDat heet parkeren: het onderwerp krijgt een eigen moment met de mensen die het aangaat.",
@@ -1350,6 +1394,10 @@ export default {
     },
     {
      "id": "close",
+     "model": {
+      "id": "perf.rhythm.leadstart.close",
+      "after": 1
+     },
      "title": "Hardop afsluiten",
      "teach": [
       "Sluit af door de acties hardop te herhalen: wie, wat, wanneer. “Sem helpt Noor om kwart over zeven. Ans belt om half acht over het staal.”\n\n“We kijken ernaar” is geen actie. Vraag dan: “Wie kijkt, en wanneer horen we het?”",
@@ -1386,7 +1434,7 @@ export default {
      "why": "Op tijd beginnen leert de groep dat de tijd telt. Alleen zijn cijfers komen later. Hem in de kring aanspreken haalt de aandacht van het werk, en de acties van gisteren kun je gewoon bespreken."
     },
     {
-     "q": "Je vraagt: “Wie heeft er vandaag hulp nodig?” Het blijft stil, ook na vijf tellen. Wat zeg je?",
+     "q": "In de dagstart die je leidt vraag je: “Wie heeft er vandaag hulp nodig?” Het blijft stil, ook na vijf tellen. Wat zeg je?",
      "options": [
       "“Kom op, er is vast wel iets waar je hulp bij kunt gebruiken?”",
       "“Oké, niemand dus. Dan gaan we snel door naar het volgende punt.”",
@@ -1397,14 +1445,14 @@ export default {
      "why": "Op je naam met een kleine vraag geef je meestal antwoord, en anderen volgen. Na de aansporing volgt zwijgen of gemopper. Snel doorgaan leert dat zwijgen genoeg is. De vraag naar het rapport zet Mila klem, en de rest houdt zich stil."
     },
     {
-     "q": "Rob praat al drie minuten over een klep die af en toe druppelt. De anderen kijken weg. Hij haalt adem. Wat zeg je?",
+     "q": "Je leidt de dagstart, het korte ochtendoverleg bij het bord. Rob praat al drie minuten over een klep die af en toe druppelt. De anderen kijken weg. Hij haalt adem. Wat zeg je?",
      "options": [
       "“Rob, dit duurt te lang. Aan het bord houden we het voortaan bij twee zinnen.”",
       "“Interessant. Vertel eens, sinds wanneer druppelt die klep nu?”",
       "“Goed dat je het noemt. Ik bel zelf de leverancier, dan is het geregeld.”",
-      "“Goed dat je het noemt. Kunnen jij en Isa daar na de start naar kijken?”"
+      "“Goed dat je het noemt. Kunnen jij en Isa daar na afloop naar kijken?”"
      ],
-     "answer": "“Goed dat je het noemt. Kunnen jij en Isa daar na de start naar kijken?”",
+     "answer": "“Goed dat je het noemt. Kunnen jij en Isa daar na afloop naar kijken?”",
      "why": "Rob voelt zich gehoord en weet wanneer het verdergaat. Na het verwijt zegt hij de volgende keer niets meer. Doorvragen verlengt het verhaal. Bel je zelf, dan is het probleem niet meer van het team en wacht Rob op jou."
     },
     {
@@ -1460,25 +1508,25 @@ export default {
      "why": "Een goede opening zegt dat je begint en stelt de eerste vraag. Twijfelen, je verontschuldigen of over het weekend beginnen laat de groep wachten."
     },
     {
-     "q": "Je vroeg Rob en Isa om na de start naar de klep te kijken. Rob zegt: “Nee, hij spuit nu. Straks staat alles stil.” Wat antwoord je?",
+     "q": "In de dagstart, het korte ochtendoverleg bij het bord, vroeg je Rob en Isa om na afloop naar een druppelende klep te kijken. Rob zegt: “Nee, hij spuit nu. Straks staat alles stil.” Wat antwoord je?",
      "options": [
       "“Dan bespreken we het nu met z’n allen, tot we weten wat het is.”",
       "“Snap ik, maar de regel is de regel: aan het bord lossen we niets op.”",
-      "“Dan gaan jij en Isa er nu heen. Wij maken de start zonder jullie af.”",
+      "“Dan gaan jij en Isa er nu heen. Wij gaan zonder jullie verder.”",
       "“Laat die klep maar aan mij, ik zorg dat er vandaag iemand komt.”"
      ],
-     "answer": "“Dan gaan jij en Isa er nu heen. Wij maken de start zonder jullie af.”",
+     "answer": "“Dan gaan jij en Isa er nu heen. Wij gaan zonder jullie verder.”",
      "why": "Dringend wacht niet, maar heeft geen acht mensen nodig. Met z’n allen praten houdt Rob juist aan het bord. Op de regel staan maakt hem boos. Neem je het over, dan gaat er nu niemand kijken."
     },
     {
      "kind": "order",
-     "q": "Iemand praat te lang. Zet wat je doet in de juiste volgorde.",
+     "q": "Je leidt de dagstart, het korte ochtendoverleg van je team. Een collega praat veel te lang over iets wat wel belangrijk is. Zet wat je doet in de juiste volgorde.",
      "items": [
       "Wacht tot hij ademhaalt",
-      "Zeg dat het punt telt",
-      "Noem wie erna blijft",
+      "Zeg dat wat hij noemt ertoe doet",
+      "Geef het dan een plek: noem wie er na afloop met hem verder praat",
       "Stel de volgende vraag aan de groep",
-      "Kijk na de start of het gesprek er komt"
+      "Kijk na afloop of dat gesprek er echt komt"
      ],
      "why": "Eerst het moment, dan erkennen, dan het onderwerp een plek geven en doorgaan. De belofte los je erna in."
     }
@@ -1523,7 +1571,7 @@ export default {
    "title": "Nu oplossen, later of omhoog?",
    "pre": [
     {
-     "q": "Al vier weken gaat er vanaf de dagstart van een team niets naar de afdelingsleider. Wat weet je dan?",
+     "q": "Een team bespreekt elke ochtend de problemen van die dag. Al vier weken is er geen enkel probleem doorgegeven aan de afdelingsleider. Wat weet je dan?",
      "options": [
       "Dat het team de problemen zelf oplost en dus goed draait",
       "Dat de teamleider de problemen voor zijn baas achterhoudt",
@@ -1607,6 +1655,10 @@ export default {
     },
     {
      "id": "all",
+     "model": {
+      "id": "perf.rhythm.triage.all",
+      "after": 0
+     },
      "title": "Als alles omhooggaat",
      "teach": [
       "Gaat bijna alles omhoog, dan mag het team waarschijnlijk te weinig zelf beslissen, of weet het niet wat mag.\n\nSpreek dat af met de leidinggevende: wat beslist het team zelf, tot welk bedrag of hoeveel tijd? Schrijf het op het bord.",
@@ -1647,15 +1699,15 @@ export default {
    "said": "Wat je hoort op de vloer: “Dat lossen we niet hier op. Wie gaat ermee naar boven, en wanneer horen we iets?”",
    "recall": [
     {
-     "q": "Een lasser zegt: “Logistiek wisselt de gasflessen weer te laat, voor de derde keer deze week.” Welke weg past?",
+     "q": "In de dagstart, het ochtendoverleg bij het bord, zegt een lasser: “Logistiek wisselt de gasflessen weer te laat, voor de derde keer deze week.” Wat doe je met dit probleem?",
      "options": [
-      "Nu fixen: de lasser haalt zelf een volle fles uit het magazijn",
-      "Erna, met twee: twee lassers zoeken uit hoe ze zuiniger lassen",
-      "Een laag hoger: een andere afdeling moet hier iets veranderen",
+      "Meteen zelf: de lasser haalt een volle fles uit het magazijn",
+      "Na afloop: twee lassers zoeken uit hoe ze zuiniger lassen",
+      "Naar de leiding: een andere afdeling moet hier iets veranderen",
       "Laten: een fles wisselen hoort bij het werk en kost weinig"
      ],
-     "answer": "Een laag hoger: een andere afdeling moet hier iets veranderen",
-     "why": "Zelf een fles halen helpt vandaag, maar het komt terug. Het team beslist niet hoe logistiek werkt, dus dit moet omhoog."
+     "answer": "Naar de leiding: een andere afdeling moet hier iets veranderen",
+     "why": "Zelf een fles halen helpt vandaag, maar het komt terug. Het team beslist niet hoe logistiek werkt, dus dit moet naar de leiding."
     },
     {
      "kind": "all",
@@ -1675,31 +1727,31 @@ export default {
      "why": "Tape, handschoenen en een klemmende mal kan het team zelf aan. Over mensen en leveranciers beslist iemand anders."
     },
     {
-     "q": "De inpaklijn haalde gisteren 380 van de 400 dozen. Het is de eerste misser in weken. Wat doe je aan het bord?",
+     "q": "Je leidt de dagstart, het ochtendoverleg bij het bord. De inpaklijn haalde gisteren 380 van de 400 dozen, de eerste misser in weken. Wat doe je in dat overleg?",
      "options": [
       "Een oorzakenonderzoek starten, want een misser telt",
-      "De reden bij die dag schrijven en doorgaan met de start",
+      "De reden bij die dag op het bord schrijven en verdergaan",
       "Niets opschrijven, want één dag zegt niets over de lijn",
       "De afdelingsleider om extra mensen voor vandaag vragen"
      ],
-     "answer": "De reden bij die dag schrijven en doorgaan met de start",
+     "answer": "De reden bij die dag op het bord schrijven en verdergaan",
      "why": "Noteer de reden nu mensen haar nog weten. Een onderzoek na één dag is te veel, en niets noteren maakt herhaling onzichtbaar."
     },
     {
-     "q": "Een team bracht zes weken niets omhoog. Je ziet tape om een slang en een eigen Excel naast het voorraadsysteem. Wat doe je eerst?",
+     "q": "Een team gaf zes weken lang geen enkel probleem door aan de leiding. Op de werkvloer zie je tape om een slang en een eigen Excel-bestand naast het voorraadsysteem. Wat doe je eerst?",
      "options": [
       "Vragen waar ze omheen werken en wat het melden tegenhoudt",
-      "De teamleider vragen wekelijks minstens één punt te melden",
+      "De teamleider vragen wekelijks minstens één probleem te melden",
       "De teamleider prijzen omdat zijn mensen dingen zelf oplossen",
       "De tape en het Excel-bestand door de chef laten weghalen"
      ],
      "answer": "Vragen waar ze omheen werken en wat het melden tegenhoudt",
-     "why": "De workarounds wijzen op problemen die niet gemeld worden. Een verplicht punt levert verzinsels op, een compliment bevestigt het zwijgen, en weghalen laat het probleem staan."
+     "why": "Tape en een eigen bestand zijn omwegen: mensen redden zich zelf en melden niets. Een verplicht punt levert verzinsels op, een compliment bevestigt het zwijgen, en weghalen laat het probleem staan."
     },
     {
-     "q": "Op een bord gaat nu bijna elk punt omhoog, tot een kapotte stoel aan toe. Wat stel je voor?",
+     "q": "Teams zetten op een bord de problemen voor hun leidinggevende. Bij één team gaat nu bijna alles naar boven, tot een kapotte stoel aan toe. Wat stel je voor?",
      "options": [
-      "De drempel schrappen, zodat de leidinggevende meer hoort",
+      "Geen grens meer stellen, zodat de leidinggevende meer hoort",
       "Op het bord zetten wat het team zelf mag beslissen",
       "Het team verbieden nog kleine dingen te melden",
       "Een tweede overleg per dag voor de open punten"
@@ -1708,7 +1760,7 @@ export default {
      "why": "Het team heeft ruimte nodig die het kent. Een verbod maakt het stil, en meer overleg of alles melden houdt de beslissing boven."
     },
     {
-     "q": "Maandag ging een punt omhoog, met antwoord beloofd voor woensdag. Het is woensdag en er is niets. Wat zeg je in de dagstart?",
+     "q": "Maandag bracht je team een probleem naar de leiding, met antwoord beloofd voor woensdag. Het is woensdag en er is niets. Wat zeg je in de dagstart, het ochtendoverleg?",
      "options": [
       "“Niets gehoord. Ik haal het van het bord tot er nieuws is.”",
       "“Ze zijn er boven mee bezig, dat komt deze week vast goed.”",
@@ -1722,23 +1774,23 @@ export default {
    "practice": [
     {
      "kind": "match",
-     "q": "Koppel elk probleem uit een dagstart aan zijn weg.",
+     "q": "In de dagstart, het korte ochtendoverleg, komen vier problemen op tafel. Koppel elk aan wat het team ermee doet.",
      "pairs": [
       [
        "Er hangt een kastdeurtje aan één schroef",
-       "Nu fixen"
+       "Meteen zelf oplossen"
       ],
       [
        "Een printer geeft soms een vage storing",
-       "Erna, met twee"
+       "Na afloop met twee mensen uitzoeken"
       ],
       [
        "Het contract dekt deze pomp niet",
-       "Een laag hoger"
+       "Naar de leiding brengen"
       ],
       [
        "Iemand wil liever een blauwe bordstift",
-       "Laten"
+       "Laten liggen"
       ]
      ],
      "why": "Klein en bekend doe je meteen, uitzoeken doe je erna, een contract beslist iemand hoger, en de stift is de moeite niet."
@@ -1761,7 +1813,7 @@ export default {
      "q": "Wat kan erop wijzen dat problemen niet gemeld worden? Kies alle juiste antwoorden.",
      "options": [
       "Een eigen lijstje naast het systeem",
-      "Een reservedeel dat in het systeem staat",
+      "Een kapotte pomp met een bon in het systeem",
       "Een lijst met per actie een naam erbij",
       "Een stuk karton onder een wiebeltafel"
      ],
@@ -1769,7 +1821,7 @@ export default {
       "Een eigen lijstje naast het systeem",
       "Een stuk karton onder een wiebeltafel"
      ],
-     "why": "Een schaduwlijst en een stuk karton zijn workarounds. Een geboekt reservedeel en namen bij acties zijn gewoon goed bijhouden."
+     "why": "Een eigen lijstje en een stuk karton zijn omwegen: mensen redden zich zelf in plaats van te melden. Een pomp met een bon in het systeem is al gemeld, en namen bij acties zijn gewoon goed bijhouden."
     }
    ],
    "situation": {
@@ -1864,6 +1916,10 @@ export default {
     },
     {
      "id": "same",
+     "model": {
+      "id": "perf.rhythm.moreteams.same",
+      "after": 0
+     },
      "title": "Wat gelijk blijft",
      "teach": [
       "Gelijk voor alle teams:\n• voor elk team een vaste begintijd, en tien tot vijftien minuten;\n• dezelfde volgorde, met veiligheid eerst;\n• dezelfde manier om een probleem een laag hoger te brengen.\n\nHet team vult zelf in welke cijfers op het bord komen, wie leidt en waar het bord hangt. Cijfers kiezen staat in de les Kiezen en schrappen.",
@@ -1930,19 +1986,19 @@ export default {
    "said": "Wat je hoort in een project: “Eerst zorgen dat deze start iets doet, dan praten we over het volgende team.”",
    "recall": [
     {
-     "q": "De manager zegt: “Ik heb het druk, de teams redden het wel. Voer het gewoon overal in.” Wat stel je voor?",
+     "q": "Bij één team loopt sinds kort een dagstart, een kort overleg elke ochtend. De manager zegt: “Ik heb het druk, de teams redden het wel. Voer het gewoon overal in.” Wat stel je voor?",
      "options": [
       "Meteen invoeren en hem maandelijks over de teams mailen",
-      "Dat hij eerst vier weken geregeld zelf bij deze start komt",
+      "Dat hij eerst vier weken geregeld zelf bij deze dagstart komt",
       "De teamleiders wekelijks laten aftekenen dat het is gedaan",
       "Wachten tot de teams erom vragen en tot dan niets afspreken"
      ],
-     "answer": "Dat hij eerst vier weken geregeld zelf bij deze start komt",
+     "answer": "Dat hij eerst vier weken geregeld zelf bij deze dagstart komt",
      "why": "Zijn aanwezigheid is de voorwaarde. Een mail of handtekening laat zien dat er iets gebeurt, niet of het helpt, en wachten zonder afspraak laat het liggen."
     },
     {
      "kind": "best",
-     "q": "De manager kan kiezen uit vier teams. Welk is het beste tweede team?",
+     "q": "Bij één team werkt de dagstart, een kort ochtendoverleg, goed. De manager wil er een tweede team mee laten beginnen en kan uit vier teams kiezen. Welk is het beste tweede team?",
      "options": [
       "Het team met de meeste storingen, want daar is veel te winnen",
       "Het team dat op exact dezelfde minuut begint als het eerste",
@@ -1951,35 +2007,35 @@ export default {
      ],
      "answer": "Het team waarvan de leider wil en dat elke dag werk verdeelt",
      "close": "Het team met de meeste storingen, want daar is veel te winnen",
-     "why": "Een leider die wil en werk om af te stemmen geven de meeste kans. Bij het drukste team lokt de winst, maar een mislukking daar raakt alle volgende. De andere twee maken bezoeken of overleg weinig zinvol."
+     "why": "Een leider die wil en werk om af te stemmen geven de meeste kans. Een mislukking bij het drukste team raakt alle volgende. Op dezelfde minuut kan de manager niet bij beide zijn, en zonder afstemming heeft overleg weinig zin."
     },
     {
      "kind": "all",
-     "q": "Een tweede team begint met een dagstart. Wat houd je gelijk aan het eerste? Kies alle juiste antwoorden.",
+     "q": "Een team houdt elke ochtend een kort overleg bij een bord, de dagstart. Nu begint een tweede team ermee. Wat houd je bij beide teams gelijk? Kies alle juiste antwoorden.",
      "options": [
       "De volgorde van de onderwerpen",
       "De cijfers die op het bord staan",
       "De persoon die het overleg leidt",
-      "De weg om iets een laag hoger te brengen",
+      "Hoe een probleem bij de leiding terechtkomt",
       "De tijdsduur en een vaste begintijd"
      ],
      "answers": [
       "De volgorde van de onderwerpen",
-      "De weg om iets een laag hoger te brengen",
+      "Hoe een probleem bij de leiding terechtkomt",
       "De tijdsduur en een vaste begintijd"
      ],
-     "why": "Vorm en weg omhoog zijn gelijk. Cijfers en voorzitter kiest het team zelf."
+     "why": "De onderwerpen, de duur en de weg naar de leiding zijn gelijk. Cijfers en voorzitter kiest het team zelf."
     },
     {
-     "q": "De start duurt keurig acht minuten, iedereen is op tijd en al twee weken zegt elk “geen bijzonderheden”. Wat zeg je tegen de manager?",
+     "q": "Je kijkt mee bij de dagstart, het korte ochtendoverleg van een team. Het duurt keurig acht minuten, iedereen is op tijd en al twee weken zegt elk “geen bijzonderheden”. Daarna werkt iedereen verder zoals altijd. Wat zeg je tegen de manager?",
      "options": [
-      "“Deze start loopt strak, die kunnen we zo naar andere teams kopiëren.”",
+      "“Deze dagstart loopt strak, die kunnen we zo naar andere teams kopiëren.”",
       "“Het team is niet gemotiveerd. Kun jij ze er eens op aanspreken?”",
       "“Twee rustige weken is heel normaal. Laten we het tweede team starten.”",
-      "“Ik zie na de start weinig gebeuren. Zullen we dat eerst uitzoeken?”"
+      "“Ik zie na afloop weinig gebeuren. Zullen we dat eerst uitzoeken?”"
      ],
-     "answer": "“Ik zie na de start weinig gebeuren. Zullen we dat eerst uitzoeken?”",
-     "why": "Strak is niet hetzelfde als nuttig. Kopiëren vermenigvuldigt de lege vorm, het team de schuld geven maakt het stiller, en twee lege weken normaal noemen slaat het uitzoeken over."
+     "answer": "“Ik zie na afloop weinig gebeuren. Zullen we dat eerst uitzoeken?”",
+     "why": "Strak is niet hetzelfde als nuttig. Kopiëren verspreidt een overleg dat niets doet, het team de schuld geven maakt het stiller, en twee lege weken normaal noemen slaat het uitzoeken over."
     },
     {
      "q": "Een team zegt: “Wat we melden, daar horen we niets van.” Wat is je eerste stap?",
@@ -1996,19 +2052,19 @@ export default {
    "practice": [
     {
      "kind": "order",
-     "q": "Zet de stappen op weg naar een tweede team in een logische volgorde.",
+     "q": "Eén team begint met een dagstart, een kort overleg elke ochtend. De manager wil later ook een tweede team. Zet de stappen daarheen in een logische volgorde.",
      "items": [
-      "Spreek de voorwaarde af, met een datum",
-      "Kijk in die weken of de eerste start iets doet",
-      "Kies samen een team waarvan de leider wil",
-      "Spreek af wat gelijk is en wat het team invult",
+      "Spreek af onder welke voorwaarde een tweede team mag, en op welke datum je kijkt",
+      "Kijk tot die datum of de eerste dagstart iets doet",
+      "Doet die iets, kies dan samen een team waarvan de leider wil",
+      "Spreek met dat team af wat gelijk is en wat het zelf invult",
       "Laat het tweede team beginnen"
      ],
      "why": "Eerst de afspraak, dan kijken of de eerste het waard is, dan pas kiezen, inrichten en beginnen."
     },
     {
      "kind": "match",
-     "q": "Een tweede team stelt iets voor. Koppel elk voorstel aan je oordeel.",
+     "q": "Eén team houdt al een dagstart, een kort overleg elke ochtend. Een tweede team wil het ook en stelt iets voor. Koppel elk voorstel aan je oordeel.",
      "pairs": [
       [
        "“Wij beginnen om half acht, niet om zeven uur.”",
@@ -2020,17 +2076,17 @@ export default {
       ],
       [
        "“Veiligheid slaan wij over, wij zitten op kantoor.”",
-       "Niet doen, de volgorde blijft"
+       "Niet doen, de onderwerpen en hun volgorde blijven"
       ],
       [
        "“Problemen mailen wij vrijdag aan de chef.”",
-       "Niet doen, de weg omhoog blijft"
+       "Niet doen, de weg naar de leiding blijft gelijk"
       ]
      ],
-     "why": "Tijdstip en cijfers mogen verschillen. De volgorde en de weg omhoog zijn voor alle teams gelijk."
+     "why": "Tijdstip en cijfers mogen verschillen. De volgorde van de onderwerpen en de weg naar de leiding zijn voor alle teams gelijk."
     },
     {
-     "q": "Bij een klant begeleid je de dagstart van team Montage, en die doet niets meer. De teamleider van Inpak vraagt je er met zijn team ook een te beginnen. Wat zeg je?",
+     "q": "Bij een klant begeleid je de dagstart van team Montage. Daar komt niets meer uit: niemand vraagt hulp en er verandert niets. De teamleider van team Inpak vraagt je ook bij hem een dagstart te beginnen. Wat zeg je?",
      "options": [
       "“Graag. Kom maandag kijken en neem het bord en de agenda van Montage maar over.”",
       "“Liever niet. Ik denk dat een dagstart niet past bij hoe jullie hier werken.”",
@@ -2038,7 +2094,7 @@ export default {
       "“Prima, als jij dan de dagstart van Montage overneemt, want voor twee heb ik geen tijd.”"
      ],
      "answer": "“Graag, maar eerst help ik Montage weer op gang. Zullen we over een maand kijken?”",
-     "why": "Je houdt het aanbod open met een moment. Overnemen kopieert de lege vorm, afwijzen oordeelt te snel en ruilen lost niets op."
+     "why": "Je houdt het aanbod open met een moment. Overnemen kopieert een overleg dat niets doet, afwijzen oordeelt te snel en ruilen lost niets op."
     },
     {
      "kind": "all",
@@ -2047,13 +2103,13 @@ export default {
       "Het overleg is na tien minuten klaar",
       "Er komt al weken geen vraag om hulp",
       "Niemand werkt anders na wat er is gezegd",
-      "Iemand staat niet op zijn vaste plek"
+      "De agenda is al weken dezelfde"
      ],
      "answers": [
       "Er komt al weken geen vraag om hulp",
       "Niemand werkt anders na wat er is gezegd"
      ],
-     "why": "Geen vragen en geen gevolg wijzen op een lege vorm. Kort is juist goed en een vaste plek doet er niet toe."
+     "why": "Geen vragen en geen gevolg wijzen op een overleg dat niets meer doet. Kort is juist goed, en een vaste agenda hoort erbij."
     }
    ],
    "situation": {
@@ -2114,6 +2170,10 @@ export default {
    "parts": [
     {
      "id": "speeds",
+     "model": {
+      "id": "perf.rhythm.decidemonth.speeds",
+      "after": 0
+     },
      "title": "Sneller en langzamer",
      "teach": [
       "Een dagstart en een weekoverleg zijn snel: ze gaan over wat vandaag of deze week moet gebeuren.\n\nSommige vragen kun je zo niet beantwoorden. Is de onderhoudsploeg al maanden te klein? Lopen de opleveringen langzaam terug? Dat zie je alleen aan de trend: de richting van een cijfer over meerdere maanden.",
@@ -2181,6 +2241,10 @@ export default {
     },
     {
      "id": "example",
+     "model": {
+      "id": "perf.rhythm.decidemonth.example",
+      "after": "example"
+     },
      "title": "Een voorbeeld",
      "example": {
       "kind": "worked",
@@ -2206,7 +2270,7 @@ export default {
      "why": "De maandreview is er voor de trend over maanden en voor keuzes die een ploeg niet zelf kan maken. Netter opschrijven, een rapport of gemiste dagen nalopen is daar niet het doel van."
     },
     {
-     "q": "Een rij met opleveringen: mei 23 bij een plan van 20, groen. Jaar tot en met mei: 91 bij een plan van 100, rood. Wat zeg je?",
+     "q": "In de maandreview, het maandelijkse overleg over de cijfers, gaat het over opleveringen. In mei waren het er 23 bij een plan van 20 (groen). Van januari tot en met mei zijn het er 91, bij een plan van 100 (rood). Wat zeg je?",
      "options": [
       "“Mei is groen, dus de achterstand van eerder dit jaar is ingelopen.”",
       "“Mei was goed, maar over het jaar staan we negen opleveringen achter.”",
@@ -2218,7 +2282,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Koppel elk stukje van een bowlingkaart aan wat het je vertelt.",
+     "q": "Een fabriek gebruikt in haar maandoverleg een tabel met maanden, de bowlingkaart. Koppel elk stukje daarvan aan wat het je vertelt.",
      "pairs": [
       [
        "Een hele rij",
@@ -2241,13 +2305,13 @@ export default {
     },
     {
      "kind": "all",
-     "q": "De rij van het onderhoud loopt door. Mei: 45 klussen, plan 40. Tot en met mei: 201 gedaan, 200 gepland. Wat klopt? Kies alle juiste antwoorden.",
+     "q": "In de maandreview gaat het over het aantal onderhoudsklussen. Maart en april waren rood. In mei: 45 gedaan, plan 40. Van januari tot en met mei: 201 gedaan, 200 gepland. Wat klopt? Kies alle juiste antwoorden.",
      "options": [
       "Ook maart en april zijn nu groen geworden",
       "Mei haalt het plan voor de maand",
       "Het jaar blijft nu tot en met december groen",
       "Over het jaar ligt de ploeg één klus voor",
-      "De rode maanden hoeven niet meer op de kaart te staan"
+      "De rode maanden hoeven niet meer op het overzicht te staan"
      ],
      "answers": [
       "Mei haalt het plan voor de maand",
@@ -2259,7 +2323,7 @@ export default {
    "practice": [
     {
      "kind": "best",
-     "q": "In de maandreview leest iemand voor: “Aanvragen afgehandeld, april, rood.” Wat is de beste vraag om de rij compleet te krijgen?",
+     "q": "In de maandreview, het maandelijkse overleg over de cijfers, leest iemand voor: “Aanvragen afgehandeld, april, rood.” Welke vraag is de beste om het beeld compleet te krijgen?",
      "options": [
       "“Welke medewerker deed in april de minste aanvragen?”",
       "“Hoeveel aanvragen waren het in april van vorig jaar?”",
@@ -2268,7 +2332,7 @@ export default {
      ],
      "answer": "“Wat was het plan, en hoe staan we sinds januari?”",
      "close": "“Hoeveel aanvragen waren het in april van vorig jaar?”",
-     "why": "Zonder plan en jaar tot nu toe weet je niet hoe ver het afwijkt. Vorig jaar kan later helpen, maar hoort niet bij deze rij. Een naam zoeken helpt niet."
+     "why": "Zonder plan en jaar tot nu toe weet je niet hoe ver het afwijkt. Vorig jaar kan later helpen, maar dat heb je nu niet als eerste nodig. Een naam zoeken helpt niet."
     },
     {
      "kind": "all",
@@ -2343,6 +2407,10 @@ export default {
    "parts": [
     {
      "id": "chart",
+     "model": {
+      "id": "perf.rhythm.monthly.chart",
+      "after": 1
+     },
      "title": "De bowlingkaart kort",
      "teach": [
       "Het maandelijks prestatieoverleg, ook maandreview, is waar de plantmanager en zijn afdelingshoofden kijken naar de trage cijfers en de doorbraakdoelen, vaak in 60 tot 90 minuten. Het gaat over trends en over besluiten over mensen en geld, niet over de dag van gisteren.\n\nIn hoshin kanri is dit de maandelijkse check op elk doel (les “Hoshin kanri en catchball”).",
@@ -2362,6 +2430,10 @@ export default {
     },
     {
      "id": "exceptions",
+     "model": {
+      "id": "perf.rhythm.monthly.exceptions",
+      "after": 1
+     },
      "title": "Alleen de uitzonderingen",
      "teach": [
       "Sturen op uitzonderingen (management by exception) betekent: bespreek de rode regels, plus groene regels die te mooi lijken om waar te zijn. Sla de rest over.",
@@ -2382,6 +2454,10 @@ export default {
     },
     {
      "id": "signal",
+     "model": {
+      "id": "perf.rhythm.monthly.signal",
+      "after": 1
+     },
      "title": "Eerst: is er een signaal?",
      "teach": [
       "Een ernstig voorval, zoals een veiligheidsincident, wordt altijd uitgezocht, rood of niet. Dat wacht niet op dit overleg.\n\nVraag bij elke andere rode regel:\n1. Is de actiegrens overschreden? Doe wat is afgesproken.\n2. Zo niet: is er een grafiek met grenzen en zo’n tien punten? Nee: “nog te vroeg om te zeggen”, met wie de grafiek regelt en wanneer je weer kijkt.\n3. Is er een signaal? Ja: controleer eerst de telling, zoek dan de oorzaak. Nee: “binnen de gewone schommeling”.\n\nNiveau niet goed genoeg, signaal of niet: verbeterproject.",
@@ -2402,6 +2478,10 @@ export default {
     },
     {
      "id": "counter",
+     "model": {
+      "id": "perf.rhythm.monthly.counter",
+      "after": 1
+     },
      "title": "De tegenmaatregel op één pagina",
      "teach": [
       "Voor een rode regel die actie vraagt brengt de eigenaar een tegenmaatregel (countermeasure) op één pagina: het gat, de oorzaak voor zover bekend, de actie, de eigenaar, de datum en het verwachte resultaat. Sommige fabrieken gebruiken een A3, één vel A3-papier.\n\nAndere rode regels krijgen een korte notitie.",
@@ -2474,14 +2554,14 @@ export default {
      "why": "Zo gaat je tijd naar de regels waar je iets aan kunt doen. Kijk ook naar groen dat te mooi lijkt, want misschien telt iemand anders of meldt hij iets niet. Bespreek je alle twintig regels, dan heb je er ruim twee minuten voor en los je niets op."
     },
     {
-     "q": "In het maandoverleg duikt een probleem op dat de hele maand in geen enkel dag- of weekoverleg is genoemd. Wat zegt dat?",
+     "q": "In het maandoverleg komt een probleem boven dat de hele maand in geen enkel dag- of weekoverleg is genoemd. Wat zegt dat?",
      "options": [
       "Het maandoverleg doet zijn werk door problemen te vinden",
       "Het probleem was te klein voor de dagelijkse overleggen",
-      "Het escaleren tussen de dagoverleggen werkt niet",
-      "De plantmanager moet deze KPI iedere week bekijken"
+      "Het doorgeven van problemen naar boven werkt niet",
+      "De plantmanager moet dit cijfer voortaan iedere week bekijken"
      ],
-     "answer": "Het escaleren tussen de dagoverleggen werkt niet",
+     "answer": "Het doorgeven van problemen naar boven werkt niet",
      "why": "Een ploeg die iets niet zelf kan oplossen, hoort dat dezelfde dag nog door te geven aan wie dat wel kan. Dat doorgeven heet escaleren. Hoor je het pas na een maand, dan heeft iemand het gezien en niet gemeld, of gemeld en niets teruggehoord. Zoek uit waar het bleef liggen."
     },
     {
@@ -2497,7 +2577,7 @@ export default {
      "why": "Je weet wat er verandert, wie het doet en wanneer het klaar is, dus je kunt nagaan of er daarna minder wordt weggegooid. Volgen, opnieuw bespreken en bewust maken klinken actief, maar aan de lijn verandert er niets door."
     },
     {
-     "q": "Het is mei. Levering op tijd was in april voor het eerst dit jaar rood. De eigenaar heeft vier maandcijfers en vraagt wat hij nog mee moet nemen. Wat zeg je?",
+     "q": "Levering op tijd was in april voor het eerst dit jaar rood. De eigenaar van dit cijfer heeft vier maandcijfers. Hij wil in de maandreview kunnen zeggen of april iets bijzonders is, en vraagt wat hij nog meeneemt. Wat zeg je?",
      "options": [
       "“De oorzaak van april, met een actie en een datum erbij.”",
       "“Het cijfer van april vorig jaar, om het mee te vergelijken.”",
@@ -2505,17 +2585,17 @@ export default {
       "“De weekcijfers van het afgelopen half jaar, op volgorde.”"
      ],
      "answer": "“De weekcijfers van het afgelopen half jaar, op volgorde.”",
-     "why": "Aan vier maandpunten zie je niet of er iets veranderd is, aan een half jaar weken wel. April vorig jaar is ook maar één punt. En een oorzaak zoek je pas als er een signaal is."
+     "why": "Aan vier maandpunten zie je niet of er iets veranderd is, aan een half jaar weken wel. April vorig jaar is ook maar één punt. En een oorzaak zoek je pas als je ziet dat er echt iets veranderd is."
     }
    ],
    "practice": [
     {
      "kind": "best",
-     "q": "De regel klachten is ineens diep groen: ongeveer 20 per maand werden er 2, en niemand weet waardoor. Wat is het beste om te doen?",
+     "q": "Op een overzicht met maandcijfers staan de klachten ineens ver in het groen: van ongeveer 20 per maand naar 2, en niemand weet waardoor. Wat is het beste om te doen?",
      "options": [
       "Het team complimenteren en zijn werkwijze naar andere teams brengen",
       "Eerst nagaan of klachten nog op dezelfde manier en volledig geteld worden",
-      "De regel overslaan, want aan groen besteed je geen overlegtijd",
+      "Dit cijfer overslaan, want aan groen besteed je geen overlegtijd",
       "Het doel direct verlagen naar 2 klachten per maand, nu dat kan"
      ],
      "answer": "Eerst nagaan of klachten nog op dezelfde manier en volledig geteld worden",
@@ -2523,10 +2603,10 @@ export default {
      "why": "Zo’n sprong zonder verklaring kan een telfout zijn. Complimenten en overnemen kunnen later, als blijkt dat de daling echt is. Overslaan of het doel verlagen bouwt op een getal dat je nog niet vertrouwt."
     },
     {
-     "q": "De regel doorlooptijd is al het hele jaar rood. Op de weekgrafiek met grenzen is geen signaal te zien. De eigenaar zegt: “Geen signaal, dus noteren en door.” Wat antwoord je?",
+     "q": "De doorlooptijd (hoe lang een klus van begin tot eind duurt) haalt al het hele jaar het plan niet. De weekgrafiek met grenzen toont geen signaal van verandering. De eigenaar zegt: “Geen signaal, dus noteren en door.” Wat antwoord je?",
      "options": [
       "“Dan zoeken we nu uit waarom juist de laatste maand rood was.”",
-      "“Akkoord, zonder signaal hoeft er met deze regel niets te gebeuren.”",
+      "“Akkoord, zonder signaal hoeft er met dit cijfer niets te gebeuren.”",
       "“Klopt voor deze maand. Wie trekt een project om het niveau te verbeteren?”",
       "“Laat de grenzen opnieuw berekenen, dan komt het signaal er wel uit.”"
      ],
@@ -2535,7 +2615,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Een pagina bij een rode regel zegt: “Uitval 3,4% tegen 3,0%. Oorzaak onbekend. Actie: matrijzen nakijken. Klaar: zo snel mogelijk.” Wat ontbreekt er? Kies alle juiste antwoorden.",
+     "q": "Bij een cijfer dat in de maandreview rood staat, ligt een korte pagina: “Uitval 3,4% tegen plan 3,0%. Oorzaak onbekend. Actie: matrijzen nakijken. Klaar: zo snel mogelijk.” Wat ontbreekt er? Kies alle juiste antwoorden.",
      "options": [
       "Het verschil met het plan in cijfers",
       "Een eigenaar die de actie doet",
@@ -2552,13 +2632,13 @@ export default {
     },
     {
      "kind": "order",
-     "q": "Zet de stappen rond een maandreview in de goede volgorde.",
+     "q": "Voor de maandreview, het maandelijkse overleg over de cijfers, leveren mensen hun stukken aan. Zet de stappen in de goede volgorde.",
      "items": [
-      "De eigenaars vullen hun regels en pagina’s in",
-      "Alles gaat twee dagen voor het overleg de deur uit",
-      "Iedereen leest wat er is gestuurd",
-      "In het overleg valt het besluit",
-      "De volgende maand kijk je die afspraken als eerste na"
+      "Wie over een cijfer gaat, vult het in met een korte toelichting",
+      "Die toelichtingen gaan twee dagen voor het overleg rond",
+      "Iedereen leest wat is rondgestuurd",
+      "Daarna valt in het overleg het besluit",
+      "Een maand later kijk je eerst of dat besluit is uitgevoerd"
      ],
      "why": "Eerst vullen, dan sturen en lezen, pas daarna besluiten. Een afspraak die je niet als eerste terugziet, verdwijnt."
     }
@@ -2619,23 +2699,27 @@ export default {
    "title": "Bijsturen halverwege het jaar",
    "pre": [
     {
-     "q": "Het is juni en een jaardoel lijkt niet meer haalbaar. Welke reactie kost op den duur het meest?",
+     "q": "Het is juni en een jaardoel lijkt niet meer haalbaar. Welke reactie doet op den duur de meeste schade?",
      "options": [
       "Hardop zeggen dat de verwachting nu lager uitvalt dan het doel",
       "Een tweede maatregel proberen naast de eerste die niet genoeg doet",
       "Vragen of er mensen van ander werk tijdelijk bij kunnen komen",
-      "Het doel stilletjes bijstellen, zodat de kaart weer groen kleurt"
+      "Het doel stilletjes bijstellen, zodat het overzicht weer groen kleurt"
      ],
-     "answer": "Het doel stilletjes bijstellen, zodat de kaart weer groen kleurt",
+     "answer": "Het doel stilletjes bijstellen, zodat het overzicht weer groen kleurt",
      "why": "Wie later ontdekt dat het doel ongemerkt is verschoven, gelooft de volgende cijfers ook niet meer. De andere drie zijn zichtbare keuzes waar je over kunt praten."
     }
    ],
    "parts": [
     {
      "id": "ways",
+     "model": {
+      "id": "perf.rhythm.adjust.ways",
+      "after": 1
+     },
      "title": "Vier wegen",
      "teach": [
-      "Juni. Een netbeheerder wil dit jaar 1200 nieuwe aansluitingen opleveren. Er zijn er 460. In dit tempo halen ze het niet.\n\nDan zijn er vier wegen: anders werken (een andere tegenmaatregel), mensen of geld verschuiven, openlijk zeggen dat je minder verwacht, of het doel veranderen.",
+      "Juni. Een netbeheerder wil dit jaar 1200 nieuwe aansluitingen opleveren. Er zijn er 470. In dit tempo halen ze het niet.\n\nDan zijn er vier wegen: anders werken (een andere tegenmaatregel), mensen of geld verschuiven, openlijk zeggen dat je minder verwacht, of het doel veranderen.",
       "Die vier kunnen samen: anders werken, een ploeg erbij en toch zeggen dat je minder verwacht. Niets doen en hopen op het najaar is geen vijfde weg: dan valt het besluit pas in december, als er niets meer te kiezen is."
      ],
      "why": [
@@ -2678,6 +2762,10 @@ export default {
     },
     {
      "id": "change",
+     "model": {
+      "id": "perf.rhythm.adjust.change",
+      "after": 0
+     },
      "title": "Wanneer het doel wél mag",
      "teach": [
       "Een doel mag veranderen als iets waar het op rustte niet meer klopt: een nieuwe regel van de gemeente, een grote klant die vertrekt, een leverancier die omvalt. Niet omdat het zwaar is.\n\nSpreek af dat alleen wie het doel stelde, of wie er nu over gaat, het wijzigt. Dat is een werkwijze uit de praktijk. Het gebeurt openlijk: het oude getal blijft zichtbaar, met het nieuwe ernaast, de reden en de datum. Stil bijstellen is de dure weg.",
@@ -2698,6 +2786,10 @@ export default {
     },
     {
      "id": "shift",
+     "model": {
+      "id": "perf.rhythm.adjust.shift",
+      "after": 0
+     },
      "title": "Mensen of geld verschuiven",
      "teach": [
       "Een verschuiving haalt ergens iets weg. Neem bij elk voorstel drie dingen mee: wat het naar schatting oplevert, wat daardoor blijft liggen en tot wanneer, en wie over die mensen of dat geld gaat.\n\nIn het voorbeeld: een extra ploeg van onderhoud vanaf augustus geeft ongeveer 100 aansluitingen erbij, dus 1040 in plaats van 940. Onderhoud dat die ploeg zou doen, schuift op. Het doel van 1200 blijft buiten bereik.\n\nVeiligheidskeuringen gaan gewoon door. Vraag het hoofd onderhoud welke dat zijn."
@@ -2739,11 +2831,11 @@ export default {
    "recall": [
     {
      "kind": "match",
-     "q": "Een magazijn loopt achter op zijn jaardoel. Koppel elke zin aan de weg die iemand kiest.",
+     "q": "Een magazijn loopt achter op zijn jaardoel. Koppel elke zin aan wat de spreker daarmee doet.",
      "pairs": [
       [
-       "“We leggen de snellopers voortaan vooraan.”",
-       "Een andere tegenmaatregel"
+       "“We leggen de best verkochte artikelen voortaan vooraan.”",
+       "Het werk anders aanpakken"
       ],
       [
        "“Twee mensen van inkoop helpen tot oktober mee.”",
@@ -2773,7 +2865,7 @@ export default {
     },
     {
      "kind": "best",
-     "q": "Een netbeheerder kijkt in juli naar zijn jaardoel. In welk geval is wijzigen van het doel het beste te verdedigen?",
+     "q": "Een netbeheerder heeft een doel voor hoeveel huizen hij dit jaar op het stroomnet zet. In juli kijkt hij of dat doel nog klopt. In welk geval is wijzigen van het doel het beste te verdedigen?",
      "options": [
       "Het eerste halfjaar liep veel slechter dan iedereen had gedacht",
       "Het verdeelstation voor 400 aansluitingen is pas een jaar later klaar",
@@ -2786,7 +2878,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Je stelt voor een onderhoudsploeg tijdelijk op aansluitingen te zetten. Wat zet je in het voorstel? Kies alle juiste antwoorden.",
+     "q": "Een netbeheerder loopt achter met nieuwe aansluitingen. Je stelt voor dat een onderhoudsploeg tijdelijk helpt aansluiten. Wat zet je in je voorstel? Kies alle juiste antwoorden.",
      "options": [
       "De zekerheid dat het jaardoel hiermee gehaald wordt",
       "Welk onderhoud daardoor blijft liggen, en tot wanneer",
@@ -2803,7 +2895,7 @@ export default {
     },
     {
      "kind": "order",
-     "q": "Zet de zinnen voor een juni-gesprek in de goede volgorde.",
+     "q": "Je bespreekt in juni een jaardoel van 120 opleveringen met degene die het stelde. Zet de zinnen van dat gesprek in de goede volgorde.",
      "items": [
       "“Tot en met juni zijn het er 40, in dit tempo komen we op 80.”",
       "“Een extra medewerker en een andere werkwijze brengen ons op ongeveer 95.”",
@@ -2815,7 +2907,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Op de maandpagina staat ineens een jaardoel van 1000 in plaats van 1200, zonder toelichting. Wat doe je?",
+     "q": "Je maakt bij een klant elke maand een pagina met de cijfers. Daarop staat ineens een jaardoel van 1000 in plaats van 1200, zonder toelichting. Wat doe je?",
      "options": [
       "Het nieuwe getal overnemen, want de pagina is van de klant",
       "Zelf het oude doel terugzetten voor iemand anders het ziet",
@@ -2823,7 +2915,7 @@ export default {
       "Met je projectleider navragen wie dit koos, en beide getallen tonen"
      ],
      "answer": "Met je projectleider navragen wie dit koos, en beide getallen tonen",
-     "why": "Een doel dat stil verschuift, maakt de cijfers ongeloofwaardig. Overnemen of zelf terugzetten houdt dat in stand, en wachten tot de zaal maakt er een verwijt van."
+     "why": "Een doel dat stil verschuift, maakt de cijfers ongeloofwaardig. Overnemen of zelf terugzetten houdt dat in stand, en het pas in de kwartaalreview noemen, met iedereen erbij, maakt er een verwijt van."
     },
     {
      "kind": "match",
@@ -2889,14 +2981,14 @@ export default {
    "title": "De kwartaalreview",
    "pre": [
     {
-     "q": "De maandreviews lopen goed. Wat voegt een kwartaalreview daaraan vooral toe?",
+     "q": "De plantmanager bekijkt de cijfers al elke maand in een maandreview, en dat gaat goed. Wat voegt een kwartaalreview daar vooral aan toe?",
      "options": [
-      "De besluiten van toen nalopen en kiezen wat doorgaat en wat stopt",
+      "Eerdere besluiten nalopen en kiezen wat doorgaat en wat stopt",
       "De drie maanden optellen, zodat het management minder pagina’s hoeft te lezen",
       "De rode cijfers van het kwartaal nog eens laten verklaren door de eigenaar",
       "De doelen voor volgend jaar alvast per afdeling vaststellen en verdelen"
      ],
-     "answer": "De besluiten van toen nalopen en kiezen wat doorgaat en wat stopt",
+     "answer": "Eerdere besluiten nalopen en kiezen wat doorgaat en wat stopt",
      "why": "Cijfers volg je al per maand. Drie maanden later kun je zien of een besluit deed wat je ervan verwachtte, en daaruit leren."
     }
    ],
@@ -2951,6 +3043,10 @@ export default {
     },
     {
      "id": "again",
+     "model": {
+      "id": "perf.rhythm.quarter.again",
+      "after": 0
+     },
      "title": "Zouden we het weer doen?",
      "teach": [
       "Per besluit vraagt het management: zouden we dit weer zo besluiten, met wat we toen wisten? De antwoorden: ja, nee, ja maar anders, of nog niet te zeggen, met een datum.\n\nEen goed besluit kan slecht aflopen. Meer daarover in Spreiding en besluiten (Beslissen onder druk).",
@@ -3006,10 +3102,10 @@ export default {
    "said": "Wat je hoort in projecten: “Met wat we toen wisten, zouden we het weer doen?”",
    "recall": [
     {
-     "q": "Het kwartaal loopt af. De plantmanager vraagt wat jij voorbereidt. Wat is het nuttigst?",
+     "q": "Het kwartaal loopt af en er komt een kwartaalreview met de plantmanager. Hij vraagt wat jij daarvoor voorbereidt. Wat is het nuttigst?",
      "options": [
       "De maandpagina’s van het kwartaal achter elkaar in één bundel",
-      "Per rode regel van het kwartaal een nieuwe tegenmaatregel om te kiezen",
+      "Per rood cijfer van het kwartaal een nieuwe maatregel om te kiezen",
       "Een lijst met besluiten die jij zelf voor het volgende kwartaal aanraadt",
       "De besluiten van vorig kwartaal, met wat verwacht werd en wat uitkwam"
      ],
@@ -3018,7 +3114,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Je vult de regel over het besluit voor een tweede ploeg. Welke aantekeningen horen erin? Kies alle juiste antwoorden.",
+     "q": "Het management besloot tot een extra ploeg. Jij houdt voor de kwartaalreview een lijst bij van zulke besluiten en hoe ze uitpakken. Welke aantekeningen zet je bij dit besluit? Kies alle juiste antwoorden.",
      "options": [
       "“Besloten op 3 april door de plantmanager.”",
       "“Toen bekend: orders boven capaciteit tot en met juni.”",
@@ -3033,7 +3129,7 @@ export default {
       "“Verwacht: achterstand weg vóór 1 juni.”",
       "“Tot nu toe: achterstand gehalveerd, stand 30 juni.”"
      ],
-     "why": "De regel houdt vast wat besloten is, wat bekend was, wat verwacht werd en wat tot nu toe zichtbaar is. Een oordeel achteraf of jouw voorkeur hoort er niet in."
+     "why": "Zo’n lijst houdt vast wat besloten is, wat bekend was, wat verwacht werd en wat tot nu toe zichtbaar is. Een oordeel achteraf of jouw voorkeur hoort er niet in."
     },
     {
      "kind": "match",
@@ -3084,7 +3180,7 @@ export default {
    "practice": [
     {
      "kind": "match",
-     "q": "Koppel elke aantekening aan het vakje waarin ze hoort.",
+     "q": "Een team houdt van elk groot besluit vier vakjes bij, zodat het later kan terugkijken. Koppel elke aantekening aan het vakje waarin ze hoort.",
      "pairs": [
       [
        "“Planner extra bij aanvragen, vanaf 1 mei”",
@@ -3106,19 +3202,19 @@ export default {
      "why": "Wat je toen wist staat los van wat je verwachtte, en wat eruit kwam is een stand met een datum."
     },
     {
-     "q": "In de kwartaalreview zegt het management over een besluit: “Dat is nog niet te zeggen.” Wat vraag je dan?",
+     "q": "In de kwartaalreview loopt het management eerdere besluiten na. Over één besluit zegt iemand: “Of dat goed was, is nog niet te zeggen.” Wat vraag je dan?",
      "options": [
       "“Zullen we het als goed besluit noteren tot het tegendeel blijkt?”",
       "“Op welke datum kijken we weer, en wat willen we dan zien?”",
-      "“Kun je toch ja of nee zeggen, dan kan de regel van de lijst?”",
-      "“Zal ik de regel weghalen, zodat de lijst kort en leesbaar blijft?”"
+      "“Kun je toch ja of nee zeggen, dan kan het besluit van de lijst?”",
+      "“Zal ik het besluit weghalen, zodat de lijst kort en leesbaar blijft?”"
      ],
      "answer": "“Op welke datum kijken we weer, en wat willen we dan zien?”",
      "why": "“Nog niet te zeggen” mag, maar met een datum. Zonder datum komt het besluit nooit meer terug, en een ja of nee zonder bewijs is gokken."
     },
     {
      "kind": "all",
-     "q": "Welke punten zet je onder “wat stopt” op tafel? Kies alle juiste antwoorden.",
+     "q": "In de kwartaalreview beslist het management ook waarmee het stopt. Wat zet je daarvoor op tafel? Kies alle juiste antwoorden.",
      "options": [
       "Een maatregel die na een half jaar niet brengt wat verwacht werd",
       "Een maatregel die werkt, maar waar de manager op uitgekeken is",

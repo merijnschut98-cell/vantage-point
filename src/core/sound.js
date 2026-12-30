@@ -11,7 +11,8 @@ CUES.medal = CUES.best; // a medal or a title reuses the bigger arpeggio (v16)
 
 // The celebration sound (v16) is off until he turns it on (Q10), and the
 // main sound setting still mutes it.
-export const cheerOn = (settings) => soundOn(settings) && !!settings && settings.cheer === true;
+// Never in a sober lesson (core/micro.js isSober).
+export const cheerOn = (settings, sober = false) => !sober && soundOn(settings) && !!settings && settings.cheer === true;
 
 // The one cue of a celebration: medal for a title or medal, lesson otherwise.
 export function cueFor(celebration) {

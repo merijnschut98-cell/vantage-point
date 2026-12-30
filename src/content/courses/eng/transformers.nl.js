@@ -141,7 +141,7 @@ export default {
           kind: 'all',
           options: ['Aan de kant van 400 volt loopt veel meer stroom', 'Er komt bijna evenveel vermogen uit als erin gaat', '’s Nachts, zonder verbruik, verliest hij geen energie', 'Zijn kern is van massief koper, niet van ijzer', 'Hij bromt zachtjes, ook als er niets mis is'],
           answers: ['Aan de kant van 400 volt loopt veel meer stroom', 'Er komt bijna evenveel vermogen uit als erin gaat', 'Hij bromt zachtjes, ook als er niets mis is'],
-          why: 'Lagere spanning bij hetzelfde vermogen betekent meer stroom. De kern is van ijzer, want dat geleidt het magneetveld goed. Dat veld gaat dag en nacht heen en weer. Daardoor bromt hij, en daardoor verliest hij ook ’s nachts wat energie.',
+          why: 'Lagere spanning bij hetzelfde vermogen betekent meer stroom. De kern is van ijzer, want dat geleidt het magneetveld goed. Dat veld gaat dag en nacht heen en weer. Daardoor bromt hij, en daardoor verliest hij ook ’s nachts wat energie. Die brom is vooral een toon van 100 hertz: twee keer de netfrequentie.',
         },
       ],
       practice: [

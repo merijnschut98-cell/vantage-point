@@ -301,24 +301,24 @@
  ],
  "sizes": {
   "src/content/courses/perf/kpis.nl.js": {
-   "raw": 268141,
-   "gzip": 73561
+   "raw": 272828,
+   "gzip": 74984
   },
   "src/content/courses/perf/kpis.en.js": {
-   "raw": 257858,
-   "gzip": 70031
+   "raw": 262513,
+   "gzip": 71482
   },
   "src/content/courses/pictures/perf.kpis.js": {
    "raw": 13762,
    "gzip": 2992
   },
   "src/content/courses/banks/perf.kpis.nl.js": {
-   "raw": 49719,
-   "gzip": 13940
+   "raw": 50390,
+   "gzip": 14181
   },
   "src/content/courses/banks/perf.kpis.en.js": {
-   "raw": 47898,
-   "gzip": 13295
+   "raw": 48536,
+   "gzip": 13526
   },
   "src/content/courses/banks/perf.kpis.blueprint.js": {
    "raw": 9858,
@@ -326,7 +326,7 @@
   }
  },
  "total": {
-  "raw": 647236,
-  "gzip": 177753
+  "raw": 657887,
+  "gzip": 181099
  }
 }
