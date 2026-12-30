@@ -523,7 +523,7 @@ export default {
             '“So we don’t know which pallets have been loaded.”',
             '“Today the driver writes them down, IT arrives at two.”',
           ],
-          why: 'First what there is, then what it means, then what happens now. Start with the fix and he doesn’t know which problem it solves.',
+          why: 'First what there is, then what it means, then what happens now. Start with the fix and he doesn’t know which problem it solves. “I’ve been saying this for weeks” is not a fourth sentence.',
         },
       ],
       practice: [

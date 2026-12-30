@@ -4,6 +4,7 @@
 // '<moduleId>.<slug>', question id '<lessonId>#r<n>' (recall) or '#p<n>' (pre),
 // or '<lessonId>#b<n>' for a practice-test bank item (v18).
 import { BANKS } from './banklist.js';
+import { SHEETS } from './sheetlist.js';
 import { flatLesson, partIdsOf } from '../../core/micro.js';
 
 // The one list of subjects. ALL_SUBJECTS: every subject the app knows (storage, sync, titles, content checks),
@@ -605,8 +606,8 @@ export const MODULES = [
       { id: 'hold', title: { en: 'Agreements and holding people to them', nl: 'Afspraken en aanspreken' } },
     ],
     topics: [], lessons: [], questions: {} },
-  // World knowledge (design 2026-12-18): six modules. How things work, Earth and map, Money and Power and politics are written, two are still to come.
-  // The topics and the place of history are a proposal (design 2026-12-23) that Merijn has not approved yet.
+  // World knowledge (design 2026-12-18): six modules. How things work, Earth and map, Money, Power and politics and How we got here are written, one is still to come.
+  // History (design 2026-12-23): four topics, written after Merijn's answers of 24 and 29 December; it stands after Power and politics.
   { id: 'world.how', subject: 'world', track: 'planet', level: 1, checkBy: '2027-06-25', title: { en: 'How things work', nl: 'Hoe dingen werken' }, blurb: { en: 'Fire, weather, the body and chips: how the things around you work and how to judge a claim about them.', nl: 'Vuur, weer, het lichaam en chips: hoe de dingen om je heen werken en hoe je een bewering erover beoordeelt.' },
     topics: [
       { id: 'fire', title: { en: 'Fire and energy', nl: 'Vuur en energie' }, levels: ['world.how.burn', 'world.how.convert', 'world.how.density', 'world.how.heatclaim'] },
@@ -648,20 +649,22 @@ export const MODULES = [
     lessons: ['world.power.hague', 'world.power.law', 'world.power.cabinet', 'world.power.polder', 'world.power.union', 'world.power.brussels', 'world.power.rules', 'world.power.enlarge', 'world.power.regimes', 'world.power.voting', 'world.power.backslide', 'world.power.polls', 'world.power.un', 'world.power.council', 'world.power.war', 'world.power.lenses', 'world.power.wartypes', 'world.power.closed', 'world.power.today', 'world.power.warnews'],
     questions: { 'world.power.hague': 6, 'world.power.law': 6, 'world.power.cabinet': 6, 'world.power.polder': 7, 'world.power.union': 6, 'world.power.brussels': 6, 'world.power.rules': 6, 'world.power.enlarge': 6, 'world.power.regimes': 6, 'world.power.voting': 6, 'world.power.backslide': 7, 'world.power.polls': 6, 'world.power.un': 6, 'world.power.council': 6, 'world.power.war': 7, 'world.power.lenses': 6, 'world.power.wartypes': 6, 'world.power.closed': 6, 'world.power.today': 7, 'world.power.warnews': 7 },
     parts: { 'world.power.hague': ['chamber', 'cabinet', 'coalition', 'vote', 'words'], 'world.power.law': ['bill', 'chambers', 'sign', 'senate', 'layers'], 'world.power.cabinet': ['form', 'long', 'accord', 'fall', 'after', 'why'], 'world.power.polder': ['polder', 'advisers', 'weight', 'lobby', 'route', 'sector', 'ask'], 'world.power.union': ['why', 'members', 'euro', 'borders', 'circles'], 'world.power.brussels': ['commission', 'parliament', 'council', 'summit', 'route', 'court'], 'world.power.rules': ['two', 'late', 'same', 'differ', 'watch', 'read'], 'world.power.enlarge': ['majority', 'veto', 'join', 'widen', 'power', 'weigh'], 'world.power.regimes': ['democracy', 'autocracy', 'trias', 'head', 'president'], 'world.power.voting': ['share', 'district', 'threshold', 'college', 'price'], 'world.power.backslide': ['slow', 'measure', 'count', 'named', 'named2', 'critics', 'recover'], 'world.power.polls': ['sample', 'band', 'result', 'landscape', 'cost', 'ask'], 'world.power.un': ['un', 'organs', 'nato', 'differ', 'limits'], 'world.power.council': ['fifteen', 'nine', 'bind', 'why', 'five', 'pay'], 'world.power.war': ['puzzle', 'bluff', 'trust', 'dilemma', 'deter', 'tools', 'end'], 'world.power.lenses': ['realism', 'liberal', 'construct', 'same', 'blind', 'use'], 'world.power.wartypes': ['words', 'kinds', 'count', 'stop', 'rules'], 'world.power.closed': ['five', 'falklands', 'iraniraq', 'bosnia', 'ends', 'open'], 'world.power.today': ['two', 'ukraine', 'sudan', 'more', 'hands', 'tools', 'same'], 'world.power.warnews': ['fog', 'counts', 'words', 'whyua', 'endua', 'whosd', 'ask'] } },
+  { id: 'world.history', subject: 'world', track: 'society', level: 2, checkBy: '2027-04-01', title: { en: 'How we got here', nl: 'Hoe we hier kwamen' }, blurb: { en: 'Four turning points that shaped the world of today, from the first factories to the years after the Cold War.', nl: 'Vier keerpunten die de wereld van nu vormden, van de eerste fabrieken tot de jaren na de Koude Oorlog.' },
+    topics: [
+      { id: 'accel', title: { en: 'The great acceleration', nl: 'De grote versnelling' }, levels: ['world.history.takeoff', 'world.history.factory', 'world.history.whyeurope', 'world.history.count'] },
+      { id: 'empire', title: { en: 'Empires and their end', nl: 'Rijken en hun einde' }, levels: ['world.history.colony', 'world.history.ending', 'world.history.reckoning', 'world.history.legacy'] },
+      { id: 'wars', title: { en: 'Two world wars', nl: 'Twee wereldoorlogen' }, levels: ['world.history.twowars', 'world.history.weimar', 'world.history.debates', 'world.history.analogy'] },
+      { id: 'coldwar', title: { en: 'The Cold War and after', nl: 'Koude Oorlog en daarna' }, levels: ['world.history.blocs', 'world.history.proxy', 'world.history.nineties', 'world.history.whoended'] },
+    ],
+    lessons: ['world.history.takeoff', 'world.history.factory', 'world.history.whyeurope', 'world.history.count', 'world.history.colony', 'world.history.ending', 'world.history.reckoning', 'world.history.legacy', 'world.history.twowars', 'world.history.weimar', 'world.history.debates', 'world.history.analogy', 'world.history.blocs', 'world.history.proxy', 'world.history.nineties', 'world.history.whoended'],
+    questions: { 'world.history.takeoff': 6, 'world.history.factory': 7, 'world.history.whyeurope': 7, 'world.history.count': 7, 'world.history.colony': 8, 'world.history.ending': 7, 'world.history.reckoning': 7, 'world.history.legacy': 8, 'world.history.twowars': 6, 'world.history.weimar': 6, 'world.history.debates': 7, 'world.history.analogy': 7, 'world.history.blocs': 7, 'world.history.proxy': 7, 'world.history.nineties': 7, 'world.history.whoended': 7 },
+    parts: { 'world.history.takeoff': ['flat', 'bend', 'steam', 'spread', 'words'], 'world.history.factory': ['pay', 'works', 'city', 'law', 'wait', 'news'], 'world.history.whyeurope': ['puzzle', 'prices', 'ideas', 'state', 'colony', 'fell', 'catch'], 'world.history.count': ['rebuild', 'slide', 'now', 'sum', 'head', 'added', 'pace'], 'world.history.colony': ['empire', 'dutch', 'trade', 'east', 'end', 'words'], 'world.history.ending': ['profit', 'paid', 'year', 'claim', 'transfer', 'wave'], 'world.history.reckoning': ['research', 'cabinet', 'moluccans', 'date', 'sorry', 'number', 'three'], 'world.history.legacy': ['sentence', 'india', 'accounts', 'africa', 'claim', 'doubt', 'archive'], 'world.history.twowars': ['first', 'neutral', 'second', 'occupied', 'shoah', 'asia'], 'world.history.weimar': ['treaty', 'money', 'calm', 'crash', 'decree', 'choice'], 'world.history.debates': ['notabout', 'verdict', 'fischer', 'clark', 'rates', 'why', 'archive'], 'world.history.analogy': ['use', 'test', 'munich', 'know', 'count', 'denial'], 'world.history.blocs': ['two', 'wall', 'asia', 'cold', 'end', 'words'], 'world.history.proxy': ['terror', 'proxy', 'cuba', 'reform', 'out', 'read'], 'world.history.nineties': ['said', 'treaty', 'readers', 'witness', 'joiners', 'fell', 'dutch'], 'world.history.whoended': ['four', 'explain', 'papers', 'new', 'misfit', 'ask'] } },
   { id: 'world.business', subject: 'world', track: 'society', level: 2, coming: true, title: { en: 'Companies and markets', nl: 'Bedrijven en markten' }, blurb: { en: 'How a company makes money, who owns it and how markets and supply chains work.', nl: 'Hoe een bedrijf verdient, wie de eigenaar is en hoe markten en ketens werken.' },
     comingTopics: [
       { id: 'earns', title: { en: 'How a company makes money', nl: 'Hoe een bedrijf verdient' } },
       { id: 'ownership', title: { en: 'Ownership and the stock market', nl: 'Eigendom en de beurs' } },
       { id: 'chains', title: { en: 'Supply chains and big players', nl: 'Ketens en grote spelers' } },
       { id: 'markets', title: { en: 'Markets and prices', nl: 'Markten en prijzen' } },
-    ],
-    topics: [], lessons: [], questions: {} },
-  { id: 'world.history', subject: 'world', track: 'society', level: 2, coming: true, title: { en: 'How we got here', nl: 'Hoe we hier kwamen' }, blurb: { en: 'Four turning points that shaped the world of today, from the first factories to the years after the Cold War.', nl: 'Vier keerpunten die de wereld van nu vormden, van de eerste fabrieken tot de jaren na de Koude Oorlog.' },
-    comingTopics: [
-      { id: 'accel', title: { en: 'The great acceleration', nl: 'De grote versnelling' } },
-      { id: 'empire', title: { en: 'Empires and their end', nl: 'Rijken en hun einde' } },
-      { id: 'wars', title: { en: 'Two world wars', nl: 'Twee wereldoorlogen' } },
-      { id: 'coldwar', title: { en: 'The Cold War and after', nl: 'Koude Oorlog en daarna' } },
     ],
     topics: [], lessons: [], questions: {} },
 ];
@@ -760,7 +763,7 @@ export const FIELDS = [
   { id: 'world.field.society', subject: 'world',
     title: { en: 'Money, power and business', nl: 'Geld, macht en bedrijven' },
     blurb: { en: 'The economy, politics, companies and history behind the news and the talk at work.', nl: 'De economie, de politiek, de bedrijven en de geschiedenis achter het nieuws en de gesprekken op het werk.' },
-    modules: ['world.money', 'world.power', 'world.business', 'world.history'] },
+    modules: ['world.money', 'world.power', 'world.history', 'world.business'] },
 ];
 export const fieldOf = (moduleId, fields = FIELDS) => fields.find((f) => f.modules.includes(moduleId)) || null;
 
@@ -801,6 +804,14 @@ export const isSplit = (meta, lessonId) => partIdsOf(meta, lessonId) !== null;
 export async function loadPictures(moduleId, attempt = 0) {
   const mod = await import(`./pictures/${moduleId}.js${attempt ? `?retry=${attempt}` : ''}`);
   return mod.default;
+}
+
+// The cheat sheet of a module (design 2026-12-24), sheets/<moduleId>.js; null for a module without one.
+export { SHEETS };
+export const hasSheet = (moduleId) => SHEETS.includes(moduleId);
+export async function loadSheet(moduleId, attempt = 0) {
+  if (!hasSheet(moduleId)) return null;
+  return (await import(`./sheets/${moduleId}.js${attempt ? `?retry=${attempt}` : ''}`)).default;
 }
 
 // The model cards of a module, { [cardId]: { shape, name, draw, parts, ... } }: loaded only for a lesson that has one.

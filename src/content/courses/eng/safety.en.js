@@ -501,6 +501,7 @@ export default {
     },
     {
       id: 'eng.safety.change',
+      sober: true,
       gist: 'Every improvement changes the risks, so assess a change before it goes live; temporary changes are the most dangerous.',
       title: 'Lean changes and safety: management of change',
       pre: [
@@ -984,6 +985,7 @@ export default {
     },
     {
       id: 'eng.safety.permit',
+      sober: true,
       gist: 'A work permit records the plan for high-risk, non-routine work; it goes wrong at handover and close-out, and it does not replace the LMRA.',
       title: 'Permit to work',
       pre: [
@@ -1980,6 +1982,7 @@ export default {
     },
     {
       id: 'eng.safety.incidents',
+      sober: true,
       gist: 'Report near misses and respond without blame, because punishing reports stops them; look at serious injuries separately, as minor-injury figures say little about them.',
       title: 'Near misses and learning without blame',
       pre: [

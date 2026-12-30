@@ -1744,7 +1744,7 @@ export default {
           q: 'Nylon granules must dry for hours at about 80 °C. An operator is in a hurry and wants to set the dryer to 110 °C. What can go wrong then?',
           options: ['The granules take up water from the hot air', 'The nylon turns yellow and its quality drops', 'The water in the granules can no longer get out', 'The granules get so dry that they no longer melt'],
           answer: 'The nylon turns yellow and its quality drops',
-          why: 'Hot air makes oxygen react with the nylon, and that turns it yellow. Drying too long does the same. So the supplier gives a temperature and a time: stick to them, also in a hurry.',
+          why: 'Hot air makes oxygen react with the nylon, and that turns it yellow. Drying too long does the same. So the supplier gives a temperature and a time: stick to them, also in a hurry. Yellow nylon is the colour of impatience.',
         },
         {
           q: 'A dryer makes air dry and blows it through plastic granules. You measure that this air has been getting damper over the past days. What is a likely cause?',

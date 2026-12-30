@@ -2472,7 +2472,7 @@ export default {
             '“That is right, as long as both teams have rounds of equal length.”',
           ],
           answer: '“You cannot tell from this: a 5 in A need not be a 5 in B.”',
-          why: 'Each team decides for itself how big a point is, based on its own work. So with 50 points B may do as much as A, or less. If you compare teams this way, they mostly start estimating more generously.',
+          why: 'Each team decides for itself how big a point is, based on its own work. So with 50 points B may do as much as A, or less. If you compare teams this way, they mostly start estimating more generously. It is like measuring in paces: a tall colleague needs fewer of them.',
         },
         {
           kind: 'match',

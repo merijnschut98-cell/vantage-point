@@ -1622,3 +1622,44 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-29 | Review of model cards batch 32 | opus | ? | ? | ? | voltage band, blinding, compensation corrected in lessons too |
 | 2026-12-29 | Review of model cards batch 33 (world.power, 34) | opus | 112 | 33 min | 188k | all stay; EU blocking, Thorbecke, thresholds corrected |
 | 2026-12-29 | Review of model cards batch 34 | sonnet | ? | ? | ? | 26 stay, 8 cut |
+| 2026-12-29 | Strength film: 3.1 certificate sentence | sonnet | 39 | 26 min | 190k | rendered nl+en; waits for his upload |
+| 2026-12-29 | Model cards batch 35 (world.history, 27) | sonnet | 97 | 80 min | 136k | built |
+| 2026-12-29 | History round 2: sober lessons, shorter cards, test wired | sonnet | 131 | 132 min | 298k | done |
+| 2026-12-29 | Twelve small faults | sonnet | 110 | 95 min | 338k | 8 repaired, 4 already right or no source |
+| 2026-12-29 | Review of model cards batch 35 (world.history) | opus | ? | 35 min | ? | 25 of 27 stay, 18 changed |
+| 2026-12-29 | Final review of History in the app | opus | 64 | 78 min | 186k | can go live; two gaps in the sober setting closed, 3 safety lessons marked |
+| 2026-12-29 | Fresh reading of 36 changed questions | sonnet | 5 | 2 min | 117k | every answer matches the key; 31 clear, 5 second reading, repaired |
+| 2026-12-29 | Playful touches, sixth batch (22) | sonnet | 31 | 6 min | 210k | reviewed by the integrator, 17 kept, 5 cut |
+| 2026-12-29 | Cheat sheet, steps 1 to 4 | sonnet | 85 | 186 min | 326k | built; review by opus |
+| 2026-12-29 | Performance waves w1 to w7 brought up to 826 | opus | ? | ? | ? | npm clean in every wave; progress of a made-up learner carries over, 0 differences; not pushed |
+| 2026-12-29 | Clear questions perf.goals (211 read, 134 rewritten) | sonnet | 35 | 22 min | 320k | c49d67622 on perf-w2-clear; fresh reader started |
+| 2026-12-29 | Clear questions perf.kpis (187 read, 80 rewritten) | sonnet | 29 | 22 min | 277k | 6045be211 on perf-w1-clear; fresh reader started |
+| 2026-12-29 | Fresh reader and review of perf.kpis questions | sonnet | 30 | 10 min | 266k | 73 of 83 clear cold; 15 cards repaired, swappable steps fixed; read again by the integrator |
+| 2026-12-29 | Fresh reader and review of perf.goals questions | sonnet | 30 | 16 min | 273k | 124 of 134 clear cold; 22 repaired, 8 of them gave the answer away |
+| 2026-12-29 | Review of the cheat sheet | opus | 38 | 41 min | 230k | can go live; focus, spoken names and back repaired, 12 lines softened |
+| 2026-12-29 | Clear questions perf.variation (128 read, 71 rewritten) | sonnet | 26 | 10 min | 277k | 98182ac93 on perf-w3-clear |
+| 2026-12-29 | Clear questions perf.dashboards (182 read, 46 rewritten) | sonnet | 20 | 8 min | 227k | 8128f210c on perf-w4-clear |
+| 2026-12-29 | Fresh reader and review of perf.variation questions | sonnet | 30 | 10 min | 256k | 69 of 71 clear cold; 21 repaired, read again by the integrator |
+| 2026-12-29 | Fresh reader and review of perf.dashboards questions | sonnet | 25 | 8 min | 200k | 73 of 76 clear cold; 8 repaired, read again by the integrator |
+| 2026-12-29 | Model cards perf.goals (33) | sonnet | 118 | 62 min | 194k | built, merged with the reworded questions; review by opus |
+| 2026-12-29 | Clear questions perf.rhythm (142 read, 67 rewritten) | sonnet | 26 | 15 min | 296k | f74a39b1e on perf-w5-clear |
+| 2026-12-29 | Model cards perf.kpis (21) | sonnet | 114 | 77 min | 180k | built, merged with the reworded questions; review by opus |
+| 2026-12-29 | Clear questions perf.behaviour (141 read, 51 changed) | sonnet | 31 | 20 min | 266k | 680f49d4f on perf-w6-clear |
+| 2026-12-29 | Fresh reader and review of perf.rhythm questions | sonnet | 24 | 12 min | 234k | 89 of 91 clear cold; 18 repaired, read again by the integrator |
+| 2026-12-29 | Fresh reader and review of perf.behaviour questions | sonnet | 26 | 16 min | 230k | 64 of 74 clear cold; 21 repaired, read again by the integrator |
+| 2026-12-29 | Cheat sheet: short browser check in the gate, model line | sonnet | 41 | 64 min | 214k | integrator review, small arrow added; merged for 828 |
+| 2026-12-29 | Clear questions perf.conversation (156 read, 84 changed) | sonnet | 27 | 26 min | 274k | bb2198976 on perf-w7-clear |
+| 2026-12-29 | Fresh reader and review of perf.conversation questions | sonnet | 26 | 12 min | 231k | 101 of 104 clear cold; 13 repaired, read again by the integrator |
+| 2026-12-29 | Third batch of small faults (swipe on text box, large text, card backs, council card) | sonnet | 95 | 164 min | 285k | six commits on small-faults-3; reviewed by opus, merged |
+| 2026-12-29 | Review of the 33 goals cards | opus | 80 | 77 min | 281k | all stay, backs rewritten in whole sentences; 1cca42112 on perf-w2-cards |
+| 2026-12-29 | Model cards perf.dashboards (17) | sonnet | 63 | 34 min | 324k | 4675965b9 on perf-w4-cards; opus review |
+| 2026-12-29 | Review of the 21 KPI cards | opus | 74 | 73 min | 222k | all stay; 6fd43003a on perf-w1-cards |
+| 2026-12-29 | Model cards perf.variation (17) | sonnet | 77 | 72 min | 138k | 3c4f77e7a on perf-w3-cards; opus review |
+| 2026-12-29 | Model cards perf.rhythm (24) | sonnet | 76 | 50 min | 175k | d78b54719 on perf-w5-cards; opus review |
+| 2026-12-29 | Review of the 17 dashboards cards | opus | 75 | 36 min | 165k | all stay, all redrawn or reworded; 487f083c4 on perf-w4-cards |
+| 2026-12-29 | Joined the KPI and goals waves, better English moved to wave 1 | opus | 24 | 12 min | 178k | loss check 0; one word after it: action line |
+| 2026-12-29 | Review of the 17 variation cards | opus | 65 | 39 min | 168k | 16 stay, 1 cut, 7 redrawn; a1aeae0a1 on perf-w3-cards |
+| 2026-12-29 | Model cards perf.conversation (14) | sonnet | 65 | 52 min | 360k | 440caf730 on perf-w7-cards; opus review |
+| 2026-12-29 | Model cards perf.behaviour (18) | sonnet | 96 | 76 min | 343k | 7da1d648a on perf-w6-cards; opus review |
+| 2026-12-29 | Review of the third batch of small faults | opus | 45 | 91 min | 247k | can go live with five commits on top: back warning was hidden behind the header |
+| 2026-12-29 | Cold reading of the changed council question | sonnet | 1 | 1 min | 86k | clear in both languages, answers match the key |

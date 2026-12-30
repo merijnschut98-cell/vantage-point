@@ -36,6 +36,7 @@ node e2e/smoke.mjs                         # Playwright end-to-end smoke test, a
 E2E_SET=app node e2e/smoke.mjs             # only the steps through the app (about 3 minutes)
 E2E_ONLY=offline node e2e/smoke.mjs        # only the steps whose name or group contains "offline"
 node e2e/micro.mjs                         # micro lessons at phone widths
+node e2e/sheet.mjs                         # the cheat sheet, short run (FULL=1 for every size on every sheet)
 ```
 
 When you ship changes to cached files, bump `CACHE` in `sw.js`. Every file the app loads must be listed in the `SHELL` array in `sw.js` (a test enforces this). Content is in `src/content/courses/`; films are in `src/content/courses/films/` with the videos in a Cloudflare R2 bucket.

@@ -212,7 +212,7 @@ export default {
           hint: 'Compare the two moments. What is different for you as the speaker?',
           options: ['While talking you need your attention for your point', 'On playback you hear how the other person took it', 'It takes a week of takes to have enough to count', 'You count fewer that way, which keeps you motivated'],
           answer: 'While talking you need your attention for your point',
-          why: 'Talking, thinking and counting at once goes badly. Afterwards you can calmly hear what you did.',
+          why: 'Talking, thinking and counting at once goes badly. Afterwards you can calmly hear what you did. Warning: afterwards you will hear them from everyone around you too.',
         },
         {
           q: 'You want to speak more clearly and hear yourself say these four sentences. What do you do with each one from now on?',

@@ -2531,6 +2531,7 @@ export default {
         {
           "id": "star",
           "title": "The star schema",
+          "model": { "id": "eng.itbasics.datamodel.star", "after": 0 },
           "teach": [
             "For reporting, analysts often build a star schema: in the middle a fact table with the events and numbers, such as each stop with its minutes, and around it dimension tables with the descriptions, such as machine, item, date and shift.\n\nThat makes reports fast and prevents fan-out, provided each dimension has only one row per key. Power BI (a reporting program) and most reporting tools work best with such a model."
           ],
