@@ -672,7 +672,7 @@ export default {
           id: 'dispute',
           title: 'Wat experts betwisten',
           teach: [
-            'Experts zijn het niet overal eens. Wheeler houdt dat de grenzen ook werken als de cijfers niet klokvormig verdeeld zijn. Khakifirooz en collega’s (2021) raden voor cijfers die daar duidelijk van afwijken andere grenzen of een andere grafiek aan. Verkeerde grenzen kunnen loos alarm geven. Over het aantal weken is ook geen afspraak: van vijf of zes tot twintig of meer. En over de reeks: zeven, acht of negen.',
+            'Experts zijn het niet overal eens. Wheeler houdt dat de grenzen ook werken als de cijfers niet klokvormig verdeeld zijn: de meeste rond het midden, steeds minder naar beide kanten. Khakifirooz en collega’s (2021) raden voor cijfers die daar duidelijk van afwijken andere grenzen of een andere grafiek aan. Verkeerde grenzen kunnen loos alarm geven. Over het aantal weken is ook geen afspraak: van vijf of zes tot twintig of meer. En over de reeks: zeven, acht of negen.',
           ],
           why: ['Een kritische statisticus kent deze discussie. Wie zelf zegt wat open ligt, is geloofwaardiger dan wie doet alsof alles vaststaat.'],
           simpler: ['Over hoe je het precies doet, zijn vakmensen het niet eens. Over de kern wel: kijk eerst wat een cijfer normaal doet voor je reageert.'],

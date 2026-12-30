@@ -170,6 +170,13 @@ test('no open perf module only says something belongs to Spreiding en besluiten:
   }
 });
 
+// One word for one thing: the module defines "loos alarm" as a term, so no lesson, question or card calls it "vals alarm" (final review W3).
+test('perf.variation says loos alarm, the word it explains, never vals alarm', async () => {
+  const { lessons } = await loadModule('perf', 'perf.variation', 'nl');
+  assert.ok(lessons.some((l) => (l.terms || []).some((x) => x.term === 'Loos alarm')));
+  for (const l of lessons) assert.ok(!/\bvalse? alarm/i.test(JSON.stringify(l)), l.id);
+});
+
 test('test 22: every lesson id in every film\'s data is in the index', () => {
   const all = new Set(MODULES.flatMap((m) => m.lessons));
   const files = fs.readdirSync(FILMS).filter((x) => x.endsWith('.html'));
