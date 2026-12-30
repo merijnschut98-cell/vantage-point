@@ -32,7 +32,7 @@ At wiring they leave `banks/pm.perform.*` under their old ids.
 
 | Old | New | Change |
 |---|---|---|
-| b31 | b32 | Lesson `readboard`, level 1. One pair changed: late discharge letters instead of patients waiting over four hours (that can be danger). |
+| b31 | b32 | Lesson `readboard`, level 1. One pair changed: late letters to the family doctor instead of patients waiting four hours (that can be danger). |
 | b32 | b35 | Text unchanged; lesson `board`, level 2. |
 | b33 | b36 | Rewritten: an hour-by-hour chart, which hours need a reason, no sum. New hours (24 per hour; 24, 17, 16, 25). |
 
