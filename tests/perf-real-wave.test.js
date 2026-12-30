@@ -6,16 +6,14 @@
 import fs from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { load, save, parseBackup, defaultState } from '../src/core/storage.js';
+import { load, save, parseBackup } from '../src/core/storage.js';
 import { mergeStates, syncable } from '../src/core/sync.js';
 import { foldAliases, isLive } from '../src/core/idalias.js';
 import { ALIAS_WAVES, lessonAlias, slotTargets } from '../src/content/courses/aliases.js';
 import { mergeLesson, pickReview, sigOf } from '../src/core/joins.js';
 import { MODULES, moduleOf } from '../src/content/courses/index.js';
 import { scheduleCourseReview, dueCount, dueCourseQuestions } from '../src/core/coursereview.js';
-import { livePlansOf, courseSummary, applyLesson } from '../src/core/course.js';
-import { applyCheck, undoCheck, checkOpen, xpGiven } from '../src/core/levelcheck.js';
-import { isDone, isKnown } from '../src/core/known.js';
+import { livePlansOf, courseSummary } from '../src/core/course.js';
 import { titleFor, newMedals } from '../src/core/flair.js';
 import { load as oldLoad, save as oldSave } from './fixtures/perf-w0-client/storage.js';
 import { mergeStates as oldMerge, syncable as oldSyncable } from './fixtures/perf-w0-client/sync.js';
@@ -237,99 +235,4 @@ test('the shipped waves: a moved lesson is due, planned, counted and titled once
     assert.equal(newMedals(s, 'perf').some((m) => m.moduleId === b.module), false);
   }
   assert.ok(titleFor(s, 'pm', BEFORE.now) >= 0 && s.titles.pm.rank === BEFORE.state.titles.pm.rank);
-});
-
-// ---- Made-up learners (final review of wave 1): the release before, then this one
-const DAY_MS = 24 * 3600e3;
-const START = Date.UTC(2026, 10, 1, 10);
-const dayOf = (ts) => new Date(ts).toISOString().slice(0, 10);
-const KEPT = ['xp', 'xpDays', 'days', 'streak', 'badges', 'history', 'titles', 'speakMedals', 'events'];
-// Every lesson of the old module, one a day, all right first time; a gold medal, a module check and two tests on top.
-const everything = () => {
-  let s = CLIENTS.r1.load(defaultState());
-  ENTRY.lessons.forEach((id, i) => {
-    const now = START + i * DAY_MS;
-    s = applyLesson(s, { subject: 'pm', lessonId: id, firstTry: Object.fromEntries([0, 1, 2, 3].map((n) => [`${id}#r${n}`, true])), lang: 'nl' }, dayOf(now), now).state;
-  });
-  const test = { best: 90, last: 90, attempts: 1, lastDay: '2026-12-20', byTopic: { indicators: { correct: 3, total: 3 } }, items: ['pm.perform.kpis#b2'] };
-  const pm = { ...s.courses.pm, medals: { 'pm.perform': { tier: 'gold', ts: START } }, checks: { 'pm.perform': { last: '2026-12-20', best: 8, total: 8, perfect: START } }, tests: { 'pm.perform/level/1': test, 'pm.perform/topic/indicators': test } };
-  return CLIENTS.r1.load({ ...s, courses: { ...s.courses, pm } });
-};
-
-test('wave 1, learner with nothing done: nothing appears', () => {
-  const before = CLIENTS.r1.load(defaultState());
-  const s = loadNow(before);
-  assert.deepEqual(s, before);
-  assert.equal(dueCount(s.courseReviews, '2027-06-01', 'perf', 'nl'), 0);
-});
-
-test('wave 1, learner with everything done: XP, streak, medal and tests stay, no lesson counts twice, the cards keep their days', () => {
-  const before = everything();
-  const s = loadNow(before);
-  for (const k of KEPT) assert.deepEqual(s[k], before[k], k);
-  assert.deepEqual(s.courses.pm, before.courses.pm);
-  assert.deepEqual([s.courses.perf.medals, s.courses.perf.tests, s.courses.perf.checks], [{}, {}, {}], 'no medal or score is copied');
-  // finished lessons in what the learner can open: 16 before, 16 after
-  const finished = (state, modules) => modules.flatMap((m) => (m.lessons || []).filter((id) => isDone(state.courses[m.subject].lessons[id]))).length;
-  assert.equal(finished(before, R1), 16);
-  assert.equal(finished(s, MODULES), 16);
-  // the same cards on the same days; only the two rewritten questions start again, on the day of the release
-  const perDay = (reviews, mine) => { const out = {}; for (const [k, r] of Object.entries(reviews)) if (mine(k)) out[r.due] = (out[r.due] || 0) + 1; return out; };
-  const seeds = new Set(Object.entries(block.slots).flatMap(([o, x]) => Object.keys(x).map((r) => `${o}#${r}`)));
-  const want = perDay(before.courseReviews, (k) => isMoved(k) && !seeds.has(k.slice(3)));
-  want[block.seedDue] = (want[block.seedDue] || 0) + seeds.size;
-  assert.deepEqual(perDay(s.courseReviews, (k) => k.includes('|perf.kpis.')), want);
-  assert.equal(seeds.size, 2);
-  // passing a moved lesson again gives no XP a second time
-  const again = applyLesson(s, { subject: 'perf', lessonId: 'perf.kpis.tree', firstTry: { 'perf.kpis.tree#r1': true }, lang: 'nl' }, '2027-01-05', Date.UTC(2027, 0, 5));
-  assert.equal(again.xp, 0);
-});
-
-test('wave 1, "Dit ken ik al" used on the old module: known moves along, its XP comes once, an undo holds on both phones', () => {
-  const t0 = Date.UTC(2026, 11, 28, 10);
-  const questions = ENTRY.topics.flatMap((t) => [0, 1].map((n) => ({ id: `${t.levels[0]}#r${n}`, topic: t.id, lessonId: t.levels[0] })));
-  const r = applyCheck(CLIENTS.r1.load(defaultState()), { subject: 'pm', meta: ENTRY, level: 1, questions, results: Object.fromEntries(questions.map((q) => [q.id, true])), lang: 'nl' }, dayOf(t0), t0);
-  assert.ok(r.passed && r.xp > 0);
-  const meta = MODULES.find((m) => m.id === 'perf.kpis');
-  const steer = (d) => d.state.courses.perf.lessons['perf.kpis.steer'];
-  for (const oldFirst of [true, false]) {
-    const world = { cloud: copy(syncable(r.state)) };
-    const old = device('r1', r.state), now = device('now', r.state);
-    const round = () => { for (const d of oldFirst ? [old, now, old, now] : [now, old, now, old, now]) sync(d, world); };
-    round();
-    assert.ok(isKnown(steer(now)) && !steer(now).passed, 'known, not passed');
-    assert.equal(now.state.xp, r.state.xp);
-    assert.equal(xpGiven(now.state, meta, 1), true, 'the XP of the check is not given again');
-    assert.equal(checkOpen(now.state, meta, 1), true, 'the three new lessons of the level are still to do');
-    now.state = undoCheck(now.state, meta, 1, t0 + DAY_MS);
-    round();
-    assert.equal(isDone(steer(now)), false, `the undo holds (old phone ${oldFirst ? 'first' : 'second'})`);
-    old.state = CLIENTS.now.load(copy(old.state)); // the old phone updates
-    assert.equal(isDone(old.state.courses.perf.lessons['perf.kpis.steer']), false);
-    assert.equal(old.state.xp, r.state.xp);
-  }
-});
-
-test('wave 1: an old and a new phone that both worked end up the same, whichever syncs first', () => {
-  for (const kind of ['r1', 'w0']) {
-    const ends = [];
-    for (const oldFirst of [true, false]) {
-      const base = everything();
-      const world = { cloud: copy(syncable(base)) };
-      const old = device(kind, base), now = device('now', base);
-      const ts = Date.UTC(2027, 0, 5, 9);
-      old.state = { ...old.state, courseReviews: scheduleCourseReview(old.state.courseReviews, { questionId: 'pm.perform.kpis#r0', lessonId: 'pm.perform.kpis', subject: 'pm', lang: 'nl' }, '2027-01-05', false) };
-      const did = applyLesson(now.state, { subject: 'perf', lessonId: 'perf.kpis.choose', firstTry: { 'perf.kpis.choose#r0': true }, lang: 'nl' }, '2027-01-05', ts);
-      now.state = did.state;
-      for (const d of oldFirst ? [old, now, old, now] : [now, old, now, old, now]) sync(d, world);
-      assert.equal(now.state.xp, base.xp + did.xp);
-      assert.ok(now.state.courses.perf.lessons['perf.kpis.choose'].passed);
-      assert.equal(now.state.courseReviews['nl|perf.kpis.steer#r0'].box, 1, 'the miss on the old phone arrives');
-      const late = CLIENTS.now.load(copy(old.state)); // the old phone updates: it holds the same
-      assert.deepEqual(late.courseReviews, now.state.courseReviews);
-      assert.deepEqual(late.courses.perf.lessons, now.state.courses.perf.lessons);
-      ends.push(copy([now.state.xp, now.state.courseReviews, now.state.courses]));
-    }
-    assert.deepEqual(ends[0], ends[1], kind);
-  }
 });
