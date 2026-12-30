@@ -52,7 +52,7 @@ export default {
           simpler: ['A timetable is a table. You do not check whether buses are getting more frequent, you look up the time of your own bus.'],
           example: {
             kind: 'worked',
-            text: 'Made-up example. A grid operator counts reports per month. North: jan 14, feb 16, mar 19, apr 21, may 24, jun 26. South: 22, 21, 23, 20, 22, 21. The table gives both numbers for each month.\n\nThree questions, three forms. Is North rising? The line. Who had more in April? The columns. Exactly how many did South have in May? The table: 22.',
+            text: 'Made-up example. A grid operator counts reports per month. North: Jan 14, Feb 16, Mar 19, Apr 21, May 24, Jun 26. South: 22, 21, 23, 20, 22, 21. The table gives both numbers for each month.\n\nThree questions, three forms. Is North rising? The line. Who had more in April? The columns. Exactly how many did South have in May? The table: 22.',
           },
           pictures: [{ id: 'perf.dashboards.question.table', alt: 'Table with, for each month from January to June, the number of reports in North and in South.' }],
           ask: ['r3'],
@@ -468,7 +468,7 @@ export default {
             ['Show inside a sentence that sales are rising', 'Sparklines: tiny lines without axes'],
             ['Look up the exact value of one week', 'A table: rows and columns of figures'],
           ],
-          why: 'Each form keeps just the piece the wish needs.',
+          why: 'The bullet graph puts one number against target and limits, but shows no movement. In small charts on the same scale a sliding depot stands out at once. A sparkline fits in a sentence and shows only the direction. A chart gives a value only roughly; a table gives it exactly.',
         },
         {
           kind: 'best',

@@ -367,10 +367,10 @@ export default {
       pairs: [
         ['A nurse pricked herself with a needle', 'Safety'],
         ['A pharmacist took an error out of a prescription', 'Quality'],
-        ['Patients waited four hours for a doctor', 'Delivery'],
+        ['Letters to the family doctor were finished later than agreed', 'Delivery'],
         ['The team worked a lot of overtime', 'Cost'],
       ],
-      why: 'The prescription can also seem to be about safety. But the error was taken out before anybody got the medicine, so this is about work that was not right the first time. The needle did injure somebody. Delivery here means that patients are helped on time, and overtime costs money.',
+      why: 'The prescription can also seem to be about safety. But the error was taken out before anybody got the medicine, so this is about work that was not right the first time. The needle did injure somebody. Delivery is about what has to be ready on time, such as those letters, and overtime costs money.',
     }),
     q('b33', 'board', 1, 'readboard', 'Start at the top, with safety.', {
       q: 'On a team board one box is red today: overtime, under Cost. Safety, Quality and Delivery are green. With which row do you start reading it out?',

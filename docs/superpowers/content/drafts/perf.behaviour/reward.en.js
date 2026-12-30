@@ -57,7 +57,7 @@ export default {
           title: 'What a bonus does do',
           teach: [
             'A bonus can get you more of the work it pays for. An American company that replaces car windscreens moved from hourly pay to pay per windscreen. Output per fitter rose by 44 percent. About half of that came from more able people joining and staying.',
-            'That work is easy to count, and whoever fitted a windscreen badly had to redo it in his own time. Where quality or teamwork are hard to see, such a result cannot be taken for granted.\n\nWhat happens to what is not counted is in Behaviour and incentives (What you measure gets attention).',
+            'That work is easy to count, and whoever fitted a windscreen badly had to redo it in his own time. Where quality or teamwork are hard to see, such a result cannot be taken for granted.\n\nWhat happens to what is not counted is in the lesson What you measure gets attention.',
           ],
           why: ['It shows the other side of the day care: money can really produce more work.', 'Otherwise you carry a result from one kind of work to a kind where it does not fit.'],
           simpler: ['Think of picking apples by the crate. More crates, more money, so people pick faster. It says little about caring for a sick tree.', null],
@@ -227,7 +227,7 @@ export default {
           title: 'Predict the last week',
           teach: [
             'Look ahead to the last week of the period. Say: the limit is 95 percent and the crew stands at 93. Then they may do the easy orders first, or push hard work into the next period.',
-            'Say your prediction as a question: “What will they do when they are just under the limit?”\n\nIf a number gets played, read Behaviour and incentives (When the number becomes the goal).',
+            'Say your prediction as a question: “What will they do when they are just under the limit?”\n\nIf a number gets played, read the lesson When the number becomes the goal.',
           ],
           why: [
             'In the last week the gap between money and no money is sharpest. That is where you see what the scheme brings out.',
@@ -600,7 +600,7 @@ export default {
           id: 'trial',
           title: 'A trial instead of a scheme',
           teach: [
-            'First propose a cheap trial: a few months with the number on the board, without money. See whether it is right and what people do with it. Agree an end date beforehand.\n\nHow to set that up is in Behaviour and incentives (Introducing a number that stays honest).',
+            'First propose a cheap trial: a few months with the number on the board, without money. See whether it is right and what people do with it. Agree an end date beforehand.\n\nHow to set that up is in the lesson Introducing a number that stays honest.',
             'A trial without money does not show what people will do with money. Say so. As soon as money hangs on it, it is a scheme and it goes through HR.',
           ],
           why: ['A fault in the number is cheaper to find before money is fixed to it.', 'That way you do not sell the trial as proof of something it cannot show.'],

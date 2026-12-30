@@ -24,7 +24,7 @@ export default {
           id: 'four',
           title: 'Four rhythms',
           teach: [
-            'A plant or service usually meets in four rhythms: by day, by week, by month and by quarter. A quarter is three months.\n\nEach rhythm decides something else. That is a common division from practice, not a rule from research. Companies sometimes split it differently.',
+            'A plant or service usually meets in four rhythms: by day, by week, by month and by quarter. A quarter is three months.\n\nThe daily meeting is often called the daily start. The monthly and the quarterly meeting are also called the monthly review and the quarterly review.\n\nEach rhythm decides something else. That is a common division from practice, not a rule from research. Companies sometimes split it differently.',
             'This is the core:\n• Day: what has to change today. Example: save this order today.\n• Week: which cause keeps coming back. Example: why parts arrive late.\n• Month: whether the trend over months is good enough. Example: on-time delivery per month.\n• Quarter: bigger choices about money or people. Example: choosing a second supplier.\n\nThe trend is the direction of a number over a longer time.',
           ],
           why: [
@@ -360,9 +360,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'At a grid operator, the operations director says in your last month: “This works well. Once you’re gone we’ll keep doing it. Just send us the monthly analysis from your side, like you do now.”',
+        scene: 'At a grid operator, the operations director says three months before you leave: “This works well. Once you’re gone we’ll keep doing it. Just send us the monthly analysis from your side, like you do now.”',
         ask: 'What do you answer?',
-        model: 'Thank you, good to hear. Only, if the analysis comes from me, the routine depends on me. Could one of your analysts take it over now, while I am still here? We do the next two monthly analyses together, then she does it alone and I review. The department heads keep chairing their own reviews, and you and I check in three months from now.',
+        model: 'Thank you, good to hear. Only, if the analysis comes from me, the routine depends on me. Could one of your analysts take it over now, while I am still here? We do the next two monthly analyses together, then she does it alone and I review. The department heads keep chairing their own reviews, and you and I check in a month after I leave.',
         rubric: ['Points out the dependency on the consultant', 'Proposes moving the work to someone in the line while still there', 'Agrees a check after leaving'],
         pushback: {
           lines: ['My analysts are fully booked. You know the analysis best, so it’s more efficient if you keep doing it.', 'Honestly, it sounds like you just don’t want to do the work.'],

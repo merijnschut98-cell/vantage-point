@@ -17,7 +17,7 @@ All plants, teams and figures are made up.
 - Tversky and Kahneman, "Judgment under uncertainty", read in the Cambridge University Press excerpt of the book chapter (pp. 10-11 region): flight instructors, praise after smooth landings, criticism after rough ones; observation from a discussion, not an experiment. The lesson says so. The Science 1974 page itself refused the download.
 - Tversky and Kahneman (1974), "Judgment under uncertainty: heuristics and biases", Science 185:1124-1131. Read by the reviewer in a scan of the article: the flight instructors, and the conclusion called unwarranted because of regression toward the mean.
 - Wainer (2007), "The Most Dangerous Equation", American Scientist 95, read in the PDF hosted by the University of Washington: kidney cancer by county (lowest and highest rates in thinly populated counties); larger high schools did better in one data set, hence "size itself can matter".
-- Funnel plots (Spiegelhalter 2005): not opened in full, so no claim in the lesson rests on it.
+- Funnel plots: see "Content check of the funnel plot" below. Spiegelhalter (2005) itself could not be opened; the lesson does not name it.
 - Comparisons with last year, budget and year to date, and disagreeing politely: no research found; reasoning and practice. The lesson says so for disagreeing.
 
 ## Chart calculations
@@ -56,6 +56,16 @@ Average: 1572/1850 = 85.0%. One site is outside: 180 orders, 67.8%, about 8 poin
 Without that site the average is 1450/1670 = 86.8% and the verdict on every site is the same, so it may count in the average.
 
 The chart replaced the table (a lesson has at most two pictures) and the second paragraph of block 2. A dot on a line counts as inside.
+
+## Content check of the funnel plot (30 December 2026)
+
+Verdict: what the lesson says is right; no text changed. Opened and read:
+
+- Seaton and Manktelow (2012), BMC Medical Research Methodology 12:98, https://bmcmedresmethodol.biomedcentral.com/articles/10.1186/1471-2288-12-98: usual limits 95 and 99.8 percent; outside is a possible outlier whose cause should be investigated; limits differ a little by method.
+- Forni and Gini (2011), slides on funnel plots for institutions, https://www.stata.com/meeting/italy11/abstracts/italy11_forni_gini.pdf: size to the right, the rate up, a line at the average, limits that narrow with size; a league table suggests differences that may be chance; Spiegelhalter's exact binomial limit is the smallest count with a tail above the chosen share (the rule in `src/core/chart.js`, without his smoothing).
+- A paper on funnel plots for universities (arXiv 1810.12719), https://arxiv.org/pdf/1810.12719: small units end at both extremes of a ranking; inside the bands there is no evidence of a real difference, so a ranking misleads; attention goes to those outside.
+
+Recalculated apart from the app's code, 0.1 percent on each side (99.8 percent together): the four sizes in the text and all twelve sites in the picture agree with the tables above, and only the site with 180 orders is outside. "Check the count first, then look in the work" is the module's own rule, not from these sources.
 
 ## Departures and open points
 

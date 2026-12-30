@@ -282,7 +282,7 @@ export default {
      ],
      "example": {
       "kind": "worked",
-      "text": "Dit voorbeeld is verzonnen. Een netbeheerder koppelt een teambonus aan het aandeel storingen dat binnen 4 uur is verholpen. In één kwartaal gaat dat van 88% naar 97%. In hetzelfde kwartaal stijgt het aantal storingen dat binnen 30 dagen op hetzelfde adres terugkomt van 6 naar 14 per 100.\n\nHet vermoeden: de klok wordt stilgezet met een tijdelijke oplossing. De stroom is terug, de echte reparatie blijft liggen.\n\nDe netbeheerder met de teambonus: eerst controleren, niet beschuldigen. Je legt de storingen naast de vervolgorders (klussen om een reparatie af te maken) en vraagt de ploegen wat ze doen om de 4 uur te halen.\n\nDan pas het doel aanpassen: zet terugkerende storingen naast de 4 uur en stel voor de bonus van dat ene cijfer los te maken. Dat het werk zelf ook kan lijden, staat in de les Meten om te leren of om te oordelen.",
+      "text": "Dit voorbeeld is verzonnen. Een netbeheerder koppelt een teambonus aan het aandeel storingen dat binnen 4 uur is verholpen. In één kwartaal gaat dat van 88% naar 97%. In hetzelfde kwartaal stijgt het aantal storingen dat binnen 30 dagen op hetzelfde adres terugkomt van 6 naar 14 per 100.\n\nHet vermoeden: de klok wordt stilgezet met een tijdelijke oplossing. De stroom is terug, de echte reparatie blijft liggen.\n\nDe netbeheerder met de teambonus: eerst controleren, niet beschuldigen. Je legt de storingen naast de vervolgorders (klussen om een reparatie af te maken) en vraagt de ploegen wat ze doen om de 4 uur te halen.\n\nDan pas het doel aanpassen: zet terugkerende storingen naast de 4 uur en stel voor de bonus van dat ene cijfer los te maken. Daarover beslissen de werkgever en HR, de personeelsafdeling. Dat het werk zelf ook kan lijden, staat in de les Meten om te leren of om te oordelen.",
       "split": "De netbeheerder met de teambonus:"
      },
      "ask": [
@@ -598,7 +598,7 @@ export default {
       "kind": "faded",
       "text": "Dit voorbeeld is verzonnen. Een metaalbedrijf heeft bij de poort een bord dat de dagen zonder verzuimongeval telt, en een teambonus bij elke 100 dagen. In twee jaar daalden de registreerbare ongevallen van 9 naar 2 per jaar. In dezelfde periode stegen de EHBO-gevallen in het logboek van 30 naar 55, en daalden de gemelde bijna-ongevallen van 120 naar 40 per jaar. Het aantal mensen en uren bleef gelijk.",
       "ask": "Wat lees je in deze cijfers, en wat stel je voor?",
-      "reveal": "Het patroon wijst eerder op stilte dan op veiligheid: stijgende EHBO-gevallen terwijl de registreerbare ongevallen dalen, wijzen op letsel dat lager wordt ingeschaald, en de daling in bijna-ongevallen op mensen die niet meer melden. Controleer een steekproef van EHBO-gevallen met de veiligheidskundige, en vraag mensen vertrouwelijk wat er gebeurt als ze iets melden.\n\nStel voor de bonus los te maken van het aantal ongevallen, teams te bedanken voor gemelde bijna-ongevallen, en voorlopende cijfers, zoals veiligheidsrondes en afgeronde acties, naast de ongevallen op het bord te zetten."
+      "reveal": "Het patroon wijst eerder op stilte dan op veiligheid: stijgende EHBO-gevallen terwijl de registreerbare ongevallen dalen, wijzen op letsel dat lager wordt ingeschaald, en de daling in bijna-ongevallen op mensen die niet meer melden. Controleer een steekproef van EHBO-gevallen met de veiligheidskundige, en vraag mensen vertrouwelijk wat er gebeurt als ze iets melden.\n\nStel voor de bonus los te maken van het aantal ongevallen, teams te bedanken voor gemelde bijna-ongevallen, en voorlopende cijfers, zoals veiligheidsrondes en afgeronde acties, naast de ongevallen op het bord te zetten. Over de bonus beslissen de werkgever en HR."
      },
      "ask": [
       "r3",
@@ -1102,7 +1102,7 @@ export default {
      "title": "Wat een bonus wel doet",
      "teach": [
       "Een bonus kan zorgen voor meer van het werk waarvoor hij betaalt. Een Amerikaans bedrijf dat autoruiten vervangt, ging van uurloon naar betaling per ruit. De productie per monteur steeg met 44 procent. Ongeveer de helft daarvan kwam doordat er bekwamere mensen kwamen en bleven.",
-      "Dat was werk dat goed te tellen is, en wie een ruit fout plaatste, moest hem in eigen tijd overdoen. Waar kwaliteit of samenwerking moeilijk te zien is, is zo’n uitkomst niet vanzelfsprekend.\n\nWat er gebeurt met wat niet geteld wordt, staat in Gedrag en prikkels (Wat je meet, krijgt aandacht)."
+      "Dat was werk dat goed te tellen is, en wie een ruit fout plaatste, moest hem in eigen tijd overdoen. Waar kwaliteit of samenwerking moeilijk te zien is, is zo’n uitkomst niet vanzelfsprekend.\n\nWat er gebeurt met wat niet geteld wordt, staat in de les Wat je meet, krijgt aandacht."
      ],
      "why": [
       "Het laat de andere kant van de crèche zien: geld kan echt meer werk opleveren.",
@@ -1335,7 +1335,7 @@ export default {
      "title": "De laatste week voorspellen",
      "teach": [
       "Kijk vooruit naar de laatste week van de periode. Stel: de grens is 95 procent en de ploeg staat op 93. Dan kunnen ze de makkelijke orders eerst doen, of lastig werk naar de volgende periode schuiven.",
-      "Zeg je voorspelling als een vraag: “Wat gaan ze doen als ze net onder de grens staan?”\n\nAls een cijfer bespeeld wordt, lees dan Gedrag en prikkels (Als het cijfer het doel wordt)."
+      "Zeg je voorspelling als een vraag: “Wat gaan ze doen als ze net onder de grens staan?”\n\nAls een cijfer bespeeld wordt, lees dan de les Als het cijfer het doel wordt."
      ],
      "why": [
       "In de laatste week is het verschil tussen wel en geen geld het scherpst. Daar zie je wat de regeling uitlokt.",
@@ -1867,7 +1867,7 @@ export default {
      "id": "trial",
      "title": "Proef in plaats van een regeling",
      "teach": [
-      "Stel eerst een goedkope proef voor: een paar maanden het cijfer op het bord, zonder geld. Kijk of het klopt en wat mensen ermee doen. Spreek vooraf een einddatum af.\n\nHoe je dat opzet, staat in Gedrag en prikkels (Een cijfer invoeren dat niet ontspoort).",
+      "Stel eerst een goedkope proef voor: een paar maanden het cijfer op het bord, zonder geld. Kijk of het klopt en wat mensen ermee doen. Spreek vooraf een einddatum af.\n\nHoe je dat opzet, staat in de les Een cijfer invoeren dat niet ontspoort.",
       "Een proef zonder geld laat niet zien wat mensen met geld gaan doen. Zeg dat erbij. Zodra er geld aan hangt, is het een regeling en loopt het via HR."
      ],
      "why": [

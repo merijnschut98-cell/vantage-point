@@ -48,3 +48,15 @@ test('a missing chart and a picture file outside the shell are reported', () => 
   assert.deepEqual(chartProblems('m.x', [], [{ id: 'b1', chart: 'm.x.t' }], { 'm.x.t': { kind: 'table' } }, shell), ['m.x bank b1: no chart m.x.t']);
   assert.deepEqual(chartProblems('m.x', [{ id: 'm.x.a', pictures: [{ id: 'm.x.p' }] }], [], {}, new Set()), [`m.x: ${pictureFile('m.x')} is not in SHELL`]);
 });
+
+test('perf.dashboards: English names of months start with a capital, in every chart and in the lesson texts', async () => {
+  const low = /\b(jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec)\b/;
+  const found = [];
+  const walk = (o, at) => {
+    if (typeof o === 'string') { if (low.test(o)) found.push(`${at}: ${o.slice(0, 60)}`); } else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) if (k !== 'nl') walk(v, `${at}.${k}`);
+  };
+  walk((await import('../src/content/courses/pictures/perf.dashboards.js')).default, 'pictures');
+  walk((await import('../src/content/courses/perf/dashboards.en.js')).default, 'lessons');
+  walk((await import('../src/content/courses/banks/perf.dashboards.en.js')).default, 'bank');
+  assert.deepEqual(found, []);
+});
