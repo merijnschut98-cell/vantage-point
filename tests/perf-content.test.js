@@ -209,6 +209,24 @@ test('handing over the chair in pm.formats.governance is scoped to a meeting you
   }
 });
 
+// The module calls the same meeting a daily meeting and a daily start, a monthly meeting and a monthly review: the first
+// card says so, before a question of the first lesson uses the other name.
+test('perf.rhythm says on its first card which meetings go by two names', async () => {
+  for (const [lang, names] of [['nl', ['dagstart', 'maandreview', 'kwartaalreview']], ['en', ['daily start', 'monthly review', 'quarterly review']]]) {
+    const l = (await loadModule('perf', 'perf.rhythm', lang)).lessons.find((x) => x.id === 'perf.rhythm.meetings');
+    for (const n of names) assert.ok(l.parts[0].teach[0].includes(n), `${lang}: ${n}`);
+  }
+});
+
+// Two monthly analyses together, one watched, and a check after you have left: that does not fit in a last month.
+test('the handover in perf.rhythm.cadence fits in the time that is left', async () => {
+  for (const [lang, left, after] of [['nl', 'drie maanden voor je vertrek', 'een maand na mijn vertrek'], ['en', 'three months before you leave', 'a month after I leave']]) {
+    const { situation } = (await loadModule('perf', 'perf.rhythm', lang)).lessons.find((x) => x.id === 'perf.rhythm.cadence');
+    assert.ok(situation.scene.includes(left), lang);
+    assert.ok(situation.model.includes(after), lang);
+  }
+});
+
 // perf.dashboards names lessons by their title alone, in quotes, also outside its own module.
 test('the lesson titles perf.dashboards quotes are lessons of an open module', async () => {
   for (const [lang, quoted] of [['nl', ['Kiezen en schrappen', 'Een grafiek met grenzen lezen', 'Een prestatiebord dat stuurt', 'Van wie is dit dashboard?', 'Waar leg je de actiegrens?', 'Tien minuten aan het bord']], ['en', ['Choosing and retiring numbers', 'Reading a chart with limits', 'A performance board that steers', 'Whose dashboard is it?', 'Where do you set the action line?', 'Ten minutes at the board']]]) {
