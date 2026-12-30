@@ -40,6 +40,14 @@ const runNode = (run, draw = (seg) => seg.text) => (run.list
 // A paragraph of plain learning text (no terms) as elements.
 export const paraNodes = (text) => listRuns([{ text }]).map((run) => runNode(run));
 
+// A term is a button, and a line may break after a button: the mark that follows it ("?", ",") goes with it.
+const MARK = /^[?!.,;:)”’…]+/;
+const markAfter = (segs, i) => {
+  const next = segs[i + 1];
+  const m = next && !next.term && typeof next.text === 'string' && next.text.match(MARK);
+  return m ? m[0] : '';
+};
+
 // Learning text: one <p> per paragraph (a blank line in the content), a <ul> for "• " lines. With
 // terms, the first use of each glossary term in a paragraph is a button; a tap shows what it
 // means right under that paragraph (or list).
@@ -47,8 +55,8 @@ export function prose(cls, text, terms = []) {
   return h('div', { class: cls }, paragraphs(text).map((para) => listRuns(linkTerms(para, terms)).map((run) => {
     const def = h('p', { class: 'term-def muted small', hidden: true, 'aria-live': 'polite' });
     let open = null;
-    const node = runNode(run, (seg) => {
-      if (!seg.term) return seg.text;
+    const node = runNode(run, (seg, i, segs) => {
+      if (!seg.term) return i && segs[i - 1].term ? seg.text.replace(MARK, '') : seg.text;
       const btn = h('button', { type: 'button', class: 'term', 'aria-expanded': 'false' }, seg.text);
       // The English word right after the Dutch term, highlighted.
       const en = seg.en && seg.enInline ? h('span', { class: 'term-en', lang: 'en' }, ` (${seg.en})`) : null;
@@ -63,6 +71,8 @@ export function prose(cls, text, terms = []) {
           def.replaceChildren(h('b', {}, seg.term), ...(seg.en ? [h('span', { class: 'term-en', lang: 'en' }, ` · EN: ${seg.en}`)] : []), ': ', seg.def);
         }
       };
+      const mark = markAfter(segs, i);
+      if (mark) return h('span', { class: 'term-mark' }, btn, en, mark);
       return en ? [btn, en] : btn;
     });
     return [node, def];

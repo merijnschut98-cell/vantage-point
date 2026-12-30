@@ -129,3 +129,14 @@ test('terms: a definition without an English word does not print "null"', () => 
   el.querySelector('.term').onclick();
   assert.equal(el.querySelector('.term-def').textContent, 'median: The middle value.');
 });
+
+test('a term keeps the mark that follows it: "?" never stands alone on the next line', () => {
+  const terms = [{ term: 'actual', def: 'What happened.', en: null }];
+  const el = prose('teach-text', 'And the actual? Then on.', terms);
+  assert.equal(el.querySelector('p').textContent, 'And the actual? Then on.');
+  const glue = el.querySelector('.term-mark');
+  assert.equal(glue.textContent, 'actual?');
+  assert.equal(glue.querySelector('.term').textContent, 'actual');
+  assert.equal(prose('teach-text', 'The actual here.', terms).querySelector('.term-mark'), null);
+  assert.match(fs.readFileSync('styles.css', 'utf8'), /\.term-mark \{ white-space: nowrap; \}/);
+});

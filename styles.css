@@ -893,6 +893,8 @@ p.lesson-grown { margin: 8px 0 0; }
 .text-list li { margin: 0 0 var(--space-1, 4px); }
 .text-list li:last-child { margin-bottom: 0; }
 button.term { all: unset; cursor: pointer; color: inherit; text-decoration: underline dotted var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.term-mark { white-space: nowrap; }
+.term-mark > * { white-space: normal; }
 button.term[aria-expanded="true"] { color: var(--accent-dark); }
 button.term:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
 .term-en { color: var(--muted); font-size: var(--text-sm); }
