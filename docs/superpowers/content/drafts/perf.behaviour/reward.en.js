@@ -25,7 +25,7 @@ export default {
           title: 'The day-care centre',
           model: { id: 'perf.behaviour.fine.daycare', after: 0 },
           teach: [
-            'In Haifa, parents sometimes picked up their child late from day care. Then a teacher had to stay. Researchers had six of ten centres bring in a fine: a small sum for ten minutes late or more.\n\nThen more parents came late, in the end almost twice as many. The fine was scrapped again, but in the four weeks after it stayed that way.',
+            'In Haifa, parents sometimes picked up their child late from day care. Then a teacher had to stay. Researchers had six of ten centres bring in a fine: a small sum for ten minutes late or more.\n\nThen more parents came late, in the end about twice as many. The fine was scrapped again, but in the four weeks after it stayed that way.',
             'This is one study in one city. Later researchers put the situation to people in a questionnaire. There people said a fine would make them late less often. A questionnaire is not a real-life trial, but do not turn the day care into a law.',
           ],
           why: [
@@ -374,7 +374,7 @@ export default {
           model: { id: 'perf.behaviour.recognise.work', after: 1 },
           teach: [
             'Look at the work first. Is it easy to count, like orders typed in? Or does the value lie in how good it is, like really fixing a fault?',
-            'An overview of 183 studies from school, work and sport found a pattern. A reward mostly predicts how much someone does. Enjoying the work mostly predicts how well they do it. The two need not clash.',
+            'An overview of just over 150 studies from school, work and sport found a pattern. A reward mostly predicts how much someone does. Enjoying the work mostly predicts how well they do it. The two need not clash.',
           ],
           why: ['Money goes mostly with how much. So a sum per piece does not mean the work gets better too.', 'It is a pattern over many studies, not a promise for one crew. Say it that way.'],
           simpler: ['Think of cooking. You can pay per plate for washing up. You do not get a good sauce by paying per spoon; for that you need someone who likes doing it well.', null],

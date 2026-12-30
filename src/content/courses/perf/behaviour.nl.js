@@ -1063,7 +1063,7 @@ export default {
       "after": 0
      },
      "teach": [
-      "In Haifa haalden ouders hun kind soms te laat van de crèche. Dan moest een leidster blijven. Onderzoekers lieten zes van tien crèches een boete invoeren: een klein bedrag bij tien minuten te laat of meer.\n\nToen kwamen er juist meer ouders te laat, op den duur bijna twee keer zoveel. De boete werd weer afgeschaft, maar in de vier weken daarna bleef het zo.",
+      "In Haifa haalden ouders hun kind soms te laat van de crèche. Dan moest een leidster blijven. Onderzoekers lieten zes van tien crèches een boete invoeren: een klein bedrag bij tien minuten te laat of meer.\n\nToen kwamen er juist meer ouders te laat, op den duur ongeveer twee keer zoveel. De boete werd weer afgeschaft, maar in de vier weken daarna bleef het zo.",
       "Dit is één studie in één stad. Latere onderzoekers legden de situatie voor in een vragenlijst. Daar zeiden mensen juist dat ze door een boete minder vaak te laat zouden komen. Een vragenlijst is geen proef in het echt, maar maak van de crèche geen wet."
      ],
      "why": [
@@ -1545,7 +1545,7 @@ export default {
      },
      "teach": [
       "Kijk eerst naar het werk. Is het goed te tellen, zoals ingetypte orders? Of zit de waarde in hoe goed het is, zoals een storing echt verhelpen?",
-      "Een overzicht van 183 studies uit school, werk en sport vond een patroon. Een beloning voorspelt vooral hoeveel iemand doet. Plezier in het werk voorspelt vooral hoe goed hij het doet. De twee hoeven elkaar niet te bijten."
+      "Een overzicht van ruim 150 studies uit school, werk en sport vond een patroon. Een beloning voorspelt vooral hoeveel iemand doet. Plezier in het werk voorspelt vooral hoe goed hij het doet. De twee hoeven elkaar niet te bijten."
      ],
      "why": [
       "Geld hangt vooral samen met hoeveel. Een bedrag per stuk zegt dus niet dat het werk ook beter wordt.",
