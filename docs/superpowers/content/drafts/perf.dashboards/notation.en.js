@@ -669,7 +669,7 @@ export default {
           simpler: ['A plumber promises to replace the leaking tap and that it will stay shut afterwards. He does not promise your water bill will halve.'],
           example: {
             kind: 'faded',
-            text: 'Made-up example. The customer requests department of a grid operator.\n• Report A: a thick monthly pack, kept by someone who is leaving.\n• Report B: the weekly overview with open requests, used every Monday, the team lead wants it.\n• Report C: a list in which staff look up a single request.',
+            text: 'Made-up example. The customer requests department of a grid operator.\n• Report A: a thick monthly pack, kept by someone who is leaving.\n• Report B: the weekly overview with open requests, used every Monday, the team leader wants it.\n• Report C: a list in which staff look up a single request.',
             ask: 'Which report do you start with and what do you do with the other two?',
             reveal: 'Start with B: used weekly and an owner who wants it. A waits until there is a new owner. C stays a table: people look up single requests there; take over only the fixed names and signs. Put this to the department head, with your project lead, and say what you do not promise.',
           },
@@ -713,7 +713,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Charts in your reports have fixed, agreed looks. A team lead wants to draw one chart differently for a customer. What belongs to that? Choose all correct answers.',
+          q: 'Charts in your reports have fixed, agreed looks. A team leader wants to draw one chart differently for a customer. What belongs to that? Choose all correct answers.',
           options: [
             'Ask who may allow an exception and put it to that person',
             'Approve the exception yourself because it is just one chart',
@@ -782,7 +782,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Made-up situation. The team lead of the customer requests department says: “After two weeks I want to go back. Everyone complains that the new report reads more slowly.” Your project lead asks you to respond.',
+        scene: 'Made-up situation. The team leader of the customer requests department says: “After two weeks I want to go back. Everyone complains that the new report reads more slowly.” Your project lead asks you to respond.',
         ask: 'What do you say?',
         model: 'I want to take that seriously. On which questions is it slower, and for whom? Perhaps a table helps those who look up single requests. Shall we deliver both for two more weeks and then look at a few real questions? After that you decide with the department head, and I will talk it over with my project lead.',
         rubric: ['Takes the complaint seriously and asks about tasks', 'Offers a table or a trial period with an end date', 'Leaves the decision with the client and involves the project lead'],

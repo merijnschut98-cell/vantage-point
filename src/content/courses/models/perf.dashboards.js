@@ -324,7 +324,7 @@ export default {
       ask: [L('niemand beslist er nog iets mee', 'nobody decides anything with it any more'), L('een paar cijfers zijn nodig, de rest niet', 'a few numbers are needed, the rest are not'), L('er mist een vast moment of een eigenaar', 'a fixed moment or an owner is missing')],
       end: [L('stoppen', 'stop'), L('kleiner maken', 'shrink'), L('repareren', 'repair')],
       yes: L('ja', 'yes'), no: L('nee', 'no'),
-      level: L('het team en zijn teamleider beslissen', 'the team and its team lead decide'),
+      level: L('het team en zijn teamleider beslissen', 'the team and its team leader decide'),
     },
     parts: [
       P('Stoppen', 'Stop', 'Er hangt geen besluit meer aan het bord. Dan mag het weg.', 'No decision depends on the board any more. Then it can go.'),
