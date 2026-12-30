@@ -19,6 +19,7 @@ F=tests/fixtures/alias-shipped.json
 - From wave 2: the wave before it is live for at least a day, and Merijn has opened the app once on it.
 - Settings shows `vantage-point-v754` or higher on every device of Merijn. Phone and laptop were checked on 23 December; check a device added since.
 - Content: before wave 3 the funnel plot, before wave 6 the Dutch bill 35.592, before wave 7 the page of the Autoriteit Persoonsgegevens on sick leave.
+  - Wave 7, checked on 30 December 2026: the page itself (autoriteitpersoonsgegevens.nl) refused our reader (403), so it is not read. Read instead: the regulator's own policy rules "De zieke werknemer", [Staatscourant 2016, 21703](https://zoek.officielebekendmakingen.nl/stcrt-2016-21703.pdf), chapter 4. At a sick report the employer may not ask what the illness is or what caused it; health details the employee tells himself are in principle not written down or passed on. The lesson, the card and the bank say the same; nothing changed. These rules are from 2016, before the AVG. Still to do before the release: open the page once in a normal browser and see that it says the same.
 - The deploy branch is merged into the release branch, the final review is done, and the browser suites of `pages.yml` and `smoke.yml` are green on it.
 - The practice run went well.
 
